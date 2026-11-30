@@ -58,8 +58,17 @@ Active nihilism (or creative individuality) rejects fixed, conventional, traditi
 
 Out of the perspective of nihilism, group-oriented and traditional-bound individuals accept the externally imposed duties without questioning them. Whereas passive nihilists are individuals who break away from conventional boundaries, but since they lack the self-knowledge and creative drive of active nihilism, they remain in 'negative freedom' and eventually slide toward life-negation and self-denial.
 
-
 ### Decision Logic & Value Criteria
+Because nihilism denies fixed, transcendent, or objective value hierarchies, and treats empirical science as incapable of generating values on its own, decision-making cannot rely on an external, pre-given ranking of what is inherently good or true. Without a universal baseline, decision-making loses its intrinsic authority and reference points, and must be rethought completely from scratch.
+
+In terms of decision logic, this absence of pre-given criteria splits into two main patterns:
+- **Passive or reactive stance:** When external frameworks collapse and no new basis takes hold, choices can lose orientation, leading to indifference, resignation, or mere negation, because no external ranking anchors the choice.
+- **Active or self-authoring stance:** Rather than following an external authority, the individual treats valuation itself as an act of creation and re-evaluation (*trans-valuation*), choosing and shaping criteria from within one´s own perspective and situation.
+
+When value criteria are actively formed under a nihilistic lens, they tend to center on:
+- **Situational and perspectival weight:** What matters within a concrete situation or viewpoint rather than claiming universal validity.
+- **Self-overcoming and value creation:** The capacity to break away from inherent or empty norms and set new, self-authored standards and values.
+- **Vitality and affirmation:** Whether a chosen orientation or concept fosters active engagement, growth, creation and life-affirmation rather than stagnation or self-negation. 
 
 
 ### Dealing with Uncertainty, Risk & Conflict
