@@ -70,9 +70,13 @@ When value criteria are actively formed under a nihilistic lens, they tend to ce
 - **Self-overcoming and value creation:** The capacity to break away from inherent or empty norms and set new, self-authored standards and values.
 - **Vitality and affirmation:** Whether a chosen orientation or concept fosters active engagement, growth, creation and life-affirmation rather than stagnation or self-negation. 
 
-
 ### Dealing with Uncertainty, Risk & Conflict
+In situations marked by uncertainty, limited information, and divergent goals, objective (agent-neutral) reasons and subjective (agent-relative) or belief-dependent reasons can diverge. For example, someone has an objective reason **not** to consume a poison, yet may hold a subjective reason to consume it. However, lacking epistemic access to the relevant facts prevents one from acting on that objective reason.
 
+The unawareness of general facts or risks is not irrational in itself. Instead, it can result from incomplete reflection, a lack of information, or conflicting desires. 
+Neither the denial of objective values nor the absence of logical necessity removes the need for subjective concerns and independent decisions.
+
+Conflicts arising from limited resources, bounded sympathy, or uncoordinated choices can still be mitigated through shared norms or binding mechanisms. Yet such arrangements often remain vulnerable to breakdown or defection and may involve unequal distribution or informational blind spots.
 
 ### Strengths, Limitations & Criticisms
 
@@ -87,3 +91,6 @@ When value criteria are actively formed under a nihilistic lens, they tend to ce
 [Academic Resource](https://iep.utm.edu/nihilism/)
 [Masterclass Article](https://www.masterclass.com/articles/what-is-nihilism)
 [Nietzsche, Nihilism, and Existentialism](Philosophy_Research/NihilFilm.pdf)
+[Friedrich Nietzsche and the Overcoming](Philosophy_Research/Friedrich_Nietzsche_And_the_Overcoming.pdf)
+[Ethics Inventing Right and Wrong](Philosophy_Research/Ethics%20Inventing%20Right%20and%20Wrong.pdf)
+[The Myth of Morality](Philosophy_Research/the-myth-of-morality.pdf)
