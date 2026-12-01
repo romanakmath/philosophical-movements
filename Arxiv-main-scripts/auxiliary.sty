@@ -1,0 +1,389 @@
+% auxiliary.sty                                   19 October 19
+%------------------------------------------------------------
+%
+% Author
+% Roman Krawtschenko
+%% Define all needed packages
+
+\usepackage[utf8]{inputenc} % allow utf-8 input}
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{mathtools}
+
+
+% Our packages
+\usepackage{amsmath, amsfonts, amssymb, amsthm}
+\usepackage{natbib}
+\usepackage{algorithm,algorithmic}
+% Write Output instead of ensure inside an algorithm
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+% \usepackage{showkeys}
+\usepackage{fancyhdr}
+\usepackage{verbatim}
+\usepackage{siunitx}
+\usepackage{etoolbox}
+\usepackage{bm}
+
+\usepackage{ifthen}
+\usepackage{xstring}
+\usepackage{calc}
+\usepackage{bbm,tikz-cd}
+
+\usepackage{natbib}            \usepackage{setspace}
+\usepackage{rotating} 
+\usepackage{thmtools}
+
+%Reference packages
+%\usepackage{hyperref}%\autoref
+\usepackage{
+nameref,%\nameref
+% n.b. \Autoref is defined by thmtools
+cleveref,% \cref
+% n.b. cleveref after! hyperref
+}
+
+% Figure packages
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{subfiles}
+\usepackage{listings}
+\usepackage{subfigure}
+\usepackage{lscape}
+\usepackage{color}
+%% Tables
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X} 
+\usepackage{makecell}
+\usepackage{pgfplotstable}
+\usepackage{pgfplots}
+\pgfplotsset{
+	table/search path={plot_figures},
+}
+\usepackage{tikz}
+\usepackage{xr}
+\usetikzlibrary{external}
+\tikzexternalize[prefix=tikz/]
+\usetikzlibrary{arrows,%
+	petri,%
+	topaths}%
+\usetikzlibrary{graphs,graphs.standard}
+\usepackage{tkz-berge}
+\graphicspath{{Figures/}}
+\usepackage{subfigure}
+\pgfdeclarelayer{bg}    % declare background layer
+\pgfsetlayers{bg,main}  % set the order of the layers (main is the standard layer)
+\usepgfplotslibrary{polar}
+\pgfplotsset{compat=1.14}
+
+\graphicspath{{Figures/}}
+\newcommand{\cfbox}[2]{%
+	\colorlet{currentcolor}{.}%
+	{\color{#1}%
+		\fbox{\color{currentcolor}#2}}%
+}
+
+
+% %%New block environments do not work well with poster document type
+% \newtheorem{theorem}{Theorem}
+% \newtheorem{lemma}{Lemma}
+% \newtheorem{proposal}{Proposal}
+% \newtheorem{corollary}{Corollary}
+% \newtheorem{proposition}{Proposition}
+% \newtheorem{definition}{Definition}
+
+% %% Misc
+
+\usepackage{times} % assumes new font selection scheme installed
+\usepackage{epsfig}
+\usepackage{latexsym}
+\usepackage{dsfont}
+\usepackage{enumerate}
+\usepackage[percent]{overpic}
+\usepackage[export]{adjustbox}
+%% This package seems to produce fatal error in conjunction with the usage of poster document type
+%% (grouping level exceeded)
+% \usepackage{enumitem}
+
+
+
+% %%  Algorithmic
+% \renewcommand{\algorithmicrequire}{\textbf{Input:}}
+% \renewcommand{\algorithmicensure}{\textbf{Output:}}
+
+
+%%Reference commands
+% Publication description command with a label placeholder for fast
+% citations in a poster
+\makeatletter
+\newcommand{\pubdesc}[2]{%
+  \csname phantomsection\endcsname % If using hyperref
+  \def\@currentlabel{#1}% Update the current label
+  \textsc{#1} % Print paper in Small Caps
+  #2% Print paper description
+}
+\makeatother
+
+%%Commands for shortcuts
+
+\def \<= {%
+  \leqslant}%
+\def \>= {%
+  \geqslant}%
+\newcommand\floor[1]{\lfloor#1\rfloor}
+\newcommand\round[1]{\lfloor#1\rceil}
+\newcommand*{\B}[1]{\ifmmode\bm{#1}\else\textbf{#1}\fi}
+%%Commands for sections and subsections
+
+\newcommand{\mytitle}[1]{{\noindent\Large\textbf{#1}}}
+\newcommand{\mysection}[1]{\textbf{\section*{#1}}}
+\newcommand{\mysubsection}[2]{\romannumeral #1) #2}
+
+% Operations on multiple variables
+\newcommand{\s}[3]{\sum \limits_{#1= #2}^{#3}}
+\newcommand{\normsp}[2]{|< #1,#2>|}
+\newcommand{\infl}[1]{\inf \limits_{ #1 } }
+\newcommand{\supl}[1]{\sup \limits_{ #1 } }
+\newcommand{\maxl}[1]{\max \limits_{ #1 } }
+\newcommand{\minl}[1]{\min \limits_{ #1 } }
+\newcommand{\intl}[1]{\int \limits_{ #1 } }
+\newcommand{\mincsv}{\lambda_\min (\Phi ; \mathcal{D}(f,x^\#))}
+\newcommand{\desccandsph}{\mathcal{D}(f; x^\#) \cap S^{d-1}}
+% Different cases e.g. scalar product
+\newcommand{\scp}[1]{\langle #1 \rangle }
+\def\la{\langle}
+\def\ra{\rangle}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+
+% commands
+\newcommand{\il}[2]{\raisebox{-.#2mm}{$_{#1}$}}
+\newcommand{\ii}[2]{\raisebox{.#2mm}{$_{#1}$}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand\set[1]{\left\{\,#1\,\right\}}
+% Text commands
+
+% Greek letters
+\def\e{\varepsilon}
+\def\t{\theta}
+\def\lm{\lambda}
+\def\vp{\varphi}
+
+\newcommand{\bbm}[1]{\mathbbm{#1}}
+\newcommand{\K}[1]{\mathbb{#1}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\inR}{\in\mathbb{R}}
+\newcommand{\RZ}{\in\mathbb{R}[Z]}
+\newcommand{\CZ}{\in\mathbb{C}[Z]}
+\newcommand\gerqq[1]{\glqq#1\grqq}  % deutsche Anführungsanzeichen
+\newcommand\bad[1]{\par\textit{Schlecht}: #1 \par}
+\newcommand\good[1]{\par\textit{Gut}: #1 \par}
+\newcommand\compact{\itemsep=0cm \parskip=0cm}
+\newcommand{\Com}{\setminus}
+\newcommand{\ph}{\varphi}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\mathrm{diag}}
+% Matrices and vectors
+\def\one{{\mathbf 1}}
+
+% Functional spaces
+\newcommand{\Linf}{L^{\infty}}
+\newcommand{\Cinf}{C^{\infty}}
+
+% Calligraphic letters
+\newcommand{\ca}[1]{\mathcal{#1}}
+\def\W{\mathcal W}
+\def\C{\mathcal C}
+\def\X{\mathcal X}
+\def\Y{\mathcal Y}
+\def\Z{\mathcal Z}
+\def\M{\mathcal M_+^1}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cY}{\mathcal{Y}}
+\newcommand{\cZ}{\mathcal{Z}}
+
+% math 
+\def\R{\mathbb R}
+\def\N{\mathbb N}
+\def\D{\mathbb D}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\mH}{\mathbb{H}}
+\newcommand{\mA}{\mathbb{A}}
+\newcommand{\mN}{\mathbb{N}}
+\newcommand{\mR}{\mathbb{R}}
+\newcommand{\mZ}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\mP}{\mathbb{P}}
+\newcommand{\mQ}{\mathbb{Q}}
+\newcommand{\mE}{\mathbbm{E}}
+\newcommand{\CN}{\mathbb{C}}
+\newcommand{\LN}{\mathbb{L}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\E}{{\mathbb E}}
+% tilde
+\newcommand{\tilD}{\tilde{D}}
+\newcommand{\tilK}{\tilde{K}}
+%Absolutely continuous distributions with bounded second moment
+\newcommand{\Pac}{\ca{P}_2^{ac}}
+\newcommand{\SLF}{\ca{S}\ca{L}}
+% Bold symbols
+\def\Blm{\boldsymbol{\lambda}}
+\def\Bmu{\boldsymbol{\mu}}
+\def\Bzeta{\boldsymbol{\zeta}}
+\def\Beta{\boldsymbol{\eta}}
+\def\BBlm{\boldsymbol{\bar{\lambda}}}
+\def\BBmu{\boldsymbol{\bar{\mu}}}
+\def\BBzeta{\boldsymbol{\bar{\zeta}}}
+\def\BBeta{\boldsymbol{\bar{\eta}}}
+\def\bld{\boldsymbol}
+% bold Greek alphabets
+\def\balpha{\hbox{\boldmath$\alpha$}}
+\def\bbeta{\hbox{\boldmath$\beta$}}
+\def\bsigma{\hbox{\boldmath$\sigma$}}
+\def\bvepsilon{\hbox{\boldmath$\varepsilon$}}
+\def\bepsilon{\hbox{\boldmath$\epsilon$}}
+\def\blambda{\hbox{\boldmath$\lambda$}}
+\def\bvtheta{\hbox{\boldmath$\vartheta$}}
+\def\btheta{\hbox{\boldmath$\theta$}}
+\def\bphi{\hbox{\boldmath$\phi$}}
+\def\bvphi{\hbox{\boldmath$\varphi$}}
+\def\bpsi{\hbox{\boldmath$\psi$}}
+\def\bdelta{\hbox{\boldmath$\delta$}}
+\def\bkappa{\hbox{\boldmath$\kappa$}}
+\def\bgamma{\hbox{\boldmath$\gamma$}}
+\def\bxi{\hbox{\boldmath$\xi$}}
+\def\bet{\hbox{\boldmath$\eta$}}
+\def\btau{\hbox{\boldmath$\tau$}}
+\def\bomega{\hbox{\boldmath$\omega$}}
+\def\bzeta{\hbox{\boldmath$\zeta$}}
+\def\bmu{\hbox{\boldmath$\mu$}}
+\def\bnu{\hbox{\boldmath$\nu$}}
+\def\brho{\hbox{$\boldsymbol{\rho}$}}
+\def\bchi{\hbox{\boldmath$\chi$}}
+\def\bGamma{\hbox{$\boldsymbol{\Gamma}$}}
+\def\bDelta{\hbox{$\boldsymbol{\Delta}$}}
+\def\bTheta{\hbox{$\boldsymbol{\Theta}$}}
+\def\bLambda{\hbox{$\boldsymbol{\Lambda}$}}
+\def\bPi{\hbox{$\boldsymbol{\Pi}$}}
+\def\bXi{\hbox{$\boldsymbol{\Xi}$}}
+\def\bSigma{\hbox{$\boldsymbol{\Sigma}$}}
+\def\bPhi{\hbox{$\boldsymbol{\Phi}$}}
+\def\bPsi{\hbox{$\boldsymbol{\Psi}$}}
+\def\bOmega{\hbox{$\boldsymbol{\Omega}$}}
+% Bar symbols
+\def\blm{\bar{\lambda}}
+\def\bmu{\bar{\mu}}
+
+% Misc
+\def\p{\mathtt{p}}
+
+% definitions
+\def\1#1{%
+  \mathbb{#1}}%
+\def\2#1{%
+  \mathbb{#1}[X]}%
+\def\3#1#2{%
+\mathbb{#1} / \mathbb{#2}
+}
+\def\4#1#2{%
+\mathbb{#1}[#2]
+}
+\def\5#1{%
+\mathfrak{#1}
+}
+\def\q#1#2{%
+\frac{#1}{#2}
+}
+\def\dfr#1#2{%
+\dfrac{#1}{#2}
+}
+\def\l{%
+\left
+}
+\def\r{%
+\right
+}
+%% Colors
+\definecolor{ao(english)}{rgb}{0.0, 0.5, 0.0}
+\newcommand{\red}[1]{{\color{red}#1}}
+\newcommand{\green}[1]{{\color{ao(english)}#1}}
+\newcommand{\blue}[1]{{\color{wiasblue90}#1}}
+%%%%%%%%%%%%%%%%%%%%%%
+\def \X {
+\times} %Cartesian product
+\def \!= {%
+  \neq}%
+\def \sub {%
+  \subseteq}%
+  %unequality
+\def \<= {%
+  \leqslant}%
+\def \>= {%
+  \geqslant}%
+
+%% Functions
+\newcommand{\intZI}[1]{ \cI_{[0,1]} ( {#1} )}
+
+
+
+\newcommand{\bo}[1]{\mbox{\boldmath${\mathit{#1}}$}}
+\newcommand{\bu}[1]{\mbox{$\mathbf{#1}$}}
+\newcommand{\jump}[1]{\mbox{$\left[\hspace{-2pt}\left[{#1}\right]\hspace{-2pt}\right]$}}
+\newcommand{\enorm}[1]{\,|\!|\!| {{#1}} |\!|\!|}
+\newcommand{\dd}[1]{\mbox{${\mathrm d}{#1}$}}
+%%%%%%%%%%%%%%%%%%%%%%
+% Declare math operators
+% * after DeclareMathOperator specifies whenever the limits should be place beneath or sideways of the operator
+\DeclareMathOperator*{\median}{median}
+\DeclareMathOperator*{\minimize}{minimize}
+\DeclareMathOperator*{\dist}{dist}
+\DeclareMathOperator*{\inter}{int}
+\DeclareMathOperator{\prox}{prox}
+\DeclareMathOperator{\proj}{proj}
+\DeclareMathOperator*{\argmax}{argmax}
+\DeclareMathOperator*{\argmin}{argmin}
+\DeclareMathOperator*{\Rg}{Rg}
+\DeclareMathOperator*{\dom}{dom}
+\DeclareMathOperator*{\tr}{tr}
+\DeclareMathOperator*{\supp}{supp}
+\DeclareMathOperator*{\TV}{TV}
+\DeclareMathOperator*{\BV}{BV}
+\DeclareMathOperator{\MK}{MK}
+\DeclareMathOperator*{\Reg}{Reg}
+\DeclareMathOperator{\spn}{span}
+%%Vector calculus
+\DeclareMathOperator{\Div}{Div}
+\DeclareMathOperator{\dive}{div}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\Grad}{Grad}
+\DeclareMathOperator{\dev}{dev}
+\DeclareMathOperator{\Vol}{Vol}
+
+%\endinput
+%% End of file `auxiliary.sty'.

@@ -1,0 +1,357 @@
+%%%%%%%% ARXIV DRAFT: STOCHASTIC BRIDGE MODELS OF ACTION OUTCOMES %%%%%%%%%
+
+\documentclass{article}
+
+% Recommended, but optional, packages for figures and better typesetting:
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{auxiliary}
+\usepackage{privacy}
+
+% Additional theorem-like environments not defined in privacy.sty
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+% Attempt to make hyperref and algorithmic work together better:
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+\title{Modeling Action Outcomes Across Moral Conceptions via Generalized Brownian Bridges}
+
+\author{Roman Krawtschenko}
+\date{}
+
+%----------------------------------------------------------------------
+%% Page geometry (preserved from ArXiv template)
+%----------------------------------------------------------------------
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We propose a stochastic-process framework for modeling the lifetime outcomes of human actions under diverse philosophical and moral conceptions. In our formulation, the horizontal axis $t$ represents the lifetime of a human agent---either over a deterministic horizon $[0, T]$ or a random lifespan $[0, \tau)$---while the vertical axis $X_t \in \R$ represents a one-dimensional compaction or projection $\Pi_{\cP}$ of an underlying philosophical state space $\cM_{\cP}$. Depending on the moral conception $\cP$, $\cM_{\cP}$ is modeled either as an infinite-dimensional separable Hilbert space $\cH$ (capturing continuous constellations of virtues, utilities, or existential meanings) or as a finite space $\cS$ (capturing discrete duties, binary dilemmas, or categorical action modes). This structural distinction directly governs the probabilistic dynamics of action trajectories: drawing on the theory of dynamic Brownian bridges, Brownian bridges with random length and pinning point, Gamma bridges, Doob's $h$-transform, and stochastic optimal control, we show how discrete finite projections preserve observability of phase completion and Markovianity, whereas continuous Hilbert-space projections induce non-Markovian path dependence and require continuous Bayesian filtering. We further apply the Ikeda--Watanabe comparison theorem to establish conditions for pathwise dominance between discrete waypoints under monotone universal upward fields, formalize boundaries of moral responsibility relative to an agent's information filtration, and analyze secular strategic dilemmas including universalizability, conditional two-agent coordination without communication, dispassionate lesser-evil restraint, and multi-scale relational dynamics supported by Large Language Model (LLM) estimation.
+\end{abstract}
+
+%======================================================================
+\section{Introduction}
+\label{S:Intro}
+%======================================================================
+
+Evaluating how human decisions unfold across a lifetime requires bridging two domains that are rarely formalized together: normative moral philosophy and continuous-time stochastic calculus. An individual acts under uncertainty, imperfect communication with others, exogenous social and environmental pressures, and an unknown horizon. Yet different philosophical traditions---from deontological rule systems and utilitarian value aggregation to virtue ethics, stoicism, active existentialism, and Daoist alignment---organize the space of moral states in fundamentally different ways.
+
+To compare and analyze action outcomes across such traditions within a unified quantitative language, we introduce a geometric and probabilistic representation along two coordinate axes:
+\begin{itemize}
+    \item \textbf{Horizontal axis (Lifetime $t$):} Represents the temporal progression of an individual's life or decision epoch, spanning either a fixed horizon $t \in [0, T]$ or a random interval $t \in [0, \tau)$ whose terminal time $\tau > 0$ is itself a random variable.
+    \item \textbf{Vertical axis (Projected moral value $X_t \in \R$):} Represents a one-dimensional compaction or scalar projection $X_t = \Pi_{\cP}(M_t)$ of the agent's underlying state $M_t \in \cM_{\cP}$ under a chosen philosophical conception $\cP$.
+\end{itemize}
+Crucially, the geometry of the pre-projection state space $\cM_{\cP}$ depends on $\cP$:
+\begin{enumerate}
+    \item \textbf{Finite space ($\cM_{\cP} = \cS$):} Rule-based, threshold, or binary ethical systems (such as discrete duty fulfillment or stylized ``blue-button vs.\ red-button'' dilemmas) inhabit a finite set $\cS = \{s_1, \dots, s_K\}$, whose scalar compaction lands in a finite target set $\Delta = \{z_1, \dots, z_K\} \subset \R$.
+    \item \textbf{Hilbert space ($\cM_{\cP} = \cH$):} Continuous, multifaceted moral frameworks (such as welfare economics, infinite-dimensional preference or virtue landscapes, and evolving personal narratives) inhabit a separable real Hilbert space $\cH$, compacted onto $\R$ via a functional $\Pi_{\cP} : \cH \to \R$.
+\end{enumerate}
+
+Rather than invoking metaphysical or transcendent axioms, we frame ethical alignment in strictly secular terms as \emph{harmony with the universe}: acting coherently with the ambient laws, causal feedback fields, and systemic patterns of the natural and social world. Within this secular perspective, distinct variants of \emph{Brownian bridges} and related conditioned diffusions provide exact mathematical analogues for purposeful action, exogenous forcing, behavioral regime shifts, and uncertain lifetimes.
+
+Specifically, standard Brownian bridges condition a noisy trajectory to meet a terminal target, while \emph{dynamic Brownian bridges} allow mobility/volatility $\sigma_m^2(t)$ to vary across behavioral epochs \citep{kranstauber2012dynamic}. \emph{Brownian bridges on random intervals} \citep{bedini2016brownian} and \emph{bridges with random length and random pinning point} \citep{louriki2019brownian} capture uncertain lifespans $\tau$ and uncertain terminal realizations $Z$. Strikingly, a central dichotomy from \citet{louriki2019brownian} maps directly onto our finite-versus-Hilbert classification: when $Z$ takes values in a discrete set (finite space), observing $X_t$ reveals whether $\tau \le t$ and preserves the Markov property; when $Z$ is continuously distributed (from a Hilbert-space projection), Markovianity is lost and the agent must filter over the full trajectory history. Beyond continuous Gaussian fluctuations, \emph{Gamma bridges with random length} \citep{erraoui2018gamma} capture monotone pure-jump accumulation (such as compounding character or irreversible damage), while \emph{Doob's $h$-transform} \citep{doob1984classical} and \emph{stochastic optimal control} \citep{fleming1977exit} model passive external force fields and deliberate conscious steering.
+
+\paragraph{Contributions and organization.}
+Section~\ref{sec:spaces} formalizes the projection from Hilbert and finite philosophical spaces onto the 1D lifetime-value plane and connects major philosophical traditions to stochastic bridge primitives. Section~\ref{sec:bridges} develops the taxonomy of bridge variants---dynamic Brownian bridges, random-length and random-pinning bridges, Gamma bridges, passive force-field conditioning, active drift/impulse control, exponential-twisting optimality, and optimal stopping. Section~\ref{sec:dominance} analyzes multi-stage discrete waypoints, proves pathwise dominance via the Ikeda--Watanabe comparison theorem alongside its structural caveats, and formalizes moral responsibility boundaries with respect to filtrations. Section~\ref{sec:interactions} translates secular ethical and strategic questions---universalizability, conditional two-agent coordination under silent communication, dispassionate lesser-evil restraint, and multi-scale relational dynamics (couples, families, groups, and LLM decision support)---into the bridge framework. Section~\ref{sec:conclusion} concludes.
+
+%======================================================================
+\section{Philosophical State Spaces and One-Dimensional Projections}
+\label{sec:spaces}
+%======================================================================
+
+\subsection{Finite Spaces vs.\ Hilbert Spaces Under Scalar Compaction}
+
+Let $(\Omega, \cF, (\cF_t)_{t \ge 0}, \mP)$ be a filtered probability space satisfying the usual conditions, representing the unfolding state of the universe and the agent's available information $\cF_t$ at lifetime instant $t \ge 0$. A philosophical or moral conception $\cP$ specifies a tuple
+\begin{equation}
+    \cP = \big(\cM_{\cP},\; \Pi_{\cP},\; F_{\cP},\; \sigma_{\cP},\; \tau_{\cP}\big),
+\end{equation}
+where $\cM_{\cP}$ is the native moral state space, $\Pi_{\cP} : \cM_{\cP} \to \R$ is a compaction (projection) map, $F_{\cP}$ models ambient deterministic drift (the ``universal force field''), $\sigma_{\cP}$ captures stochastic volatility, and $\tau_{\cP}$ denotes the terminal horizon (deterministic $T$ or random $\tau$).
+
+Depending on $\cP$, the native space $\cM_{\cP}$ takes one of two canonical forms:
+
+\paragraph{Case I: Finite Moral Space ($\cM_{\cP} = \cS$).}
+Here $\cS = \{s_1, \dots, s_K\}$ is a finite set of categorical moral states, rule-compliance modes, or discrete strategic commitments (for instance, $\cS = \{\text{red}, \text{blue}\}$ in a binary coordination dilemma). The compaction map $\Pi_{\cP} : \cS \to \Delta \subset \R$ assigns each discrete state a scalar evaluation $z_k = \Pi_{\cP}(s_k)$, producing a finite target alphabet $\Delta = \{z_1, \dots, z_K\}$. Even when the intermediate trajectory $X_t \in \R$ evolves continuously in time due to noise, external interference, or partial commitment, the terminal or waypoint targets remain discrete.
+
+\paragraph{Case II: Hilbert Moral Space ($\cM_{\cP} = \cH$).}
+Here $\cM_{\cP} = \cH$ is a separable real Hilbert space equipped with inner product $\la \cdot, \cdot \ra_{\cH}$ and norm $\|\cdot\|_{\cH}$ (for example, $L^2(\Xi, \nu)$ over a space of consequences, intentions, and relational obligations, or $\ell^2$ representing countably many ethical dimensions). A human life traces a trajectory $M_t \in \cH$, which the conception $\cP$ compacts into a one-dimensional observable value via a bounded projection functional, such as a linear evaluation
+\begin{equation}\label{eq:hilbert_proj}
+    X_t = \Pi_{\cP}(M_t) = \la M_t, w_{\cP} \ra_{\cH} \in \R,
+\end{equation}
+where $w_{\cP} \in \cH$ encodes the normative weighting direction of $\cP$, or a nonlinear norm-based compaction such as $\Pi_{\cP}(M_t) = \la M_t, w_{\cP} \ra_{\cH} - \alpha \|M_t - M_{\cP}^*\|_{\cH}^2$. Because $\dim(\cH) = \infty$ while $\dim(\R) = 1$, the kernel $\ker(\Pi_{\cP})$ (or fiber $\Pi_{\cP}^{-1}(x)$) is non-trivial: unobserved orthogonal degrees of freedom in $\cH$ project down as irreducible effective diffusion $\sigma_{\cP}(t, X_t)\,dW_t$ and memory effects in the scalar process $X_t$.
+
+\subsection{Mapping Moral Conceptions to Stochastic Bridge Primitives}
+
+Table~\ref{tab:philosophy_bridges} summarizes how distinct philosophical traditions correspond to choices of $\cM_{\cP}$, projection $\Pi_{\cP}$, and stochastic bridge architecture.
+
+\begin{table}[t]
+\centering
+\caption{Mapping philosophical and moral conceptions $\cP$ to state spaces $\cM_{\cP}$ and stochastic bridge variants over lifetime $[0, T]$ or $[0, \tau)$.}
+\label{tab:philosophy_bridges}
+\small
+\begin{tabular}{@{}p{2.7cm}p{1.9cm}p{3.4cm}p{4.8cm}@{}}
+\toprule
+\textbf{Conception $\cP$} & \textbf{Space $\cM_{\cP}$} & \textbf{Projection $Y$-Axis ($\Pi_{\cP}$)} & \textbf{Bridge / Stochastic Dynamics} \\
+\midrule
+Deontology \citep{kant1785groundwork} & Finite $\cS$ & Discrete duty compliance $\Delta = \{z_1, \dots, z_K\}$ & Random-length bridge with discrete $Z \in \Delta$; Markovian stopping detection \\
+Utilitarianism & Hilbert $\cH$ & Net aggregate welfare $\la M_t, w_{\text{util}} \ra_{\cH}$ & Control-as-inference; exponential twisting toward high $X_T$ \\
+Virtue Ethics \citep{aristotle_nicomachean} & Hilbert $\cH$ & Character / flourishing scalar & Monotone Gamma bridge $\gamma_t$ or upward force field $F'(x) > 0$ \\
+Stoicism & Hilbert $\cH$ & Inner equanimity under shocks & Dynamic Brownian bridge (dBBMM) with regime-varying $\sigma_m^2(t)$ \\
+Active Nihilism / Existentialism \citep{nietzsche1887genealogy} & Hilbert $\cH$ & Self-authored value trajectory & Unpinned / self-chosen target distribution $Z$ via active control $u_t$ \\
+Social Contract \citep{rawls1971theory} & Finite / $\cH$ & Mutual-benefit fairness index & Multi-agent coupled bridges; symmetric equilibrium vs.\ optimum \\
+Universal Harmony (Secular Daoism) & Hilbert $\cH$ & Alignment with ambient dynamics & Minimal-effort control ($u_t \to 0$) riding natural universal drift $F(t,x)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{Taxonomy of Brownian Bridges for Action Modeling}
+\label{sec:bridges}
+%======================================================================
+
+To model the evolution of the 1D projected value $X_t$ over a human lifetime, we synthesize six complementary stochastic bridge constructions.
+
+\subsection{Dynamic Brownian Bridges for Heterogeneous Life Regimes}
+
+In classical movement modeling, a standard Brownian bridge assumes constant mobility variance $\sigma^2$ across the entire interval. Human lives, however, alternate between periods of stability, intense exploration, crisis, and deliberate transformation. Following the \emph{dynamic Brownian bridge movement model} (dBBMM) \citep{kranstauber2012dynamic}, we allow the local diffusion variance $\sigma_m^2(t)$ to vary piecewise along the lifetime axis $t$:
+\begin{equation}\label{eq:dbbmm}
+    dX_t = \mu(t, X_t)\,dt + \sigma_m(t)\,dW_t,
+\end{equation}
+where sliding-window likelihood comparisons (e.g., via the Bayesian Information Criterion) detect behavioral change points at which $\sigma_m^2(t)$ shifts. In philosophical terms, $\sigma_m^2(t)$ measures behavioral volatility or existential turbulence: a stoic regime maintains low $\sigma_m^2(t)$ despite external shocks, whereas transitional life stages exhibit elevated $\sigma_m^2(t)$ before settling into a new equilibrium.
+
+\subsection{Brownian Bridges on Random Intervals and Random Pinning Points}
+
+Human lifetimes and decision horizons are rarely known deterministically in advance. Let $W = (W_t)_{t \ge 0}$ be a standard Brownian motion and let $\tau > 0$ be a strictly positive random variable independent of $W$, representing the random lifetime or completion time of a decision phase. Following \citet{bedini2016brownian}, a Brownian bridge $\zeta = (\zeta_t)_{t \ge 0}$ starting at $0$ and pinned to a deterministic target $z \in \R$ at random time $\tau$ is defined by stopping and linear interpolation:
+\begin{equation}\label{eq:random_length_bridge}
+    \zeta_t = W_{t \wedge \tau} - \frac{t \wedge \tau}{\tau} W_{\tau} + \frac{t \wedge \tau}{\tau} z, \qquad t \ge 0.
+\end{equation}
+On $[0, \tau)$, the bridge experiences an implicit drift pulling it toward $z$, while for $t \ge \tau$ it remains frozen at $\zeta_t = z$. Even when $\tau$ is unobserved, $\zeta_t$ preserves the time-inhomogeneous Markov property with respect to its natural filtration when $z$ is deterministic, and progressive enlargement of filtrations (Jeulin--Yor theory) introduces a compensatory drift governed by the hazard rate of $\tau$ \citep{bedini2016brownian}.
+
+To accommodate moral uncertainty---where not only the duration $\tau$ but also the realized terminal state $Z$ is random---\citet{louriki2019brownian} extends \eqref{eq:random_length_bridge} by replacing $z$ with a random pinning variable $Z$ (typically assumed independent of $W$ and, under a standard baseline assumption, independent of $\tau$). This yields a profound mathematical dichotomy that directly mirrors our Section~\ref{sec:spaces} distinction between finite and Hilbert-space moral models.
+
+\begin{proposition}[Observability and Markov Dichotomy; cf.\ \citealp{louriki2019brownian}, Prop.~3.4 and Thms.~3.9--3.10]
+\label{prop:louriki_dichotomy}
+Let $\zeta_t$ be a Brownian bridge of random length $\tau > 0$ and random pinning point $Z$, and let $\cN_p$ denote the $\mP$-null sets. Then:
+\begin{enumerate}
+    \item[(i)] For any fixed $t > 0$, $(\bbm{1}_{\{\tau \le t\}})_{t > 0}$ is a modification of $(\bbm{1}_{\{\zeta_t = Z\}})_{t > 0}$; that is, $\mP(\{\tau \le t\} \triangle \{\zeta_t = Z\}) = 0$.
+    \item[(ii)] \textbf{Finite / Discrete Space ($\cM_{\cP} = \cS$):} If $Z$ takes values in a countable set $\Delta = \{z_1, z_2, \dots\}$, then $\{\tau \le t\} \in \sigma(\zeta_t) \vee \cN_p$ for all $t > 0$. Consequently, $\tau$ is a stopping time with respect to the completed natural filtration of $\zeta$, and $\zeta$ retains the \textbf{Markov property}.
+    \item[(iii)] \textbf{Continuous Hilbert Projection ($\cM_{\cP} = \cH$):} If the law of $Z$ is continuous (atomless), then $\{\tau \le t\} \notin \sigma(\zeta_t) \vee \cN_p$. A single snapshot $\zeta_t = x$ cannot distinguish whether the phase has terminated at $Z = x$ or is still in motion, so $\zeta$ \textbf{loses the Markov property} and inference of $Z$ requires Bayesian filtering $Z_t = \E[Z \mid \cF_t^\zeta]$ over the full past trajectory.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Gamma Bridges with Random Length for Cumulative Processes}
+
+Continuous Gaussian bridges allow values to fluctuate upward and downward. However, certain philosophical constructs---such as cumulative virtue habituation, irreversible moral harm, or lifetime resource exhaustion---are strictly monotone. Replacing $W_t$ by a standard Gamma subordinator $(\Gamma_t)_{t \ge 0}$ (a pure-jump L\'evy process with strictly positive increments) and an independent random length $\tau > 0$, \citet{erraoui2018gamma} define the scaled random-length Gamma bridge:
+\begin{equation}\label{eq:gamma_bridge}
+    \gamma_t = z\,\frac{\Gamma_{t \wedge \tau}}{\Gamma_{\tau}}, \qquad t \ge 0.
+\end{equation}
+Because $\Gamma_t$ jumps only upward, $\gamma_t$ climbs monotonically via countably many jumps on $[0, \tau)$ until reaching $z$ at $\tau$, preserving Markovianity and an explicit semimartingale compensator decomposition.
+
+\subsection{External Force Fields, Conscious Control, and Optimality Conditioning}
+
+A realistic model of human action cannot rely solely on unforced bridges: individuals act inside ambient social, institutional, and physical fields, and they exert deliberate control.
+
+\paragraph{A. Passive external force fields (Doob's $h$-transform).}
+Suppose an unconditioned trajectory evolves in an external force field $F(t, x)$ representing environmental, cultural, or universal dynamics:
+\begin{equation}
+    dX_t = F(t, X_t)\,dt + \sigma\,dW_t.
+\end{equation}
+Conditioning this diffusion to reach $z$ at deterministic time $r$ cannot be achieved by naively adding $F(t, X_t)$ to the standard bridge drift $(z - X_t)/(r - t)$. Instead, \emph{Doob's $h$-transform} \citep{doob1984classical} reweights path probabilities using the transition density $h(t, x) = p(t, x; r, z)$ of the forced diffusion:
+\begin{equation}\label{eq:doob_bridge}
+    dX_t = \Big(F(t, X_t) + \sigma^2 \nabla_x \ln p(t, X_t; r, z)\Big)\,dt + \sigma\,dW_t, \qquad 0 \le t < r.
+\end{equation}
+When the endpoint time $\tau$ and target $Z$ are random and unknown, the remaining-horizon pull is replaced by a Bayesian conditional expectation over future termination events given the observed trajectory filtration $\cF_t^X$:
+\begin{equation}\label{eq:bayesian_bridge}
+    dX_t = \left( F(t, X_t) + \E\Big[ \sigma^2 \nabla_x \ln p(t, X_t; \tau, Z)\,\bbm{1}_{\{t < \tau\}} \;\Big|\; \cF_t^X \Big] \right) dt + \sigma\,dI_t,
+\end{equation}
+where $I_t$ is the innovation Brownian motion.
+
+\paragraph{B. Active conscious control and impulse shocks.}
+Conscious human effort is modeled via an adapted control process $u_t$ entering the drift:
+\begin{equation}\label{eq:controlled_sde}
+    dX_t = \big(F(t, X_t) + u_t\big)\,dt + \sigma\,dW_t.
+\end{equation}
+Balancing action cost against terminal alignment yields the stochastic optimal control objective
+\begin{equation}\label{eq:control_cost}
+    J(u) = \E\left[ \int_0^r \frac{1}{2}\|u_t\|^2\,dt + \frac{\kappa}{2}\|X_r - z\|^2 \right],
+\end{equation}
+whose optimal feedback law $u_t^*$ converges exactly to the Doob $h$-transform bridge drift in \eqref{eq:doob_bridge} as the penalty $\kappa \to \infty$ \citep{fleming1977exit}. Conversely, abrupt conscious decisions---such as breaking off a relationship, committing a betrayal, or switching life vocations---are represented as \emph{impulse controls} at discrete intervention times $\tau_k$, yielding instantaneous jumps $X_{\tau_k} = X_{\tau_k^-} + \xi_k$, or as \emph{controlled regime-switching} coupled to a discrete regime $S_t \in \{1, 2\}$ altering drift and volatility simultaneously.
+
+\paragraph{C. Control as inference (optimality conditioning).}
+When life is not constrained to return to a fixed baseline $z$ (for example, when seeking open-ended flourishing in a Hilbert-space projection), conditioning on an auxiliary optimality event $\mathcal{O}$ with $\mP(\mathcal{O} \mid X_T) \propto \exp(\lm g(X_T))$ maximizes
+\begin{equation}\label{eq:control_as_inference}
+    \max_{u}\; \E\left[ \lm\,g(X_T) - \int_0^T \frac{1}{2\sigma^2} u_t^2\,dt \right],
+\end{equation}
+where $g(x)$ scores terminal desirability and $\lm > 0$ is an optimality-sensitivity parameter. Via Fleming's logarithmic transformation $h(t, x) = \E[\exp(\lm g(X_T)) \mid X_t = x]$, the optimal trajectory solves $dX_t = \sigma^2 \nabla_x \ln h(t, X_t)\,dt + \sigma\,dW_t$, exponentially tilting the terminal distribution upward: $p_{\mathrm{opt}}(x) \propto p_0(x)\,e^{\lm g(x)}$.
+
+\paragraph{D. Optimal stopping under unknown pinning.}
+When an agent cannot alter the latent terminal state $Z \in \{z_1, z_2\}$ of an environment or partnership, optimality reduces to selecting a stopping time $\sigma^* \le \tau$ to exit or lock in payoff $\sup_{\sigma \le \tau} \E[X_\sigma]$ \citep{ekstrom2017optimal,glover2019optimally}, continuously balancing Bayesian inference about whether $X_t$ is heading toward $z_2$ or $z_1$ against the hazard of sudden collapse at $\tau$.
+
+%======================================================================
+\section{Multi-Stage Choice, Pathwise Dominance, and Moral Agency}
+\label{sec:dominance}
+%======================================================================
+
+\subsection{Discrete Intermediate Waypoints and Action-Value Rollouts}
+
+In multi-stage life trajectories, decisions rarely terminate the process permanently; rather, as in the multi-period extension of \citet{louriki2019brownian}, choosing among discrete alternatives $Z \in \{z_1, z_2\}$ at time $t_0$ from state $X_{t_0} = x$ steers a bridge segment to an intermediate waypoint $z_i$ at random arrival time $\tau_1$, after which the trajectory continues under subsequent forces toward a final lifetime outcome $X_{\mathrm{final}}$. Given full knowledge of the transition rules, each option's expected long-run value is the action-value function
+\begin{equation}\label{eq:q_value}
+    Q(t_0, x; z_i) = \E\big[ X_{\mathrm{final}} \;\big|\; X_{t_0} = x,\; Z = z_i \big], \qquad i \in \{1, 2\},
+\end{equation}
+computable analytically via backward Kolmogorov integration or numerically via Monte Carlo rollouts.
+
+\subsection{Pathwise Dominance Under Monotone Universal Upward Fields}
+
+A fundamental ethical question is when choosing a higher immediate moral waypoint $z_2 > z_1$ strictly guarantees superior downstream outcomes despite irreducible Brownian noise. Suppose that upon reaching the chosen waypoint $z_i \in \{z_1, z_2\}$ at random time $\tau_1$, the post-waypoint trajectory evolves in a time-homogeneous upward universal force field $F : \R \to \R$:
+\begin{equation}\label{eq:post_waypoint_sde}
+    dX_t = F(X_t)\,dt + \sigma\,dW_t, \qquad t \ge \tau_1, \quad X_{\tau_1}^{(i)} = z_i.
+\end{equation}
+
+\begin{theorem}[Pathwise Dominance Under Monotone Upward Lift]
+\label{thm:dominance}
+Assume that:
+\begin{enumerate}
+    \item[(A1)] The drift $F$ is Lipschitz continuous, strictly positive ($F(x) > 0$), and strictly increasing ($F'(x) > 0$), while $\sigma > 0$ is constant (or locally Lipschitz, satisfying Yamada--Watanabe pathwise uniqueness conditions).
+    \item[(A2)] The arrival time $\tau_1$ to the waypoint is independent of the choice $Z \in \{z_1, z_2\}$ (analogous to Assumption~3.1 in \citealp{louriki2019brownian}).
+    \item[(A3)] Transitioning to $z_2 > z_1$ incurs no subtractive action cost exceeding its initial lead and encounters no upper absorbing ceiling or downward reset boundary.
+\end{enumerate}
+Then, under the same driving Brownian noise $W_t$, the processes $X_t^{(2)}$ (initialized at $z_2$) and $X_t^{(1)}$ (initialized at $z_1$) satisfy
+\begin{equation}\label{eq:pathwise_dom}
+    X_t^{(2)} \ge X_t^{(1)} \qquad \text{almost surely for all } t \ge \tau_1,
+\end{equation}
+with $\E[X_{\mathrm{final}}^{(2)}] > \E[X_{\mathrm{final}}^{(1)}]$ and first-order stochastic dominance: $\mP(X_{\mathrm{final}}^{(2)} \ge y) \ge \mP(X_{\mathrm{final}}^{(1)} \ge y)$ for every threshold $y \in \R$.
+\end{theorem}
+
+\begin{proof}
+By Assumption~(A2), both trajectories enter the post-waypoint SDE~\eqref{eq:post_waypoint_sde} at the identical random time $\tau_1$ with $X_{\tau_1}^{(2)} = z_2 > z_1 = X_{\tau_1}^{(1)}$. Because the drift $F$ and diffusion coefficient $\sigma$ are identical and pathwise uniqueness holds under~(A1), the Ikeda--Watanabe comparison theorem for one-dimensional SDEs \citep[Ch.~VI, Thm.~1.1]{ikeda1989stochastic} implies that two continuous solutions driven by the same Brownian motion $W_t$ cannot cross without first meeting, and upon meeting would coincide thereafter; hence $X_t^{(2)} \ge X_t^{(1)}$ holds almost surely for all $t \ge \tau_1$. Moreover, because $F'(x) > 0$, whenever $X_t^{(2)} > X_t^{(1)}$, the higher trajectory receives a strictly larger upward drift $F(X_t^{(2)}) > F(X_t^{(1)})$, yielding strict inequality in expectation and first-order stochastic dominance over every threshold $y \in \R$ (modulo~(A3)).
+\end{proof}
+
+Figure~\ref{fig:lifetime_bridge_dominance} illustrates this two-stage architecture: the horizontal axis $t$ spans human lifetime across the random-length bridge phase $[0, \tau_1)$ and the post-waypoint upward-field phase $[\tau_1, T]$, while the vertical axis $X_t = \Pi_{\cP}(M_t)$ tracks the 1D projected value.
+
+\begin{figure}[t]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}[scale=0.88, >=stealth]
+  % Axes
+  \draw[->, thick] (0,0) -- (10.0,0) node[right] {\small Lifetime $t$ ($X$-axis)};
+  \draw[->, thick] (0,-0.4) -- (0,4.5) node[above] {\small Projected Value $X_t = \Pi_{\cP}(M_t)$ ($Y$-axis)};
+
+  % Vertical phase markers
+  \draw[dashed, gray] (3.8,0) -- (3.8,4.2);
+  \node[below] at (3.8,0) {\small $\tau_1$ (random)};
+  \draw[dashed, gray] (9.2,0) -- (9.2,4.2);
+  \node[below] at (9.2,0) {\small $\tau$ / $T$};
+  \node[below] at (0,0) {\small $0$};
+
+  % Waypoints
+  \fill[red!75!black] (3.8,1.2) circle (2.2pt) node[below right, xshift=1pt] {\small $z_1$};
+  \fill[blue!75!black] (3.8,2.3) circle (2.2pt) node[above left, xshift=-1pt] {\small $z_2 > z_1$};
+
+  % Bridge phase [0, tau_1)
+  \draw[thick, blue!75!black] (0,0.8) .. controls (1.2,1.6) and (2.4,1.9) .. (3.8,2.3);
+  \draw[thick, red!75!black]  (0,0.8) .. controls (1.3,0.4) and (2.5,1.5) .. (3.8,1.2);
+
+  % Post-waypoint phase [tau_1, T] under F(x) > 0, F'(x) > 0
+  \draw[very thick, blue!75!black] (3.8,2.3) .. controls (5.2,2.8) and (7.0,3.3) .. (9.2,4.1)
+    node[right] {\small $X_t^{(2)}$};
+  \draw[very thick, red!75!black]  (3.8,1.2) .. controls (5.3,1.4) and (7.1,1.7) .. (9.2,2.2)
+    node[right] {\small $X_t^{(1)}$};
+
+  % Annotations
+  \node[align=center, font=\scriptsize, fill=white, inner sep=1.5pt] at (1.9,3.6)
+    {Phase I: Random-length\\bridge to $Z \in \{z_1, z_2\}$};
+  \node[align=center, font=\scriptsize, fill=white, inner sep=1.5pt] at (6.6,3.95)
+    {Phase II: Ikeda--Watanabe dominance\\$F(x)>0,\,F'(x)>0 \implies X_t^{(2)} \ge X_t^{(1)}$ a.s.};
+\end{tikzpicture}
+\caption{Schematic of the two-stage lifetime action model. In Phase I ($[0, \tau_1)$), discrete choice steers a random-length bridge toward waypoint $z_1$ or $z_2$. Under Assumptions~(A1)--(A3), Phase II ($t \ge \tau_1$) exhibits pathwise dominance $X_t^{(2)} \ge X_t^{(1)}$ almost surely under shared noise $W_t$.}
+\label{fig:lifetime_bridge_dominance}
+\end{figure}
+
+\begin{remark}[Failure modes when (A2) or (A3) break]
+If reaching the higher state $z_2$ induces a stochastically longer arrival time $\tau_1^{(2)} \gg \tau_1^{(1)}$, the agent spends less duration riding the upward field $F(x)$, potentially reversing $\E[X_{\mathrm{final}}]$. Similarly, if $z_2$ entails an immediate effort penalty $c(z_2) > z_2 - z_1$ or enters an unstable region with a high-altitude ceiling reset, choosing $z_1$ can dominate.
+\end{remark}
+
+\subsection{Boundaries of Moral Responsibility and Learning from the Present}
+
+Stochastic modeling clarifies how moral responsibility separates from unavoidable randomness.
+
+\begin{assumption}[Foreseeable Responsibility Boundary]
+\label{assump:responsibility}
+An agent is morally and causally accountable for the control policy $u_t$ and waypoint selections $z_i$ that are $\cF_t$-measurable---that is, grounded in information foreseeable at decision time $t$---but is \emph{not} accountable for indirect, unforeseeable cascades transmitted through independent noise innovations $dW_t$ or unobservable actions of external agents outside $\cF_t$.
+\end{assumption}
+
+This filtration principle directly informs dynamic decision hygiene:
+\begin{enumerate}
+    \item \textbf{Starting from the realized present:} Regardless of prior missteps, the Markov or filtered state $(X_t, \cF_t^X)$ defines the exact initial condition for all future controls $u_s$ ($s \ge t$). One accepts the realized state as given, learns empirically from past trajectories to refine estimates of $F$ and $\sigma$, and optimizes future trajectories.
+    \item \textbf{Bounded agency amidst exogenous structure:} Individual choice accounts for a substantial share of trajectory variance through $u_t$ and $z_i$, yet family background, social groups, institutional drift $F(t, x)$, and stochastic shocks $dW_t$ co-determine outcomes. In secular terms, optimal conduct consists in executing one's foreseeable best policy within $\cF_t$ while maintaining alignment with the broader dynamics of the universe.
+\end{enumerate}
+
+%======================================================================
+\section{Strategic Interactions, Ethical Restraint, and Multi-Scale Applications}
+\label{sec:interactions}
+%======================================================================
+
+We now formalize the qualitative secular decision principles for interacting agents and real-world relational structures.
+
+\subsection{Universalizability and Pattern Optimality}
+
+A classical normative test asks: \emph{If every agent acts according to a behavioral pattern $\pi$, is $\pi$ optimal for the aggregate pattern itself?} Within a mean-field or multi-agent bridge system of $N$ agents with projected trajectories $X_t^{(1)}, \dots, X_t^{(N)}$, let $\bar{\mu}_t = \frac{1}{N}\sum_{j=1}^N \delta_{X_t^{(j)}}$ denote the empirical state distribution, which enters the ambient force field $F(t, x; \bar{\mu}_t)$.
+
+A pattern $\pi$ is \emph{socially optimal} if it maximizes aggregate welfare $\E[\int_0^T r(X_t, \pi)\,dt + g(X_T)]$. However, universal adoption of a seemingly virtuous pattern $\pi$ is optimal for the system only when individual alignment generates positive externalities ($\frac{\partial F}{\partial \bar{\mu}} \ge 0$) and avoids defection incentives. When a cooperative pattern is vulnerable to unilateral exploitation, $\pi$ can be socially optimal yet fail to be a Nash equilibrium unless supported by institutional drift or reciprocity constraints.
+
+\subsection{Conditional Two-Agent Decisions Without Communication (Blue vs.\ Red Button)}
+
+Consider two interacting agents $A$ and $B$ facing a conditional discrete choice $\cS = \{z_{\mathrm{red}}, z_{\mathrm{blue}}\}$ (with $z_{\mathrm{blue}}$ representing a high-trust cooperative/ambitious waypoint and $z_{\mathrm{red}}$ representing a cautious self-preserving waypoint) when direct communication is absent. Under our bridge formulation, the optimal choice depends on four structural factors:
+\begin{enumerate}
+    \item \textbf{Readiness of the world:} Let $F_{\mathrm{world}}(t, x)$ denote the ambient drift and partner readiness. If agent $A$ infers from $\cF_t^A$ that the environment is not ready for $z_{\mathrm{blue}}$---meaning that choosing $z_{\mathrm{blue}}$ shifts the trajectory into an adverse region where $F_{\mathrm{world}} < 0$ or triggers a severe penalty upon mismatch---then selecting the stabilizing $z_{\mathrm{red}}$ is Bayes-optimal despite $z_{\mathrm{blue}}$'s higher nominal payoff.
+    \item \textbf{Beliefs, sacrifice, and dual loyalties:} Without communication, agent $A$'s action-value $Q_A(t, x; z)$ averages over a subjective prior belief $\mP_A(Z_B \mid \cF_t^A)$ about partner $B$ and the world. The utility projection $\Pi_{\cP}$ balances \emph{selfless sacrifice vs.\ self-preservation} as well as \emph{care for the partner vs.\ responsibility toward the wider world}.
+    \item \textbf{Sober world-assessment under partner security:} If agent $A$ knows that partner $B$'s trajectory is independently secured ($X_t^B \ge z_{\mathrm{safe}}$ almost surely, e.g.\ via reliable external support), the coupled term drops out of the risk constraint, allowing $A$ to decide solely on a sober, unemotional assessment of the world state $F_{\mathrm{world}}$.
+    \item \textbf{Zero-information limit (universal intuition):} When $\cF_0^A$ carries no informative signal about either $B$ or $F_{\mathrm{world}}$, Bayesian updating collapses to the unconditioned reference prior---choosing the action aligned with natural structural symmetry and minimal distortion of the universal dynamics (a secular formalization of relying on \emph{universal intuition}).
+\end{enumerate}
+
+\subsection{Pragmatic Restraint, Counteracting Harm, and the Lesser Evil}
+
+How should an agent respond when exogenous forces or adversarial actors introduce destructive negative drift ($F_{\mathrm{adv}}(t, x) < 0$)? Under a secular universal-harmony objective:
+\begin{itemize}
+    \item \textbf{Counteracting harm as systemic stabilization:} Applying counter-control $u_t > 0$ to neutralize harmful drift is justified insofar as it restores positive or stable trajectories for the system.
+    \item \textbf{Dispassionate selection of the lesser evil:} When all feasible controls $u \in \cU_{\mathrm{adm}}$ yield negative expected shifts, the rational ethical policy selects the minimizer of expected harm,
+    \begin{equation}
+        u^* = \arg\min_{u \in \cU_{\mathrm{adm}}} \E\big[ \mathrm{Harm}(X_{\tau}^{u}) \;\big|\; \cF_t \big],
+    \end{equation}
+    executed strictly out of necessity and \emph{without emotional attachment or vengeance}. Emotional escalation corresponds to inflating $\sigma_m^2(t)$ and deviating from the minimum-variance optimal control.
+    \item \textbf{Pragmatic non-exploitation:} An ethical agent maintains non-negotiable core bounds (hard state-space constraints $X_t \notin \cB_{\mathrm{forbid}}$ defining right and wrong), acts for mutual benefit ($\Delta X_t^A + \Delta X_t^B > 0$), yet enforces anti-exploitation lower bounds ($Q_A \ge X_{\mathrm{baseline}}$) so that cooperation remains sustainable and pragmatic.
+\end{itemize}
+
+\subsection{Multi-Scale Relational Dynamics and LLM-Assisted Decision Support}
+
+The bridge framework extends naturally across social scales---individual trajectories, couples, families, and larger groups---by coupling agent processes $(X_t^{(1)}, \dots, X_t^{(N)})$ with shared drift $F_{\mathrm{group}}(t, \mathbf{X}_t)$ and correlated innovations:
+\begin{itemize}
+    \item \textbf{Betrayal as jump shocks and regime shifts:} An act of betrayal corresponds to an abrupt negative impulse $\xi_k < 0$ coupled with a regime switch $S_t : 1 \to 2$ that degrades trust drift $F$ and spikes local volatility $\sigma_m^2(t)$ in the dynamic Brownian bridge~\eqref{eq:dbbmm}.
+    \item \textbf{Separation vs.\ continuation as optimal stopping:} Deciding whether to remain in or separate from a partnership maps directly onto the optimal stopping problem on a random-length bridge \citep{ekstrom2017optimal,glover2019optimally}, where the decision-maker infers from observed trajectory increments whether the joint pinning point $Z \in \{z_{\mathrm{repair}}, z_{\mathrm{collapse}}\}$ favors continuation or an early exit at $\sigma^* \le \tau$.
+    \item \textbf{LLM-assisted parameter estimation and counterfactual rollouts:} In practice, humans struggle to estimate $F(t, x)$, detect subtle dBBMM change points $\sigma_m^2(t)$, or evaluate conditional expectations $Q(t_0, x; z_i)$ across high-dimensional Hilbert-space histories $\cH$. Large Language Models (LLMs) can serve as empirical decision-support assistants: compacting qualitative life narratives from $\cH$ onto interpretable 1D indicators $\Pi_{\cP}$, identifying historical behavioral patterns, surfacing hidden risks or external factors, and generating structured counterfactual advice to support disciplined, wiser decisions.
+\end{itemize}
+
+%======================================================================
+\section{Conclusion and Future Work}
+\label{sec:conclusion}
+%======================================================================
+
+We have presented a unified stochastic-bridge framework for modeling how human actions shape lifetime outcomes across diverse philosophical and moral conceptions. By projecting either finite moral state spaces $\cS$ or infinite-dimensional Hilbert spaces $\cH$ onto a one-dimensional value axis over a lifetime horizon $[0, \tau)$, the framework connects classical ethical distinctions directly to foundational results in stochastic calculus: discrete targets preserve Markovianity and stopping-time observability \citep{louriki2019brownian}, continuous Hilbert projections require full-path Bayesian filtering, dynamic Brownian bridges capture changing behavioral volatility \citep{kranstauber2012dynamic}, Gamma bridges model monotone accumulation \citep{erraoui2018gamma}, Doob's $h$-transform and stochastic control unify passive universal forces with conscious effort, and the Ikeda--Watanabe comparison theorem establishes pathwise dominance under monotone upward fields \citep{ikeda1989stochastic}.
+
+Future work will focus on numerical Monte Carlo implementations of coupled multi-agent bridges (specifically simulating the two-agent Blue-vs-Red button game under partial observation), empirical calibration of projection maps $\Pi_{\cP}$ from longitudinal behavioral data, and formal protocols integrating LLM-based narrative compaction with Bayesian bridge filtering for real-time ethical decision support.
+
+\bibliographystyle{plainnat}
+\bibliography{brownian_ethics}
+
+\clearpage
+
+\end{document}
