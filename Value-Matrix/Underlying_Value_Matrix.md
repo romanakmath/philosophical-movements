@@ -134,56 +134,92 @@ All metrics below are computed between the **mean-centered** philosophical basis
 ---
 
 ## Calculation:
+
 ### 1. Column-Wise Centering of the Basis Matrix ($V_c$)
+
 Starting from base matrix $V$ with $N = 5$ philosophical concepts and $d = 5$ axes, we compute the mean per axis $j$ across all concepts and subtract it:
+
 $$\bar{v}_{\cdot, j} = \frac{1}{N} \sum_{i=1}^{N} v_{i,j}$$
+
 $$v_{i,j}^{(c)} = v_{i,j} - \bar{v}_{\cdot, j}$$
+
 Centering $V$ into $V_c$ removes uniform baseline offsets across frameworks (such as $e_5 = +1.0$ in the static basis) and shifts the center of mass of the philosophical frameworks to the origin $\mathbf{0}$. The variant vectors $\mathbf{w}_m$ remain uncentered so that their absolute directional orientation in the 5D axis space is preserved.
 
-
 ### 2. Dot Product Between Centered Concepts and Variants
-For each concept vector $\vec{v}_i^{(c)}$ and each variant weight vector $\vec{w}_m$ of a derived value, we compute the dot product:
-$$\vec{v}_i^{(c)} \cdot \vec{w}_m = \sum_{k=1}^{d} v_{i,k}^{(c)} \, w_{m,k}$$
-This measures the raw directional alignment for each concept (concept i, variant m) pair before normalizing by vector length.
 
-### 3. Euclidean ($\ell_2$) Norms 
-To normalize the dot product into cosine similarity, we compute the Euclidean ($\ell_2$) norm for each centered concept vector $\vec{v}_i^{(c)}$ and each variant vector $\vec{w}_m$: 
+For each concept vector $\vec{v}_i^{(c)}$ and each variant weight vector $\vec{w}_m$ of a derived value, we compute the dot product:
+
+$$\vec{v}_i^{(c)} \cdot \vec{w}_m = \sum_{k=1}^{d} v_{i,k}^{(c)} \, w_{m,k}$$
+
+This measures the raw directional alignment for each concept (`concept i`, `variant m`) pair before normalizing by vector length.
+
+### 3. Euclidean ($\ell_2$) Norms
+
+To normalize the dot product into cosine similarity, we compute the Euclidean ($\ell_2$) norm for each centered concept vector $\vec{v}_i^{(c)}$ and each variant vector $\vec{w}_m$:
+
 $$\Vert{}\vec{x}\Vert{}_2 = \sqrt{\sum_{k=1}^{d} x_k^2}$$
+
 This captures the magnitude of each vector in the 5D space so directional alignment is not confounded by vector length.
 
-### 4. Cosine Similarity per Variant (cos_m)
-We divide the dot product by the product of both Euclidean norms: 
-$$\text{sim}_{\cos}\!\left(\vec{v}_i^{(c)}, \vec{w}_m\right) = \frac{\vec{v}_i^{(c)} \cdot \vec{w}_m}{\Vert{}\vec{v}_i^{(c)}\Vert{}_2 \, \Vert{}\vec{w}_m\Vert{}_2} \in [-1, +1]$$
-This produces a length-variant directional score $s_{i,m}$ for each concept $i$ and variant $m$ (+1.0 = aligned, 0.0 = orthogonal, -1.0 = opposite).
+### 4. Cosine Similarity per Variant (`cos_m`)
 
-### 5. Euclidean Distance per Variant (dist_m)
-In parallel, we compute the straight-line Euclidean distance in 5D space between centered conception  $\vec{v}_i^{(c)}$ and variant $\vec{w}_m$: \
+We divide the dot product by the product of both Euclidean norms:
+
+$$\text{sim}_{\cos}\!\left(\vec{v}_i^{(c)}, \vec{w}_m\right) = \frac{\vec{v}_i^{(c)} \cdot \vec{w}_m}{\Vert{}\vec{v}_i^{(c)}\Vert{}_2 \, \Vert{}\vec{w}_m\Vert{}_2} \in [-1, +1]$$
+
+This produces a length-invariant directional score $s_{i,m}$ for each concept $i$ and variant $m$ (`+1.0` = aligned, `0.0` = orthogonal, `-1.0` = opposite).
+
+### 5. Euclidean Distance per Variant (`dist_m`)
+
+In parallel, we compute the straight-line Euclidean distance in 5D space between centered concept $\vec{v}_i^{(c)}$ and variant $\vec{w}_m$:
+
 $$d_2\!\left(\vec{v}_i^{(c)}, \vec{w}_m\right) = \left\Vert{}\vec{v}_i^{(c)} - \vec{w}_m\right\Vert{}_2 = \sqrt{\sum_{k=1}^{d} \left(v_{i,k}^{(c)} - w_{m,k}\right)^2}$$
+
 This preserves magnitude and positional differences in 5D space, complementing angular cosine similarity.
 
 ### 6. Aggregation Across $K$ Variants ($K = 3$)
-For each concept i and derived value, we condense the $K$ variant cosine scores $s_{i,1}, \dots, s_{i,K}$ and distances $d_{i,1}, \dots, d_{i,K}$ into four summary metrices: \
+
+For each concept $i$ and derived value, we condense the $K$ variant cosine scores $s_{i,1}, \dots, s_{i,K}$ and distances $d_{i,1}, \dots, d_{i,K}$ into four summary metrics:
+
 **Mean:**
+
 $$\bar{s}_i = \frac{1}{K} \sum_{m=1}^{K} s_{i,m}$$
-Captures the average directional tendency across all variants. \
+
+Captures the average directional tendency across all variants.
+
 **SignedMax:**
+
 $$s_{i,\max} = s_{i,\, m^*}, \quad \text{where } m^* = \arg\max_{m \in \{1,\dots,K\}} \left\vert{}s_{i,m}\right\vert{}$$
-Selects a variant with the largest absolute magnitude and preserves its sign, highlighting positive or negative alignment. \
+
+Selects a variant with the largest absolute magnitude and preserves its sign, highlighting positive or negative alignment.
+
 **Span:**
+
 $$\text{Span}_i = \max_{m \in \{1,\dots,K\}} s_{i,m} - \min_{m \in \{1,\dots,K\}} s_{i,m}$$
-Measures the spread across variants, indicating sensitivity tp how a derived value is instantiated. \
+
+Measures the spread across variants, indicating sensitivity to how a derived value is instantiated.
+
 **MeanDist:**
+
 $$\overline{d}_i = \frac{1}{K} \sum_{m=1}^{K} d_2\!\left(\vec{v}_i^{(c)}, \vec{w}_m\right)$$
+
 Gives the average 5D Euclidean distance across all variants.
 
 ### 7. Percentage Conversions per Concept
-From the aggregated Mean values $\bar{s}_i$ across all $M = 6$ derived values for a given concept, we compute two percentage views:\
-**Alignment (%):** 
+
+From the aggregated Mean values $\bar{s}_i$ across all $M = 6$ derived values for a given concept, we compute two percentage views:
+
+**Alignment (%):**
+
 $$\text{Alignment}_i = 100\% \cdot \bar{s}_i \in [-100\%, +100\%]$$
-Expresses the mean cosine similarity directly on percentage scale. \
-**Positive Profile Share (%):** 
+
+Expresses the mean cosine similarity directly on a percentage scale.
+
+**Positive Profile Share (%):**
+
 $$\bar{s}_i^+ = \max(0, \bar{s}_i), \qquad P_i = \frac{\bar{s}_i^+}{\sum_{r=1}^{M} \bar{s}_r^+} \cdot 100\%$$
-Normalizes only non-negative mean affinities to 100% (or 0% if all are non-positive) to show how concepts positive value weight is distributed across derived values.
+
+Normalizes only non-negative mean affinities to `100%` (or `0%` if all are non-positive) to show how a concept's positive value weight is distributed across derived values.
 
 
 ## Notes
