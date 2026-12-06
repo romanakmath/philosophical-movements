@@ -44,14 +44,18 @@ and derive useful conclusions which are in particular:
 
 - Aesthetics/Order-chaos (Symmetry, certain structures which we find appealing)
 - Health/longevity
-- Love/help/healing
+- Love/help/healing, prevention of suffering.
 - Wrath, judgement. Wish and action to bring something in order.
-- Rationality, logical sequences? Part of the aesthetics
 - Joy
+- Power
+- Rationality, logical sequences? Part of the aesthetics
 - Improvement, action for improvement of other values?
-- Search for truth?
+- Spirituality, Search for truth.
 - Individuality?
 - Consistency, low monitor, high monitor?
+
+TODO: Look at Maslows pyramid and we need to be able to deduct form our values all values of the pyramid.
+TODO: Look for advanced psychological value modelling aside from Maslow and we should be able to build all these values from our values.
 
 ## Critics on philosophical models
 
