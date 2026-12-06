@@ -40,6 +40,18 @@ and derive useful conclusions which are in particular:
 - The real moral state is the expected value of the process variables, not the value of the variable. We need to argument clearly what the advantages are.
 
 
+## Grundwerte potenziell
+
+- Aesthetics/Order-chaos (Symmetry, certain structures which we find appealing)
+- Health/longevity
+- Love/help/healing
+- Wrath, judgement. Wish and action to bring something in order.
+- Rationality, logical sequences? Part of the aesthetics
+- Improvement, action for improvement of other values?
+- Search for truth?
+- Individuality?
+- Consistency, low monitor, high monitor?
+
 ## Critics on philosophical models
 
 | Dimension | Secular Daoism (*Daojia*) | Religious Daoism (*Daojiao*) |
