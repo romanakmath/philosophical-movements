@@ -47,6 +47,7 @@ and derive useful conclusions which are in particular:
 - Love/help/healing
 - Wrath, judgement. Wish and action to bring something in order.
 - Rationality, logical sequences? Part of the aesthetics
+- Joy
 - Improvement, action for improvement of other values?
 - Search for truth?
 - Individuality?
