@@ -1,15 +1,11 @@
 # Overview of 10 Philosophical Concepts
 
 1. Nihilism
-2. Utilitarianism
-3. Deontology (Kant)
+2. Deontology (Kant)
+3. Utilitarianism
 4. Stoicism
-5. Existentialism (Sartre or Camus)
-6. Pragmatism (Peirce, James or Dewey)
-7. Social-Contract-Theory (Rawls)
-8. Virtue Ethics (Aristoteles)
-9. Daoism
-10. Pyrrhonism
+5. Virtue Ethics (Aristoteles)
+
 
 ## 1. Nihilism
 Nihilism, which was profoundly shaped by Friedrich W. Nietzsche (1844-1900), is a well-known philosophical concept in modern times.
@@ -92,6 +88,30 @@ Having a clear mission in life could be a good strategy whenever normative life 
 Furthermore, active nihilism does not seem very compatible with the everyday life in modern times, especially when it clashes with other frameworks or concepts.
 For an individual, it is really interesting simply because of total self-optimization and self-defined values, yet it tends to spark conflicts in the moment other individuals with different value concepts start to interact.
 Good for modelling purposes, not for everyday life in society.
+
+--- 
+
+## 2. Deontology
+Deontology, most notably formulated by Immanuel Kant (1724-1804), is an ethical framework grounded in duty, universal rules, and rational obligation.
+The main belief is that moral rightness depends on intrinsic duty rather than the consequences of an action and it challenges the perspective that outcomes or desires alone can justify what we do. This is most famously expressed in the Categorical Imperative, which commands us to act only on maxims we could also will to become universal laws.
+Consequently, deontology rejects purely consequentialist, emotional or self-interested justifications for moral behavior. At its core, this philosophy demands that we always treat people as valuable in their own right and never merely use them as tools for our own goals.
+
+### Origin & Historical Context
+
+
+### Core Principles & Key Characteristics
+
+### Worldview & View of Humanity 
+
+### Decision Logic & Value Criteria
+
+### Dealing with Uncertainty, Risk & Conflict
+
+### Strengths, Limitations & Criticisms
+
+### Personal Notes & Insights
+
+--- 
 
 ### Sources
 #### 1. Nihilism
