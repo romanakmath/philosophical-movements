@@ -1,7 +1,7 @@
 # Overview of 10 Philosophical Concepts
 
 1. Nihilism
-2. Deontology (Kant)
+2. Deontology
 3. Utilitarianism
 4. Stoicism
 5. Virtue Ethics (Aristoteles)
@@ -45,7 +45,7 @@ self-authored value.
 In a nihilistic worldview, reality is nowhere anchored, whether in a metaphysical order, transcendent purpose, or inherent moral structure.
 This perspective echoes the pre-Socratic philosopher Heraclitus, who said that the world is based on the principle of dynamic change.
 This constant change of nature and humanity is often called 'flux' or 'stream' of life and is contrary to a static, predefined worldview.
-While Schoppenhauer associated this flux primarily with disappointments and despair, Nietzsche instead views it as a dynamic tension and source of creative challenges and opportunities. In its most radical and extreme form, this worldview also attempts to negate the belief in any inherent natural order or 'moral structure'. It is a denial of the world´s intrinsic value, and not merely the intrinsic values of the particular objects, events or experiencing entities in this world.   
+While Schopenhauer associated this flux primarily with disappointments and despair, Nietzsche instead views it as a dynamic tension and source of creative challenges and opportunities. In its most radical and extreme form, this worldview also attempts to negate the belief in any inherent natural order or 'moral structure'. It is a denial of the world´s intrinsic value, and not merely the intrinsic values of the particular objects, events or experiencing entities in this world.   
 
 In Nietzsche´s perspective of nihilism, human nature mirrors Nature itself: both are, as noted earlier, in constant transition and a process of self-diversification. 
 Active nihilism (or creative individuality) rejects fixed, conventional, traditional or transcendent frameworks and values, so that individuals can form their own values and perspectives. One quote captures this tension clearly: 
@@ -75,7 +75,7 @@ Neither the denial of objective values nor the absence of logical necessity remo
 Conflicts arising from limited resources, bounded sympathy, or uncoordinated choices can still be mitigated through shared norms or binding mechanisms. Yet such arrangements often remain vulnerable to breakdown or defection and may involve unequal distribution or informational blind spots.
 
 ### Strengths, Limitations & Criticisms
-Active nihilism denies pre-given objective moral values and shifts morality from something passively discovered to something actively made, requiring individuals to decide which moral stand and criteria they value in life and want to adopt. Distinguishing first-order moral judgments (normative claims about what to do or value) from second-order metaethical claims (claims about the ontological or truth status of moral judgments) allows a nihilistic framework to separate the rejection of objective values from specific first-order choices, and to distinguish practical or subjective significance from the ontological existence of objective moral properties. The moral error theory (as formulated by John L. Mackie) argues that moral statements claiming objective moral facts are systematically false because no objective moral properties exist. Instead of assuming non-natural values in the world, it explains moral judgment as human projection rather than a discovery of independent moral facts.
+Active nihilism denies pre-given objective moral values and shifts morality from something passively discovered to something actively made, requiring individuals to decide which moral stand and criteria they value in life and want to adopt. Distinguishing first-order moral judgments (normative claims about what to do or value) from second-order meta-ethical claims (claims about the ontological or truth status of moral judgments) allows a nihilistic framework to separate the rejection of objective values from specific first-order choices, and to distinguish practical or subjective significance from the ontological existence of objective moral properties. The moral error theory (as formulated by John L. Mackie) argues that moral statements claiming objective moral facts are systematically false because no objective moral properties exist. Instead of assuming non-natural values in the world, it explains moral judgment as human projection rather than a discovery of independent moral facts.
 
 Denying objective pre-given values and criteria, nihilism conflicts with linguistic habits and common sense. Moreover, error theory faces a high burden of proof, supporting its claims by the weight of evidence rather than proving them with absolute certainty. Establishing the absence of objective values does not by itself supply a positive normative ethics. Furthermore, fully reconstructing concepts of value and necessity strictly on empiricist foundations remains an open task. Abandoning moral discourse leads to practical costs if moral practices serve stabilizing social functions, whereas retaining a discourse grounded in untrue beliefs carries an epistemic price and leaves a tension between practical utility and commitment to truth.
 
@@ -97,7 +97,15 @@ The main belief is that moral rightness depends on intrinsic duty rather than th
 Consequently, deontology rejects purely consequentialist, emotional or self-interested justifications for moral behavior. At its core, this philosophy demands that we always treat people as valuable in their own right and never merely use them as tools for our own goals.
 
 ### Origin & Historical Context
+Deontological ethics is rooted in the Ancient Greek concepts of *to deon* (what is proper/obligatory) and *logia* (study/knowledge). From a historical context there is an important difference between the **origin of the term** and **origin of the philosophical framework**:
 
+- **Terminological Origin (19th-20th Century):** The word *deontology* got introduced by Jeremy Bentham in the early 19th century (published in 1834) to describe the study of personal moral behavior. Paradoxically, Bentham embedded the term within a utilitarian framework, defining proper behavior via the principle of utility. Only through the 20th century and Charlie D. Broad´s *'Five Types of Ethical Theory'* (published in 1930), the term "deontology" became the standard label for non-consequentialist, duty-based ethical theories.
+
+- **Philosophical Foundation (18th Century):** While earlier traditions like ancient Stoicism or Divine Command theories centered morality on universal laws or commands rather than outcomes, Immanuel Kant decoupled moral validity entirely from empirical consequences and personal desires, anchoring duty only in rational autonomy and universalizable maxims, as described in his *'Groundwork of Metaphysics of Morals'* (published in 1785).
+
+- **Pluralistic Expansion (20th Century):** In response to classical deontology by Kant, also known as *Kantianism*, William D. Ross broadened the deontological landscape. He conceptualized multiple *prima facie* duties, which is a concept who argues that multiple competing moral situations that carry conditional weight and must be judged against each other to determine the actual duty (duty proper). With this term Ross established a pluralistic historical branch alongside classical Kantianism.
+
+This historic explains why "deontology" cant be treated as a single uniform axiom. Instead, its historical development provides two distinct baselines: a **strict. rule-bound Kantian concept** (unconditional constraints independent of the outcomes), and a **later Rossian concept** (multiple competing duties that require contextual solutions).  
 
 ### Core Principles & Key Characteristics
 
@@ -123,3 +131,8 @@ Consequently, deontology rejects purely consequentialist, emotional or self-inte
 [Friedrich Nietzsche and the Overcoming](Philosophy_Research/Friedrich_Nietzsche_And_the_Overcoming.pdf)
 [Ethics Inventing Right and Wrong](Philosophy_Research/Ethics%20Inventing%20Right%20and%20Wrong.pdf)
 [The Myth of Morality](Philosophy_Research/the-myth-of-morality.pdf)
+
+#### 2. Deontology
+[Kant Grundlagen zur Metaphysik der Sitten](Philosophy_Research/Kant-Grundlegung_zur_Metaphysik_der_Sitten.pdf)
+[Deontology or Science of Morality](Philosophy_Research/Deontology_Science_of_Morality.pdf)
+[Five Types of Ethical Theory](Philosophy_Research/Five_Types_of_Ethical_Theory.pdf)
