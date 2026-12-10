@@ -15,6 +15,19 @@ $$
 
 - **Action Encoding & Trajectory Aggregation:** The action coordinates below serve as prototype encodings across $e_1$–$e_5$. For multi-step scenarios, $t$ denotes the discrete sequential decision step (with $t=1$ representing the immediate action/means and $t=2$ representing the subsequent outcome/end state), while $p \in [0, 1]$ represents the ex-ante probability that the intended positive outcome occurs (leaving $1 - p$ as the failure probability). For multi-step scenarios, two-step trajectories are modeled as probability-weighted vector sums ($\vec{a}_{\text{path}} = \vec{a}_{t=1} + p\,\vec{a}_{t=2,\text{succ}} + (1-p)\,\vec{a}_{t=2,\text{fail}}$) as a baseline linear approximation. Later extensions could be step-level constraints or temporal discounting.
 
+## Scope & Individual Value Profiles (Composite Actors)
+
+- **Normative Structure vs. Subjective Biography:** The 5D space models *structural consistency with normative decision principles*, not the psychological or biographical history of an actor. Predicting whether an individual *feels* good or bad about an action would require their entire lived experience, emotional state of the day and lies outside the scope of a low-dimensional decision model and is with a high probability not computable.
+
+- **Modeling Individual Actors as Linear Combinations:** Individual subjectivity can still be represented cleanly inside the same 5D basis space without adding extra dimensions.
+Rather than aligning with a single pure philosophy, an individuals personal moral compass $\vec{u}$ is modeled as a weighted linear combination of centered basis vectors:
+
+$$
+\vec{u} = \sum_{k=1}^{5} w_k \, \vec{v}_k^{(c)}
+$$
+
+- **Evaluating Actions for Composite Profiles:** For example, an actor balancing $60\%$ Deontology and $40\%$ Utilitarianism is represented by $\vec{u} = 0.6\,\vec{v}_{\text{Deontology}}^{(c)} + 0.4\,\vec{v}_{\text{Utilitarianism}}^{(c)}$. Projecting an action onto this composite profile via $\Pi_{\vec{u}}(\vec{a}) = \text{sim}_{\cos}(\vec{u}, \vec{a})$ directly measures whether the action aligns with ($\Pi_{\vec{u}} > 0$), opposes ($\Pi_{\vec{u}} < 0$), or runs orthogonal to ($\Pi_{\vec{u}} \approx 0$, e.g., due to internal tension between duty and utility) that individual's specific value mix—and naturally extends to time-varying weights $w_k(t)$ as personal priorities evolve.
+
 ## 1. Simple Single-Step Action Scenarios
 
 ### S1: Help Stranger in Acute Need
