@@ -150,3 +150,5 @@ Overall, these principles establish a moral system that protects individual boun
 [Kant Grundlagen zur Metaphysik der Sitten](Philosophy_Research/Kant-Grundlegung_zur_Metaphysik_der_Sitten.pdf)
 [Deontology or Science of Morality](Philosophy_Research/Deontology_Science_of_Morality.pdf)
 [Five Types of Ethical Theory](Philosophy_Research/Five_Types_of_Ethical_Theory.pdf)
+[The Limits of Morality](Philosophy_Research/The_Limits_of_Morality.pdf)
+[Deontological Ethics (SEP)](https://plato.stanford.edu/entries/ethics-deontological/)
