@@ -108,6 +108,20 @@ Deontological ethics is rooted in the Ancient Greek concepts of *to deon* (what 
 This history explains why "deontology" cant be treated as a single uniform axiom. Instead, its historical development provides two distinct baselines: a **strict, rule-bound Kantian concept** (unconditional constraints independent of outcomes), and a **later Rossian concept** (multiple competing duties that require contextual solutions).  
 
 ### Core Principles & Key Characteristics
+Rather than judging what kind of person we should be (virtue theories), deontology is a deontic framework that defines which specific actions are morally required, forbidden or permitted. This perspective gives strict priority to the Right over the Good, where each actor must follow moral rules rather than maximizing them collectively.
+As a result, a forbidden action cannot be committed even if doing so would prevent more of those same wrong actions in the future. To balance the constant demand to maximize general welfare, deontology combines two concepts:
+
+- **Rules against Harm (Constraint):** Actors cannot perform harmful actions even when they lead to a positive outcome.
+
+- **Personal Projects (Permission):** Actors are allowed to work on personal projects even when they do not lead to the greatest outcome.
+
+Contemporary moral philosophy further divides these deontological frameworks into two main perspectives:
+
+- **Actor-Centered:** Focuses on individual agency and actor-relative reasons, special duties and permissions tied to personal relationships, such as a parents right or duty to prioritize their own child over strangers. 
+
+- **Patient-Centered:** Bases moral limits on fundamental rights and personal integrity of the persons affected by an action.
+
+Overall, these principles establish a moral system that protects individual boundaries and personal autonomy against purely outcome-driven calculations.
 
 ### Worldview & View of Humanity 
 
