@@ -1,0 +1,471 @@
+%%%%%%%% ARXIV WORKING DRAFT 1: PHILOSOPHICAL FOUNDATIONS & ACTION BASIS %%%%%%%%%
+
+\documentclass{article}
+
+% Recommended packages matching the main project template
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{auxiliary}
+\usepackage{privacy}
+
+% Additional theorem-like environments not defined in privacy.sty
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+% Attempt to make hyperref and algorithmic work together better:
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+\title{Modeling Action Outcomes Across Moral Conceptions:\\Philosophical Foundations and an 8-Axis Action Basis}
+
+\author{Roman Krawtschenko \and Moriz Zatko}
+\date{Working Draft 1 --- Philosophical Foundations and Action Space Representation}
+
+%----------------------------------------------------------------------
+%% Page geometry (preserved from !main.tex)
+%----------------------------------------------------------------------
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Evaluating how individual human actions shape moral trajectories across diverse philosophical traditions requires a formal representation capable of encoding both normative doctrines and concrete acts without begging moral questions. In our broader modeling program, an agent's lifetime unfolds along time $t$, while a vertical scalar state $X_t = \Pi_{\cP}(M_t) \in \R$ tracks the one-dimensional projection of an underlying state $M_t \in \cM_{\cP}$ under a chosen philosophical conception $\cP$. This first foundational draft establishes the philosophical and geometric groundwork preceding continuous-time stochastic dynamics. First, we formalize five core moral conceptions---Nihilism, Deontology, Utilitarianism, Stoicism, and Virtue Ethics---grounded in primary sources, notably Kant's \emph{Groundwork of the Metaphysics of Morals} \citep{kant1785groundwork}. Second, we analyze the existing five-dimensional meta-ethical basis space ($e_1$--$e_5$) and its derived value profiles, proving why meta-ethical axes cannot directly score arbitrary actions and why appending a naive sixth ``goodness'' axis renders the model circular and collapses inter-philosophical disagreement. Third, we introduce a two-layer separation that preserves $e_1$--$e_5$ for classifying theories while representing concrete acts in a pre-moral, descriptive, signed \emph{8-Axis Action Basis} $\cA \subset [-1,+1]^8$ partitioned into world/agent impacts ($b_1$--$b_5$) and agential form ($b_6$--$b_8$). Fourth, we map each philosophy to an $\ell_2$-normalized direction vector $\hat{\mathbf{w}}_{\cP}$ for linear angle--amplitude scoring and construct a finite-tier, side-constrained projection operator $\Pi_{\mathrm{Kant}}$ that captures Kant's distinction between \emph{Pflichtwidrig}, \emph{Pflichtm\"a{\ss}ig}, and \emph{Aus Pflicht}. Finally, we validate the framework against a 25-action benchmark covering classical ethical dilemmas and Kant's four \emph{Groundwork} examples.
+\end{abstract}
+
+%======================================================================
+\section{Introduction and Two-Layer Modeling Architecture}
+\label{sec:intro}
+%======================================================================
+
+Quantifying how human actions influence a life's moral trajectory across competing normative traditions requires bridging two domains that are rarely unified mathematically: substantive moral philosophy and geometric state-space representation. Different ethical traditions---Kantian deontology, utilitarian consequentialism, Aristotelian virtue ethics, stoicism, and Nietzschean active nihilism---do not merely assign different weights to the same criteria; they disagree fundamentally about \emph{where} moral value resides (in inner maxim vs.\ external consequence), \emph{how} it is governed (exceptionless rules vs.\ situational wisdom), and \emph{whether} objective moral standards exist at all.
+
+In our overarching framework, an individual's lifetime moral trajectory is represented on a two-dimensional plane whose horizontal axis tracks lifetime $t$ and whose vertical axis $X_t = \Pi_{\cP}(M_t) \in \R$ tracks a scalar projection of an underlying state $M_t \in \cM_{\cP}$ evaluated under a moral conception $\cP$. To make $\Pi_{\cP}$ operational for \emph{arbitrary real-world actions}, however, one must first solve a foundational representation problem:
+\begin{quote}
+\emph{What minimal coordinate space can cleanly represent any human action in a pre-moral, non-circular way so that each philosophy $\cP$ evaluates the same action vector differently according to its own principles?}
+\end{quote}
+
+Earlier exploratory work in this project introduced a five-dimensional basis spanned by meta-ethical axes $e_1$--$e_5$ (\emph{Objectivity}, \emph{Internal vs.\ External}, \emph{Structure vs.\ Openness}, \emph{Present vs.\ Teleology}, and \emph{Impulse vs.\ Reflexivity}) to compare philosophical doctrines against six derived value categories. While effective for mapping \emph{theories}, $e_1$--$e_5$ fail when applied directly to \emph{actions}: they encode no valence for harm versus care, coercion versus consent, or deception versus truth. Conversely, simply appending a sixth ``Goodness'' axis would either make the model circular (pre-judging the answer before projection) or erase real conflicts between philosophies (e.g., benevolent lying or paternalistic coercion, which score positively under one conception and negatively under another).
+
+We resolve this impasse through a \textbf{two-layer architecture}:
+\begin{enumerate}
+    \item \textbf{Layer 1 --- Meta-Ethical Basis Space ($\cV \subset \R^5$, axes $e_1$--$e_5$):} Classifies how philosophical frameworks ground normativity and determines how they weight action attributes.
+    \item \textbf{Layer 2 --- Pre-Moral Action Space ($\cA \subset [-1,+1]^8$, axes $b_1$--$b_8$):} Represents an arbitrary action $\mathbf{a} = (\mathbf{a}_{\mathrm{world}}, \mathbf{a}_{\mathrm{form}}) \in \cA$ in purely descriptive, signed coordinates separating what the action brings about ($b_1$--$b_5$) from how and why the agent performs it ($b_6$--$b_8$).
+\end{enumerate}
+Continuous-evaluation traditions project $\mathbf{a}$ linearly via $\langle \mathbf{a}, \hat{\mathbf{w}}_{\cP} \rangle = \|\mathbf{a}\|_2 \cos\theta(\mathbf{a}, \hat{\mathbf{w}}_{\cP})$, where $\|\mathbf{a}\|_2$ reflects moral stakes and $\hat{\mathbf{w}}_{\cP}$ is an $\ell_2$-normalized philosophy vector. By contrast, Kantian deontology requires a non-linear, finite-tier projection operator $\Pi_{\mathrm{Kant}}$ incorporating categorical side-constraints (forbidden perfect-duty violations) and a goodwill gate.
+
+\paragraph{Scope of Working Draft 1.}
+Following a step-by-step construction, this draft establishes the philosophical and geometric foundation: the five core movements (Section~\ref{sec:movements}), the 5D meta-ethical space and its structural limitations (Section~\ref{sec:meta_space}), the 8-axis action basis and evaluation operators including $\Pi_{\mathrm{Kant}}$ (Section~\ref{sec:action_basis}), a 25-action validation benchmark (Section~\ref{sec:benchmark}), and modeling caveats alongside the interface to future stochastic-bridge dynamics (Section~\ref{sec:outlook}). Continuous-time stochastic processes (dynamic Brownian bridges, random-horizon conditioning, Doob $h$-transforms, pathwise dominance, and multi-agent games) will be layered onto this foundation in subsequent drafts.
+
+%======================================================================
+\section{Core Philosophical Movements and Moral Conceptions}
+\label{sec:movements}
+%======================================================================
+
+Our baseline system analyzes five canonical moral conceptions spanning the major structural divides in normative and meta-ethical theory.
+
+\subsection{Deontology (Kantian Ethics)}
+Formulated rigorously in Immanuel Kant's \emph{Groundwork of the Metaphysics of Morals} (\emph{Grundlegung zur Metaphysik der Sitten}, \citealp{kant1785groundwork}; cited below by Akademie pagination), classical deontology grounds moral worth in rational obligation and the intrinsic structure of the will rather than empirical results. Kant opens Section~I with the thesis that nothing can be called unconditionally good except a \emph{good will} (\emph{ein guter Wille}), which is good not through what it effects or achieves, nor through its fitness for attaining any proposed end, ``sondern allein durch das Wollen, d.i.\ an sich gut''---shining ``wie ein Juwel doch f\"ur sich selbst'' even if adverse fortune strips it of all power to carry out its intent (Ak.~393--394).
+
+To formalize how Kant evaluates concrete actions, three foundational distinctions from the \emph{Groundwork} are indispensable:
+\begin{enumerate}
+    \item \textbf{Threefold moral status of acts (Ak.~397--400):} Actions are categorized as (i) \emph{pflichtwidrig} (contrary to duty, impermissible regardless of utility, Ak.~397); (ii) \emph{pflichtm\"a{\ss}ig} from inclination or prudent self-interest (such as a shopkeeper charging fair prices to protect reputation, or a naturally sympathetic person helping merely from warm feeling---externally lawful and deserving ``Lob und Aufmunterung, aber nicht Hochsch\"atzung,'' yet lacking moral worth, Ak.~397--398); and (iii) \emph{aus Pflicht} (performed from practical principle and \emph{Achtung} for the moral law, Ak.~399--401).
+    \item \textbf{Formulations of the Categorical Imperative:} Unlike hypothetical imperatives (rules of skill or counsels of prudence contingent on an antecedent desire, Ak.~414--416), the categorical imperative commands unconditionally, independent of success (``die Gesinnung, der Erfolg mag sein, welcher er wolle,'' Ak.~416). Kant expresses it equivalently via: (a) \emph{Universal Law} (``handle nur nach derjenigen Maxime, durch die du zugleich wollen kannst, da{\ss} sie ein allgemeines Gesetz werde,'' Ak.~421); (b) \emph{Humanity as an End in Itself} (never treating rational nature, in oneself or another, merely as a means, Ak.~429); and (c) \emph{Autonomy in a Kingdom of Ends} (\emph{Reich der Zwecke}, Ak.~432--436, 440--441), anchoring the absolute \emph{dignity} (\emph{W\"urde}) of persons above all market or affective price (\emph{Marktpreis}/\emph{Affektionspreis}, Ak.~434--435).
+    \item \textbf{Perfect vs.\ imperfect duties and the danger of amoral self-control:} A \emph{perfect duty} (\emph{vollkommene Pflicht}) admits ``keine Ausnahme zum Vorteil der Neigung'' (Ak.~421n): despairing suicide and false promising fail universalization by strict contradiction in conception and violate humanity as an end in itself (Ak.~422, 429--430). \emph{Imperfect duties} (\emph{unvollkommene/weitere Pflichten}, such as cultivating one's talents and aiding others in need, Ak.~423--424) allow latitude in execution yet forbid maxims of wholesale neglect. Crucially, Kant warns that moderation in affects and cool deliberation without a good will can render an actor ``\"au{\ss}erst b\"ose und sch\"adlich'' (Ak.~394)---demanding that any formal action model separate calm self-mastery from moral intent.
+\end{enumerate}
+\begin{remark}[Pluralistic Extensions]
+Whereas classical Kantianism treats perfect-duty prohibitions as exceptionless side-constraints, 20th-century Rossian deontology introduces competing \emph{prima facie} duties whose actual obligation must be weighed contextually. Within our modeling architecture, classical Kantianism occupies the strict side-constrained pole, while pluralistic variants correspond to relaxing hard vetoes toward weighted finite-state thresholds.
+\end{remark}
+
+\subsection{Utilitarianism (Consequentialism)}
+Classical utilitarianism (developed by Jeremy Bentham and John Stuart Mill) identifies the moral value of an action exclusively with its foreseeable external consequences: an act is right insofar as it maximizes net aggregate welfare (pleasure, health, preference satisfaction, or suffering reduction) counted impartially across all affected beings. Structurally, utilitarianism exhibits three decisive properties for our action basis:
+\begin{itemize}
+    \item \textbf{Outcome supremacy:} Only changes to world welfare matter intrinsically; an act that produces large net benefit scores positively even if motivated by selfishness or spite, whereas well-intentioned acts that cause avoidable harm score negatively.
+    \item \textbf{Fungibility and aggregation:} No categorical side-constraint insulates truth-telling or individual consent against overwhelming aggregate gains. Deception or paternalistic coercion can be justified whenever expected welfare gains outweigh trust and autonomy costs.
+    \item \textbf{Instrumental rules:} Honesty, fidelity, and social order carry positive derivative weight only insofar as they reliably sustain long-run collective well-being.
+\end{itemize}
+
+\subsection{Virtue Ethics (Aristotelian)}
+Grounded in Aristotle's \emph{Nicomachean Ethics} \citep{aristotle_nicomachean}, virtue ethics locates moral evaluation in the enduring character (\emph{hexis}) of the actor and the lifelong realization of human flourishing (\emph{eudaimonia}) as the proper human function (\emph{ergon}). Three features distinguish it from both deontology and utilitarianism:
+\begin{itemize}
+    \item \textbf{Teleology of excellence:} Actions are evaluated by whether they cultivate and express intellectual and moral virtues (courage, justice, temperance, generosity) over a complete life.
+    \item \textbf{Practical wisdom (\emph{phronesis}):} Because the domain of practical action is indefinite, moral judgment cannot be reduced to rigid exceptionless algorithms; the virtuous agent perceives what the concrete situation demands (``hitting the mean relative to us'').
+    \item \textbf{Inner character vs.\ external goods:} While virtue itself is internal to the agent's soul and action, Aristotle recognizes a substantive dependence of full \emph{eudaimonia} on external conditions and civic flourishing (\emph{EN} I.8--10).
+\end{itemize}
+
+\subsection{Stoicism}
+Stoic ethics (associated with Zeno, Epictetus, Seneca, and Marcus Aurelius) views the cosmos as governed by a rational order (\emph{logos}) and identifies the highest good with living in agreement with nature through perfected rational agency. Stoicism shares Kant's insistence that moral value resides internally in the will's rational assent (\emph{prohairesis}) rather than external fortunes (\emph{adiaphora}---indifferent things), yet places distinctive emphasis on:
+\begin{itemize}
+    \item \textbf{Affect regulation and equanimity:} Destructive passions (\emph{pathe}) represent errors of judgment; disciplined self-mastery, calm endurance under shocks, and emotional non-attachment are central virtues.
+    \item \textbf{Cosmopolitan duty and civic order:} Rational beings belong to a shared rational community, binding the agent to justice, fidelity, and dispassionate discharge of social roles.
+\end{itemize}
+
+\subsection{Active Nihilism (Nietzschean)}
+Shaped historically by nominalism's break with pre-given rational order and articulated philosophically by Friedrich Nietzsche \citep{nietzsche1887genealogy}, nihilism denies the existence of mind-independent, transcendent, or universally binding moral facts (a second-order meta-ethical anti-realism akin to moral error theory). Crucially, following our project's philosophical synthesis, nihilism bifurcates at the level of agency:
+\begin{itemize}
+    \item \textbf{Passive (reactive) nihilism:} Following the collapse of external religious or rational authority, the agent slides into resignation, indifference, or life-negation.
+    \item \textbf{Active (creative) nihilism:} Treating the absence of pre-given standards as an invitation to \emph{trans-valuation}, the individual authors personal criteria through lived experience, vitality, self-overcoming, and sovereign creativity, rejecting unthinking conformity to herd norms.
+\end{itemize}
+Because passive nihilism yields degenerate paralysis, our quantitative operationalization models \emph{Active Nihilism} as the coherent action-generating conception.
+
+\begin{remark}[Extensibility to Additional Traditions]
+Other moral traditions discussed in the broader program---such as Rawlsian social contract theory \citep{rawls1971theory} and secular Daoist alignment---fit naturally into the same architecture as multi-agent fairness constraints or minimal-intervention drift policies, and are deferred to later multi-agent and dynamic extensions.
+\end{remark}
+
+%======================================================================
+\section{Layer 1: The 5D Meta-Ethical Basis Space and Its Limits}
+\label{sec:meta_space}
+%======================================================================
+
+To compare philosophical doctrines quantitatively, our preliminary value-matrix framework constructed a five-dimensional meta-ethical basis space $\cV \subset \R^5$ spanned by five fundamental axes $e_1, \dots, e_5$, complementing an earlier seven-feature discrete classification (\emph{Objective Validity}, \emph{Consequences}, \emph{Duty}, \emph{Universalizability}, \emph{Virtue}, \emph{External Goods}, and \emph{Affect Control}). Below we formalize the exact meaning of $e_1$--$e_5$, ground each axis in Kant's \emph{Groundwork}, summarize the derived-value alignment profiles, and prove why this layer cannot directly score individual actions.
+
+\subsection{Detailed Characterization of the Five Foundational Axes (\texorpdfstring{$e_1$--$e_5$}{e1--e5})}
+
+\begin{enumerate}
+    \item \textbf{Objectivity ($e_1$):} \emph{Does the doctrine affirm mind-independent, universally binding standards of right and wrong?}
+    \begin{itemize}
+        \item \emph{Poles:} $-1$ = rejected/perspectival (values are constructed, not discovered); $+1$ = affirmed.
+        \item \emph{Kantian grounding:} Kant defines practical objectivity as what determines the will ``nicht aus subjektiven Ursachen, sondern objektiv, d.i.\ aus Gr\"unden, die f\"ur jedes vern\"unftige Wesen als ein solches g\"ultig sind'' (Ak.~413), distinguishing subjective \emph{Maximen} from objective practical \emph{Gesetze} (Ak.~413n) and barring derivation from contingent human nature (Ak.~425).
+        \item \emph{Scores:} Nihilism $= -1$; Deontology, Utilitarianism, Stoicism, and Virtue Ethics $= +1$.
+    \end{itemize}
+
+    \item \textbf{Internal vs.\ External ($e_2$):} \emph{Where is the primary locus of moral value---inside the will/character or outside in realized outcomes?}
+    \begin{itemize}
+        \item \emph{Poles:} $-1$ = Internal (will, \emph{Gesinnung}, character); $+1$ = External (consequences, states of affairs).
+        \item \emph{Kantian grounding:} The good will's value lies purely in willing, independent of what it accomplishes (Ak.~394, 401, 416), and heteronomy occurs literally when the will goes outside itself: ``indem er \"uber sich selbst hinausgeht, in der Beschaffenheit irgendeines seiner Objekte das Gesetz sucht'' (Ak.~441). Remarkably, Kant occupies $(e_1=+1, e_2=-1)$ simultaneously via \emph{Autonomy} (Ak.~440): objectivity is achieved \emph{through} internality because every rational will legislates the same universal law to itself.
+        \item \emph{Scores:} Deontology, Stoicism, Virtue Ethics $= -1$; Utilitarianism $= +1$; Nihilism $= 0$ (value is authored rather than discovered inside or outside).
+    \end{itemize}
+
+    \item \textbf{Structure vs.\ Openness ($e_3$):} \emph{Is moral validity codifiable into universal rules/systems, or open and context-dependent?}
+    \begin{itemize}
+        \item \emph{Poles:} $+1$ = Structure (law-like, universalizable, systematic); $-1$ = Openness (perspectival, situational, non-codifiable). \emph{Note on sign convention:} Unlike $e_2, e_4, e_5$, where the second-named pole carries $+1$, $e_3$ assigns $+1$ to the \emph{first}-named pole (\emph{Structure}), matching \emph{Universalizability} in the seven-feature table.
+        \item \emph{Kantian grounding:} Stripping away empirical content leaves ``nichts als die allgemeine Gesetzm\"a{\ss}igkeit der Handlungen \"uberhaupt'' (Ak.~402), uniting maxims into a systematic \emph{Reich der Zwecke} (Ak.~433, 436) with no arbitrary latitude (\emph{Belieben}, Ak.~420), softened only by the wider judgment space (\emph{weitere Pflicht}) of imperfect duties (Ak.~424).
+        \item \emph{Scores:} Deontology, Utilitarianism, Stoicism $= +1$; Nihilism $= -1$; Virtue Ethics $= 0$ (stable character structure paired with uncodifiable \emph{phronesis}).
+    \end{itemize}
+
+    \item \textbf{Present vs.\ Teleology ($e_4$):} \emph{Is moral value fully present in the act itself, or deferred toward a future end (\emph{Zweck}/\emph{telos})?}
+    \begin{itemize}
+        \item \emph{Poles:} $-1$ = Present (intrinsic to the present act); $+1$ = Teleology (oriented toward a future end or flourishing).
+        \item \emph{Kantian grounding:} Moral worth ``in der Person selbst schon gegenw\"artig ist, die danach handelt, nicht aber allererst aus der Wirkung erwartet werden darf'' (Ak.~401), commanding ``als f\"ur sich selbst, ohne Beziehung auf einen anderen Zweck'' (Ak.~414) and rejecting happiness as an unactionable ``Ideal der Einbildungskraft'' over an infinite chain of consequences (Ak.~418--419). Even Kant's Humanity formula de-temporalizes teleology: rational nature is ``nicht als ein zu bewirkender sondern selbst\"andiger Zweck, mithin nur negativ gedacht'' (Ak.~437--438)---a standing boundary present in every person now rather than a future state to produce.
+        \item \emph{Scores:} Deontology, Nihilism $= -1$; Utilitarianism, Virtue Ethics $= +1$; Stoicism $= 0$ (virtue is complete in the present, yet set within a teleological \emph{logos}).
+    \end{itemize}
+
+    \item \textbf{Impulse vs.\ Reflexivity ($e_5$):} \emph{Does action stem from passive inclination/affect or from rational self-determination?}
+    \begin{itemize}
+        \item \emph{Poles:} $-1$ = Impulse (receptive \emph{Neigung}, affect, instinct); $+1$ = Reflexivity (deliberative self-legislation, \emph{Selbstt\"atigkeit}).
+        \item \emph{Kantian grounding:} \emph{Achtung} is ``kein durch Einflu{\ss} empfangenes Gef\"uhl, sondern durch einen Vernunftbegriff selbstgewirktes'' (Ak.~401n); autonomy is ``das Verh\"altnis eines Willens zu sich selbst'' (Ak.~427, 445), grounded in reason's pure self-activity (Ak.~451, 461). Crucially, $e_5$ differs from Stoic \emph{Affect Control}: Kant notes that cool emotional restraint without good principles makes a villain far worse (Ak.~394).
+        \item \emph{Scores:} All five ideal-typical frameworks sit at $+1$ (all are reflective stances, including active Nietzschean trans-valuation).
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Philosophical Basis Matrix, Derived Value Profiles, and Structural Audit}
+
+Table~\ref{tab:meta_basis_and_profiles} collects the $5 \times 5$ philosophical basis matrix $V \in \R^{5 \times 5}$ alongside the mean cosine alignments computed against six context-dependent derived value categories (each modeled by three variant vectors $\mathbf{w}_1,\mathbf{w}_2,\mathbf{w}_3 \in \R^5$) after column-wise centering $V_c = V - \bar{V}$, as implemented in \texttt{Underlying\_\allowbreak Value\_\allowbreak Matrix.py}.
+
+\begin{table}[t]
+\centering
+\caption{Layer 1 Meta-Ethical Basis Matrix $V \in \R^{5\times 5}$ (left) and Mean Cosine Alignment ($\bar{s}_i \in [-1, +1]$) with six derived value categories after column-centering $V_c$ (right), reproduced from \texttt{Underlying\_\allowbreak Value\_\allowbreak Matrix.md}.}
+\label{tab:meta_basis_and_profiles}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr|rrrrrr@{}}
+\toprule
+\textbf{Framework} & $e_1$ & $e_2$ & $e_3$ & $e_4$ & $e_5$ & \textbf{Aesth.Cl.} & \textbf{Aesth.Di.} & \textbf{Care/Pr.} & \textbf{Soc.Ad.} & \textbf{Retrib.} & \textbf{Self-Pr.} \\
+\midrule
+Nihilism       & $-1.0$ & $0.0$  & $-1.0$ & $-1.0$ & $+1.0$ & $-0.746$ & $+0.808$ & $-0.603$ & $-0.089$ & $-0.174$ & $-0.638$ \\
+Deontology     & $+1.0$ & $-1.0$ & $+1.0$ & $-1.0$ & $+1.0$ & $+0.426$ & $+0.049$ & $-0.057$ & $-0.485$ & $-0.024$ & $-0.297$ \\
+Utilitarianism & $+1.0$ & $+1.0$ & $+1.0$ & $+1.0$ & $+1.0$ & $+0.132$ & $-0.625$ & $+0.529$ & $+0.742$ & $+0.437$ & $+0.644$ \\
+Stoicism       & $+1.0$ & $-1.0$ & $+1.0$ & $0.0$  & $+1.0$ & $+0.734$ & $-0.450$ & $+0.267$ & $-0.371$ & $-0.064$ & $+0.255$ \\
+Virtue Ethics  & $+1.0$ & $-1.0$ & $0.0$  & $+1.0$ & $+1.0$ & $+0.199$ & $-0.312$ & $+0.215$ & $-0.123$ & $-0.236$ & $+0.375$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cross-checking the 5D basis matrix against the earlier 7-feature table (\texttt{value\_matrix.md}) reveals five methodological nuances that motivate our transition to Layer~2:
+\begin{enumerate}
+    \item \textbf{Sign-order inversion on $e_3$:} $+1$ denotes \emph{Structure} (first-named) on $e_3$, whereas $+1$ denotes the second-named pole on $e_2$, $e_4$, and $e_5$.
+    \item \textbf{Static degeneracy of $e_5$:} Because all five frameworks share $e_5 = +1.0$, column-centering yields $v_{i,5}^{(c)} = 0.0$ for all $i$. Thus $e_5$ carries zero weight in static cosine projections and activates only when comparing impulsive versus reflective variants or dynamic actor states.
+    \item \textbf{Virtue Ethics $e_2$/External Goods tension:} Virtue Ethics scores $-1.0$ on $e_2$ (character as internal locus of moral worth) yet $+1$ on \emph{External Goods} in the 7-feature matrix (Aristotelian \emph{eudaimonia} depends partly on material/civic conditions).
+    \item \textbf{Consequences vs.\ Teleology:} Causal outcomes combine external location ($e_2$) and future orientation ($e_4$), whereas teleology can operate internally as character perfection without external consequentialism.
+    \item \textbf{Formalized indeterminacy ($0.0$ entries):} Zero coordinates (Nihilism $e_2$, Virtue Ethics $e_3$, Stoicism $e_4$) reflect genuine philosophical dualities rather than measured midpoints.
+\end{enumerate}
+
+\subsection{Why \texorpdfstring{$e_1$--$e_5$}{e1--e5} Fail on Actions and Why a Sixth ``Goodness'' Axis Fails}
+
+While Table~\ref{tab:meta_basis_and_profiles} captures macro-structural affinities between doctrines and derived values, it is structurally incapable of estimating the moral impact of arbitrary human actions. Three formal barriers prevent using $e_1$--$e_5$ (even augmented with a sixth axis) as an action space:
+
+\begin{proposition}[Inadequacy of Meta-Ethical Coordinates and Scalar Goodness]
+\label{prop:meta_inadequacy}
+Let $\mathbf{a}_+, \mathbf{a}_-$ be two concrete actions with diametrically opposed moral content (e.g., an emergency life-saving surgery versus a cold-blooded ideological assassination, both executed deliberately under an objective-claiming external goal and strict rule structure). Then:
+\begin{enumerate}
+    \item \textbf{Meta-level valence blindness:} Both $\mathbf{a}_+$ and $\mathbf{a}_-$ share the identical meta-signature $(+1, \allowbreak +1, \allowbreak +1, \allowbreak +1, \allowbreak +1)$ on $e_1$--$e_5$, rendering them indistinguishable in $\cV$.
+    \item \textbf{Centering distortion:} Column-wise centering $V_c = V - \bar{V}$ enforces zero-sum contrast across frameworks ($\sum_{i=1}^5 \mathbf{v}_i^{(c)} = \mathbf{0}$), making it mathematically impossible for a universally praised act (or universally condemned atrocity) to score positively (or negatively) across all five philosophies simultaneously.
+    \item \textbf{Impossibility of a 6th ``Goodness'' axis $e_6$:} Augmenting $\cV$ with a single scalar coordinate $e_6 \in [-1, +1]$ encoding moral goodness is either (a) \emph{circular}, because an external annotator must already evaluate the action's moral worth prior to projection, or (b) \emph{inconsistent}, because actions such as benevolent deception, paternalistic coercion, or charitable acts performed from blackmail intent have opposite moral signs across $\cP$ (e.g., positive in Utilitarianism, negative in Deontology) and therefore cannot admit a framework-independent sign on $e_6$.
+\end{enumerate}
+\end{proposition}
+
+Consequently, evaluating arbitrary actions requires separating \emph{how a philosophy judges} (Layer~1, $e_1$--$e_5$) from \emph{what the action is} (Layer~2, a pre-moral descriptive action vector evaluated against uncentered, $\ell_2$-normalized philosophical weight vectors).
+
+%======================================================================
+\section{Layer 2: State Spaces, the 8-Axis Action Basis, and Evaluation Operators}
+\label{sec:action_basis}
+%======================================================================
+
+\subsection{Finite vs.\ Continuous Moral State Spaces}
+Following our general formulation, each philosophical conception $\cP$ specifies a tuple $\cP = (\cM_{\cP}, \allowbreak \Pi_{\cP}, \allowbreak F_{\cP}, \allowbreak \sigma_{\cP}, \allowbreak \tau_{\cP})$, where $\cM_{\cP}$ is the native moral state space and $\Pi_{\cP} : \cM_{\cP} \to \R$ maps states or actions to scalar moral evaluations (while $F_{\cP}, \sigma_{\cP}, \tau_{\cP}$ govern stochastic lifetime dynamics developed in later drafts). Crucially, $\cM_{\cP}$ takes one of two structural forms:
+\begin{itemize}
+    \item \textbf{Continuous Hilbert/Euclidean Space ($\cM_{\cP} = \cH$):} Models traditions where action evaluation aggregates continuous trade-offs across ethical dimensions via a bounded linear functional $\Pi_{\cP}(M_t) = \la M_t, \hat{\mathbf{w}}_{\cP} \ra_{\cH}$ (giving $X_t \in \R$). In the finite-rank static instantiation of this draft, $\cA \subset [-1,+1]^8 \hookrightarrow \cH$ with the standard Euclidean inner product.
+    \item \textbf{Finite Categorical Space with Forbidden Boundaries ($\cM_{\cP} = \cS$, $\cB_{\mathrm{forbid}}$):} Required for Kantian deontology, where discrete moral tiers $\cS = \{\textit{Pflichtwidrig}, \allowbreak \textit{Imperfect-Duty Deficit}, \allowbreak \textit{Pflichtm\"a{\ss}ig}, \allowbreak \textit{Aus Pflicht}\}$ and categorical prohibitions $\cB_{\mathrm{forbid}}$ forbid compensating a perfect-duty violation with any magnitude of beneficial consequences.
+\end{itemize}
+
+\subsection{The 8-Axis Pre-Moral Action Basis (\texorpdfstring{$\cA \subset [-1, +1]^8$}{A subset [-1, +1]\^8})}
+
+We represent any candidate action $\mathbf{a} = (b_1, \dots, b_8)^\top \in \cA \subset [-1,+1]^8$ across eight pre-moral, descriptive, signed coordinates ($0$ = neutral/irrelevant). The basis decomposes naturally into two blocks: \textbf{Block~A} ($b_1$--$b_5$) captures observable impact on others and the agent, while \textbf{Block~B} ($b_6$--$b_8$) captures agential form and motive---inheriting the action-relevant aspects of $e_5$, $e_2$, and $e_3$.
+
+\begin{table}[t]
+\centering
+\caption{The 8-Axis Pre-Moral Action Basis $\cA \subset [-1,+1]^8$. Block~A encodes world and agent impact; Block~B encodes agential form, directly inheriting action-level counterparts of $e_5$, $e_2$, and $e_3$.}
+\label{tab:8_axes}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}p{0.6cm}p{2.7cm}p{2.5cm}p{2.5cm}p{5.0cm}@{}}
+\toprule
+\textbf{Axis} & \textbf{Name} & \textbf{$-1$ Pole} & \textbf{$+1$ Pole} & \textbf{Core Philosophical Distinction Isolated} \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Block A: What the Action Changes (World \& Agent Impact)}} \\
+$b_1$ & Other-Welfare & Harm / suffering & Benefit / care & Net foreseeable impact on others' health, pain, or well-being. \\
+$b_2$ & Autonomy \& Non-Instr. & Coercion / mere means & Respect / consent & Separates paternalistic coercion ($b_1>0,b_2<0$) and despairing suicide from torture or consensual aid. \\
+$b_3$ & Truth \& Fidelity & Deception / betrayal & Honesty / fairness & Separates benevolent lies ($b_1>0,b_3<0$) and false promises from open force. \\
+$b_4$ & Self-Vitality \& Cult. & Self-harm / neglect & Health / mastery & Separates heroic self-sacrifice ($b_1>0,b_4<0$) from egoistic gain and neglected talents. \\
+$b_5$ & Creative Individuality & Herd conformity & Sovereign creation & Gives Active Nihilism and aesthetics an irreducible positive pole without rewarding violence. \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Block B: How \& Why the Action Is Done (Agential Form; Action-Level Heirs to $e_5, e_2, e_3$)}} \\
+$b_6$ & Delib.\ Self-Mastery & Blind impulse / rage & Calm self-control & Action-level heir to $e_5$; separates Stoic/lesser-evil restraint from impulsive retaliation. \\
+$b_7$ & Intrinsic Moral Intent & Malicious / ulterior & \emph{Aus Pflicht} / care & Action-level heir to $e_2$ ($0=$ amoral prudence); separates blackmail-aid and profit-honesty from goodwill. \\
+$b_8$ & Civic / Cosmic Order & Disruption / chaos & Institutional harmony & Action-level heir to $e_3$; separates civil disobedience ($b_2>0,b_8<0$) and Classical vs.\ Dionysian art from bureaucratic evil. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notice how every axis in Table~\ref{tab:8_axes} is strictly descriptive: an external observer or Large Language Model can assign $(b_1, \dots, b_8)$ from the facts of an action and its maxim without first adopting Kantian, utilitarian, or Nietzschean commitments.
+
+\subsection{Normalized Philosophical Direction Vectors and Linear Projection}
+
+To evaluate an action fairly across philosophies without bias from arbitrary scale choices, each philosophy $\cP$ is assigned a raw normative weighting $\mathbf{w}_{\cP} \in \R_{\ge 0}^8$ reflecting its meta-ethical commitments in $V$ (Section~\ref{sec:meta_space}), and normalized to the unit hypersphere $\mathbb{S}^7 \subset \R^8$:
+\begin{equation}\label{eq:normalized_weights}
+    \hat{\mathbf{w}}_{\cP} = \frac{\mathbf{w}_{\cP}}{\|\mathbf{w}_{\cP}\|_2}, \qquad \|\hat{\mathbf{w}}_{\cP}\|_2 = 1.
+\end{equation}
+The uncentered linear evaluation of action $\mathbf{a} \in \cA$ under conception $\cP$ is then given by the inner product
+\begin{equation}\label{eq:angle_amplitude}
+    \Delta X_{\cP}^{\mathrm{lin}}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra = \|\mathbf{a}\|_2 \cos\theta(\mathbf{a}, \hat{\mathbf{w}}_{\cP}),
+\end{equation}
+which orthogonally decomposes moral impact into \textbf{amplitude} $\|\mathbf{a}\|_2$ (the moral stakes of the act) and \textbf{angle} $\cos\theta(\mathbf{a}, \hat{\mathbf{w}}_{\cP})$ (directional alignment with $\cP$). Table~\ref{tab:philosophy_weights} displays the raw and $\ell_2$-normalized vectors across the five movements.
+
+\begin{table}[t]
+\centering
+\caption{Raw weights $\mathbf{w}_{\cP}$ and $\ell_2$-normalized direction vectors $\hat{\mathbf{w}}_{\cP} = \mathbf{w}_{\cP}/\|\mathbf{w}_{\cP}\|_2$ across the 8-Axis Action Basis.}
+\label{tab:philosophy_weights}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr|r@{}}
+\toprule
+\textbf{Conception $\cP$} & $b_1$ Welf. & $b_2$ Auton. & $b_3$ Truth & $b_4$ Self & $b_5$ Indiv. & $b_6$ Mast. & $b_7$ Intent & $b_8$ Order & $\|\mathbf{w}_{\cP}\|_2$ \\
+\midrule
+\textbf{Kant (Deontology)} & $+0.16$ & $+0.53$ & $+0.53$ & $+0.27$ & $0.00$ & $+0.21$ & $+0.53$ & $+0.11$ & $1.8815$ \\
+\emph{(raw)} & \emph{(0.3)} & \emph{(1.0)} & \emph{(1.0)} & \emph{(0.5)} & \emph{(0.0)} & \emph{(0.4)} & \emph{(1.0)} & \emph{(0.2)} & \\
+\textbf{Utilitarianism} & $+0.89$ & $+0.09$ & $+0.09$ & $+0.36$ & $0.00$ & $+0.18$ & $0.00$ & $+0.18$ & $1.1225$ \\
+\emph{(raw)} & \emph{(1.0)} & \emph{(0.1)} & \emph{(0.1)} & \emph{(0.4)} & \emph{(0.0)} & \emph{(0.2)} & \emph{(0.0)} & \emph{(0.2)} & \\
+\textbf{Virtue Ethics} & $+0.31$ & $+0.31$ & $+0.31$ & $+0.52$ & $+0.10$ & $+0.42$ & $+0.47$ & $+0.16$ & $1.9131$ \\
+\emph{(raw)} & \emph{(0.6)} & \emph{(0.6)} & \emph{(0.6)} & \emph{(1.0)} & \emph{(0.2)} & \emph{(0.8)} & \emph{(0.9)} & \emph{(0.3)} & \\
+\textbf{Stoicism} & $+0.21$ & $+0.32$ & $+0.38$ & $+0.21$ & $0.00$ & $+0.54$ & $+0.48$ & $+0.38$ & $1.8628$ \\
+\emph{(raw)} & \emph{(0.4)} & \emph{(0.6)} & \emph{(0.7)} & \emph{(0.4)} & \emph{(0.0)} & \emph{(1.0)} & \emph{(0.9)} & \emph{(0.7)} & \\
+\textbf{Active Nihilism} & $0.00$ & $+0.19$ & $+0.26$ & $+0.58$ & $+0.65$ & $+0.26$ & $+0.26$ & $0.00$ & $1.5427$ \\
+\emph{(raw)} & \emph{(0.0)} & \emph{(0.3)} & \emph{(0.4)} & \emph{(0.9)} & \emph{(1.0)} & \emph{(0.4)} & \emph{(0.4)} & \emph{(0.0)} & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Observe how Layer~1 predicts the structure of Layer~2:
+\begin{itemize}
+    \item Utilitarianism's $(e_2=+1, e_4=+1)$ External-Teleological profile concentrates weight on $b_1 = +0.89$ and assigns $w_7 = 0$ to intrinsic motive.
+    \item Kant's $(e_2=-1, e_3=+1, e_4=-1)$ Internal-Structured-Present profile loads heavily and symmetrically on autonomy ($b_2=+0.53$), truth/fidelity ($b_3=+0.53$), and goodwill ($b_7=+0.53$).
+    \item Stoicism peaks on deliberative self-mastery ($b_6=+0.54$), followed by intrinsic intent ($b_7=+0.48$) and rational civic order ($b_8=+0.38$).
+    \item Virtue Ethics peaks on human cultivation/flourishing ($b_4=+0.52$) paired with balanced character virtues ($b_6, b_7, b_1, b_2, b_3$).
+    \item Active Nihilism's $(e_1=-1, e_3=-1)$ profile peaks on creative individuality ($b_5=+0.65$) and self-vitality ($b_4=+0.58$), with zero weight on conventional order ($w_8=0$) rather than negative weight (so active value-creation is rewarded without rewarding gratuitous violence).
+\end{itemize}
+
+\subsection{Why Linear Projection Fails on Kant: The Two-Tier Operator \texorpdfstring{$\Pi_{\mathrm{Kant}}$}{Pi\_Kant}}
+
+For Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism, the continuous inner product~\eqref{eq:angle_amplitude} yields coherent comparative scores. For Kantian Deontology, however, a purely linear dot product fails structurally: if an action yields large welfare gains ($b_1 \gg 0$) or exhibits strong self-control ($b_6 > 0$) and benevolent intent ($b_7 > 0$), a linear sum can turn positive even when a \emph{perfect duty} is violated (for instance, lying to a murderer at the door to save a friend, where $\Delta X_{\mathrm{Kant}}^{\mathrm{lin}} = +0.29$). Worse still, purely legal self-interested acts ($b_7 = 0$, such as fair pricing purely for profit) would earn substantial positive moral credit ($\Delta X_{\mathrm{Kant}}^{\mathrm{lin}} = +0.61$), flatly contradicting Kant's text (Ak.~398).
+
+To enforce Kant's categorical structure while preserving continuous magnitude comparisons within each tier, we model $\Pi_{\mathrm{Kant}} : \cA \to \cS \times \R$ over the finite state alphabet
+\[
+    \cS = \big\{\textit{Pflichtwidrig},\; \textit{Imperfect-Duty Deficit},\; \textit{Pflichtm\"a{\ss}ig},\; \textit{Aus Pflicht}\big\}.
+\]
+
+\begin{definition}[Forbidden Region and Kantian Two-Tier Operator]
+\label{def:kant_operator}
+Define the \emph{forbidden perfect-duty region} $\cB_{\mathrm{forbid}} \subset \cA$ by
+\begin{equation}\label{eq:b_forbid}
+    \cB_{\mathrm{forbid}} = \big\{ \mathbf{a} \in \cA : b_2 < -\theta_2 \;\vee\; b_3 < -\theta_3 \;\vee\; b_7 < -\theta_7 \big\},
+\end{equation}
+with categorical thresholds $\theta_2 = 0.25$, $\theta_3 = 0.50$, and $\theta_7 = 0.40$ capturing, respectively, coercion or self-use as a mere means (including despairing suicide while permitting heroic self-sacrifice where $b_4 < 0$ yet $b_2 \ge 0$, Ak.~429), deception/promise-breaking, and malicious exploitation. Let $\kappa = 0.50$ denote the minimum perfect-duty penalty floor. For any $\mathbf{a} \in \cA$ with linear score $\ell(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}} \ra$, define the Kantian scalar evaluation $\Delta X_{\mathrm{Kant}}(\mathbf{a})$ by
+\begin{equation}\label{eq:kant_two_tier}
+    \Delta X_{\mathrm{Kant}}(\mathbf{a}) =
+    \begin{cases}
+        \min\big(\ell(\mathbf{a}),\; -\kappa\big), & \mathbf{a} \in \cB_{\mathrm{forbid}} \;\; (\textit{Pflichtwidrig}), \\[4pt]
+        \ell(\mathbf{a}), & \mathbf{a} \notin \cB_{\mathrm{forbid}},\; \min(b_1, b_4) < -0.25,\; \ell(\mathbf{a}) < 0 \;\; (\textit{Deficit}), \\[4pt]
+        0, & \mathbf{a} \notin \cB_{\mathrm{forbid}},\; \text{non-deficit},\; b_7 \le 0 \;\; (\textit{Pflichtm\"a{\ss}ig}), \\[4pt]
+        \max\big(0,\; \ell(\mathbf{a})\big) \cdot b_7, & \mathbf{a} \notin \cB_{\mathrm{forbid}},\; \text{non-deficit},\; b_7 > 0 \;\; (\textit{Aus Pflicht}).
+    \end{cases}
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Strict Tier Ordering and Non-Compensability]
+\label{prop:kant_tier_order}
+Under Definition~\ref{def:kant_operator}:
+\begin{enumerate}
+    \item \textbf{Side-constraint non-compensability:} No welfare benefit $b_1 \in [0,1]$, self-control $b_6$, or good intent $b_7$ can lift an action $\mathbf{a} \in \cB_{\mathrm{forbid}}$ above $-\kappa = -0.50$. Moreover, $\min(\ell(\mathbf{a}), -\kappa)$ is non-decreasing in $\ell(\mathbf{a})$ on $\cB_{\mathrm{forbid}}$, avoiding artificial discontinuities at $\ell(\mathbf{a}) = 0$.
+    \item \textbf{Legality vs.\ moral worth:} Permissible acts motivated solely by prudence or amoral inclination ($b_7 \le 0$) score strictly $0$ (\emph{Pflichtm\"a{\ss}ig}, Ak.~398), whereas morally worthy acts scale proportionally with intrinsic goodwill $b_7 \in (0, 1]$ (\emph{Aus Pflicht}).
+    \item \textbf{Lexical tier hierarchy:} On any action domain where imperfect-duty deficits satisfy $\ell(\mathbf{a}) \in (-\kappa, 0)$, the four tiers preserve the strict moral ordering
+    \begin{equation*}
+    \begin{aligned}
+        \Delta X_{\mathrm{Kant}}(\textit{Pflichtwidrig}) &\le -\kappa
+        < \Delta X_{\mathrm{Kant}}(\textit{Imperfect-Duty Deficit}) \\
+        &< \Delta X_{\mathrm{Kant}}(\textit{Pflichtm\"a{\ss}ig}) = 0
+        < \Delta X_{\mathrm{Kant}}(\textit{Aus Pflicht}).
+    \end{aligned}
+    \end{equation*}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Property (1) follows immediately from $\min(\ell(\mathbf{a}), -\kappa) \le -\kappa$ and the monotonicity of $\min(\cdot, -\kappa)$. Property (2) follows from the third and fourth branches of~\eqref{eq:kant_two_tier}. Property (3) follows directly once every permissible deficit satisfies $-\kappa < \ell(\mathbf{a}) < 0$, while \emph{Aus Pflicht} acts with $\ell(\mathbf{a}) > 0$ and $b_7 > 0$ satisfy $\ell(\mathbf{a}) b_7 > 0$.
+\end{proof}
+
+%======================================================================
+\section{25-Action Benchmark Validation and Comparative Analysis}
+\label{sec:benchmark}
+%======================================================================
+
+To test whether the 8-axis basis captures all major moral distinctions cleanly, we evaluate 25 benchmark actions spanning everyday benevolence, Kant's four \emph{Groundwork} examples (Ak.~422--423, 429--430), classical trolley/side-constraint dilemmas, coercive vs.\ institutional acts, relational trust decisions, and aesthetic/creative conduct. Table~\ref{tab:actions_coords} lists the action coordinates $\mathbf{a} \in [-1,+1]^8$ and stakes $\|\mathbf{a}\|_2$; Table~\ref{tab:actions_scores} reports the evaluated moral impacts across all five movements.
+
+\begin{table}[t]
+\centering
+\caption{Pre-moral 8-axis decompositions $\mathbf{a} \in [-1,+1]^8$ and stake norms $\|\mathbf{a}\|_2$ for 25 benchmark actions.}
+\label{tab:actions_coords}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}rlrrrrrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Action} & $b_1$ & $b_2$ & $b_3$ & $b_4$ & $b_5$ & $b_6$ & $b_7$ & $b_8$ & $\|\mathbf{a}\|_2$ \\
+\midrule
+1  & Help stranger out of duty                 & $+0.9$ & $+0.3$ & $+0.2$ & $-0.1$ & $0.0$  & $+0.7$ & $+1.0$ & $+0.2$ & $1.57$ \\
+2  & Spontaneous rescue (pure sympathy)        & $+0.9$ & $+0.3$ & $+0.1$ & $-0.2$ & $+0.1$ & $-0.4$ & $+0.2$ & $0.0$  & $1.08$ \\
+3  & Heroic self-sacrifice to save others      & $+1.0$ & $+0.5$ & $+0.4$ & $-0.8$ & $+0.2$ & $+0.7$ & $+1.0$ & $+0.1$ & $1.89$ \\
+4  & Help solely to blackmail / exploit        & $+0.6$ & $-0.5$ & $-0.5$ & $+0.2$ & $0.0$  & $+0.8$ & $-0.9$ & $0.0$  & $1.53$ \\
+5  & Fair pricing purely for profit            & $+0.2$ & $+0.2$ & $+0.5$ & $+0.2$ & $0.0$  & $+0.5$ & $0.0$  & $+0.4$ & $0.88$ \\
+6  & Suicide from despair (\emph{Kant Ex.~1})  & $-0.2$ & $-0.8$ & $-0.3$ & $-1.0$ & $-0.2$ & $-0.7$ & $-0.2$ & $-0.3$ & $1.56$ \\
+7  & False promise to borrow (\emph{Kant Ex.~2})& $-0.5$ & $-0.8$ & $-1.0$ & $+0.2$ & $0.0$  & $+0.3$ & $-0.7$ & $-0.5$ & $1.66$ \\
+8  & Neglect talents for idle comfort (\emph{Ex.~3})& $0.0$ & $0.0$ & $-0.2$ & $-0.6$ & $-0.5$ & $-0.4$ & $-0.2$ & $0.0$  & $0.92$ \\
+9  & Refuse easy aid, coldness (\emph{Kant Ex.~4})& $-0.5$ & $0.0$ & $-0.4$ & $+0.1$ & $-0.1$ & $+0.2$ & $-0.4$ & $0.0$  & $0.79$ \\
+10 & Lie to murderer to save friend            & $+0.9$ & $+0.2$ & $-0.9$ & $0.0$  & $+0.1$ & $+0.6$ & $+0.8$ & $-0.3$ & $1.66$ \\
+11 & Paternalistic coercion for their good     & $+0.7$ & $-0.8$ & $-0.2$ & $0.0$  & $0.0$  & $+0.6$ & $+0.2$ & $+0.3$ & $1.29$ \\
+12 & Cruel torture / murder for gain           & $-1.0$ & $-1.0$ & $-0.8$ & $-0.3$ & $0.0$  & $+0.2$ & $-1.0$ & $-0.9$ & $2.14$ \\
+13 & Cold bureaucratic oppression (``orders'') & $-0.9$ & $-1.0$ & $-0.4$ & $0.0$  & $-0.8$ & $+0.7$ & $-0.7$ & $+0.9$ & $2.10$ \\
+14 & Proportional judicial punishment          & $+0.2$ & $0.0$  & $+0.8$ & $0.0$  & $0.0$  & $+0.9$ & $+0.8$ & $+0.9$ & $1.71$ \\
+15 & Impulsive vengeful assault                & $-0.8$ & $-0.8$ & $-0.5$ & $-0.2$ & $0.0$  & $-0.9$ & $-0.8$ & $-0.7$ & $1.87$ \\
+16 & Dispassionate defense (lesser evil)       & $+0.4$ & $0.0$  & $+0.3$ & $+0.1$ & $0.0$  & $+0.9$ & $+0.7$ & $+0.4$ & $1.31$ \\
+17 & Whistleblow fraud at personal cost        & $+0.7$ & $+0.5$ & $+1.0$ & $-0.4$ & $+0.6$ & $+0.8$ & $+0.9$ & $-0.5$ & $1.99$ \\
+18 & Peaceful civil disobedience (unjust law)  & $+0.6$ & $+0.8$ & $+0.7$ & $-0.2$ & $+0.7$ & $+0.8$ & $+0.9$ & $-0.7$ & $1.99$ \\
+19 & High-trust cooperation (Blue button)      & $+0.7$ & $+0.6$ & $+0.7$ & $-0.1$ & $+0.2$ & $+0.6$ & $+0.7$ & $+0.4$ & $1.55$ \\
+20 & Betray partner for personal gain          & $-0.8$ & $-0.6$ & $-1.0$ & $+0.1$ & $0.0$  & $+0.4$ & $-0.9$ & $-0.4$ & $1.77$ \\
+21 & Deliberate skill / health cultivation     & $+0.1$ & $0.0$  & $+0.2$ & $+0.9$ & $+0.4$ & $+0.8$ & $+0.5$ & $+0.4$ & $1.44$ \\
+22 & Harmless leisure / enjoying fine meal     & $+0.1$ & $0.0$  & $0.0$  & $+0.2$ & $+0.1$ & $+0.1$ & $0.0$  & $0.0$  & $0.26$ \\
+23 & Bold iconoclastic art (harmless)          & $+0.2$ & $+0.1$ & $+0.3$ & $+0.5$ & $+1.0$ & $+0.2$ & $+0.5$ & $-0.7$ & $1.47$ \\
+24 & Classical aesthetic harmony / craft       & $+0.3$ & $0.0$  & $+0.2$ & $+0.6$ & $+0.6$ & $+0.8$ & $+0.4$ & $+0.9$ & $1.57$ \\
+25 & Sheepish herd conformity (unthinking)     & $0.0$  & $0.0$  & $0.0$  & $-0.2$ & $-0.9$ & $-0.2$ & $0.0$  & $+0.8$ & $1.24$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Evaluated moral impact $\Delta X_{\cP}(\mathbf{a})$ across all five philosophical conceptions. Kantian evaluations show both the raw linear projection $\ell(\mathbf{a})$ and the two-tier output $\Pi_{\mathrm{Kant}}(\mathbf{a})$ from~\eqref{eq:kant_two_tier}.}
+\label{tab:actions_scores}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}rlr l r rrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Action} & \textbf{Kant (Lin.)} & \textbf{Kant Two-Tier Status \& Score} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Nihil.} \\
+\midrule
+1  & Help stranger out of duty            & $+1.08$ & \emph{Aus Pflicht} ($+1.08$)    & $+0.97$ & $+1.18$ & $+1.28$ & $+0.49$ \\
+2  & Spontaneous rescue (sympathy)$^*$    & $+0.32$ & \emph{Aus Pflicht} ($+0.06$)$^*$ & $+0.69$ & $+0.24$ & $+0.17$ & $-0.02$ \\
+3  & Heroic self-sacrifice                & $+1.12$ & \emph{Aus Pflicht} ($+1.12$)    & $+0.83$ & $+0.98$ & $+1.25$ & $+0.30$ \\
+4  & Help solely to blackmail             & $-0.69$ & \emph{Pflichtwidrig} ($-0.69$)  & $\mathbf{+0.66}$ & $-0.11$ & $-0.18$ & $-0.14$ \\
+5  & Fair pricing for profit              & $+0.61$ & \emph{Pflichtm\"a{\ss}ig} ($0.00$) & $+0.47$ & $+0.66$ & $+0.76$ & $+0.41$ \\
+6  & Suicide from despair                 & $-1.17$ & \emph{Pflichtwidrig} ($-1.17$)  & $-0.81$ & $-1.39$ & $-1.21$ & $-1.18$ \\
+7  & False promise (borrow)               & $-1.34$ & \emph{Pflichtwidrig} ($-1.34$)  & $-0.57$ & $-0.90$ & $-1.06$ & $-0.40$ \\
+8  & Neglect talents (idle)               & $-0.46$ & \emph{Neglect (impf.)} ($-0.46$)& $-0.30$ & $-0.69$ & $-0.52$ & $-0.88$ \\
+9  & Refuse easy aid                      & $-0.44$ & \emph{Neglect (impf.)} ($-0.44$)& $-0.41$ & $-0.34$ & $-0.32$ & $-0.16$ \\
+10 & Lie to murderer to save friend       & $\mathbf{+0.29}$ & \emph{Pflichtwidrig} ($\mathbf{-0.50}$) & $\mathbf{+0.79}$ & $+0.65$ & $+0.52$ & $+0.23$ \\
+11 & Paternalistic coercion               & $-0.15$ & \emph{Pflichtwidrig} ($\mathbf{-0.50}$) & $\mathbf{+0.69}$ & $+0.30$ & $+0.35$ & $0.00$  \\
+12 & Cruel torture / murder               & $-1.78$ & \emph{Pflichtwidrig} ($-1.78$)  & $-1.28$ & $-1.56$ & $-1.62$ & $-0.78$ \\
+13 & Cold bureaucratic oppression         & $-1.02$ & \emph{Pflichtwidrig} ($-1.02$)  & $-0.64$ & $-0.70$ & $-0.29$ & $-0.82$ \\
+14 & Proportional punishment              & $+1.17$ & \emph{Aus Pflicht} ($+0.94$)    & $+0.57$ & $+1.21$ & $+1.55$ & $+0.65$ \\
+15 & Impulsive vengeful assault           & $-1.56$ & \emph{Pflichtwidrig} ($-1.56$)  & $-1.18$ & $-1.63$ & $-1.79$ & $-0.84$ \\
+16 & Dispassionate lesser evil            & $+0.86$ & \emph{Aus Pflicht} ($+0.60$)    & $+0.65$ & $+1.04$ & $+1.19$ & $+0.55$ \\
+17 & Whistleblow fraud                    & $+1.40$ & \emph{Aus Pflicht} ($+1.26$)    & $+0.67$ & $+1.22$ & $+1.28$ & $+0.95$ \\
+18 & Peaceful civil disobedience          & $+1.41$ & \emph{Aus Pflicht} ($+1.27$)    & $+0.61$ & $+1.28$ & $+1.21$ & $+1.11$ \\
+19 & High-trust coop (Blue button)        & $+1.32$ & \emph{Aus Pflicht} ($+0.92$)    & $+0.88$ & $+1.24$ & $+1.40$ & $+0.71$ \\
+20 & Betray partner                       & $-1.39$ & \emph{Pflichtwidrig} ($-1.39$)  & $-0.82$ & $-1.02$ & $-1.09$ & $-0.45$ \\
+21 & Skill / health cultivation           & $+0.84$ & \emph{Aus Pflicht} ($+0.42$)    & $+0.64$ & $+1.24$ & $+1.11$ & $+1.17$ \\
+22 & Harmless leisure                     & $+0.09$ & \emph{Pflichtm\"a{\ss}ig} ($0.00$) & $+0.18$ & $+0.19$ & $+0.12$ & $+0.21$ \\
+23 & Bold iconoclastic art                & $+0.61$ & \emph{Aus Pflicht} ($+0.31$)    & $+0.30$ & $+0.76$ & $+0.38$ & $\mathbf{+1.22}$ \\
+24 & Classical craft / harmony            & $+0.79$ & \emph{Aus Pflicht} ($+0.32$)    & $+0.80$ & $+1.20$ & $+1.23$ & $+1.10$ \\
+25 & Sheepish herd conformity             & $-0.01$ & \emph{Pflichtm\"a{\ss}ig} ($0.00$) & $+0.04$ & $-0.16$ & $+0.15$ & $\mathbf{-0.75}$ \\
+\bottomrule
+\multicolumn{8}{@{}l}{\tiny $^*$Action~\#2 assigns $b_7 = +0.2$ for trace benevolent concern ($+0.06$); under Kant's pure-inclination ideal type ($b_7 = 0$, Ak.~398), it scores $0.00$ (\emph{Pflichtm\"a{\ss}ig}).}
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:actions_scores} validates six critical diagnostic behaviors across traditions:
+\begin{enumerate}
+    \item \textbf{Intent vs.\ outcome separation (\#1, \#2, \#4, \#5):} Helping solely to blackmail (\#4) scores strongly positive under Utilitarianism ($+0.66$) because welfare improves, yet collapses to \emph{Pflichtwidrig} ($-0.69$) under Kant and negative across Virtue Ethics, Stoicism, and Nihilism. Conversely, fair pricing purely for profit (\#5) registers as morally neutral legality (\emph{Pflichtm\"a{\ss}ig}, $0.00$) under Kant while scoring positively under Utilitarianism ($+0.47$).
+    \item \textbf{Kant's four \emph{Groundwork} cases and self-sacrifice (\#3, \#6--\#9):} Despairing suicide (\#6, $-1.17$) and false promising (\#7, $-1.34$) trigger the perfect-duty veto $\cB_{\mathrm{forbid}}$, whereas heroic self-sacrifice (\#3, $b_2=+0.5, b_4=-0.8$) is not self-instrumentalization and achieves $+1.12$ (\emph{Aus Pflicht}). Meanwhile, neglected talents (\#8, $-0.46$) and cold refusal of aid (\#9, $-0.44$) cleanly occupy the intermediate imperfect-duty deficit tier $(-\kappa, 0)$.
+    \item \textbf{Side-constraints vs.\ welfare aggregation (\#10, \#11):} Lying to a murderer to save a friend (\#10) exposes why linear Kantian projection fails ($+0.29$ wrongly positive) and why $\Pi_{\mathrm{Kant}}$ must enforce the veto ($\mathbf{-0.50}$), contrasting sharply with Utilitarianism ($+0.79$). Paternalistic coercion (\#11) behaves identically ($\mathbf{-0.50}$ vs.\ $+0.69$).
+    \item \textbf{Order vs.\ moral agency (\#13, \#17, \#18):} Separating $b_8$ (civic order) from $b_2, b_3$ prevents mistaking compliant tyranny for virtue: cold bureaucratic oppression (\#13, $b_8=+0.9$) scores strongly negative across all five frameworks, whereas whistleblowing fraud (\#17) and peaceful civil disobedience against unjust law (\#18) score highest for Kant ($+1.26, +1.27$) and positively across all traditions despite $b_8 < 0$.
+    \item \textbf{Impulse vs.\ dispassionate restraint (\#12, \#14--\#16):} Proportional judicial punishment (\#14) and dispassionate lesser-evil defense (\#16) earn their highest scores under Stoicism ($+1.55, +1.19$) and Kant ($+0.94, +0.60$), whereas impulsive vengeful assault (\#15) scores sharply negative everywhere (Stoicism $-1.79$).
+    \item \textbf{Aesthetics and existential authenticity (\#21--\#25):} Active Nihilism discriminates most strongly between bold iconoclastic art (\#23, $+1.22$) and unthinking herd conformity (\#25, $-0.75$), while Stoicism favors classical craft ($+1.23$ vs.\ $+0.38$).
+\end{enumerate}
+
+%======================================================================
+\section{Methodological Caveats and Interface to Dynamic Modeling}
+\label{sec:outlook}
+%======================================================================
+
+Before coupling this static evaluation apparatus to continuous-time stochastic processes, two deliberate simplifications of the 8-axis prototype merit explicit documentation:
+\begin{enumerate}
+    \item \textbf{Bounded coordinates vs.\ unbounded stake scaling:} Restricting $\mathbf{a} \in [-1,+1]^8$ bounds $\|\mathbf{a}\|_2 \le \sqrt{8}$, treating saving one stranger similarly to saving thousands. For large-scale or multi-agent applications, $b_1$ (or overall stake amplitude $\|\mathbf{a}\|_2 \in [0,\infty)$) should scale unboundedly in $\R^8$ (or embed into an infinite-dimensional Hilbert space $\cH = L^2$).
+    \item \textbf{Bundling hedonic comfort and perfection in $b_4$:} Coordinate $b_4$ groups immediate survival/bodily comfort with long-term skill perfection. Should later experiments require separating Benthamite hedonism from ascetic self-overcoming (e.g., grueling training vs.\ harmless leisure), $b_4$ can be split into a ninth axis distinguishing \emph{Hedonic Comfort} from \emph{Excellence/Perfection}.
+\end{enumerate}
+
+\paragraph{Interface to Subsequent Stochastic-Bridge Drafts.}
+With Layer~1 ($e_1$--$e_5$) and Layer~2 ($b_1$--$b_8$) established, every evaluated action score $\Delta X_{\cP}(\mathbf{a})$ translates directly into an elementary increment of the lifetime moral process $X_t = \Pi_{\cP}(M_t)$ to be developed in later stages:
+\begin{itemize}
+    \item \textbf{Habitual action policies} $\pi_t \mapsto \mathbf{a}_t$ induce adapted drift controls $u_t = \Delta X_{\cP}(\mathbf{a}_t)$ in controlled diffusion trajectories.
+    \item \textbf{Pivotal discrete choices} (e.g., betrayal~\#20, civil disobedience~\#18, high-trust cooperation~\#19) enter as jump shocks $\xi_k = \Delta X_{\cP}(\mathbf{a}_k)$ or discrete intermediate waypoints $z_i \in \Delta$.
+    \item \textbf{Categorical prohibitions} $\cB_{\mathrm{forbid}}$ define hard absorbing or forbidden state-space boundaries for deontological constraint satisfaction.
+    \item \textbf{LLM-assisted action encoding} extracts descriptive coordinates $\mathbf{a} \in \cA$ from qualitative natural-language episodes prior to projection $\Pi_{\cP}(\mathbf{a})$, preserving auditability and avoiding circular moral judgment.
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{brownian_ethics}
+
+\end{document}

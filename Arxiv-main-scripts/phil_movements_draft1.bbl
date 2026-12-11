@@ -1,0 +1,28 @@
+\begin{thebibliography}{4}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aristotle(1999)]{aristotle_nicomachean}
+Aristotle.
+\newblock \emph{Nicomachean Ethics}.
+\newblock Hackett Publishing, 1999.
+
+\bibitem[Kant(1785)]{kant1785groundwork}
+Immanuel Kant.
+\newblock Groundwork of the metaphysics of morals.
+\newblock Originally published in Riga by Johann Friedrich Hartknoch, 1785.
+
+\bibitem[Nietzsche(1887)]{nietzsche1887genealogy}
+Friedrich Nietzsche.
+\newblock On the genealogy of morality.
+\newblock Originally published in Leipzig by C. G. Naumann, 1887.
+
+\bibitem[Rawls(1971)]{rawls1971theory}
+John Rawls.
+\newblock \emph{A Theory of Justice}.
+\newblock Harvard University Press, 1971.
+
+\end{thebibliography}
