@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  12 DEC 2026 14:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  12 DEC 2026 15:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1523,9 +1523,13 @@ nput line 334.
 
 [21]
 
-[22] (./phil_movements_draft1.bbl)
+[22]
 
-[23] (./phil_movements_draft1.aux)
+[23]
+
+[24] (./phil_movements_draft1.bbl)
+
+[25] (./phil_movements_draft1.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1534,11 +1538,11 @@ Package rerunfilecheck Info: File `phil_movements_draft1.out' has not changed.
 (rerunfilecheck)             Checksum: 21F81B8955BC8699C439747B3B86F45E;7283.
  ) 
 Here is how much of TeX's memory you used:
- 51481 strings out of 473190
- 1186068 string characters out of 5715800
- 1734061 words of memory out of 5000000
- 73230 multiletter control sequences out of 15000+600000
- 647335 words of font info for 454 fonts, out of 8000000 for 9000
+ 51529 strings out of 473190
+ 1186818 string characters out of 5715800
+ 1731965 words of memory out of 5000000
+ 73239 multiletter control sequences out of 15000+600000
+ 649163 words of font info for 472 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  113i,19n,115p,2941b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -1569,10 +1573,10 @@ nts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/texmf-dist
 ype1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/t
 imes/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr
 8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on phil_movements_draft1.pdf (23 pages, 456047 bytes).
+Output written on phil_movements_draft1.pdf (25 pages, 468451 bytes).
 PDF statistics:
- 547 PDF objects out of 1000 (max. 8388607)
- 457 compressed objects within 5 object streams
- 160 named destinations out of 1000 (max. 500000)
+ 570 PDF objects out of 1000 (max. 8388607)
+ 478 compressed objects within 5 object streams
+ 172 named destinations out of 1000 (max. 500000)
  77493 words of extra memory for PDF output out of 89155 (max. 10000000)
 
