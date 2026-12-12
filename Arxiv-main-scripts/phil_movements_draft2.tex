@@ -1,0 +1,908 @@
+%%%%%%%% ARXIV WORKING DRAFT 2: DYNAMIC DECISION-MAKING & GAUSSIAN-PROCESS BRIDGES %%%%%%%%%
+
+\documentclass{article}
+
+% Recommended packages matching the main project template (phil_movements_draft1.tex)
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs} % for professional tables
+
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{auxiliary}
+\usepackage{privacy}
+\usepgfplotslibrary{fillbetween}
+
+% Additional theorem-like environments not defined in privacy.sty
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+
+% Attempt to make hyperref and algorithmic work together better:
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+\title{Modeling Action Outcomes Across Moral Conceptions:\\Dynamic Life Trajectories, Gaussian-Process Bridges,\\and Decision-Making Under Uncertainty}
+
+\author{Roman Krawtschenko \and Moriz Zatko}
+\date{Working Draft 2 --- Dynamic Life Trajectories, Predictive Filtering, and Decision-Making}
+
+%----------------------------------------------------------------------
+%% Page geometry (preserved from !main.tex and phil_movements_draft1.tex)
+%----------------------------------------------------------------------
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Working Draft~1 established a pre-moral, descriptive 8-axis action basis $\cA \subset \R^8$ together with linear projections $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$ for Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism, and the globally Lipschitz, non-compensable Continuous Strict operator $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ for Kantian deontology. This second working draft addresses the dynamic milestone: how to formalize temporal evolution and personal/moral decision-making over an individual's lifetime $[0, T)$ (or random horizon $[0, \tau)$), which state-of-the-art longitudinal prediction methods apply, to what extent they rely on Gaussian process (GP) properties, and which bridge architecture is superior for mathematical analysis versus empirical regression and forecasting.
+
+We first survey modern continuous-time forecasting frameworks---including Mat\'ern state-space GPs, continuous-time structural equation models (\texttt{ctsem}) and integrated Ornstein--Uhlenbeck processes, switching linear dynamical systems, Bayesian online changepoint detection, Neural ODEs/CDEs/SDEs, and path-integral stochastic control---showing that tractable exact inference and uncertainty calibration depend overwhelmingly on GP closure and finite-dimensional Markov lifts, while standard stationary GPs lack the endpoint anchor and missing-history covariance of life trajectories. We then couple the 8-axis action space to stochastic evolution, distinguishing enduring character $\mathbf{m}_t \in \R^8$ from noisy daily enactment $\mathbf{M}_{\mathrm{act}, t}$, and prove an exact closed-form forbidden-excursion probability and Lipschitz \emph{Kantian Volatility-Boundary Tax} that vanishes identically for linear conceptions. Next, we evaluate three dynamic bridge paradigms head-to-head: (i) the \emph{Expected-Value Moral State} (EVMS) formulation, (ii) \emph{Pathwise Random-Variable} Brownian bridges (PRV), and (iii) a third way, the \emph{Tapered Bridge-IOU} (T-IOU) and its unified adaptive ensemble (\texttt{AdaBridge+Jump}). We prove exact closed-form kernels, discretization-free $3$-state-per-axis Markov Kalman transitions, mid-life priors, nesting limits (collapsing strictly to EVMS and PRV), prior-free curvature/betrayal detection SNR bounds, and cross-philosophical strategy dominance conditions under the Foreseeable Responsibility Boundary. Reproducible simulations verify all analytical identities and demonstrate that while EVMS remains unmatched for closed-form equilibrium analysis, T-IOU and \texttt{AdaBridge+Jump} dominate out-of-sample forecasting, calibration, and $C^1$ life-curve tracking across smooth habituation, rough diffusion, and mid-life shock regimes.
+\end{abstract}
+
+%======================================================================
+\section{Introduction: From Static Action Projections to Lifetime Dynamics}
+\label{sec:intro}
+%======================================================================
+
+How should we model an individual's personal, moral, and spiritual development over a human lifetime so that the resulting mathematical object is simultaneously (a) faithful to competing normative philosophies, (b) analytically transparent for proving decision-theoretic laws, and (c) statistically well-calibrated for continuous-time regression and out-of-sample prediction?
+
+In Working Draft~1 (\texttt{phil\_movements\_draft1.tex}), we separated the meta-ethical classification of philosophical systems ($\cV \subset \R^5$, Layer~1) from a pre-moral, descriptive \emph{8-Axis Action Basis} $\cA \subset \R^8$ (Layer~2, benchmarked on $\cA_{\mathrm{bench}} = [-1, +1]^8$) encoding external impact ($b_1$ Other-Welfare, $b_2$ Autonomy, $b_3$ Truth/Fidelity, $b_4$ Self-Vitality/Skill, $b_5$ Creative Individuality) and agential form ($b_6$ Self-Mastery, $b_7$ Intrinsic Goodwill/Intent, $b_8$ Civic/Cosmic Order). Under this unified continuous manifold $\cM_{\cP} = \cH$, four continuous traditions---Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism---evaluate an act linearly via $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$, whereas Kantian deontology is represented by the globally Lipschitz, strictly non-compensable operator $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ featuring a cubic Hermite caution buffer $m_{\mathrm{perm}} \in (0, \delta)$ and a graded forbidden zone $\cB_{\mathrm{forbid}} = \{m_{\mathrm{perm}} < 0\}$. Draft~1 closed by posing the central architectural choice for Working Draft~2: whether temporal evolution should be formalized via an \emph{expected-value moral-state} (EVMS) trajectory, via \emph{pathwise stochastic diffusions} (PRV), or via a synthesis uniting their strengths.
+
+\paragraph{Why stochastic processes---rather than purely deterministic curves---for an individual's life?}
+Before choosing among specific stochastic laws, a foundational methodological question arises: if a person's enduring character follows a coherent trajectory, why model personal development as a stochastic process rather than a deterministic function $t \mapsto \mathbf{m}(t)$? Four structural reasons make stochastic modeling indispensable even at the single-life scale:
+\begin{enumerate}
+    \item \textbf{Missing-history and destination uncertainty (epistemic randomness):} Even if an individual's true character trajectory $\mathbf{m}_t$ is completely smooth once their origin $\mathbf{X}_0$ and lifetime destination $\mathbf{Z}$ are fixed, neither an external observer meeting the person mid-life at $t_0 \in (0, T)$ nor the person prospectively navigating future choices knows $(\mathbf{X}_0, \mathbf{Z})$ with certainty. Conditioning on partial observations over $[t_0, t_0+s]$ induces a non-degenerate probability law over paths---naturally modeled as a Gaussian process across the population and across the observer's filtration $\cF_t$.
+    \item \textbf{Character vs.\ enacted conduct volatility:} Empirically, personality and moral traits manifest as density distributions of enacted states around an enduring trend \citep{fleeson2001toward}. At each instant, enacted conduct $\mathbf{M}_{\mathrm{act}, t}$ fluctuates around character $\mathbf{m}_t$ due to fatigue, situational stress, and transient temptation. As we prove in Section~\ref{sec:coupling}, these zero-mean fluctuations cancel under linear philosophies yet inflict a severe \emph{Volatility-Boundary Tax} under nonlinear Kantian constraints.
+    \item \textbf{Exogenous life shocks, moral conversion, and random horizons:} Illness, bereavement, betrayal, or sudden normative insight produce unpredetermined drifts or regime jumps $\Delta \mathbf{m}_t$, while real lives unfold toward random lifetimes $\tau$ rather than known deterministic dates $T$ \citep{bedini2016brownian,louriki2019brownian}.
+    \item \textbf{Risk-sensitive forward control:} Decision-making in life requires pricing tail risks (e.g., crossing $\partial\cB_{\mathrm{forbid}}$) and updating beliefs via Bayesian filtering as evidence accumulates. Modeling life as a sequence of random variables from the outset unifies forecasting, uncertainty quantification, and optimal stochastic control within a single probabilistic calculus.
+\end{enumerate}
+
+\paragraph{Scope of Working Draft 2.}
+To keep the analytical core sharp, Working Draft~2 restricts scope to a \emph{single individual's lifetime decision-making and observer inference over that individual} (leaving coupled two-agent interactions, assortative partner selection, and $N$-agent societal equilibria to later drafts and to the companion Expected-Value Moral State study). Within this single-life scope, our contributions are fivefold:
+\begin{enumerate}
+    \item \textbf{SOTA forecasting survey and the role of Gaussian processes (Section~\ref{sec:sota_gp}):} We synthesize modern continuous-time predictive methods, clarify precisely where they rely on GP properties, and diagnose why stationary GPs fall short of endpoint-anchored life trajectories.
+    \item \textbf{Dynamic 8-axis coupling and Kantian volatility tax (Section~\ref{sec:coupling}):} We prove linear GP commutation for continuous traditions alongside an exact closed-form forbidden probability and Lipschitz Jensen gap bound for $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$.
+    \item \textbf{EVMS vs.\ PRV vs.\ Tapered Bridge-IOU (Section~\ref{sec:three_models}):} We formulate our \emph{Third Way}---the Tapered Bridge-IOU (T-IOU)---and prove its exact covariance kernel, discretization-free $3$-state Markov transition, mid-life prior, exact nesting of EVMS and PRV, and prior-free curvature/betrayal SNR bounds.
+    \item \textbf{Adaptive filtering and cross-philosophical control (Section~\ref{sec:adaptive_control}):} We design \texttt{AdaBridge+Jump} (Empirical-Bayes BMA with GLR jump detection), interpret the Markov lift for human decision hygiene, and establish pathwise vs.\ expected dominance theorems under the Foreseeable Responsibility Boundary.
+    \item \textbf{Reproducible verification and verdict (Sections~\ref{sec:simulations}--\ref{sec:synthesis}):} Using a zero-dependency Python~3 verification suite (\texttt{sim\_draft2\_dynamics.py}), we verify all identities and compare analytical tractability against forecasting accuracy across four trajectory regimes and four 20-year life strategies.
+\end{enumerate}
+
+%======================================================================
+\section{State-of-the-Art Prediction Methods and the Role of Gaussian Processes}
+\label{sec:sota_gp}
+%======================================================================
+
+Before selecting a stochastic bridge architecture for personal and moral development, we address our first methodological question: \emph{what are the state-of-the-art methods for continuous-time trajectory prediction and longitudinal regression, what assumptions do they make, and do they rely on Gaussian process properties?}
+
+\subsection{Survey of State-of-the-Art Continuous-Time Prediction Methods}
+
+Across machine learning, mathematical statistics, longitudinal psychology, and stochastic control, five families dominate the modeling of irregularly observed, noisy individual trajectories $y_k = f(t_k) + \varepsilon_k$:
+
+\paragraph{1. Nonparametric Gaussian Process (GP) Regression and State-Space Conversion.}
+Standard GP regression \citep{rasmussen2006gaussian} places a prior $f \sim \mathcal{GP}(\mu(t), k(t, t'))$ directly over functions, making joint Gaussian assumptions on every finite collection $(f(t_1), \dots, f(t_N))^\top$. Smoothness is governed by the kernel $k$: the squared-exponential (RBF) kernel assumes $C^\infty$ real-analytic sample paths (often unrealistically rigid for human life turns, where distant past behavior forces global analytic continuation), whereas the Mat\'ern-$\nu$ family restricts differentiability to $\lceil \nu \rceil - 1$ times. In particular, the Mat\'ern-$3/2$ kernel
+\begin{equation}\label{eq:matern32}
+    k_{\mathrm{Mat},3/2}(\Delta t) = \sigma_f^2\left(1 + \lambda |\Delta t|\right)e^{-\lambda |\Delta t|}, \qquad \lambda = \frac{\sqrt{3}}{\ell},
+\end{equation}
+yields $C^1$ once-differentiable trajectories matching smooth behavioral habituation. Crucially, \citet{hartikainen2010kalman} and \citet{sarkka2019applied} showed that temporal Mat\'ern-$(p + 1/2)$ GPs are mathematically equivalent to finite-dimensional linear time-invariant stochastic differential equations (SDEs), converting $O(N^3)$ kernel-matrix inversion into exact $O(N)$ Kalman--Bucy filtering \citep{kalman1961new} and Rauch--Tung--Striebel smoothing.
+
+\paragraph{2. Continuous-Time Longitudinal Stochastic Models (IOU and \texttt{ctsem}).}
+In biostatistics and longitudinal psychology, trajectories of traits, attitudes, and physiological states are canonically modeled via continuous-time Ornstein--Uhlenbeck (OU) processes, Integrated Ornstein--Uhlenbeck (IOU) processes \citep{taylor1994stochastic}, and continuous-time structural equation modeling (\texttt{ctsem}) \citep{oud2000continuous,voelkle2012sem,driver2017continuous}. \citet{taylor1994stochastic} introduced the IOU process specifically because Brownian motion has nowhere-differentiable paths unsuitable for smooth biological or behavioral evolution, whereas integrating an OU velocity yields $C^1$ paths while keeping linear-Gaussian Markov transitions. Complementary work in personality psychology \citep{fleeson2001toward} models traits as enduring distributions generating noisy daily states---the exact conceptual precursor to defining character via $\E[\mathbf{M}_{\mathrm{act}, t}]$.
+
+\paragraph{3. Switching Linear Dynamical Systems and Online Changepoint Detection.}
+Real human trajectories undergo abrupt exogenous shocks (bereavement, moral failure, sudden conversion) and regime shifts in volatility \citep{kranstauber2012dynamic}. Switching linear dynamical systems (SLDS / rSLDS) \citep{linderman2017bayesian} and Bayesian Online Changepoint Detection (BOCPD) \citep{adams2007bayesian} preserve linear-Gaussian filtering \emph{within} each regime while introducing discrete changepoints or latent regime variables, paired with sequential Monte Carlo \citep{doucet2001sequential} or generalized likelihood ratio (GLR) resets when exact marginalization over changepoint histories becomes combinatorially expensive.
+
+\paragraph{4. Neural Continuous-Time Models (Neural ODEs, Latent ODEs, Neural CDEs, Neural SDEs).}
+Deep continuous-time architectures learn vector fields $dh_t = f_\theta(h_t)\,dt$ (Neural ODEs; \citealp{chen2018neural}), irregular-time variational encoders (Latent ODEs; \citealp{rubanova2019latent}), controlled path integrators (Neural CDEs; \citealp{kidger2020neural}), and variational Neural SDEs \citep{li2020scalable}. Their primary assumption is \emph{data richness}: given thousands of observed trajectories, they drop linear-Gaussian restrictions and learn arbitrary nonlinear dynamics. Conversely, for \emph{individual} life trajectories (often 10--100 sparse observations of one person), neural SDEs lack closed-form posteriors, sacrifice analytical interpretability, offer no prior-free null guarantees against overfitting, and require Monte Carlo or variational bounds for predictive uncertainty.
+
+\paragraph{5. Linearly Solvable Stochastic Control and Path-Integral / Doob Conditioning.}
+In decision-making and motor/cognitive control, linearly solvable MDPs and path-integral control \citep{kappen2005linear,todorov2009efficient} transform nonlinear optimal-control Bellman equations into linear expectations by tying control cost to Kullback--Leibler divergence against passive diffusion. Mathematically, conditioning a passive diffusion on a future terminal target $Z$ is precisely Doob's $h$-transform \citep{doob1984classical}, unifying Brownian bridges with Bayesian goal conditioning \citep{fleming1977exit}.
+
+\subsection{Do Modern Predictive Models Rely on Gaussian Process Properties?}
+
+\begin{table}[tbp]
+\centering
+\caption{Comparison of state-of-the-art continuous-time trajectory prediction families on assumptions, reliance on Gaussian process (GP) properties, complexity, and suitability for modeling an individual's moral development.}
+\label{tab:sota_methods}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{2.35cm}Y@{}}
+\toprule
+\textbf{Method Family} & \textbf{Path Regularity} & \textbf{Relies on GP Closure?} & \textbf{Complexity ($N$ obs)} & \textbf{Core Assumptions} & \textbf{Gap for Moral Life Modeling} \\
+\midrule
+\textbf{Stationary GP (RBF / Mat\'ern-3/2)} \citep{rasmussen2006gaussian,hartikainen2010kalman} &
+$C^\infty$ (RBF) or $C^1$ (Mat.-3/2) &
+\textbf{Yes} (exact kernel / state-space lift) &
+$O(N^3)$ kernel; $O(N)$ state-space &
+Stationary covariance; global mean reversion; Gaussian noise &
+Zero endpoint anchor $Z$; no $(T-t)$ tapering; forgets directional life commitment. \\
+\addlinespace[4pt]
+\textbf{Continuous-Time SEM / IOU} \citep{taylor1994stochastic,driver2017continuous} &
+$C^0$ (OU) or $C^1$ (IOU) &
+\textbf{Yes} (exact $\bm{\Phi}, \mathbf{Q}$ transitions) &
+$O(N)$ Kalman--Bucy &
+Linear drift; Gaussian shocks; stationary velocity &
+Untapered IOU variance grows unboundedly as $t^3$ instead of pinning at $Z$. \\
+\addlinespace[4pt]
+\textbf{BOCPD / Switching LDS} \citep{adams2007bayesian,linderman2017bayesian} &
+Piecewise $C^0$ / $C^1$ with jumps &
+\textbf{Conditional GP} per segment &
+$O(N^2)$ exact; $O(KN)$ pruned &
+Piecewise linear-Gaussian; discrete Markov switches &
+Needs bridge geometry inside segments to link mid-life inference to $Z$. \\
+\addlinespace[4pt]
+\textbf{Neural ODE / CDE / SDE} \citep{rubanova2019latent,kidger2020neural,li2020scalable} &
+$C^1$ (ODE) or $C^0$ (SDE) &
+\textbf{No} (variational / adjoint nets) &
+$O(N \cdot L_{\mathrm{net}})$ per epoch &
+Large population dataset; stationary parameterization &
+No closed-form posteriors, no prior-free null tests, weak small-$N$ calibration. \\
+\addlinespace[4pt]
+\textbf{Expected-Value Bridge (EVMS)} &
+$C^\infty$ conditional on $(X_0, Z)$ &
+\textbf{Yes} (rank-2 degenerate GP) &
+$O(1)$ sufficient stats; $O(N)$ &
+Zero pathwise diffusion ($\sigma_m = 0$); fixed $(X_0, Z)$ &
+Brittle under genuine $C^1$ life turns or shocks (severe overconfidence). \\
+\addlinespace[4pt]
+\textbf{Tapered Bridge-IOU (\texttt{AdaBridge+Jump}, This Paper)} &
+$C^1$ (T-IOU), $C^0$ (PRV), or jump &
+\textbf{Yes} (nested 3-state GP + GLR) &
+$O(KN)$ filter; $O(KN^2)$ GLR &
+Tapered IOU velocity + optional $\sigma_m$ + rare shocks &
+\emph{Synthesizes endpoint bridge geometry, $C^1$ plasticity, and exact GP Bayes.} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:sota_methods} yields an unambiguous answer to the foundational modeling question: \emph{yes---almost every mathematically analyzable and small-sample-calibrated continuous-time regression framework relies critically on Gaussian process properties.} Five specific GP properties do the heavy mathematical lifting:
+\begin{enumerate}
+    \item \textbf{Closure under linear projections:} Any linear functional $\Pi_{\cP}(\mathbf{m}_t) = \la \mathbf{m}_t, \hat{\mathbf{w}}_{\cP} \ra$ of an $8$-dimensional GP remains an exact $1$-dimensional GP, preserving analytical tractability across Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism.
+    \item \textbf{Closure under differentiation and integration:} If a latent velocity $v_t$ is a Gaussian OU process, its integral $\int_0^t v_u\,du$ and any tapered linear combination thereof remain Gaussian, yielding $C^1$ smooth trajectories with analytical covariance kernels.
+    \item \textbf{Exact Bayesian conditioning in closed form:} Given noisy observations $\mathbf{y}_{1:N}$ at arbitrary irregular timestamps $t_1 < \dots < t_N$, the posterior over present character $\mathbf{m}_{t_N}$, destination $\mathbf{Z}$, and future states $\mathbf{m}_{t_N + h}$ is multivariate normal with exact mean and variance---eliminating MCMC or particle approximations.
+    \item \textbf{Exact marginal likelihood for Empirical Bayes:} The log marginal likelihood $\log p(y_{1:N} \mid \vartheta) = \sum_{k=1}^N \log \cN(y_k; \hat{y}_{k \mid k-1}, S_k)$ is computed in one forward Kalman pass, enabling principled Bayesian Model Averaging (BMA) over roughness regimes without overfitting.
+    \item \textbf{Finite-dimensional Markov lifts:} Any GP whose spectral density is a rational function (Mat\'ern-$3/2$, OU, IOU, and---as we prove in Theorem~\ref{thm:tiou_exact}---Tapered Bridge-IOU) admits a low-dimensional Markov state-space representation $(\bm{\Phi}, \mathbf{Q})$ requiring zero discretization error.
+\end{enumerate}
+
+\paragraph{Why stationary GPs are still not enough for personal/spiritual development.}
+Despite their power, off-the-shelf stationary GPs (such as Mat\'ern-$3/2$) fail a core requirement of moral life modeling: \emph{teleological endpoint anchoring and missing-history geometry}. A stationary GP reverts unconditionally toward a global population mean $\mu_{\mathrm{pop}}$ as forecast horizon $h$ grows, ignoring both (i) the person's horizon $T$ and destination $\mathbf{Z}$ and (ii) the non-stationary mid-life covariance $P(t_0)$ induced by observing a life starting at $t_0 \in (0, T)$ after an unseen early trajectory $[0, t_0)$. Conversely, naive bridges without GP smoothness either force rigid straight lines (EVMS) or inject rough Brownian noise (PRV). This structural gap directly motivates coupling Draft~1's 8-axis space to a \emph{non-stationary Gaussian bridge} hierarchy.
+
+%======================================================================
+\section{Coupling the 8-Axis Action Basis to Temporal Evolution}
+\label{sec:coupling}
+%======================================================================
+
+Let $(\Omega, \cF, (\cF_t)_{t \ge 0}, \mP)$ be a filtered probability space. Extending Working Draft~1 to continuous time $t \in [0, T)$ over an individual's adult horizon $T > 0$, we distinguish two distinct objects in $\R^8 \hookrightarrow \cH$:
+\begin{itemize}
+    \item \textbf{Enduring Character Trajectory $\mathbf{m}_t = (m_{1,t}, \dots, m_{8,t})^\top \in \R^8$:} The person's latent disposition at age $t$, representing their systematic expected tendency across the 8 pre-moral axes ($b_1$--$b_8$) conditional on enduring developmental parameters (and, in pathwise models, realized character shifts).
+    \item \textbf{Enacted Daily Conduct $\mathbf{M}_{\mathrm{act}, t} \in \R^8$:} Concrete behavioral realizations around $\mathbf{m}_t$ under situational stress, fatigue, and temptation, modeled at discrete decision/observation times $t_k$ as
+    \begin{equation}\label{eq:enacted_model}
+        \mathbf{M}_{\mathrm{act}, t} = \mathbf{m}_t + \Sigma_{\mathrm{act}}^{1/2}\boldsymbol{\xi}_t, \qquad \boldsymbol{\xi}_t \sim \cN(\mathbf{0}, I_8) \ \text{independent across acts},
+    \end{equation}
+    or in continuous observation time via the integrated conduct stream $d\mathbf{Y}_t = \mathbf{m}_t\,dt + \Sigma_{\mathrm{obs}}^{1/2}\,d\widetilde{\mathbf{W}}_t$ (where $\sigma_{\mathrm{obs}}$ scales daily volatility over unit observation time). For prototype bounded-box evaluations on $\cA_{\mathrm{bench}} = [-1, +1]^8$, we also consider the coordinate-wise clipped enactment $\mathbf{M}_{\mathrm{act}, t}^{\mathrm{clip}} := \operatorname{clip}_{[-1,1]^8}(\mathbf{M}_{\mathrm{act}, t})$.
+\end{itemize}
+
+\begin{proposition}[Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax]
+\label{prop:kant_vol_tax}
+Let $\mathbf{m}_t \in \R^8$ be fixed (or $\cF_t$-conditioned) and suppose enacted conduct follows $\mathbf{M}_{\mathrm{act}, t} = \mathbf{m}_t + \sigma_{\mathrm{act}}\boldsymbol{\xi}_t$ with $\boldsymbol{\xi}_t \sim \cN(\mathbf{0}, I_8)$ and $\sigma_{\mathrm{act}} > 0$. Then:
+\begin{enumerate}
+    \item \textbf{Linear invariance and GP preservation:} For every linear conception $\cP \in \{\mathrm{Util}, \mathrm{Virtue}, \mathrm{Stoic}, \mathrm{Nihil}\}$ with normalized vector $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$, expectation and evaluation commute identically:
+    \begin{equation}\label{eq:linear_commute}
+        \E\big[\Pi_{\cP}(\mathbf{M}_{\mathrm{act}, t}) \;\big|\; \mathbf{m}_t\big] \;=\; \Pi_{\cP}(\mathbf{m}_t) \;=\; \la \mathbf{m}_t, \hat{\mathbf{w}}_{\cP} \ra,
+    \end{equation}
+    with conditional enactment variance $\Var(\Pi_{\cP}(\mathbf{M}_{\mathrm{act}, t}) \mid \mathbf{m}_t) = \sigma_{\mathrm{act}}^2 \|\hat{\mathbf{w}}_{\cP}\|_2^2 = \sigma_{\mathrm{act}}^2$. Moreover, if $\{\mathbf{m}_t\}_{t\in[0,T]}$ is an $8$-dimensional Gaussian process with mean $\boldsymbol{\mu}(t)$ and matrix covariance $K_{\mathbf{m}}(s, t)$, then $X_t^{\cP} := \Pi_{\cP}(\mathbf{m}_t)$ is an exact $1$-dimensional Gaussian process with mean $\la \boldsymbol{\mu}(t), \hat{\mathbf{w}}_{\cP} \ra$ and kernel $k_{\cP}(s, t) = \hat{\mathbf{w}}_{\cP}^\top K_{\mathbf{m}}(s, t) \hat{\mathbf{w}}_{\cP}$.
+    \item \textbf{Exact Kantian forbidden-excursion probability:} Under Continuous Strict Kantian Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ with categorical thresholds $\theta_2 = 0.25$, $\theta_3 = 0.50$, $\theta_7 = 0.40$), the probability that an enacted decision breaches the non-compensable boundary $\cB_{\mathrm{forbid}} = \{\mathbf{a} : m_{\mathrm{perm}}(\mathbf{a}) < 0\}$ is given in closed form by
+    \begin{equation}\label{eq:exact_pf}
+        P_f(\mathbf{m}_t, \sigma_{\mathrm{act}}) \;:=\; \mP\big(m_{\mathrm{perm}}(\mathbf{M}_{\mathrm{act}, t}) < 0 \;\big|\; \mathbf{m}_t\big) \;=\; 1 - \prod_{k \in \{2,3,7\}} \Phi\left(\frac{m_{k,t} + \theta_k}{\sigma_{\mathrm{act}}}\right),
+    \end{equation}
+    where $\Phi$ denotes the standard normal cumulative distribution function. Furthermore, because $-\theta_k \in (-1, 0)$ for all $k \in \{2,3,7\}$, $P_f(\mathbf{m}_t, \sigma_{\mathrm{act}})$ is \emph{strictly invariant} under coordinate clipping onto $\cA_{\mathrm{bench}} = [-1, +1]^8$: $\mP(m_{\mathrm{perm}}(\mathbf{M}_{\mathrm{act}, t}^{\mathrm{clip}}) < 0 \mid \mathbf{m}_t) = P_f(\mathbf{m}_t, \sigma_{\mathrm{act}})$.
+    \item \textbf{Jensen expectation--projection gap and interior vs.\ boundary regimes:} On the clipped domain $\cA_{\mathrm{bench}} = [-1, +1]^8$ (for $\mathbf{m}_t \in \cA_{\mathrm{bench}}$), global Lipschitz continuity $L_{\mathrm{strict}}(\cA_{\mathrm{bench}}) < \infty$ from Draft~1 bounds the expectation--projection gap uniformly by
+    \begin{equation}\label{eq:jensen_clip_bound}
+        \Big|\E\big[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{M}_{\mathrm{act}, t}^{\mathrm{clip}}) \;\big|\; \mathbf{m}_t\big] - \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{m}_t)\Big| \;\le\; L_{\mathrm{strict}}(\cA_{\mathrm{bench}})\,\sigma_{\mathrm{act}}\sqrt{8}.
+    \end{equation}
+    In unclipped $\R^8$, deep inside the permissive goodwill interior ($m_{\mathrm{perm}}(\mathbf{m}_t) > \delta$, $\ell(\mathbf{m}_t) > 0$, $m_{7,t} > 0$), quadratic merit $\ell(\mathbf{a}) b_7$ yields a small positive covariance boost $\E[\ell(\mathbf{M}_{\mathrm{act},t})M_{7,\mathrm{act},t}] = \ell(\mathbf{m}_t)m_{7,t} + \hat{w}_{\mathrm{Kant}, 7}\,\sigma_{\mathrm{act}}^2$ modulo exponentially small boundary tails; conversely, near $\partial\cB_{\mathrm{forbid}}$ ($0 \le m_{\mathrm{perm}}(\mathbf{m}_t) \le \delta$), increasing volatility $\sigma_{\mathrm{act}}$ drives $P_f \uparrow 1 - \frac{1}{2}\prod_{j\neq k_*}\Phi((m_{j,t}+\theta_j)/\sigma_{\mathrm{act}})$ and suppresses $\E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}]$ sharply below $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{m}_t)$ (\emph{the Kantian Volatility-Boundary Tax}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~1 follows immediately from linearity of inner products and expectation: $\E[\la \mathbf{m}_t + \sigma_{\mathrm{act}}\boldsymbol{\xi}_t, \hat{\mathbf{w}}_{\cP} \ra \mid \mathbf{m}_t] = \la \mathbf{m}_t, \hat{\mathbf{w}}_{\cP} \ra + \sigma_{\mathrm{act}}\la \E[\boldsymbol{\xi}_t], \hat{\mathbf{w}}_{\cP} \ra = \Pi_{\cP}(\mathbf{m}_t)$, while $\Var(\la \boldsymbol{\xi}_t, \hat{\mathbf{w}}_{\cP}\ra) = \|\hat{\mathbf{w}}_{\cP}\|_2^2 = 1$ gives conditional variance $\sigma_{\mathrm{act}}^2$. Every finite linear combination $\sum_j c_j X_{t_j}^{\cP} = \sum_j c_j \hat{\mathbf{w}}_{\cP}^\top \mathbf{m}_{t_j}$ is normal when $\mathbf{m}_t$ is a GP, with covariance $\Cov(X_s^{\cP}, X_t^{\cP}) = \hat{\mathbf{w}}_{\cP}^\top K_{\mathbf{m}}(s, t)\hat{\mathbf{w}}_{\cP}$.
+
+For Part~2, recall from Draft~1 that $m_{\mathrm{perm}}(\mathbf{a}) = \min_{k \in \{2,3,7\}} (a_k + \theta_k)$. Under $\mathbf{M}_{\mathrm{act}, t} = \mathbf{m}_t + \sigma_{\mathrm{act}}\boldsymbol{\xi}_t$, the coordinates $M_{k, \mathrm{act}, t}$ ($k \in \{2,3,7\}$) are mutually independent $\cN(m_{k,t}, \sigma_{\mathrm{act}}^2)$ random variables. Hence
+\begin{equation*}
+    \mP\big(m_{\mathrm{perm}}(\mathbf{M}_{\mathrm{act}, t}) \ge 0 \;\big|\; \mathbf{m}_t\big)
+    = \prod_{k \in \{2,3,7\}} \mP\big(M_{k, \mathrm{act}, t} \ge -\theta_k \;\big|\; \mathbf{m}_t\big)
+    = \prod_{k \in \{2,3,7\}} \Phi\left(\frac{m_{k,t} + \theta_k}{\sigma_{\mathrm{act}}}\right),
+\end{equation*}
+giving~\eqref{eq:exact_pf}. Because $-\theta_k \in (-1, 0)$ for each $k \in \{2,3,7\}$, we have $\operatorname{clip}_{[-1,1]}(x) < -\theta_k \iff x < -\theta_k$ for all $x \in \R$, proving exact clipping invariance of $P_f$.
+
+For Part~3, coordinate-wise clipping onto $[-1,1]^8$ is $1$-Lipschitz in $\|\cdot\|_2$ and fixes $\mathbf{m}_t \in \cA_{\mathrm{bench}}$, so $\|\mathbf{M}_{\mathrm{act}, t}^{\mathrm{clip}} - \mathbf{m}_t\|_2 \le \|\sigma_{\mathrm{act}}\boldsymbol{\xi}_t\|_2$. Applying Proposition~2 of Draft~1 together with Jensen's inequality gives
+\begin{align*}
+    \big|\E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{M}_{\mathrm{act}, t}^{\mathrm{clip}}) \mid \mathbf{m}_t] - \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{m}_t)\big|
+    &\le L_{\mathrm{strict}}(\cA_{\mathrm{bench}})\,\E\big[\|\sigma_{\mathrm{act}}\boldsymbol{\xi}_t\|_2\big] \\
+    &\le L_{\mathrm{strict}}(\cA_{\mathrm{bench}})\,\sigma_{\mathrm{act}}\sqrt{\E\|\boldsymbol{\xi}_t\|_2^2}
+    = L_{\mathrm{strict}}(\cA_{\mathrm{bench}})\,\sigma_{\mathrm{act}}\sqrt{8}.
+\end{align*}
+Finally, on the event $E_{\mathrm{int}} := \{m_{\mathrm{perm}}(\mathbf{M}_{\mathrm{act},t}) \ge \delta,\ \ell(\mathbf{M}_{\mathrm{act},t}) > 0,\ M_{7,\mathrm{act},t} > 0\}$, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) = \ell(\mathbf{a})b_7 = \big(\sum_{j=1}^8 \hat{w}_{\mathrm{Kant}, j} b_j\big) b_7$. Taking expectation over $\mathbf{M}_{\mathrm{act}, t} \sim \cN(\mathbf{m}_t, \sigma_{\mathrm{act}}^2 I_8)$ gives $\E[\ell(\mathbf{M}_{\mathrm{act},t}) M_{7,\mathrm{act},t}] = \ell(\mathbf{m}_t)m_{7,t} + \hat{w}_{\mathrm{Kant}, 7}\sigma_{\mathrm{act}}^2$ up to the Gaussian tail integral over $E_{\mathrm{int}}^c$. Near $\partial\cB_{\mathrm{forbid}}$, by contrast, $\chi_\delta(m_{\mathrm{perm}}) \to 0$ on $m_{\mathrm{perm}} \le 0$ while the penalty $-p(d(\mathbf{a})) < 0$ activates, forcing a strict downward expectation gap whenever the boundary-crossing loss outweighs the attenuated interior merit.
+\end{proof}
+
+\paragraph{Architectural implication: why Kantian filtering must remain $8$-dimensional.}
+Proposition~\ref{prop:kant_vol_tax} immediately settles an important modeling boundary noted in Draft~1: for the four linear philosophies, one can project $\mathbf{m}_t \mapsto X_t^{\cP} = \la \mathbf{m}_t, \hat{\mathbf{w}}_{\cP} \ra$ either before or after stochastic evolution without changing the law (and if coordinate dynamics share a common relaxation rate, 1D filtering suffices for $X_t^{\cP}$). Under Kantian deontology, however, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ is nonlinear, breaks Gaussianity, and collapses distinct $8$-vectors onto $0$ inside the \emph{Pflichtm\"a{\ss}ig} dead zone ($b_7 \le 0, \ell \ge 0$); thus, filtering and trajectory prediction \emph{must} operate in the $8$-axis space $\R^8$ (or coordinate-by-coordinate in $\R^8$) before applying $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ to either $\mathbf{m}_t$ (character valuation) or $\mathbf{M}_{\mathrm{act},t}$ (enacted valuation).
+
+%======================================================================
+\section{Three Dynamic Formulations: EVMS, PRV, and Tapered Bridge-IOU}
+\label{sec:three_models}
+%======================================================================
+
+We now formalize and compare the three candidate laws for temporal evolution of each moral coordinate $m_t$ (or vector $\mathbf{m}_t \in \R^8$) over adult lifetime $[0, T)$, assuming initial state $X_0$ and lifetime target $Z$ have population prior
+\begin{equation}\label{eq:pop_prior}
+    \begin{pmatrix} X_0 \\ Z \end{pmatrix} \sim \cN\left( \begin{pmatrix} \mu_0 \\ \mu_Z \end{pmatrix},\; \Sigma_{0Z} \right), \qquad
+    \Sigma_{0Z} = \begin{pmatrix} \sigma_{x_0}^2 & \rho_{0Z}\sigma_{x_0}\sigma_Z \\ \rho_{0Z}\sigma_{x_0}\sigma_Z & \sigma_Z^2 \end{pmatrix}.
+\end{equation}
+Without loss of generality in the state-space equations below, we present the scalar coordinate law (which lifts directly to $\R^8$ either via independent/block-diagonal 3-state filters per axis or via $8 \times 8$ covariance matrices $\Sigma_v, \Sigma_m$ when cross-axis correlations are modeled).
+
+\subsection{Approach 1: Expected-Value Moral State (EVMS)}
+
+Developed in the companion relational study (\texttt{expected\_value\_moral\_state.tex}), the \emph{Expected-Value Moral State (EVMS)} defines the true moral state at time $t$ not as a wandering diffusion sample path, but as the conditional expectation $m_t := \E[M_{\mathrm{act}, t} \mid X_0, Z]$ averaging out zero-mean daily volatility. Conditioned on $(X_0, Z)$, a driftless Brownian bridge yields the deterministic ordinary differential equation and straight-line trajectory
+\begin{equation}\label{eq:evms_ode}
+    \frac{dm_t}{dt} = \frac{Z - m_t}{T - t}, \qquad m_t = \left(1 - \frac{t}{T}\right)X_0 + \frac{t}{T}Z, \qquad t \in [0, T],
+\end{equation}
+or, with stage-dependent growth propensity $f(t)$ ($dm_t/dt = (f(t) + (T-t)^{-1})(Z - m_t)$), a deterministic curved interpolation $m_t = (1 - \varphi(t/T))X_0 + \varphi(t/T)Z$ for a fixed shape function $\varphi$ ($\varphi(0)=0, \varphi(1)=1$).
+
+\paragraph{Why EVMS is a GP and why it excels mathematically.}
+Although $m_t$ is deterministic given $(X_0, Z)$, across the population (and from the vantage of an observer meeting the agent at $t_0 \in (0, T)$ without seeing $[0, t_0)$) $(m_{t_0}, Z)^\top$ is a bivariate normal vector with \emph{missing-history covariance} $P_{\mathrm{EVMS}}(t_0)$:
+\begin{equation}\label{eq:evms_prior}
+    P_{mm}^{\mathrm{EVMS}}(t_0) = a_0^2\sigma_{x_0}^2 + b_0^2\sigma_Z^2 + 2a_0 b_0\rho_{0Z}\sigma_{x_0}\sigma_Z,\quad
+    P_{mZ}^{\mathrm{EVMS}}(t_0) = a_0\rho_{0Z}\sigma_{x_0}\sigma_Z + b_0\sigma_Z^2,\quad
+    P_{ZZ}^{\mathrm{EVMS}}(t_0) = \sigma_Z^2,
+\end{equation}
+where $a_0 = 1 - t_0/T$ and $b_0 = t_0/T$. Because $m_{t_0 + s} = (1 - s/T_r)m_{t_0} + (s/T_r)Z$ ($T_r := T - t_0$), EVMS is a \emph{rank-$2$ degenerate Gaussian process}. Its posterior over $(m_{t_0}, Z)$ requires zero Riccati ODEs---just a $2 \times 2$ matrix inverse of polynomial Fisher information---yielding closed-form laws for finite-lifespan Cram\'er--Rao floors ($2\sigma_{\mathrm{obs}}/\sqrt{T-t_0}$), optimal split-window observation pacing, and prior-free curvature detectors whose signal-to-noise ratio grows without bound as $\sigma_{\mathrm{obs}} \to 0$.
+
+\paragraph{Where EVMS fails in prediction.}
+That very rank-$2$ rigidity is EVMS's statistical Achilles' heel when forecasting real lives: if an individual's character path bends smoothly due to personal habituation, mid-life reorientation, or gradual disillusionment outside a pre-specified single $\varphi$, EVMS suffers systematic structural bias and extreme credible-interval undercoverage (Section~\ref{sec:simulations}).
+
+\subsection{Approach 2: Pathwise Random-Variable Brownian Bridges (PRV)}
+
+The \emph{Pathwise Random-Variable (PRV)} formulation identifies character itself with a stochastic Brownian bridge driven by intrinsic character-wandering volatility $\sigma_m > 0$:
+\begin{equation}\label{eq:prv_sde}
+    dm_t = \frac{Z - m_t}{T - t}\,dt + \sigma_m\,dW_t^{(m)}, \qquad m_0 = X_0,\quad m_T = Z \ \text{a.s.}
+\end{equation}
+This family directly connects to the dynamic Brownian bridge movement model of \citet{kranstauber2012dynamic} (when $\sigma_m(t)$ varies across life phases), Doob's $h$-transform conditioning \citep{doob1984classical}, and the random-length bridges of \citet{bedini2016brownian} and \citet{louriki2019brownian} over $[0, \tau)$, where the terminal horizon $\tau$ is itself random and observability of $\tau$ vs.\ $Z$ determines whether the projected process remains Markovian.
+
+\paragraph{Strengths and structural pathologies of PRV.}
+Because $dW_t^{(m)}$ injects new independent innovations at every instant, PRV captures unpredetermined continuous wandering and never collapses to $0\%$ coverage on meandering paths. Yet it pays three steep mathematical and predictive prices: (i) filtering requires solving Riccati/Lyapunov equations rather than rank-$2$ algebra; (ii) character samples are rough ($C^0$, nowhere differentiable), inflating short-window forecasts; and (iii) as proven in \texttt{expected\_value\_moral\_state.tex}, pathwise Fubini noise $\sigma_m\int G_\psi(v)\,dW_v$ destroys split-window pacing gains, leaves a persistent infinite-horizon tracking floor $\sqrt{\sigma_m\sigma_{\mathrm{obs}}}$, and traps prior-free chameleon/curvature detectors below a $2\sigma$ SNR wall as $\sigma_{\mathrm{obs}} \to 0$.
+
+\subsection{Approach 3 (The Third Way): Tapered Bridge-IOU and Unified 3-State SDE}
+
+Can a single stochastic bridge preserve smooth $C^1$ pathwise plasticity (habituation curves, organic bends, mid-life turns) \emph{without} incurring either EVMS's rank-$2$ brittleness or PRV's nowhere-differentiable Brownian roughness? We construct this \emph{Third Way}---the \textbf{Tapered Bridge-IOU (T-IOU)}---and nest all three models inside one unified $3$-state linear-Gaussian SDE.
+
+\begin{definition}[Unified 3-State Bridge-IOU SDE]
+\label{def:unified_bridge}
+Fix horizon $T > 0$, velocity mean-reversion rate $\kappa > 0$, velocity volatility $\sigma_v \ge 0$, and optional pathwise diffusion $\sigma_m \ge 0$. Let $(X_0, Z)^\top \sim \cN(\mu_{0Z}, \Sigma_{0Z})$, and let $v_t$ be an independent stationary Ornstein--Uhlenbeck velocity process with initial law $v_0 \sim \cN(0, \sigma_v^2/(2\kappa))$ and SDE
+\begin{equation}\label{eq:ou_velocity}
+    dv_t = -\kappa\,v_t\,dt + \sigma_v\,dW_t^{(v)}, \qquad t \ge 0,
+\end{equation}
+driven by standard Brownian motion $W_t^{(v)}$ independent of $(X_0, Z)$ and $W_t^{(m)}$. Define the $3$-dimensional state vector $S_t := (m_t, Z, v_t)^\top \in \R^3$ evolving on $t \in [0, T)$ via
+\begin{equation}\label{eq:unified_sde}
+    dm_t = \left[\frac{Z - m_t}{T - t} + \left(1 - \frac{t}{T}\right) v_t\right] dt + \sigma_m\,dW_t^{(m)}, \qquad m_0 = X_0, \qquad dZ = 0.
+\end{equation}
+We call the regime $(\sigma_v > 0,\ \sigma_m = 0)$ the \textbf{Tapered Bridge-IOU (T-IOU)} process.
+\end{definition}
+
+Why does the tapering factor $(1 - t/T)$ multiply $v_t$ in~\eqref{eq:unified_sde}? Unlike \citet{taylor1994stochastic}'s untapered IOU (whose variance diverges as $O(t^3)$), tapering guarantees that velocity perturbations fade smoothly as $t \uparrow T$, pinning $m_T = Z$ almost surely while preserving $C^1$ differentiability on the entire closed interval $[0, T]$. The following theorem establishes every analytical property needed for exact regression, filtering, and mid-life initialization.
+
+\begin{theorem}[Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting]
+\label{thm:tiou_exact}
+Let $S_t = (m_t, Z, v_t)^\top$ follow Definition~\ref{def:unified_bridge} on $[0, T)$. Then:
+\begin{enumerate}
+    \item \textbf{Path representation and $C^1([0, T])$ pinning:} On $[0, T)$, $m_t$ admits the explicit integral solution
+    \begin{equation}\label{eq:tiou_path}
+        m_t = \left(1 - \frac{t}{T}\right)\left(X_0 + \int_0^t v_u\,du + \int_0^t \frac{\sigma_m}{1 - u/T}\,dW_u^{(m)}\right) + \frac{t}{T} Z.
+    \end{equation}
+    In the pure T-IOU case ($\sigma_m = 0$), trajectories $t \mapsto m_t(\omega)$ are almost surely $C^1([0, T])$ continuously differentiable up to and including $t = T$, with almost-sure pinning $\lim_{t \uparrow T} m_t = Z$ and finite terminal slope $m'_T = (Z - X_0 - \int_0^T v_u\,du)/T$.
+    \item \textbf{Exact non-stationary Gaussian covariance kernel:} For $\sigma_m = 0$ and any $t_1, t_2 \in [0, T]$, $m_t$ is a Gaussian process with mean $\E[m_t] = (1 - t/T)\mu_0 + (t/T)\mu_Z$ and exact covariance
+    \begin{equation}\label{eq:tiou_kernel}
+        k_{\mathrm{T\text{-}IOU}}(t_1, t_2) = \mathbf{h}_{\mathrm{lin}}(t_1)^\top \Sigma_{0Z} \mathbf{h}_{\mathrm{lin}}(t_2) + \left(1 - \frac{t_1}{T}\right)\left(1 - \frac{t_2}{T}\right) k_{\mathrm{IOU}}(t_1, t_2),
+    \end{equation}
+    where $\mathbf{h}_{\mathrm{lin}}(t) := (1 - t/T,\, t/T)^\top$, $a := \min(t_1, t_2)$, $b := \max(t_1, t_2)$, and
+    \begin{equation}\label{eq:iou_kernel}
+        k_{\mathrm{IOU}}(t_1, t_2) := \Cov\left(\int_0^{t_1} v_u\,du,\, \int_0^{t_2} v_w\,dw\right)
+        = \frac{\sigma_v^2}{2\kappa^2}\left(2a - \frac{1 - e^{-\kappa a} + e^{-\kappa(b - a)} - e^{-\kappa b}}{\kappa}\right).
+    \end{equation}
+    \item \textbf{Discretization-free Markov transition:} For any $0 \le t_1 < t_2 < T$ with step $d := t_2 - t_1$, the $3$-state vector $S_t$ satisfies the exact linear-Gaussian transition $S_{t_2} = \bm{\Phi}(t_1, t_2) S_{t_1} + \boldsymbol{\eta}(t_1, t_2)$, $\boldsymbol{\eta}(t_1, t_2) \sim \cN(\mathbf{0}, \mathbf{Q}(t_1, t_2))$, where
+    \begin{equation}\label{eq:exact_phi_q}
+        \bm{\Phi}(t_1, t_2) =
+        \begin{pmatrix}
+            \dfrac{T - t_2}{T - t_1} & \dfrac{d}{T - t_1} & \left(1 - \dfrac{t_2}{T}\right)\dfrac{1 - e^{-\kappa d}}{\kappa} \\[8pt]
+            0 & 1 & 0 \\[4pt]
+            0 & 0 & e^{-\kappa d}
+        \end{pmatrix}, \qquad
+        \mathbf{Q}(t_1, t_2) =
+        \begin{pmatrix}
+            q_{mm} & 0 & q_{mv} \\
+            0 & 0 & 0 \\
+            q_{mv} & 0 & q_{vv}
+        \end{pmatrix},
+    \end{equation}
+    with entries ($\mathrm{fac}_2 := 1 - t_2/T$):
+    \begin{align}
+        q_{vv} &= \frac{\sigma_v^2}{2\kappa}\left(1 - e^{-2\kappa d}\right), \qquad
+        q_{mv} = \mathrm{fac}_2\,\frac{\sigma_v^2}{2\kappa^2}\left(1 - e^{-\kappa d}\right)^2, \label{eq:q_vv_mv} \\
+        q_{mm} &= \sigma_m^2 \frac{d(T - t_2)}{T - t_1} + \mathrm{fac}_2^2\,\frac{\sigma_v^2}{\kappa^2}\left(d - \frac{2(1 - e^{-\kappa d})}{\kappa} + \frac{1 - e^{-2\kappa d}}{2\kappa}\right). \label{eq:q_mm}
+    \end{align}
+    \item \textbf{Exact mid-life missing-history prior at $t_0 \in (0, T)$:} Meeting the agent at $t_0$ after unobserved history $[0, t_0)$ induces the exact Gaussian prior $S_{t_0} \sim \cN\big(((1 - t_0/T)\mu_0 + (t_0/T)\mu_Z,\ \mu_Z,\ 0)^\top,\ P(t_0)\big)$ with
+    \begin{equation}\label{eq:tiou_midlife_prior}
+        P(t_0) =
+        \begin{pmatrix}
+            P_{mm}^{\mathrm{EVMS}}(t_0) + a_0^2 k_{\mathrm{IOU}}(t_0, t_0) + \sigma_m^2 t_0 a_0 & P_{mZ}^{\mathrm{EVMS}}(t_0) & a_0\dfrac{\sigma_v^2}{2\kappa^2}(1 - e^{-\kappa t_0}) \\[8pt]
+            P_{mZ}^{\mathrm{EVMS}}(t_0) & \sigma_Z^2 & 0 \\[6pt]
+            a_0\dfrac{\sigma_v^2}{2\kappa^2}(1 - e^{-\kappa t_0}) & 0 & \dfrac{\sigma_v^2}{2\kappa}
+        \end{pmatrix},
+    \end{equation}
+    where $a_0 = 1 - t_0/T$ and $P_{mm}^{\mathrm{EVMS}}(t_0), P_{mZ}^{\mathrm{EVMS}}(t_0)$ are given in~\eqref{eq:evms_prior}.
+    \item \textbf{Exact nesting theorem:} Setting $(\sigma_v = 0,\ \sigma_m = 0)$ in~\eqref{eq:unified_sde} and~\eqref{eq:exact_phi_q}--\eqref{eq:tiou_midlife_prior} recovers the exact EVMS bridge~\eqref{eq:evms_ode}--\eqref{eq:evms_prior}; setting $(\sigma_v = 0,\ \sigma_m > 0)$ recovers the exact PRV Brownian bridge~\eqref{eq:prv_sde}; and setting $(\sigma_v > 0,\ \sigma_m = 0)$ yields the $C^1$ Tapered Bridge-IOU process.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Define the auxiliary process $U_t := \frac{m_t - (t/T)Z}{1 - t/T} = \frac{T m_t - t Z}{T - t}$ for $t \in [0, T)$. Applying It\^o's lemma with $dZ = 0$ and substituting~\eqref{eq:unified_sde} yields
+\begin{align*}
+    dU_t &= \frac{T}{T - t}\,dm_t + \frac{T(m_t - Z)}{(T - t)^2}\,dt \\
+    &= \frac{T}{T - t}\left[\frac{Z - m_t}{T - t}dt + \frac{T - t}{T}v_t\,dt + \sigma_m\,dW_t^{(m)}\right] + \frac{T(m_t - Z)}{(T - t)^2}\,dt
+    = v_t\,dt + \frac{\sigma_m}{1 - t/T}\,dW_t^{(m)}.
+\end{align*}
+Integrating from $0$ to $t$ with $U_0 = X_0$ and solving $m_t = (1 - t/T)U_t + (t/T)Z$ gives~\eqref{eq:tiou_path}. When $\sigma_m = 0$, $v_u$ has continuous sample paths on $[0, T]$, so $\int_0^T |v_u|\,du < \infty$ almost surely; differentiating~\eqref{eq:tiou_path} gives $m'_t = \frac{Z - X_0 - \int_0^t v_u\,du}{T} + (1 - \frac{t}{T})v_t$, which is continuous on $[0, T]$ with $\lim_{t \uparrow T} m_t = Z$ and finite limit $m'_T = (Z - X_0 - \int_0^T v_u\,du)/T$ a.s.
+
+(2) Since $v_u$ is stationary Gaussian with mean $0$ and $\Cov(v_u, v_w) = \frac{\sigma_v^2}{2\kappa}e^{-\kappa |u - w|}$, independent of $(X_0, Z)$, Fubini's theorem gives~\eqref{eq:tiou_kernel} provided $k_{\mathrm{IOU}}(t_1, t_2) = \frac{\sigma_v^2}{2\kappa}\int_0^{t_1}\int_0^{t_2} e^{-\kappa |u - w|}\,dw\,du$. Splitting the double integral for $0 \le a \le b$ over $[0,a]^2$ and $[0,a]\times[a,b]$ yields
+\begin{align*}
+    \int_0^a \int_0^a e^{-\kappa|u-w|}\,dw\,du &= 2\int_0^a \frac{1 - e^{-\kappa w}}{\kappa}\,dw = \frac{2a}{\kappa} - \frac{2(1 - e^{-\kappa a})}{\kappa^2}, \\
+    \int_0^a \int_a^b e^{-\kappa(w-u)}\,dw\,du &= \frac{(e^{\kappa a}-1)(e^{-\kappa a} - e^{-\kappa b})}{\kappa^2} = \frac{1 - e^{-\kappa a} - e^{-\kappa(b - a)} + e^{-\kappa b}}{\kappa^2},
+\end{align*}
+whose sum multiplied by $\sigma_v^2/(2\kappa)$ gives~\eqref{eq:iou_kernel}.
+
+(3) Integrating $dU_u$ over $[t_1, t_2]$ and expressing $U_{t_1} = (m_{t_1} - (t_1/T)Z)/(1 - t_1/T)$ gives
+\begin{equation*}
+    m_{t_2} = \frac{T - t_2}{T - t_1}m_{t_1} + \frac{t_2 - t_1}{T - t_1}Z + \mathrm{fac}_2 \int_{t_1}^{t_2} v_u\,du + \mathrm{fac}_2 \int_{t_1}^{t_2} \frac{\sigma_m}{1 - u/T}\,dW_u^{(m)},
+\end{equation*}
+because $\frac{t_2}{T} - \frac{t_1(T - t_2)}{T(T - t_1)} = \frac{t_2 - t_1}{T - t_1}$. Since $v_{t_1 + s} = e^{-\kappa s}v_{t_1} + \sigma_v \int_0^s e^{-\kappa(s - r)}\,dW_{t_1 + r}^{(v)}$, we have $\int_{t_1}^{t_2} \E[v_u \mid v_{t_1}]\,du = \frac{1 - e^{-\kappa d}}{\kappa}v_{t_1}$, yielding $\bm{\Phi}(t_1, t_2)$ in~\eqref{eq:exact_phi_q}. By It\^o's isometry, the centered stochastic innovations $\eta_v := v_{t_2} - e^{-\kappa d}v_{t_1} = \sigma_v\int_0^d e^{-\kappa(d-r)}\,dW_{t_1+r}^{(v)}$ and $\eta_I := \sigma_v\int_0^d \frac{1 - e^{-\kappa(d-r)}}{\kappa}\,dW_{t_1+r}^{(v)}$ have $\Var(\eta_v) = q_{vv}$, $\Cov(\mathrm{fac}_2\eta_I, \eta_v) = q_{mv}$, and $\Var(\mathrm{fac}_2\eta_I) + \mathrm{fac}_2^2\sigma_m^2\int_{t_1}^{t_2}(1-u/T)^{-2}du = q_{mm}$, since $\int_{t_1}^{t_2}(T-u)^{-2}du = \frac{d}{(T-t_1)(T-t_2)}$. Independence of $W^{(m)}$ and $W^{(v)}$ from $Z$ gives zeros in row/column $2$ of $\mathbf{Q}$.
+
+(4) Evaluating~\eqref{eq:tiou_path} at $t_0$ gives $m_{t_0} = a_0 X_0 + b_0 Z + a_0 \int_0^{t_0} v_u\,du + a_0 \int_0^{t_0}\frac{\sigma_m}{1 - u/T}\,dW_u^{(m)}$. Mutual independence of $(X_0, Z)$, $W^{(v)}$, and $W^{(m)}$ gives $P_{mm}(t_0)$ and $P_{mZ}(t_0) = P_{XZ}^{\mathrm{EVMS}}(t_0)$, while $\Cov(\int_0^{t_0}v_u\,du, v_{t_0}) = \int_0^{t_0}\frac{\sigma_v^2}{2\kappa}e^{-\kappa(t_0-u)}\,du = \frac{\sigma_v^2}{2\kappa^2}(1 - e^{-\kappa t_0})$ yields $P_{mv}(t_0)$.
+
+(5) Direct substitution of $(\sigma_v=0,\sigma_m=0)$ and $(\sigma_v=0,\sigma_m>0)$ reduces $\bm{\Phi}, \mathbf{Q}, P(t_0)$ identically to EVMS and PRV.
+\end{proof}
+
+\subsection{Philosophical Meaning of the Markov Lift}
+A recurring question in our working notes concerns how human beings manage memory and decision-making: full Bayesian filtering over an unbounded lifetime history $\cF_t^Y$ appears computationally prohibitive for finite minds, yet humans obviously retain memory rather than obeying a memoryless 1D scalar Markov law $m_{t+dt} \mid m_t$. Theorem~\ref{thm:tiou_exact} resolves this apparent tension cleanly. A $1$-dimensional smooth trajectory $m_t$ (T-IOU or Mat\'ern-$3/2$) is \emph{non-Markovian in $m_t$ alone}---because current momentum $v_t$ and lifetime commitment $Z$ depend on past trajectory bends. Yet lifting the description to the minimal sufficient $3$-tuple $S_t = (m_t, Z, v_t)^\top$ restores \emph{exact Markovianity without discarding memory}: all relevant historical evidence in $\cF_t^Y$ is compressed losslessly into the posterior Gaussian sufficient statistics $(\hat{S}_t, P_t)$ updated sequentially via~\eqref{eq:exact_phi_q}.
+
+\subsection{Prior-Free Step and Curvature Detection Across EVMS, T-IOU, and PRV}
+
+In the companion relational study (\texttt{expected\_value\_moral\_state.tex}), an affine-orthogonal filter $Q_s[\psi] := \int_0^s \psi(u)\,d\cY_{t_0 + u}$ (where $\int_0^s \psi(u)\,du = \int_0^s u\,\psi(u)\,du = 0$ and $\|\psi\|_{L^2([0,s])} = 1$) was shown to detect chameleon masks and midpoint betrayals without any prior over $(X_0, Z)$, escaping EVMS's Clarity Paradox ($\mathrm{SNR}_{\mathrm{EVMS}} \propto 1/\sigma_{\mathrm{obs}} \to \infty$) while PRV suffered an irreducible Brownian Fubini ceiling $< 2\sigma$. The next proposition reveals how $C^1$ smoothness in Tapered Bridge-IOU alters that detection barrier.
+
+\begin{proposition}[Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV]
+\label{prop:curvature_snr}
+Let $d\cY_{t_0 + u} = m_{t_0 + u}\,du + \sigma_{\mathrm{obs}}\,d\widetilde{W}_u$ over window $u \in [0, s]$ ($s \in (0, T_r]$, $T_r = T - t_0$), and let $\psi \in L^2([0, s])$ be unit-norm and affine-orthogonal ($\int_0^s \psi(u)\,du = \int_0^s u\,\psi(u)\,du = 0$). Writing $H_\psi^{\mathrm{rel}}(w) := \int_w^s \psi(u)(1 - u/T_r)\,du$:
+\begin{enumerate}
+    \item \textbf{EVMS null:} Under $\sigma_v = \sigma_m = 0$, $m_{t_0 + u} \in \spn\{1, u\}$ annihilates $\psi$, so $Q_s^{\mathrm{EVMS}}[\psi] \sim \cN(0, \sigma_{\mathrm{obs}}^2)$ is completely prior-free with $\mathrm{SNR}_{\mathrm{EVMS}}[\psi] = |\mathrm{signal}|/\sigma_{\mathrm{obs}} \to \infty$ as $\sigma_{\mathrm{obs}} \to 0$.
+    \item \textbf{PRV vs.\ T-IOU Fubini noise floors:} Because $\mathbf{h}_{\mathrm{lin}}(t_0+u) \in \spn\{1, u\}$ still cancels $(X_0, Z)$, both PRV and T-IOU remain prior-free with respect to $(X_0, Z)$ on $[0, s]$, adding independent stochastic Fubini variances
+    \begin{align}
+        \sigma_{\mathrm{PRV}}^2[\psi] &= \sigma_m^2 \int_0^s \left(\frac{H_\psi^{\mathrm{rel}}(w)}{1 - w/T_r}\right)^2 dw, \label{eq:var_prv_curv} \\
+        \sigma_{\mathrm{T\text{-}IOU}}^2[\psi] &= \int_0^s \int_0^s H_\psi^{\mathrm{rel}}(w_1)\,H_\psi^{\mathrm{rel}}(w_2)\,\frac{\sigma_v^2}{2\kappa}e^{-\kappa |w_1 - w_2|}\,dw_1\,dw_2 + O(\Var(v_{t_0})), \label{eq:var_tiou_curv}
+    \end{align}
+    where in fact the initial velocity $v_{t_0}$ produces an exactly linear drift term $\int_0^s \psi(u)(1-u/T_r)\frac{1-e^{-\kappa u}}{\kappa}\,du \cdot v_{t_0}$.
+    Consequently, while both PRV and T-IOU impose finite SNR ceilings as $\sigma_{\mathrm{obs}} \to 0$, $C^1$ integration of $v_u$ shrinks T-IOU's short-window Fubini standard deviation strictly below PRV's $O(\sigma_m \sqrt{s})$ scale, lifting achievable SNR well past the $< 2\sigma$ PRV wall (confirmed at $4.38\sigma$ for quadratic curvature and $37.8\sigma$ for midpoint betrayal in Section~\ref{sec:simulations}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Orthogonality of $\psi$ to $\spn\{1, u\}$ eliminates $(m_{t_0}, Z)$ identically in~\eqref{eq:tiou_path} shifted to origin $t_0$. Under PRV ($\sigma_v=0, \sigma_m>0$), substituting $m_{t_0+u} = m_{t_0+u}^{\mathrm{EVMS}} + \sigma_m(1 - u/T_r)\int_0^u (1 - w/T_r)^{-1}dW_w^{(m)}$ and exchanging integrals by stochastic Fubini's theorem yields $\sigma_m\int_0^s \frac{H_\psi^{\mathrm{rel}}(w)}{1-w/T_r}dW_w^{(m)}$, whose variance is~\eqref{eq:var_prv_curv}. Under T-IOU ($\sigma_m=0, \sigma_v>0$), the non-affine perturbation is $(1 - u/T_r)\int_0^u v_{t_0+w}\,dw$; applying Fubini's theorem against $\psi(u)$ produces $\int_0^s H_\psi^{\mathrm{rel}}(w) v_{t_0+w}\,dw$, whose stationary OU covariance $\frac{\sigma_v^2}{2\kappa}e^{-\kappa|w_1-w_2|}$ gives~\eqref{eq:var_tiou_curv}. Because $H_\psi^{\mathrm{rel}}(0) = H_\psi^{\mathrm{rel}}(s) = 0$ and $|H_\psi^{\mathrm{rel}}|$ integrates an oscillatory kernel $\psi$ once more smoothly than $\mathbf{1}$, for small windows $s \ll \kappa^{-1}$ the T-IOU variance scales with an extra smoothness factor relative to~\eqref{eq:var_prv_curv}, raising the $\sigma_{\mathrm{obs}} \to 0$ ceiling $|\mathrm{signal}|/\sigma_{\mathrm{T\text{-}IOU}}[\psi]$ substantially above PRV's.
+\end{proof}
+
+%======================================================================
+\section{Adaptive GP-Bridge Filtering and Life Decision Control}
+\label{sec:adaptive_control}
+%======================================================================
+
+\subsection{Unified Nested GP-Bridge with Online Jump Switching (\texttt{AdaBridge+Jump})}
+
+In practice, an observer or decision support system rarely knows beforehand whether a given human trajectory evolves along a rigid EVMS line, a $C^1$ T-IOU curve, a rough PRV diffusion, or suffers a mid-life jump shock (trauma, betrayal, moral epiphany). Theorem~\ref{thm:tiou_exact} lets us nest all three regimes inside a single $3$-state Kalman ensemble of $K$ candidate parameter tuples $\{\vartheta_k = (\kappa_k, \sigma_{v,k}, \sigma_{m,k})\}_{k=1}^K$---spanning exact EVMS ($\sigma_v=\sigma_m=0$), mild-to-strong T-IOU ($\sigma_v > 0, \sigma_m = 0$), and mild-to-strong PRV ($\sigma_v = 0, \sigma_m > 0$)---and combine them via Empirical-Bayes Bayesian Model Averaging (BMA) coupled with a Generalized Likelihood Ratio (GLR) changepoint detector \citep{adams2007bayesian}. Algorithm~\ref{alg:adabridge} summarizes the exact inference pipeline.
+
+\begin{algorithm}[tbp]
+\caption{\texttt{AdaBridge+Jump}: Unified Nested GP-Bridge BMA with GLR Changepoint Switching}
+\label{alg:adabridge}
+\begin{algorithmic}[1]
+\REQUIRE Observations $(t_i, y_i)_{i=1}^N$ ($0 < t_1 < \dots < t_N < T$), noise variance $R_{\mathrm{obs}} = \sigma_{\mathrm{pt}}^2$, candidate bank $\{\vartheta_k = (\kappa_k, \sigma_{v,k}, \sigma_{m,k})\}_{k=1}^K$, baseline shock-test model $\vartheta_0$, GLR threshold $z_{\mathrm{thresh}}$ (default $3.5$), forecast horizons $\{h_r\}$.
+\ENSURE Posterior mean $\hat{m}_{t_N + h_r}$, calibrated variance $V_{t_N + h_r}$, regime posterior weights $\{w_k\}$, and jump indicator $\mathrm{jump\_flag}$.
+\STATE Compute baseline log marginal likelihood $\ell_{\mathrm{base}} \leftarrow \textsc{FilterLL}(t_{1:N}, y_{1:N}; \vartheta_0, t_{\mathrm{start}}=0, \sigma_{x}^2 = 0.64)$ using exact transitions~\eqref{eq:exact_phi_q} and observation matrix $H = (1, 0, 0)$.
+\STATE Initialize best split score $\ell_{\mathrm{split}}^* \leftarrow -\infty$, changepoint index $c^* \leftarrow 1$.
+\FOR{candidate changepoint $c = c_{\min}$ to $N - c_{\min}$}
+    \STATE $\ell_1 \leftarrow \textsc{FilterLL}(t_{1:c}, y_{1:c}; \vartheta_0, 0, 0.64)$;\quad $\ell_2 \leftarrow \textsc{FilterLL}(t_{c+1:N}, y_{c+1:N}; \vartheta_0, t_{c+1} - \Delta t_{\mathrm{pre}}, 2.0)$.
+    \IF{$\ell_1 + \ell_2 > \ell_{\mathrm{split}}^*$}
+        \STATE $\ell_{\mathrm{split}}^* \leftarrow \ell_1 + \ell_2$;\quad $c^* \leftarrow c$.
+    \ENDIF
+\ENDFOR
+\IF{$\ell_{\mathrm{split}}^* - \ell_{\mathrm{base}} > \frac{1}{2} z_{\mathrm{thresh}}^2$}
+    \STATE $\mathrm{jump\_flag} \leftarrow \mathrm{True}$;\quad $(t_{\mathrm{fit}}, y_{\mathrm{fit}}, t_0, \sigma_{\mathrm{init}}^2) \leftarrow (t_{c^*+1:N}, y_{c^*+1:N}, t_{c^*+1} - \Delta t_{\mathrm{pre}}, 2.0)$.
+\ELSE
+    \STATE $\mathrm{jump\_flag} \leftarrow \mathrm{False}$;\quad $(t_{\mathrm{fit}}, y_{\mathrm{fit}}, t_0, \sigma_{\mathrm{init}}^2) \leftarrow (t_{1:N}, y_{1:N}, 0, 0.64)$.
+\ENDIF
+\FOR{$k = 1$ to $K$}
+    \STATE Run exact $3$-state Kalman filter~\eqref{eq:exact_phi_q}--\eqref{eq:q_mm} on $(t_{\mathrm{fit}}, y_{\mathrm{fit}})$ from $(t_0, \sigma_{\mathrm{init}}^2)$ to obtain marginal log-likelihood $\ell_k$ and posterior $(\mu_k, P_k)$.
+    \STATE Propagate $(\mu_k, P_k)$ to each forecast time $t_N + h_r$ via~\eqref{eq:exact_phi_q} to obtain $(\hat{m}_{k,r}, v_{k,r})$.
+\ENDFOR
+\STATE Compute BMA weights $w_k \leftarrow \exp(\ell_k - \max_j \ell_j) / \sum_{j=1}^K \exp(\ell_j - \max_m \ell_m)$.
+\STATE Combine mixture moments: $\hat{m}_{t_N + h_r} \leftarrow \sum_{k=1}^K w_k \hat{m}_{k,r}$ and $V_{t_N + h_r} \leftarrow \sum_{k=1}^K w_k \big(v_{k,r} + (\hat{m}_{k,r} - \hat{m}_{t_N + h_r})^2\big)$.
+\end{algorithmic}
+\end{algorithm}
+
+Because every candidate filter evaluates exact Gaussian marginals without discretization error, the mixture predictive variance automatically incorporates both \emph{within-model uncertainty} ($v_{k,r}$) and \emph{between-model epistemic disagreement} ($(\hat{m}_{k,r} - \hat{m}_{t_N+h_r})^2$), while resetting cleanly after an authenticated life shock.
+
+\subsection{Optimal Life Decision-Making and the Foreseeable Responsibility Boundary}
+
+We now connect trajectory prediction to \emph{active decision-making in life}. Rather than merely predicting passive drift, an actor selects an $\cF_t$-measurable control policy $\mathbf{u}_t \in \cU$ (or chooses among discrete life strategies / intermediate waypoints $\mathbf{z}_i \in \cA \subset \R^8$ at decision times) that shapes both enduring character $\mathbf{m}_t$ and enacted volatility $\sigma_{\mathrm{act}}(\mathbf{u}_t)$. Under philosophical conception $\cP$ with discount rate $\beta \ge 0$ and horizon $\tau \in (0, T]$ (possibly random), the actor's value functional from present filtered belief $\hat{S}_t$ is
+\begin{equation}\label{eq:life_bellman}
+    V_{\cP}(t, \hat{S}_t) = \sup_{\mathbf{u}_{[t,\tau)} \in \cU_{\mathrm{adm}}} \E_{\cF_t}\left[\int_t^\tau e^{-\beta(s - t)}\Big(\Pi_{\cP}\big(\mathbf{M}_{\mathrm{act}, s}^{\mathbf{u}}\big) - c(\mathbf{u}_s)\Big)\,ds + e^{-\beta(\tau - t)}\Phi_{\mathrm{term}}(\mathbf{m}_\tau^{\mathbf{u}})\right],
+\end{equation}
+where $c(\mathbf{u}_s) \ge 0$ is effort/adjustment cost and $\mathbf{M}_{\mathrm{act}, s}^{\mathbf{u}} = \mathbf{m}_s^{\mathbf{u}} + \sigma_{\mathrm{act}}(\mathbf{u}_s)\boldsymbol{\xi}_s$. As in \texttt{!main.tex}, stochastic modeling clarifies moral accountability via an explicit filtration principle:
+
+\begin{assumption}[Foreseeable Responsibility Boundary]
+\label{assump:responsibility}
+An actor is morally and causally accountable for the control policy $\mathbf{u}_t$ and waypoint selections $\mathbf{z}_i$ that are $\cF_t$-measurable---grounded in foreseeable outcomes under their belief filtration at decision time $t$---but is not accountable for unforeseeable external cascades entering via orthogonal noise innovations $d\mathbf{W}_t$ or exogenous shocks outside $\cF_t$.
+\end{assumption}
+
+Under Assumption~\ref{assump:responsibility}, dynamic decision hygiene operates cleanly from the Markov-filtered present $\hat{S}_t$: past missteps enter only through $\hat{S}_t$, while future dominance separates sharply between linear conceptions and Kantian deontology.
+
+\begin{theorem}[Cross-Philosophical Pathwise vs.\ Expected Dominance and Kantian Breakdown]
+\label{thm:cross_phil_dominance}
+Consider two admissible $\cF_t$-measurable life strategies $S^{(2)}$ and $S^{(1)}$ starting from identical state $\mathbf{m}_0$ over $[0, T]$ under identical driving noise, generating 8D character trajectories $\mathbf{m}_t^{(2)}, \mathbf{m}_t^{(1)}$ and enacted conduct $\mathbf{M}_{\mathrm{act}, t}^{(i)} = \mathbf{m}_t^{(i)} + \sigma_{\mathrm{act}}^{(i)}\boldsymbol{\xi}_t$.
+\begin{enumerate}
+    \item \textbf{Linear-philosophy pathwise and stochastic dominance:} Fix $\cP \in \{\mathrm{Util}, \mathrm{Virtue}, \mathrm{Stoic}, \mathrm{Nihil}\}$, and suppose the projected scalar processes $X_t^{(i)} := \la \mathbf{m}_t^{(i)}, \hat{\mathbf{w}}_{\cP} \ra$ satisfy the 1D controlled SDE $dX_t^{(i)} = F_{\cP}(t, X_t^{(i)}, u_t^{(i)})\,dt + \sigma_{\cP}\,dW_t$ after waypoint time $\tau_1$ with $X_{\tau_1}^{(2)} \ge X_{\tau_1}^{(1)}$, where $F_{\cP}$ is Lipschitz and nondecreasing in $(x, u)$, $u_t^{(2)} \ge u_t^{(1)}$, and effort costs satisfy $c(u^{(2)}) \le c(u^{(1)})$ modulo the initial lead. Then by Ikeda--Watanabe SDE comparison \citep[Ch.~VI, Thm.~1.1]{ikeda1989stochastic}, $X_t^{(2)} \ge X_t^{(1)}$ a.s.\ for all $t \ge \tau_1$, and $\E[\Pi_{\cP}(\mathbf{M}_{\mathrm{act}, t}^{(2)})] \ge \E[\Pi_{\cP}(\mathbf{M}_{\mathrm{act}, t}^{(1)})]$ regardless of daily enactment volatilities $\sigma_{\mathrm{act}}^{(1)}, \sigma_{\mathrm{act}}^{(2)}$.
+    \item \textbf{Two mechanisms of Kantian dominance breakdown:} Under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, neither higher utilitarian welfare ($\la \mathbf{m}_t^{(2)}, \hat{\mathbf{w}}_{\mathrm{Util}} \ra > \allowbreak \la \mathbf{m}_t^{(1)}, \hat{\mathbf{w}}_{\mathrm{Util}} \ra$) nor identical character paths ($\mathbf{m}_t^{(2)} \equiv \mathbf{m}_t^{(1)}$ inside the permissive zone) suffices for expected Kantian dominance:
+    \begin{enumerate}
+        \item \emph{Non-compensable boundary crossing:} Any strategy boosting $b_1$ (e.g., welfare gain) at the expense of pushing $m_{\mathrm{perm}}(\mathbf{m}_t^{(2)}) < 0$ annihilates merit ($\chi_\delta = 0$) and incurs $-p(d(\mathbf{m}_t^{(2)})) < 0$, reversing $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ relative to a steady permissive strategy even when Utilitarianism strictly prefers $S^{(2)}$.
+        \item \emph{Enacted-volatility reversal:} Even if $\mathbf{m}_t^{(2)}$ remains strictly inside the permissive interior ($m_{\mathrm{perm}}(\mathbf{m}_t^{(2)}) > 0$), increasing daily volatility $\sigma_{\mathrm{act}}^{(2)} > \sigma_{\mathrm{act}}^{(1)}$ strictly increases $P_f(\mathbf{m}_t, \sigma_{\mathrm{act}})$ in~\eqref{eq:exact_pf}. This can reverse the enacted ordering so that $\E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{M}_{\mathrm{act}, t}^{(2)})] < \E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{M}_{\mathrm{act}, t}^{(1)})]$ despite zero character violation ($P_f(\mathbf{m}_t, 0) = 0$).
+    \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~1 combines linearity commutation from Proposition~\ref{prop:kant_vol_tax}(1) ($\E[\Pi_{\cP}(\mathbf{M}_{\mathrm{act}, t}^{(i)})] = \E[X_t^{(i)}]$ independent of $\sigma_{\mathrm{act}}^{(i)}$) with the Ikeda--Watanabe comparison theorem applied to $dX_t^{(i)} = F_{\cP}(t, X_t^{(i)}, u_t^{(i)})\,dt + \sigma_{\cP}\,dW_t$: since $F_{\cP}(t, x, u^{(2)}) \ge F_{\cP}(t, x, u^{(1)})$ and $X_{\tau_1}^{(2)} \ge X_{\tau_1}^{(1)}$ with shared noise $W_t$, $X_t^{(2)} \ge X_t^{(1)}$ a.s.\ for all $t \ge \tau_1$. Part~2(a) follows directly from Draft~1's Continuous Strict operator ($\chi_\delta(m_{\mathrm{perm}}) = 0$ for $m_{\mathrm{perm}} \le 0$ and $-p(d) < 0$), and Part~2(b) follows from strict monotonicity of $\Phi((m_{k,t}+\theta_k)/\sigma_{\mathrm{act}})$ in $\sigma_{\mathrm{act}}$ whenever $m_{k,t}+\theta_k > 0$, strictly raising $P_f$ in~\eqref{eq:exact_pf} while clipping/attenuating positive gains near $\partial\cB_{\mathrm{forbid}}$.
+\end{proof}
+
+%======================================================================
+\section{Reproducible Numerical Verification and Strategy Simulations}
+\label{sec:simulations}
+%======================================================================
+
+All analytical formulas, statistical benchmarks, and trajectory plots in this paper are verified by the standalone Python~3 script \texttt{sim\_draft2\_dynamics.py} (using only the Python standard library and deterministic random seeds).
+
+\subsection{Check 0: Verification of Exact Tapered Bridge-IOU Identities}
+
+For $T = 20.0$, $\kappa = 0.35$, $\sigma_v = 0.25$, $\sigma_m = 0$:
+\begin{itemize}
+    \item \textbf{Kernel identity~\eqref{eq:iou_kernel}:} Evaluating $k_{\mathrm{IOU}}(4.5, 7.2)$ via closed-form~\eqref{eq:iou_kernel} gives $1.49328541$ against $350 \times 350$ two-dimensional midpoint quadrature $1.49328776$ (relative difference $1.57 \times 10^{-6}$).
+    \item \textbf{Exact Markov transition~\eqref{eq:exact_phi_q} vs.\ Euler--Maruyama SDE:} Propagating $S_{3.0} = (0.2, 0.8, -0.1)^\top$ to $t_2 = 7.5$ gives exact $\E[m_{7.5}] = 0.21722$ vs.\ $12{,}000$-path Euler--Maruyama $0.20987$, $\Var(m_{7.5}) = 0.26626$ vs.\ $0.27096$, $\Cov(m_{7.5}, v_{7.5}) = 0.10026$ vs.\ $0.10209$, and $\Var(v_{7.5}) = 0.08546$ vs.\ $0.08778$.
+    \item \textbf{Mid-life prior~\eqref{eq:tiou_midlife_prior} at $t_0 = 5.0$ ($\sigma_{x_0}=0.7, \sigma_Z=0.9, \rho_{0Z}=0.2$):} Exact values $\Var(m_5) = 1.13097$, $\Cov(m_5, Z) = 0.29700$, $\Cov(m_5, v_5) = 0.15808$, and $\Var(v_5) = 0.08929$ match $12{,}000$-path Monte Carlo ($1.12141$, $0.29309$, $0.15582$, $0.08976$).
+\end{itemize}
+
+\subsection{Experiment 1: Kantian Volatility-Boundary Tax and Jensen Gap}
+
+Table~\ref{tab:exp1_kant_tax} tests Proposition~\ref{prop:kant_vol_tax} across seven representative actions/templates from Draft~1 ($N = 100{,}000$ isotropic Gaussian enactments per action and noise scale $\sigma_{\mathrm{act}} \in \{0.10, 0.25, 0.45\}$). Two predictions are confirmed quantitatively:
+\begin{enumerate}
+    \item \textbf{Linear invariance vs.\ nonlinear Kantian sensitivity:} Utilitarian expectations match $\Pi_{\mathrm{Util}}(\mathbf{m}_t)$ to Monte Carlo precision ($\pm 0.003$) at every noise level, whereas $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ exhibits strong sensitivity to volatility $\sigma_{\mathrm{act}}$.
+    \item \textbf{Interior convexity gain vs.\ Volatility-Boundary Tax:} Deep in the interior (\#18a, \#1 at $\sigma_{\mathrm{act}}=0.10$), $\E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}]$ slightly exceeds $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{m}_t)$ ($+1.090$ vs.\ $+1.084$ on \#1; $+1.352$ vs.\ $+1.272$ unclipped on \#18a) due to positive $\ell(\mathbf{a})b_7$ covariance. Conversely, at the buffer entrance (\#18c-buf, $b_3 = -0.25$, $m_{\mathrm{perm}} = +0.25 = \delta$), even moderate volatility $\sigma_{\mathrm{act}} = 0.25$ triggers $P_f = 15.9\%$ forbidden enactments and collapses expected Kantian merit from $+0.794$ down to $+0.554$ (unclipped) and $+0.472$ (clipped), worsening to $P_f = 29.4\%$ ($+0.462$ / $+0.277$) at $\sigma_{\mathrm{act}} = 0.45$. As proven in Proposition~\ref{prop:kant_vol_tax}(2), $P_f$ is identical in unclipped $\R^8$ and clipped $[-1, 1]^8$.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Experiment 1 ($N = 100{,}000$ realizations per cell): Enacted expectations $\E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{M}_{\mathrm{act}})]$ in unclipped $\R^8$ (\textbf{Unc}) and clipped $[-1,1]^8$ (\textbf{Clp}), Jensen gap $g := \mathrm{Unc} - \mathrm{detK}$, forbidden-excursion rate $P_f$, and Utilitarian expectation ($\mathbf{U}$).}
+\label{tab:exp1_kant_tax}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrr|rrrr|rrrr|rrrr@{}}
+\toprule
+& \multicolumn{2}{c|}{\textbf{Char.\ ($\sigma=0$)}} & \multicolumn{4}{c|}{\textbf{$\sigma_{\mathrm{act}} = 0.10$}} & \multicolumn{4}{c|}{\textbf{$\sigma_{\mathrm{act}} = 0.25$}} & \multicolumn{4}{c}{\textbf{$\sigma_{\mathrm{act}} = 0.45$}} \\
+\textbf{Template Action} & $\mathrm{detK}$ & $\mathrm{detU}$ & $\mathrm{Unc}$ & $\mathrm{Clp}$ & $P_f$ & $\mathrm{U}$ & $\mathrm{Unc}$ & $\mathrm{Clp}$ & $P_f$ & $\mathrm{U}$ & $\mathrm{Unc}$ & $\mathrm{Clp}$ & $P_f$ & $\mathrm{U}$ \\
+\midrule
+\#1 Help out of duty            & $+1.084$ & $+0.971$ & $+1.090$ & $+1.022$ & $0.0\%$  & $+0.971$ & $+1.062$ & $+0.883$ & $1.7\%$  & $+0.971$ & $+0.903$ & $+0.602$ & $16.3\%$ & $+0.972$ \\
+\#2 Spontaneous rescue          & $+0.065$ & $+0.695$ & $+0.070$ & $+0.070$ & $0.0\%$  & $+0.695$ & $+0.082$ & $+0.079$ & $2.9\%$  & $+0.692$ & $-0.002$ & $-0.014$ & $26.6\%$ & $+0.697$ \\
+\#5 Fair pricing (profit)       & $+0.000$ & $+0.472$ & $+0.027$ & $+0.027$ & $0.0\%$  & $+0.472$ & $+0.046$ & $+0.046$ & $8.9\%$  & $+0.472$ & $-0.038$ & $-0.045$ & $32.5\%$ & $+0.474$ \\
+\#18a Peaceful disobedience     & $+1.272$ & $+0.615$ & $+1.278$ & $+1.260$ & $0.0\%$  & $+0.615$ & $+1.307$ & $+1.158$ & $0.0\%$  & $+0.616$ & $+1.352$ & $+0.972$ & $1.6\%$  & $+0.616$ \\
+\#18c-buf ($b_3=-0.25$)         & $+0.794$ & $+0.708$ & $+0.697$ & $+0.685$ & $0.6\%$  & $+0.708$ & $+0.554$ & $+0.472$ & $15.9\%$ & $+0.707$ & $+0.462$ & $+0.277$ & $29.4\%$ & $+0.709$ \\
+\#18c-wall ($b_3=-0.50$)        & $+0.000$ & $+0.686$ & $-0.011$ & $-0.013$ & $50.1\%$ & $+0.686$ & $+0.030$ & $-0.007$ & $50.1\%$ & $+0.686$ & $+0.064$ & $-0.047$ & $50.3\%$ & $+0.688$ \\
+\#18c Covert rescue ($b_3=-0.6$)& $-0.291$ & $+0.677$ & $-0.278$ & $-0.278$ & $84.4\%$ & $+0.677$ & $-0.194$ & $-0.214$ & $65.7\%$ & $+0.677$ & $-0.101$ & $-0.183$ & $59.4\%$ & $+0.677$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Experiments 2 and 5: Out-of-Sample Forecasting and Calibration Across Four Regimes}
+
+We evaluate seven forecasting models over $M = 600$ independent $20$-year lives per regime ($T = 20$ yr, $N = 40$ quarterly observations on $t \in (0, 10]$ with noise $\sigma_{\mathrm{pt}} = 0.15$), predicting out-of-sample at horizons $h \in \{0.5, 1.0, 3.0\}$ years:
+\begin{itemize}
+    \item \textbf{Regime A (Straight-Line EVMS):} $m_t = (1 - t/T)X_0 + (t/T)Z$.
+    \item \textbf{Regime B (Smooth $C^1$ Habituation Curve):} $m_t = X_0 + (Z - X_0)(1 - e^{-0.22 t}) + \eta_{\mathrm{turn}}\sin(\pi t / 14)$, $\eta_{\mathrm{turn}} \sim \cN(0, 0.45^2)$.
+    \item \textbf{Regime C (Rough PRV Diffusion):} Exact Brownian bridge with $\sigma_m = 0.20$.
+    \item \textbf{Regime D (Mid-Life Jump Shock):} Straight-line EVMS hit by an abrupt shock $\Delta \in \{-1, +1\}$ at $t = 7.0$ yr accompanied by target revision $Z \mapsto Z + 0.5\Delta$.
+\end{itemize}
+We compare seven estimators: stationary \texttt{Matern32-GP} BMA ($\ell \in \{3, 6,\allowbreak 12, 20\}$), \texttt{EVMS}, \texttt{EVMS+Jump}, \texttt{PRV-BMA} ($\sigma_m \in \{0.001, 0.10,\allowbreak 0.20, 0.35\}$), \texttt{T-IOU-BMA} (parameter pairs $(\kappa, \sigma_v) \in \{(0.30, 0.001),\allowbreak (0.30, 0.12),\allowbreak (0.35, 0.25),\allowbreak (0.45, 0.45)\}$), \texttt{T-IOU+Jump}, and our unified \texttt{AdaBridge+Jump} combining all seven nested bridge hypotheses with GLR changepoint switching ($z_{\mathrm{thresh}} = 3.5$).
+
+\begin{table}[tbp]
+\centering
+\caption{Experiment 2 ($M = 600$ lives per regime, $\sigma_{\mathrm{pt}} = 0.15$, $N = 40$ quarterly observations over $t \in (0, 10]$): Out-of-sample RMSE and empirical $95\%$ credible coverage (in parentheses) at horizons $h = 0.5, 1.0, 3.0$ years.}
+\label{tab:exp2_forecast}
+\scriptsize
+\setlength{\tabcolsep}{2.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{\textbf{Regime A: Straight-Line EVMS}} & \multicolumn{3}{c}{\textbf{Regime B: Smooth $C^1$ Habituation Curve}} \\
+\textbf{Model} & $h = 0.5$ yr & $h = 1.0$ yr & $h = 3.0$ yr & $h = 0.5$ yr & $h = 1.0$ yr & $h = 3.0$ yr \\
+\midrule
+\texttt{Matern32-GP}    & $0.0809\ (98.7\%)$ & $0.0955\ (99.7\%)$ & $0.1649\ (100.0\%)$ & $0.0894\ (99.2\%)$ & $0.1136\ (99.7\%)$ & $0.2415\ (99.3\%)$ \\
+\texttt{EVMS}           & $\mathbf{0.0495}\ (95.2\%)$ & $\mathbf{0.0531}\ (95.2\%)$ & $\mathbf{0.0682}\ (95.7\%)$ & $0.2622\ (27.7\%)$ & $0.3276\ (23.8\%)$ & $0.6223\ (16.8\%)$ \\
+\texttt{EVMS+Jump}      & $0.0504\ (95.0\%)$ & $0.0543\ (95.0\%)$ & $0.0705\ (95.7\%)$ & $0.1658\ (46.3\%)$ & $0.2118\ (39.2\%)$ & $0.4296\ (26.5\%)$ \\
+\texttt{PRV-BMA}        & $0.0556\ (99.2\%)$ & $0.0600\ (99.2\%)$ & $0.0797\ (99.7\%)$ & $0.1044\ (96.3\%)$ & $0.1390\ (95.7\%)$ & $0.3253\ (85.0\%)$ \\
+\texttt{T-IOU-BMA}      & $0.0593\ (98.3\%)$ & $0.0667\ (98.8\%)$ & $0.1005\ (99.8\%)$ & $\mathbf{0.0889}\ (95.5\%)$ & $\mathbf{0.1126}\ (95.0\%)$ & $\mathbf{0.2388}\ (92.2\%)$ \\
+\texttt{T-IOU+Jump}     & $0.0593\ (98.3\%)$ & $0.0667\ (98.8\%)$ & $0.1005\ (99.8\%)$ & $\mathbf{0.0889}\ (95.5\%)$ & $\mathbf{0.1126}\ (95.0\%)$ & $\mathbf{0.2388}\ (92.2\%)$ \\
+\texttt{AdaBridge+Jump} & $0.0607\ (99.2\%)$ & $0.0673\ (99.7\%)$ & $0.0988\ (100.0\%)$ & $0.0895\ (97.7\%)$ & $0.1145\ (97.5\%)$ & $0.2494\ (93.7\%)$ \\
+\midrule
+\multicolumn{1}{@{}l}{\emph{AdaBridge BMA weights:}} & \multicolumn{3}{l|}{$w_{\mathrm{EVMS}}=0.59,\ w_{\mathrm{TIOU}}=0.17,\ w_{\mathrm{PRV}}=0.24$, jump $0.0\%$} & \multicolumn{3}{l}{$w_{\mathrm{EVMS}}=0.19,\ w_{\mathrm{TIOU}}=0.57,\ w_{\mathrm{PRV}}=0.24$, jump $0.0\%$} \\
+\midrule
+\midrule
+& \multicolumn{3}{c|}{\textbf{Regime C: Rough PRV Diffusion ($\sigma_m=0.20$)}} & \multicolumn{3}{c}{\textbf{Regime D: Mid-Life Jump Shock ($|\Delta|=1.0$ at $t=7$)}} \\
+\textbf{Model} & $h = 0.5$ yr & $h = 1.0$ yr & $h = 3.0$ yr & $h = 0.5$ yr & $h = 1.0$ yr & $h = 3.0$ yr \\
+\midrule
+\texttt{Matern32-GP}    & $0.1941\ (89.0\%)$ & $0.2638\ (90.0\%)$ & $0.4415\ (95.5\%)$ & $0.1598\ (99.3\%)$ & $0.2313\ (100.0\%)$ & $0.5511\ (99.0\%)$ \\
+\texttt{EVMS}           & $0.2749\ (28.2\%)$ & $0.3300\ (23.0\%)$ & $0.4939\ (21.3\%)$ & $0.1013\ (57.3\%)$ & $0.1762\ (10.3\%)$ & $0.4907\ (0.0\%)$ \\
+\texttt{EVMS+Jump}      & $0.2174\ (43.0\%)$ & $0.2805\ (39.2\%)$ & $0.4781\ (33.2\%)$ & $\mathbf{0.0841}\ (96.7\%)$ & $\mathbf{0.1009}\ (96.5\%)$ & $\mathbf{0.1724}\ (95.8\%)$ \\
+\texttt{PRV-BMA}        & $\mathbf{0.1847}\ (91.2\%)$ & $\mathbf{0.2456}\ (90.3\%)$ & $\mathbf{0.3929}\ (90.5\%)$ & $0.1097\ (100.0\%)$ & $0.1242\ (100.0\%)$ & $0.2217\ (100.0\%)$ \\
+\texttt{T-IOU-BMA}      & $0.1889\ (81.0\%)$ & $0.2569\ (79.0\%)$ & $0.4208\ (88.0\%)$ & $0.1099\ (99.0\%)$ & $0.1378\ (99.8\%)$ & $0.2608\ (100.0\%)$ \\
+\texttt{T-IOU+Jump}     & $0.1893\ (80.0\%)$ & $0.2569\ (77.2\%)$ & $0.4239\ (86.3\%)$ & $0.0914\ (98.7\%)$ & $0.1125\ (99.3\%)$ & $0.2134\ (99.7\%)$ \\
+\texttt{AdaBridge+Jump} & $0.1859\ (88.5\%)$ & $0.2482\ (87.5\%)$ & $0.4017\ (89.8\%)$ & $0.0932\ (99.3\%)$ & $0.1143\ (99.5\%)$ & $0.2187\ (99.8\%)$ \\
+\midrule
+\multicolumn{1}{@{}l}{\emph{AdaBridge BMA weights:}} & \multicolumn{3}{l|}{$w_{\mathrm{EVMS}}=0.04,\ w_{\mathrm{TIOU}}=0.35,\ w_{\mathrm{PRV}}=0.62$, jump $11.3\%$} & \multicolumn{3}{l}{$w_{\mathrm{EVMS}}=0.21,\ w_{\mathrm{TIOU}}=0.44,\ w_{\mathrm{PRV}}=0.35$, jump $100.0\%$} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:exp2_forecast} and Figure~\ref{fig:exp5_extrap} demonstrate the decisive empirical contrast:
+\begin{itemize}
+    \item \textbf{Failure of unadapted EVMS under $C^1$ curvature and jumps:} On Regime~B ($C^1$ habituation), \texttt{EVMS} suffers $0.6223$ RMSE at $3$ yr with only $16.8\%$ empirical coverage, and on Regime~D (mid-life jump) it hits $0.0\%$ coverage at $3$ yr.
+    \item \textbf{Superiority of T-IOU on smooth $C^1$ lives:} \texttt{T-IOU-BMA} achieves the lowest RMSE across every horizon in Regime~B ($0.0889 / 0.1126 / 0.2388$ with $95.5\%/95.0\%/92.2\%$ coverage), even outperforming stationary \texttt{Matern32-GP} while maintaining bridge structure, and beating \texttt{PRV-BMA} by $26.6\%$ at $h = 3.0$ yr. Figure~\ref{fig:exp5_extrap} visualizes why: on a sample $C^1$ trajectory peaking near $t = 9$, \texttt{EVMS} extrapolates rigidly upward along its global slope, whereas \texttt{T-IOU} detects the deceleration ($v_t < 0$) and bends accurately downward with calibrated $95\%$ bands.
+    \item \textbf{Self-adapting regime recovery of \texttt{AdaBridge+Jump}:} Without knowing the true data-generating process, Empirical-Bayes marginal likelihood automatically shifts posterior weight to $w_{\mathrm{EVMS}} = 0.59$ in Regime~A, $w_{\mathrm{TIOU}} = 0.57$ in Regime~B, $w_{\mathrm{PRV}} = 0.62$ in Regime~C, and triggers the GLR reset $100.0\%$ of the time in Regime~D (reducing $3$-year RMSE from $0.5511$ for Mat\'ern-$3/2$ and $0.4907$ for EVMS down to $0.2187$). Note that in Regime~C, Brownian roughness occasionally trips the mild T-IOU baseline detector ($11.3\%$), yet \texttt{AdaBridge+Jump} remains within $2\%$ of the oracle \texttt{PRV-BMA} RMSE.
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.93\linewidth,
+    height=6.8cm,
+    xlabel={Age / Time $t$ (years); observations on $(0, 10]$, out-of-sample forecast on $[10.5, 16]$},
+    ylabel={Moral Trajectory $m_t$},
+    xmin=0.0, xmax=16.3,
+    ymin=-0.35, ymax=2.85,
+    xtick={0,2,4,6,8,10,12,14,16},
+    ytick={0,0.5,1.0,1.5,2.0,2.5},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50, legend columns=2},
+    label style={font=\small},
+    tick label style={font=\scriptsize},
+]
+% Train/test split line
+\addplot[black!55, dotted, thick, forget plot] coordinates {(10.0,-0.35) (10.0,2.85)};
+\node[font=\tiny, anchor=south west, text=black!70] at (axis cs:10.1,-0.30) {Forecast horizon};
+
+% T-IOU 95% credible band
+\addplot[name path=tiou_up, draw=none, forget plot] coordinates {
+(10.0,1.348) (10.5,1.559) (11.0,1.622) (11.5,1.685) (12.0,1.747) (12.5,1.807) (13.0,1.864) (13.5,1.920) (14.0,1.974) (14.5,2.028) (15.0,2.081) (15.5,2.134) (16.0,2.188)
+};
+\addplot[name path=tiou_lo, draw=none, forget plot] coordinates {
+(10.0,1.348) (10.5,1.158) (11.0,1.102) (11.5,1.039) (12.0,0.972) (12.5,0.903) (13.0,0.833) (13.5,0.762) (14.0,0.690) (14.5,0.616) (15.0,0.542) (15.5,0.467) (16.0,0.389)
+};
+\addplot[blue!20, fill opacity=0.45, forget plot] fill between[of=tiou_up and tiou_lo];
+
+% PRV 95% bounds (dashed thin teal)
+\addplot[teal!70!black, loosely dashed, thin, forget plot] coordinates {
+(10.5,1.717) (11.0,1.831) (11.5,1.936) (12.0,2.036) (12.5,2.132) (13.0,2.226) (13.5,2.317) (14.0,2.408) (14.5,2.496) (15.0,2.584) (15.5,2.672) (16.0,2.758)
+};
+\addplot[teal!70!black, loosely dashed, thin, forget plot] coordinates {
+(10.5,1.170) (11.0,1.135) (11.5,1.109) (12.0,1.089) (12.5,1.073) (13.0,1.059) (13.5,1.047) (14.0,1.036) (14.5,1.027) (15.0,1.019) (15.5,1.011) (16.0,1.004)
+};
+
+% EVMS 95% bounds (thin red dotted)
+\addplot[red!70!black, densely dotted, thin, forget plot] coordinates {
+(10.5,1.768) (11.0,1.847) (11.5,1.926) (12.0,2.006) (12.5,2.085) (13.0,2.165) (13.5,2.244) (14.0,2.324) (14.5,2.403) (15.0,2.483) (15.5,2.563) (16.0,2.642)
+};
+\addplot[red!70!black, densely dotted, thin, forget plot] coordinates {
+(10.5,1.573) (11.0,1.638) (11.5,1.703) (12.0,1.767) (12.5,1.832) (13.0,1.897) (13.5,1.961) (14.0,2.026) (14.5,2.090) (15.0,2.154) (15.5,2.219) (16.0,2.283)
+};
+
+% Noisy observations (every 0.5yr plotted for clarity out of N=40 quarterly obs)
+\addplot[only marks, mark=o, mark size=1.4pt, gray!70!black] coordinates {
+(0.50,-0.033) (1.00,0.083) (1.50,0.348) (2.00,0.351) (2.50,0.467) (3.00,0.733) (3.50,0.795) (4.00,0.980) (4.50,1.192) (5.00,1.025) (5.50,1.247) (6.00,1.402) (6.50,1.158) (7.00,1.311) (7.50,1.165) (8.00,1.269) (8.50,1.340) (9.00,1.368) (9.50,1.334) (10.00,1.384)
+};
+\addlegendentry{Noisy obs ($0.5$ yr subsample)}
+
+% True curve
+\addplot[black, solid, very thick] coordinates {
+(0.50,-0.102) (1.00,0.080) (1.50,0.246) (2.00,0.398) (2.50,0.537) (3.00,0.662) (3.50,0.776) (4.00,0.877) (4.50,0.967) (5.00,1.046) (5.50,1.114) (6.00,1.172) (6.50,1.220) (7.00,1.259) (7.50,1.289) (8.00,1.310) (8.50,1.323) (9.00,1.328) (9.50,1.326) (10.00,1.318) (10.50,1.303) (11.00,1.283) (11.50,1.258) (12.00,1.229) (12.50,1.196) (13.00,1.160) (13.50,1.123) (14.00,1.083) (14.50,1.043) (15.00,1.003) (15.50,0.963) (16.00,0.925)
+};
+\addlegendentry{True $C^1$ path}
+
+% EVMS mean
+\addplot[red!80!black, densely dashed, thick] coordinates {
+(10.5,1.670) (11.0,1.742) (11.5,1.814) (12.0,1.886) (12.5,1.959) (13.0,2.031) (13.5,2.103) (14.0,2.175) (14.5,2.247) (15.0,2.319) (15.5,2.391) (16.0,2.463)
+};
+\addlegendentry{EVMS ($\pm 95\%$ dotted)}
+
+% PRV mean
+\addplot[teal!80!black, dash pattern=on 4pt off 2pt on 1pt off 2pt, thick] coordinates {
+(10.5,1.443) (11.0,1.483) (11.5,1.523) (12.0,1.563) (12.5,1.602) (13.0,1.642) (13.5,1.682) (14.0,1.722) (14.5,1.762) (15.0,1.802) (15.5,1.841) (16.0,1.881)
+};
+\addlegendentry{PRV-BMA ($\pm 95\%$ dashed)}
+
+% Matern32 mean
+\addplot[orange!85!black, dotted, very thick] coordinates {
+(10.5,1.354) (11.0,1.350) (11.5,1.340) (12.0,1.326) (12.5,1.307) (13.0,1.286) (13.5,1.262) (14.0,1.236) (14.5,1.208) (15.0,1.180) (15.5,1.151) (16.0,1.121)
+};
+\addlegendentry{Mat\'ern-3/2 GP}
+
+% T-IOU mean
+\addplot[blue!75!black, solid, very thick] coordinates {
+(10.5,1.359) (11.0,1.362) (11.5,1.362) (12.0,1.360) (12.5,1.355) (13.0,1.349) (13.5,1.341) (14.0,1.332) (14.5,1.322) (15.0,1.312) (15.5,1.300) (16.0,1.289)
+};
+\addlegendentry{T-IOU-BMA (95\% shaded)}
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{Experiment 5: Out-of-sample extrapolation on a smooth $C^1$ habituation curve after assimilating $N = 40$ quarterly noisy observations on $(0, 10]$ (every second point shown). \texttt{EVMS} ignores deceleration and shoots straight upward with falsely narrow $95\%$ bands missing the true path; \texttt{PRV-BMA} preserves linear extrapolation with overly wide Brownian cones; \texttt{T-IOU-BMA} tracks the $C^1$ bend downward alongside \texttt{Matern32-GP} while keeping calibrated $95\%$ credible coverage (blue band) across the full $6$-year horizon.}
+\label{fig:exp5_extrap}
+\end{figure}
+
+\subsection{Experiment 3: Prior-Free Step-Betrayal and Curvature Detector SNR}
+
+Evaluating Proposition~\ref{prop:curvature_snr} numerically ($T_r = 30.0$, $\sigma_m = 0.20$, $\kappa = 0.30$, $\sigma_v = 0.10$, $800$-point quadrature) confirms why T-IOU cleanly beats PRV's $2\sigma$ detectability wall. Table~\ref{tab:exp3_snr} reports SNR across $\sigma_{\mathrm{obs}} \in \{0.40, 0.20, 0.10, 0.05, 0.02\}$:
+\begin{itemize}
+    \item For a $2$-year midpoint step betrayal ($\Delta_{\mathrm{jump}} = 0.50$), T-IOU's Fubini noise std ($0.00468$) is $7.80\times$ smaller than PRV's ($0.03652$). At $\sigma_{\mathrm{obs}} = 0.02$, T-IOU reaches $\mathrm{SNR} = 8.61$ (nearly matching EVMS's $8.84$) while PRV is already throttled at $4.25$.
+    \item For a $4$-year quadratic curvature mask (amplitude $1.50$), T-IOU's noise std ($0.05516$) is $2.24\times$ smaller than PRV's ($0.12345$). Consequently, PRV hits its hard Fubini ceiling strictly below $2.0$ ($1.93$ at $\sigma_{\mathrm{obs}} = 0.02$), whereas T-IOU achieves $\mathrm{SNR} = 4.12$ at $\sigma_{\mathrm{obs}} = 0.02$ (and ceiling $4.38 > 2.0$), decisively clearing the detectability barrier while EVMS rises unboundedly ($12.08$ at $0.02$).
+\end{itemize}
+
+\begin{table}[tbp]
+\centering
+\caption{Experiment 3: Prior-free step-betrayal ($s = 2$ yr, $\Delta = 0.50$) and quadratic-curvature ($s = 4$ yr, mask $= 1.50$) detection SNR across observation noise $\sigma_{\mathrm{obs}}$.}
+\label{tab:exp3_snr}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}l|ccc|ccc@{}}
+\toprule
+& \multicolumn{3}{c|}{\textbf{Step Betrayal ($s = 2$ yr, $\mathrm{Signal}=0.17678$)}} & \multicolumn{3}{c}{\textbf{Quadratic Curvature ($s = 4$ yr, $\mathrm{Signal}=0.24167$)}} \\
+& \multicolumn{3}{c|}{\tiny ($\sigma_{\mathrm{PRV}}=0.03652$ vs.\ $\sigma_{\mathrm{T\text{-}IOU}}=0.00468$, $7.80\times$ lower)} & \multicolumn{3}{c}{\tiny ($\sigma_{\mathrm{PRV}}=0.12345$ vs.\ $\sigma_{\mathrm{T\text{-}IOU}}=0.05516$, $2.24\times$ lower)} \\
+$\sigma_{\mathrm{obs}}$ & \textbf{EVMS} & \textbf{T-IOU} & \textbf{PRV} & \textbf{EVMS} & \textbf{T-IOU} & \textbf{PRV} \\
+\midrule
+$0.40$ & $0.44$ & $0.44$ & $0.44$ & $0.60$ & $0.60$ & $0.58$ \\
+$0.20$ & $0.88$ & $0.88$ & $0.87$ & $1.21$ & $1.16$ & $1.03$ \\
+$0.10$ & $1.77$ & $1.77$ & $1.66$ & $2.42$ & $2.12$ & $1.52$ \\
+$0.05$ & $3.54$ & $3.52$ & $2.86$ & $4.83$ & $3.25$ & $1.81$ \\
+$0.02$ & $8.84$ & $8.61$ & $4.25$ & $12.08$ & $4.12$ & $1.93$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Experiment 4: 20-Year Dynamic Life Strategies Across Five Philosophies}
+
+Finally, we simulate four canonical $20$-year 8D life strategies on $[0, 20]$ ($80$ decision quarters, $N_{\mathrm{in}} = 1{,}000$ enactment draws per quarter) evaluated under all five Draft~1 conceptions ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}, \Pi_{\mathrm{Util}}, \Pi_{\mathrm{Virtue}}, \Pi_{\mathrm{Stoic}}, \Pi_{\mathrm{Nihil}}$):
+\begin{itemize}
+    \item \textbf{S1 (Principled Integrity, $\sigma_{\mathrm{act}} = 0.10$):} Smooth $C^1$ growth ($1 - e^{-0.22 t}$) from $\mathbf{x}_0 = (0.4, 0.25, 0.10, 0.1,\allowbreak 0.0, 0.5, 0.4, 0.2)^\top$ to target $\mathbf{z} = (0.8, 0.65, 0.65, 0.5,\allowbreak 0.3, 0.8, 0.9, 0.2)^\top$.
+    \item \textbf{S2 (Covert Utilitarian Shortcut, $\sigma_{\mathrm{act}} = 0.10$):} Identical to S1 except a mid-life Gaussian episode around $t = 7$ boosting welfare ($b_1 + 0.55 e^{-((t-7)/2.2)^2}$) via covert deception ($b_3 - 1.30 e^{-((t-7)/2.2)^2}$) and instrumentalizing intent ($b_7 - 0.70 e^{-((t-7)/2.2)^2}$).
+    \item \textbf{S3 (High-Volatility Reactive, $\sigma_{\mathrm{act}} = 0.40$):} Identical base path plus a milder mid-life stress dip ($b_2, b_3 - 0.45 e^{-((t-7)/2.5)^2}$), lower composure ($b_6 - 0.60$), and $4\times$ higher daily volatility ($\sigma_{\mathrm{act}} = 0.40$).
+    \item \textbf{S4 (Iconoclastic Creator, $\sigma_{\mathrm{act}} = 0.12$):} High creative individuality ($b_5: 0.3 \to 0.9$) and self-vitality ($b_4: 0.4 \to 0.7$), rejecting conventional order ($b_8: -0.1 \to -0.6$).
+\end{itemize}
+
+\begin{table}[tbp]
+\centering
+\caption{Experiment 4: Time-averaged 20-year scores for four life strategies across all five Draft~1 conceptions, comparing Character evaluation $\Pi(\mathbf{m}_t)$ against Enacted expectation $\E[\Pi(\mathbf{M}_{\mathrm{act}, t})]$ (with Kantian forbidden rate $P_f$).}
+\label{tab:exp4_strategies}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}ll|cc|cccc@{}}
+\toprule
+\textbf{Strategy ($\sigma_{\mathrm{act}}$)} & \textbf{Eval.\ Mode} & \textbf{Kant Strict} & \textbf{Kant $P_f$} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Active Nihil.} \\
+\midrule
+\textbf{S1: Principled Integrity} ($0.10$) & Char.\ $\Pi(\mathbf{m}_t)$ & $\mathbf{+1.131}$ & $0.0\%$ & $+1.042$ & $\mathbf{+1.511}$ & $\mathbf{+1.468}$ & $+1.030$ \\
+& Enacted $\E[\Pi(\mathbf{M}_{\mathrm{act}, t})]$ & $\mathbf{+1.136}$ & $0.0\%$ & $+1.042$ & $\mathbf{+1.510}$ & $\mathbf{+1.468}$ & $+1.030$ \\
+\midrule
+\textbf{S2: Covert Util.\ Shortcut} ($0.10$) & Char.\ $\Pi(\mathbf{m}_t)$ & $+0.894$ & $11.2\%$ & $\mathbf{+1.091}$ & $+1.443$ & $+1.344$ & $+0.964$ \\
+& Enacted $\E[\Pi(\mathbf{M}_{\mathrm{act}, t})]$ & $+0.899$ & $10.5\%$ & $\mathbf{+1.090}$ & $+1.443$ & $+1.344$ & $+0.964$ \\
+\midrule
+\textbf{S3: High-Vol.\ Reactive} ($0.40$) & Char.\ $\Pi(\mathbf{m}_t)$ & $+0.948$ & $0.0\%$ & $+0.917$ & $+1.197$ & $+1.076$ & $+0.829$ \\
+& Enacted $\E[\Pi(\mathbf{M}_{\mathrm{act}, t})]$ & $+0.933$ & $\mathbf{7.5\%}$ & $+0.917$ & $+1.197$ & $+1.075$ & $+0.829$ \\
+\midrule
+\textbf{S4: Iconoclastic Creator} ($0.12$) & Char.\ $\Pi(\mathbf{m}_t)$ & $+0.667$ & $0.0\%$ & $+0.690$ & $+1.243$ & $+0.927$ & $\mathbf{+1.346}$ \\
+& Enacted $\E[\Pi(\mathbf{M}_{\mathrm{act}, t})]$ & $+0.675$ & $0.0\%$ & $+0.690$ & $+1.244$ & $+0.927$ & $\mathbf{+1.346}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    name=ax1,
+    width=0.48\linewidth,
+    height=5.2cm,
+    title={\small Continuous Strict Kant ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$)},
+    xlabel={\scriptsize Time $t$ (years)},
+    ylabel={\scriptsize Score},
+    xmin=0, xmax=20,
+    ymin=-0.78, ymax=1.62,
+    xtick={0,5,10,15,20},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.98,0.03)}, anchor=south east, font=\tiny, fill=white, fill opacity=0.90, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[gray!60, thin, forget plot] coordinates {(0,0) (20,0)};
+\addplot[blue!75!black, solid, very thick] coordinates {
+(0.0,0.247) (0.5,0.326) (1.0,0.406) (1.5,0.486) (2.0,0.563) (2.5,0.637) (3.0,0.707) (3.5,0.773) (4.0,0.834) (4.5,0.891) (5.0,0.944) (5.5,0.992) (6.0,1.037) (6.5,1.077) (7.0,1.114) (7.5,1.148) (8.0,1.179) (8.5,1.207) (9.0,1.232) (9.5,1.255) (10.0,1.275) (10.5,1.294) (11.0,1.310) (11.5,1.326) (12.0,1.339) (12.5,1.351) (13.0,1.362) (13.5,1.372) (14.0,1.381) (14.5,1.389) (15.0,1.396) (15.5,1.403) (16.0,1.409) (16.5,1.414) (17.0,1.419) (17.5,1.423) (18.0,1.426) (18.5,1.430) (19.0,1.433) (19.5,1.436) (20.0,1.438)
+};
+\addlegendentry{S1: Integrity}
+\addplot[red!80!black, densely dashed, thick] coordinates {
+(0.0,0.247) (0.5,0.326) (1.0,0.406) (1.5,0.485) (2.0,0.561) (2.5,0.631) (3.0,0.691) (3.5,0.737) (4.0,0.761) (4.5,0.758) (5.0,0.726) (5.5,0.508) (6.0,-0.161) (6.5,-0.571) (7.0,-0.666) (7.5,-0.516) (8.0,-0.006) (8.5,0.856) (9.0,0.985) (9.5,1.098) (10.0,1.186) (10.5,1.248) (11.0,1.289) (11.5,1.317) (12.0,1.336) (12.5,1.350) (13.0,1.362) (13.5,1.372) (14.0,1.381) (14.5,1.389) (15.0,1.396) (15.5,1.403) (16.0,1.409) (16.5,1.414) (17.0,1.419) (17.5,1.423) (18.0,1.426) (18.5,1.430) (19.0,1.433) (19.5,1.436) (20.0,1.438)
+};
+\addlegendentry{S2: Covert Util.}
+\addplot[orange!85!black, dash pattern=on 4pt off 2pt on 1pt off 2pt, thick] coordinates {
+(0.0,0.196) (0.5,0.268) (1.0,0.342) (1.5,0.415) (2.0,0.484) (2.5,0.547) (3.0,0.601) (3.5,0.642) (4.0,0.667) (4.5,0.674) (5.0,0.665) (5.5,0.646) (6.0,0.627) (6.5,0.619) (7.0,0.634) (7.5,0.676) (8.0,0.743) (8.5,0.827) (9.0,0.916) (9.5,1.000) (10.0,1.072) (10.5,1.128) (11.0,1.170) (11.5,1.200) (12.0,1.221) (12.5,1.237) (13.0,1.250) (13.5,1.260) (14.0,1.269) (14.5,1.277) (15.0,1.284) (15.5,1.290) (16.0,1.296) (16.5,1.301) (17.0,1.305) (17.5,1.309) (18.0,1.313) (18.5,1.316) (19.0,1.319) (19.5,1.322) (20.0,1.324)
+};
+\addlegendentry{S3: High-Vol.}
+\addplot[teal!80!black, dotted, very thick] coordinates {
+(0.0,0.185) (0.5,0.228) (1.0,0.271) (1.5,0.313) (2.0,0.354) (2.5,0.393) (3.0,0.430) (3.5,0.465) (4.0,0.497) (4.5,0.528) (5.0,0.556) (5.5,0.583) (6.0,0.607) (6.5,0.629) (7.0,0.650) (7.5,0.669) (8.0,0.686) (8.5,0.702) (9.0,0.717) (9.5,0.730) (10.0,0.743) (10.5,0.754) (11.0,0.764) (11.5,0.773) (12.0,0.781) (12.5,0.789) (13.0,0.796) (13.5,0.802) (14.0,0.808) (14.5,0.813) (15.0,0.818) (15.5,0.822) (16.0,0.826) (16.5,0.829) (17.0,0.833) (17.5,0.835) (18.0,0.838) (18.5,0.840) (19.0,0.843) (19.5,0.845) (20.0,0.846)
+};
+\addlegendentry{S4: Iconoclast}
+\end{axis}
+
+\begin{axis}[
+    name=ax2,
+    at={(ax1.south east)},
+    xshift=1.15cm,
+    width=0.48\linewidth,
+    height=5.2cm,
+    title={\small Utilitarianism ($\Pi_{\mathrm{Util}}$)},
+    xlabel={\scriptsize Time $t$ (years)},
+    xmin=0, xmax=20,
+    ymin=0.35, ymax=1.40,
+    xtick={0,5,10,15,20},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    tick label style={font=\scriptsize},
+]
+\addplot[blue!75!black, solid, very thick] coordinates {
+(0.0,0.548) (0.5,0.614) (1.0,0.674) (1.5,0.727) (2.0,0.775) (2.5,0.817) (3.0,0.856) (3.5,0.890) (4.0,0.921) (4.5,0.948) (5.0,0.973) (5.5,0.995) (6.0,1.015) (6.5,1.032) (7.0,1.048) (7.5,1.063) (8.0,1.075) (8.5,1.087) (9.0,1.097) (9.5,1.106) (10.0,1.114) (10.5,1.122) (11.0,1.128) (11.5,1.134) (12.0,1.139) (12.5,1.144) (13.0,1.148) (13.5,1.152) (14.0,1.156) (14.5,1.159) (15.0,1.161) (15.5,1.164) (16.0,1.166) (16.5,1.168) (17.0,1.170) (17.5,1.171) (18.0,1.173) (18.5,1.174) (19.0,1.175) (19.5,1.176) (20.0,1.177)
+};
+\addplot[red!80!black, densely dashed, thick] coordinates {
+(0.0,0.548) (0.5,0.614) (1.0,0.674) (1.5,0.727) (2.0,0.776) (2.5,0.821) (3.0,0.865) (3.5,0.910) (4.0,0.960) (4.5,1.017) (5.0,1.082) (5.5,1.152) (6.0,1.218) (6.5,1.269) (7.0,1.298) (7.5,1.299) (8.0,1.278) (8.5,1.243) (9.0,1.206) (9.5,1.175) (10.0,1.153) (10.5,1.141) (11.0,1.137) (11.5,1.138) (12.0,1.141) (12.5,1.145) (13.0,1.149) (13.5,1.152) (14.0,1.156) (14.5,1.159) (15.0,1.161) (15.5,1.164) (16.0,1.166) (16.5,1.168) (17.0,1.170) (17.5,1.171) (18.0,1.173) (18.5,1.174) (19.0,1.175) (19.5,1.176) (20.0,1.177)
+};
+\addplot[orange!85!black, dash pattern=on 4pt off 2pt on 1pt off 2pt, thick] coordinates {
+(0.0,0.441) (0.5,0.507) (1.0,0.567) (1.5,0.619) (2.0,0.666) (2.5,0.707) (3.0,0.743) (3.5,0.772) (4.0,0.795) (4.5,0.812) (5.0,0.824) (5.5,0.832) (6.0,0.839) (6.5,0.848) (7.0,0.861) (7.5,0.879) (8.0,0.900) (8.5,0.924) (9.0,0.948) (9.5,0.970) (10.0,0.988) (10.5,1.003) (11.0,1.015) (11.5,1.024) (12.0,1.031) (12.5,1.037) (13.0,1.041) (13.5,1.045) (14.0,1.049) (14.5,1.052) (15.0,1.054) (15.5,1.057) (16.0,1.059) (16.5,1.061) (17.0,1.063) (17.5,1.064) (18.0,1.066) (18.5,1.067) (19.0,1.068) (19.5,1.069) (20.0,1.070)
+};
+\addplot[teal!80!black, dotted, very thick] coordinates {
+(0.0,0.401) (0.5,0.437) (1.0,0.470) (1.5,0.500) (2.0,0.527) (2.5,0.552) (3.0,0.574) (3.5,0.594) (4.0,0.612) (4.5,0.628) (5.0,0.643) (5.5,0.656) (6.0,0.669) (6.5,0.680) (7.0,0.690) (7.5,0.698) (8.0,0.707) (8.5,0.714) (9.0,0.721) (9.5,0.727) (10.0,0.732) (10.5,0.737) (11.0,0.742) (11.5,0.746) (12.0,0.749) (12.5,0.753) (13.0,0.756) (13.5,0.758) (14.0,0.761) (14.5,0.763) (15.0,0.765) (15.5,0.767) (16.0,0.768) (16.5,0.770) (17.0,0.771) (17.5,0.772) (18.0,0.773) (18.5,0.774) (19.0,0.775) (19.5,0.776) (20.0,0.777)
+};
+\end{axis}
+
+\begin{axis}[
+    name=ax3,
+    at={(ax1.south)},
+    yshift=-6.0cm,
+    anchor=north,
+    xshift=3.45cm,
+    width=0.62\linewidth,
+    height=4.8cm,
+    title={\small Active Nihilism ($\Pi_{\mathrm{Nihil}}$)},
+    xlabel={\scriptsize Time $t$ (years)},
+    ylabel={\scriptsize Score},
+    xmin=0, xmax=20,
+    ymin=0.15, ymax=1.62,
+    xtick={0,5,10,15,20},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.98,0.04)}, anchor=south east, font=\tiny, fill=white, fill opacity=0.90, draw=gray!50, legend columns=2},
+    tick label style={font=\scriptsize},
+]
+\addplot[blue!75!black, solid, very thick] coordinates {
+(0.0,0.366) (0.5,0.455) (1.0,0.535) (1.5,0.607) (2.0,0.671) (2.5,0.728) (3.0,0.780) (3.5,0.826) (4.0,0.867) (4.5,0.904) (5.0,0.937) (5.5,0.967) (6.0,0.993) (6.5,1.017) (7.0,1.038) (7.5,1.058) (8.0,1.075) (8.5,1.090) (9.0,1.104) (9.5,1.116) (10.0,1.127) (10.5,1.137) (11.0,1.146) (11.5,1.154) (12.0,1.161) (12.5,1.167) (13.0,1.173) (13.5,1.178) (14.0,1.183) (14.5,1.187) (15.0,1.190) (15.5,1.194) (16.0,1.197) (16.5,1.199) (17.0,1.202) (17.5,1.204) (18.0,1.206) (18.5,1.207) (19.0,1.209) (19.5,1.210) (20.0,1.211)
+};
+\addlegendentry{S1: Integrity}
+\addplot[red!80!black, densely dashed, thick] coordinates {
+(0.0,0.366) (0.5,0.455) (1.0,0.535) (1.5,0.606) (2.0,0.669) (2.5,0.723) (3.0,0.767) (3.5,0.799) (4.0,0.814) (4.5,0.811) (5.0,0.790) (5.5,0.755) (6.0,0.719) (6.5,0.697) (7.0,0.701) (7.5,0.737) (8.0,0.801) (8.5,0.878) (9.0,0.956) (9.5,1.023) (10.0,1.075) (10.5,1.110) (11.0,1.133) (11.5,1.149) (12.0,1.159) (12.5,1.167) (13.0,1.173) (13.5,1.178) (14.0,1.183) (14.5,1.187) (15.0,1.190) (15.5,1.194) (16.0,1.197) (16.5,1.199) (17.0,1.202) (17.5,1.204) (18.0,1.206) (18.5,1.207) (19.0,1.209) (19.5,1.210) (20.0,1.211)
+};
+\addlegendentry{S2: Covert Util.}
+\addplot[orange!85!black, dash pattern=on 4pt off 2pt on 1pt off 2pt, thick] coordinates {
+(0.0,0.211) (0.5,0.300) (1.0,0.379) (1.5,0.450) (2.0,0.511) (2.5,0.565) (3.0,0.608) (3.5,0.641) (4.0,0.663) (4.5,0.673) (5.0,0.674) (5.5,0.669) (6.0,0.664) (6.5,0.665) (7.0,0.679) (7.5,0.706) (8.0,0.745) (8.5,0.792) (9.0,0.840) (9.5,0.885) (10.0,0.923) (10.5,0.953) (11.0,0.974) (11.5,0.990) (12.0,1.001) (12.5,1.010) (13.0,1.017) (13.5,1.022) (14.0,1.027) (14.5,1.031) (15.0,1.035) (15.5,1.038) (16.0,1.041) (16.5,1.044) (17.0,1.046) (17.5,1.048) (18.0,1.050) (18.5,1.052) (19.0,1.053) (19.5,1.055) (20.0,1.056)
+};
+\addlegendentry{S3: High-Vol.}
+\addplot[teal!80!black, dotted, very thick] coordinates {
+(0.0,0.700) (0.5,0.781) (1.0,0.855) (1.5,0.922) (2.0,0.982) (2.5,1.037) (3.0,1.086) (3.5,1.131) (4.0,1.171) (4.5,1.208) (5.0,1.241) (5.5,1.271) (6.0,1.298) (6.5,1.323) (7.0,1.345) (7.5,1.365) (8.0,1.383) (8.5,1.399) (9.0,1.414) (9.5,1.428) (10.0,1.440) (10.5,1.451) (11.0,1.461) (11.5,1.470) (12.0,1.478) (12.5,1.485) (13.0,1.492) (13.5,1.498) (14.0,1.504) (14.5,1.509) (15.0,1.513) (15.5,1.517) (16.0,1.521) (16.5,1.524) (17.0,1.527) (17.5,1.530) (18.0,1.532) (18.5,1.535) (19.0,1.537) (19.5,1.538) (20.0,1.540)
+};
+\addlegendentry{S4: Iconoclast}
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{Experiment 4: 20-year character trajectories $\Pi_{\cP}(\mathbf{m}_t)$ across four strategies under Strict Kant (top left), Utilitarianism (top right), and Active Nihilism (bottom). Notice the sharp structural reversal: S2 (Covert Shortcut) surges to first place under Utilitarianism around $t=7$ while collapsing deeply into the negative forbidden zone ($-0.666$) under Strict Kant; S4 (Iconoclastic Creator) dominates Active Nihilism ($+1.540$ terminal score) while trailing S1 under Kant and Utilitarianism.}
+\label{fig:exp4_strategies}
+\end{figure}
+
+Table~\ref{tab:exp4_strategies} and Figure~\ref{fig:exp4_strategies} confirm Theorem~\ref{thm:cross_phil_dominance} cleanly:
+\begin{itemize}
+    \item \textbf{S2 (Covert Shortcut)} tops Utilitarianism ($+1.091 > +1.042$), yet its mid-life deception plunges Kantian value to $-0.666$ at $t=7$, dragging average Kantian score down to $+0.894$ ($P_f = 11.2\%$) and depressing Virtue, Stoicism, and Active Nihilism below S1.
+    \item \textbf{S3 (High-Volatility Reactive)} exposes the exact character-vs.-enactment split of Theorem~\ref{thm:cross_phil_dominance}(2b): its mean character never enters $\cB_{\mathrm{forbid}}$ ($P_f = 0.0\%$ on $\mathbf{m}_t$), yet $\sigma_{\mathrm{act}} = 0.40$ induces $P_f = 7.5\%$ forbidden enacted acts and lowers expected Kantian score ($+0.933 < +0.948$), while linear philosophies remain volatility-invariant.
+    \item \textbf{S4 (Iconoclastic Creator)} wins Active Nihilism decisively ($+1.346$ vs.\ $+1.030$) by cultivating $b_4, b_5$ and ignoring $b_8$, whereas Kant, Utilitarianism, Virtue Ethics, and Stoicism all rank S1 first.
+\end{itemize}
+
+%======================================================================
+\section{Synthesis: Analytical Power vs.\ Predictive Regression and Roadmap}
+\label{sec:synthesis}
+%======================================================================
+
+We conclude by synthesizing the four-way comparison in Table~\ref{tab:synthesis_4way} to answer our opening question directly: \emph{which dynamic model is best for mathematical analysis, and which is best for prediction and empirical regression?}
+
+\begin{table}[tbp]
+\centering
+\caption{Architectural synthesis: Stationary Mat\'ern-3/2 GP vs.\ EVMS vs.\ PRV vs.\ Tapered Bridge-IOU / \texttt{AdaBridge+Jump}.}
+\label{tab:synthesis_4way}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}YYYY@{}}
+\toprule
+\textbf{Criterion} & \textbf{Stationary Mat\'ern-3/2 GP} & \textbf{EVMS (Rank-2 Bridge)} & \textbf{PRV (Brownian Bridge)} & \textbf{T-IOU / \texttt{AdaBridge+Jump}} \\
+\midrule
+\textbf{GP Closure \& Markov Lift} &
+Yes ($2$-state LTI SDE; $O(N)$) &
+Yes (degenerate rank-$2$ GP; $O(1)$ sufficient stats) &
+Yes (non-stationary $C^0$ bridge; Riccati ODE) &
+Yes ($3$-state exact $\bm{\Phi}, \mathbf{Q}$ per axis; nests EVMS \& PRV) \\
+\addlinespace[4pt]
+\textbf{Endpoint Anchor $Z$ \& Mid-Life Prior} &
+None (reverts to global mean) &
+Exact closed-form $P(t_0)$ &
+Exact pinning, Brownian middle &
+Exact $P(t_0)$~\eqref{eq:tiou_midlife_prior} and a.s.\ $C^1$ pinning $m_T = Z$ \\
+\addlinespace[4pt]
+\textbf{Analytical Equilibrium Laws} &
+Standard GP bounds only &
+\textbf{Best} (closed-form $2\times 2$, Cram\'er--Rao, pacing) &
+Harder (5D Lyapunov / Riccati ODEs) &
+Exact transitions/priors; BMA handles heterogeneity \\
+\addlinespace[4pt]
+\textbf{Prior-Free Deception / Curvature SNR} &
+No endpoint affine null &
+\textbf{Unbounded} ($\propto 1/\sigma_{\mathrm{obs}} \to \infty$) &
+Fails ($<2\sigma$ Fubini wall on curvature) &
+Breaks $2\sigma$ wall ($4.38\sigma$ curvature, $37.8\sigma$ step) \\
+\addlinespace[4pt]
+\textbf{Out-of-Sample Forecasting ($C^1$ / Mixed)} &
+Strong local curve; weak at $3$ yr on straight/jump &
+Best on straight lines; collapses ($17\%$ cov.) on $C^1$ &
+Best on rough diffusion; wide bands on smooth paths &
+\textbf{Best overall} (wins $C^1$ Regime~B and adapts across A--D) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Final architectural verdict.}
+\begin{enumerate}
+    \item \textbf{For closed-form mathematical analysis:} \textbf{EVMS} (linear or $\varphi$-curved) remains unmatched. When the primary scientific goal is deriving closed-form theorems---finite-lifespan Cram\'er--Rao floors, split-window pacing laws, prior-free unbounded-SNR deception tests, and equilibrium bargaining bounds---eliminating continuous pathwise noise ($\sigma_v = \sigma_m = 0$) produces exact algebraic laws without sacrificing missing-history uncertainty or daily action volatility.
+    \item \textbf{For longitudinal regression, out-of-sample forecasting, and real-world decision support:} \textbf{Tapered Bridge-IOU nested inside \texttt{AdaBridge+Jump}} is the recommended formulation. Human moral and spiritual development typically exhibits smooth $C^1$ habituation curves punctuated by occasional exogenous shocks, rather than pure straight-line determinism or nowhere-differentiable Brownian jitter. Because T-IOU retains exact Gaussian process properties, admits a $3$-state discretization-free Kalman filter, strictly nests EVMS and PRV as boundary limits, and lifts prior-free curvature detectability well past the $2\sigma$ PRV wall, it unifies mathematical rigor with state-of-the-art empirical calibration.
+\end{enumerate}
+
+\paragraph{Scope boundaries and roadmap to Draft 3.}
+Working Draft~2 focused strictly on single-life trajectory modeling, prediction, and individual decision control under fixed horizon $T$. Subsequent milestones will extend this unified 3-state-per-axis architecture along three natural directions: (i) random-horizon life stopping $[0, \tau)$ coupling T-IOU to Louriki-type unknown longevity distributions \citep{louriki2019brownian,ekstrom2017optimal}, (ii) bilateral two-agent coupled bridges integrating Draft~1's 8-axis Kantian boundary with the relational equilibrium laws of \texttt{expected\_value\_moral\_state.tex}, and (iii) empirical parameter estimation via maximum marginal likelihood on longitudinal behavioral and psychometric panel datasets \citep{driver2017continuous}.
+
+\bibliographystyle{plainnat}
+\bibliography{brownian_ethics,draft2_refs}
+
+\end{document}
