@@ -761,6 +761,130 @@ def run_experiment_5():
         print(f"{label:8s} -95 : {lo_pts}")
 
 
+def run_walkthrough_util_demo():
+    """Verify worked single-act example and generate pgfplots coordinates for Section 2."""
+    print("\n" + "=" * 72)
+    print("WALKTHROUGH DEMO: Linear Utilitarian Action -> EVMS vs T-IOU / AdaBridge")
+    print("=" * 72)
+    T = 20.0
+    sigma_act = 0.12
+    R_act = sigma_act ** 2
+    a1 = [0.9, 0.3, 0.2, -0.1, 0.0, 0.7, 1.0, 0.2]   # Draft 1 #1 Help out of duty
+    a5 = [0.2, 0.2, 0.5, 0.2, 0.0, 0.5, 0.0, 0.4]    # Draft 1 #5 Fair pricing
+    a10 = [0.9, 0.2, -0.9, 0.0, 0.1, 0.6, 0.8, -0.3] # Draft 1 #10 Lie to murderer
+    a20 = [-0.8, -0.6, -1.0, 0.1, 0.0, 0.4, -0.9, -0.4] # Draft 1 #20 Betray partner
+    for lbl, a in [("#1", a1), ("#5", a5), ("#10", a10), ("#20", a20)]:
+        print(f"  {lbl:3s}: Pi_Util={dot(a, W_HAT['Util']):+.4f} | Pi_Kant_strict={pi_kant_strict(a)[0]:+.4f}")
+
+    # Worked 1-step update at t1 = 5.0 from prior (X0=0.45, Z=0.55, v0=0)
+    t1 = 5.0
+    y1 = dot(a1, W_HAT["Util"])
+    h1 = [1.0 - t1 / T, t1 / T]
+    pred_prior = h1[0] * 0.45 + h1[1] * 0.55
+    e1 = y1 - pred_prior
+    mu_ev, P_ev, _ = kf_step_1d([0.45, 0.55], [[0.16, 0.0], [0.0, 0.36]], h1, R_act, y1)
+    kap, sv = 0.35, 0.25
+    mu_t0, P_t0 = unified_exact_step([0.45, 0.55, 0.0], [[0.16, 0.0, 0.0], [0.0, 0.36, 0.0], [0.0, 0.0, sv**2 / (2.0 * kap)]], 0.0, t1, T, kap, sv, 0.0)
+    mu_t1, P_t1, _ = kf_step_1d(mu_t0, P_t0, [1.0, 0.0, 0.0], R_act, y1)
+    print(f"\nWorked 1-step at t1=5.0: y1={y1:.4f}, pred={pred_prior:.4f}, e1={e1:+.4f}")
+    print(f"  EVMS  post: X0={mu_ev[0]:.4f}, Z={mu_ev[1]:.4f}, m(5)={(1-5/T)*mu_ev[0]+(5/T)*mu_ev[1]:.4f}")
+    print(f"  T-IOU post: m(5)={mu_t1[0]:.4f}, Z={mu_t1[1]:.4f}, v(5)={mu_t1[2]:+.4f}")
+    for tf in [5.0, 8.0, 12.0, 20.0]:
+        h = tf - t1
+        ev_v = (1.0 - tf / T) * mu_ev[0] + (tf / T) * mu_ev[1]
+        chord = ((T - tf) / (T - t1)) * mu_t1[0] + (h / (T - t1)) * mu_t1[1]
+        arc = (1.0 - tf / T) * ((1.0 - math.exp(-kap * h)) / kap) * mu_t1[2] if h > 0 else 0.0
+        print(f"    t={tf:4.1f}: EVMS={ev_v:.4f} | T-IOU chord={chord:.4f} + arc={arc:+.4f} = {chord+arc:.4f}")
+
+    # Visual Panels (b) and (c): quarterly observations on (0, 10], forecast on [10.0, 20.0]
+    dt = 0.25
+    N_obs = 40
+    sigma_pt = 0.10
+    R_obs = sigma_pt ** 2
+    obs_t = [(k + 1) * dt for k in range(N_obs)]
+    h_grid = [0.5 * k for k in range(1, 21)] # t = 10.5 .. 20.0
+    cands_ada = [
+        (0.30, 0.00, 0.00),
+        (0.30, 0.12, 0.00),
+        (0.35, 0.25, 0.00),
+        (0.45, 0.45, 0.00),
+        (0.30, 0.00, 0.10),
+        (0.30, 0.00, 0.20),
+        (0.30, 0.00, 0.35),
+    ]
+
+    # Panel (b): Smooth C^1 Utilitarian trajectory (seed 24)
+    rng_b = random.Random(24)
+    x0_b, z_b = 0.47, 0.55
+    m_c, v_c = x0_b, 0.0
+    path_b = [(0.0, x0_b)]
+    for k in range(1, 81):
+        for _ in range(5):
+            t_now = (k - 1) * dt + _ * (dt / 5.0)
+            if t_now < T - 1e-6:
+                m_c += ((z_b - m_c) / (T - t_now) + (1.0 - t_now / T) * v_c) * (dt / 5.0)
+            v_c += -0.35 * v_c * (dt / 5.0) + 0.25 * math.sqrt(dt / 5.0) * rng_b.gauss(0.0, 1.0)
+        path_b.append((k * dt, m_c))
+    oy_b = [y + rng_b.gauss(0.0, sigma_pt) for _, y in path_b[1 : N_obs + 1]]
+
+    mu_ev_b = [0.0, 0.3]
+    P_ev_b = [[0.64, 0.0], [0.0, 1.0]]
+    for t, y in zip(obs_t, oy_b):
+        mu_ev_b, P_ev_b, _ = kf_step_1d(mu_ev_b, P_ev_b, [1.0 - t / T, t / T], R_obs, y)
+    evms_b = run_evms(obs_t, oy_b, h_grid, T, R_obs)
+
+    mu_ti = [0.0, 0.3, 0.0]
+    P_ti = [[0.64, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, (0.25 ** 2) / (2.0 * 0.35)]]
+    tp = 0.0
+    for t, y in zip(obs_t, oy_b):
+        mu_ti, P_ti = unified_exact_step(mu_ti, P_ti, tp, t, T, 0.35, 0.25, 0.0)
+        mu_ti, P_ti, _ = kf_step_1d(mu_ti, P_ti, [1.0, 0.0, 0.0], R_obs, y)
+        tp = t
+    ada_b, w_b, jp_b = run_bridge_jump(obs_t, oy_b, h_grid, cands_ada, T, R_obs, z_thresh=3.5)
+
+    print(f"\nPanel (b) Smooth Surge: EVMS (X0={mu_ev_b[0]:.3f}, Z={mu_ev_b[1]:.3f}), TIOU (m10={mu_ti[0]:.3f}, Z={mu_ti[1]:.3f}, v10={mu_ti[2]:+.3f})")
+    print(f"Panel (b) Ada weights={[round(w,3) for w in w_b]}, jump={jp_b}")
+    print("B_true  : " + " ".join(f"({t:.1f},{y:.3f})" for t, y in path_b if abs(t * 2 - round(t * 2)) < 1e-6))
+    print("B_obs   : " + " ".join(f"({obs_t[k]:.2f},{oy_b[k]:.3f})" for k in range(1, N_obs, 2)))
+    print("B_evms  : " + " ".join(f"({t:.1f},{(1-t/T)*mu_ev_b[0]+(t/T)*mu_ev_b[1]:.3f})" for t in [0.0] + [10.0 + h for h in h_grid]))
+    print("B_evms+ : " + f"(10.0,{((1-10/T)*mu_ev_b[0]+(10/T)*mu_ev_b[1]):.3f}) " + " ".join(f"({10.0+h:.1f},{m+1.96*sd:.3f})" for h, (m, sd) in zip(h_grid, evms_b)))
+    print("B_evms- : " + f"(10.0,{((1-10/T)*mu_ev_b[0]+(10/T)*mu_ev_b[1]):.3f}) " + " ".join(f"({10.0+h:.1f},{m-1.96*sd:.3f})" for h, (m, sd) in zip(h_grid, evms_b)))
+    chord_pts = [(10.0, mu_ti[0])] + [(10.0 + h, ((T - (10.0 + h)) / (T - 10.0)) * mu_ti[0] + (h / (T - 10.0)) * mu_ti[1]) for h in h_grid]
+    print("B_chord : " + " ".join(f"({t:.1f},{y:.3f})" for t, y in chord_pts))
+    tiou_pts = [(10.0, mu_ti[0])] + [(10.0 + h, ((T - (10.0 + h)) / (T - 10.0)) * mu_ti[0] + (h / (T - 10.0)) * mu_ti[1] + (1.0 - (10.0 + h) / T) * ((1.0 - math.exp(-0.35 * h)) / 0.35) * mu_ti[2]) for h in h_grid]
+    print("B_tiou  : " + " ".join(f"({t:.1f},{y:.3f})" for t, y in tiou_pts))
+    print("B_ada   : " + f"(10.0,{mu_ti[0]:.3f}) " + " ".join(f"({10.0+h:.1f},{m:.3f})" for h, (m, sd) in zip(h_grid, ada_b)))
+    print("B_ada+  : " + f"(10.0,{mu_ti[0]:.3f}) " + " ".join(f"({10.0+h:.1f},{m+1.96*sd:.3f})" for h, (m, sd) in zip(h_grid, ada_b)))
+    print("B_ada-  : " + f"(10.0,{mu_ti[0]:.3f}) " + " ".join(f"({10.0+h:.1f},{m-1.96*sd:.3f})" for h, (m, sd) in zip(h_grid, ada_b)))
+
+    # Panel (c): Abrupt Action Shock at t = 6.0
+    def m_jump3(t):
+        if t <= 6.0:
+            return (1.0 - t / T) * 0.47 + (t / T) * 0.95
+        return (1.0 - (t - 6.0) / (T - 6.0)) * (-0.35) + ((t - 6.0) / (T - 6.0)) * (-0.15)
+
+    rng_c = random.Random(303)
+    oy_c = [m_jump3(t) + rng_c.gauss(0.0, sigma_pt) for t in obs_t]
+    mu_ev_c = [0.0, 0.3]
+    P_ev_c = [[0.64, 0.0], [0.0, 1.0]]
+    for t, y in zip(obs_t, oy_c):
+        mu_ev_c, P_ev_c, _ = kf_step_1d(mu_ev_c, P_ev_c, [1.0 - t / T, t / T], R_obs, y)
+    evms_c = run_evms(obs_t, oy_c, h_grid, T, R_obs)
+    evmsj_c = run_evms_jump(obs_t, oy_c, h_grid, T, R_obs, z_thresh=3.5)
+    ada_c, w_c, jp_c = run_bridge_jump(obs_t, oy_c, h_grid, cands_ada, T, R_obs, z_thresh=3.5)
+    print(f"\nPanel (c) Jump Shock: EVMS (X0={mu_ev_c[0]:.3f}, Z={mu_ev_c[1]:.3f}), Ada jump={jp_c}, weights={[round(w,3) for w in w_c]}")
+    print("C_true1 : " + " ".join(f"({0.5*k:.1f},{m_jump3(0.5*k):.3f})" for k in range(0, 13)))
+    print("C_true2 : " + " ".join(f"({6.0+0.5*k:.1f},{m_jump3(6.0001 if k==0 else 6.0+0.5*k):.3f})" for k in range(0, 29)))
+    print("C_obs   : " + " ".join(f"({obs_t[k]:.2f},{oy_c[k]:.3f})" for k in range(1, N_obs, 2)))
+    print("C_evms  : " + " ".join(f"({t:.1f},{(1-t/T)*mu_ev_c[0]+(t/T)*mu_ev_c[1]:.3f})" for t in [0.0] + [10.0 + h for h in h_grid]))
+    print("C_evmsJ : " + f"(6.25,{evmsj_c[0][0] - (evmsj_c[1][0]-evmsj_c[0][0])*(10.5-6.25)/0.5:.3f}) " + " ".join(f"({10.0+h:.1f},{m:.3f})" for h, (m, sd) in zip(h_grid, evmsj_c)))
+    # Anchor C_ada at t=10.0 from post-jump fit at c=24
+    ada_10, _, _ = run_bridge_jump(obs_t, oy_c, [0.0], cands_ada, T, R_obs, z_thresh=3.5)
+    print("C_ada   : " + f"(10.0,{ada_10[0][0]:.3f}) " + " ".join(f"({10.0+h:.1f},{m:.3f})" for h, (m, sd) in zip(h_grid, ada_c)))
+    print("C_ada+  : " + f"(10.0,{ada_10[0][0]+1.96*ada_10[0][1]:.3f}) " + " ".join(f"({10.0+h:.1f},{m+1.96*sd:.3f})" for h, (m, sd) in zip(h_grid, ada_c)))
+    print("C_ada-  : " + f"(10.0,{ada_10[0][0]-1.96*ada_10[0][1]:.3f}) " + " ".join(f"({10.0+h:.1f},{m-1.96*sd:.3f})" for h, (m, sd) in zip(h_grid, ada_c)))
+
+
 if __name__ == "__main__":
     t_start = time.time()
     verify_analytical_identities()
@@ -769,4 +893,5 @@ if __name__ == "__main__":
     run_experiment_3()
     run_experiment_4()
     run_experiment_5()
+    run_walkthrough_util_demo()
     print(f"\nCompleted all verifications in {time.time() - t_start:.2f}s.")

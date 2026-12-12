@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  12 DEC 2026 21:45
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  12 DEC 2026 23:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1488,77 +1488,21 @@ Package microtype Info: Loading generic protrusion settings for font family
 al/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
 
 [2]
+LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <10> not available
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 80.
+
 
 [3]
-
-[4]
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-79.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 9
+0.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 
+[4]
+
 [5]
-Package hyperref Info: bookmark level for unknown proposition defaults to 0 on 
-input line 187.
-
-
-[6]
-
-[7]
-
-[8]
-Package hyperref Info: bookmark level for unknown definition defaults to 0 on i
-nput line 280.
-Package hyperref Info: bookmark level for unknown theorem defaults to 0 on inpu
-t line 295.
-
-
-[9]
-
-[10]
-
-[11]
-Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
-put line 411.
-
-
-[12]
-
-[13]
-Package hyperref Info: bookmark level for unknown assumption defaults to 0 on i
-nput line 448.
-
-Overfull \hbox (18.66115pt too wide) in paragraph at lines 463--464
-[]\T1/ptm/m/n/10 (-20) Enacted-volatility re-ver-sal: \T1/ptm/m/it/10 (-20) Eve
-n if $\OT1/cmr/bx/n/10 m[]$ \T1/ptm/m/it/10 (-20) re-mains strictly in-side the
- per-mis-sive in-te-rior ($\OML/cmm/m/it/10 m[]\OT1/cmr/m/n/10 (\OT1/cmr/bx/n/1
-0 m[]\OT1/cmr/m/n/10 ) \OML/cmm/m/it/10 >
- []
-
-
-
-[14]
-
-[15]
-Overfull \hbox (20.89583pt too wide) in paragraph at lines 528--529
-\T1/pcr/m/n/10 PRV-BMA \T1/ptm/m/n/10 (-20) ($\OML/cmm/m/it/10 ^^[[] \OMS/cmsy/
-m/n/10 2 f\OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 001\OML/cmm/m/it/1
-0 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 10\OML/cmm/m/it/10 ; \OT
-1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 20\OML/cmm/m/it/10 ; \OT1/cmr/m
-/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 35\OMS/cmsy/m/n/10 g$\T1/ptm/m/n/10 (-
-20) ), \T1/pcr/m/n/10 T-IOU-BMA \T1/ptm/m/n/10 (-20) (pa-ram-e-ter pairs $\OT1/
-cmr/m/n/10 (\OML/cmm/m/it/10 ^^T; ^^[[]\OT1/cmr/m/n/10 ) \OMS/cmsy/m/n/10 2 f\O
-T1/cmr/m/n/10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 30\OML/cmm/m/it/10 ; \OT1/cmr
-/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 001)\OML/cmm/m/it/10 ; \OT1/cmr/m/n/
-10 (0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 30\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\O
-ML/cmm/m/it/10 :\OT1/cmr/m/n/10 12)\OML/cmm/m/it/10 ;
- []
-
-
-
-[16]
-Package pgfplots info on input line 659: fill between: activating layered graph
+Package pgfplots info on input line 270: fill between: activating layered graph
 ics
 \pgf@layerbox@axis background=\box91
 \pgf@layerboxsaved@axis background=\box92
@@ -1576,82 +1520,143 @@ ics
 \pgf@layerboxsaved@axis descriptions=\box104
 \pgf@layerbox@axis foreground=\box105
 \pgf@layerboxsaved@axis foreground=\box106
-Package pgfplots info on input line 659: Setting layers 'axis background,axis g
+Package pgfplots info on input line 270: Setting layers 'axis background,axis g
+rid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis
+ foreground'...
+Package pgfplots info on input line 337: fill between: activating layered graph
+ics
+Package pgfplots info on input line 337: Setting layers 'axis background,axis g
 rid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis
  foreground'...
 
 
-[17]
-Overfull \hbox (2.58041pt too wide) in paragraph at lines 699--700
-[]\T1/ptm/b/n/10 (-20) S1 (Prin-ci-pled In-tegrity, $\OML/cmm/m/it/10 ^^[[] \OT
-1/cmr/m/n/10 = 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 10$\T1/ptm/b/n/10 (-20) ): \T
-1/ptm/m/n/10 (-20) Smooth $\OML/cmm/m/it/10 C[]$ \T1/ptm/m/n/10 (-20) growth ($
-\OT1/cmr/m/n/10 1 \OMS/cmsy/m/n/10 ^^@ \OML/cmm/m/it/10 e[]$\T1/ptm/m/n/10 (-20
-) ) from $\OT1/cmr/bx/n/10 x[] \OT1/cmr/m/n/10 = (0\OML/cmm/m/it/10 :\OT1/cmr/m
-/n/10 4\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 25
-\OML/cmm/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 10\OML/cm
-m/m/it/10 ; \OT1/cmr/m/n/10 0\OML/cmm/m/it/10 :\OT1/cmr/m/n/10 1\OML/cmm/m/it/1
-0 ;
- []
+[6]
 
+[7]
+
+[8]
+
+[9]
+
+[10]
+Package hyperref Info: bookmark level for unknown proposition defaults to 0 on 
+input line 491.
+
+
+[11]
+
+[12]
+
+[13]
+Package hyperref Info: bookmark level for unknown definition defaults to 0 on i
+nput line 584.
+
+
+[14]
+Package hyperref Info: bookmark level for unknown theorem defaults to 0 on inpu
+t line 599.
+
+
+[15]
+
+[16]
+
+[17]
+Package hyperref Info: bookmark level for unknown algorithm defaults to 0 on in
+put line 715.
+Package hyperref Info: bookmark level for unknown assumption defaults to 0 on i
+nput line 752.
 
 
 [18]
 
-[19] (./phil_movements_draft2.bbl
+[19]
 
 [20]
 
-[21])
+[21]
 
-[22] (./phil_movements_draft2.aux)
+[22]
+
+[23]
+
+[24]
+
+[25]
+Package pgfplots info on input line 1059: fill between: activating layered grap
+hics
+Package pgfplots info on input line 1059: Setting layers 'axis background,axis 
+grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axi
+s foreground'...
+
+
+[26]
+
+[27]
+
+[28]
+
+[29] (./phil_movements_draft2.bbl
+
+[30])
+
+[31] (./phil_movements_draft2.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `phil_movements_draft2.out' has not changed.
-(rerunfilecheck)             Checksum: 4623FFAE9375E8049C2FF08075B99DFF;8139.
+(rerunfilecheck)             Checksum: 929AE67E9575AAB0B3D736DD8D909369;12361.
  ) 
 Here is how much of TeX's memory you used:
- 52156 strings out of 473190
- 1205993 string characters out of 5715800
- 1750362 words of memory out of 5000000
- 73897 multiletter control sequences out of 15000+600000
- 661471 words of font info for 439 fonts, out of 8000000 for 9000
+ 52519 strings out of 473190
+ 1211775 string characters out of 5715800
+ 1767753 words of memory out of 5000000
+ 74146 multiletter control sequences out of 15000+600000
+ 669720 words of font info for 488 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 113i,19n,115p,2004b,2337s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 113i,19n,115p,2697b,2347s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
-></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><
-/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></u
-sr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></us
-r/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb><
-/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></
-usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></us
-r/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/
-local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/lo
-cal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/loca
-l/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/loca
-l/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/
-texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/tex
-live/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texliv
-e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2
-025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025
-/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2025/te
-xmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2025/texm
-f-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-
-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-di
-st/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texm
-f-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/t
-exmf-dist/fonts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2025/texmf-dis
-t/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/
-type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/
-times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utm
-r8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on phil_movements_draft2.pdf (22 pages, 489849 bytes).
+></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx5.pfb><
+/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></u
+sr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr
+/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/l
+ocal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/lo
+cal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex7.pfb></usr
+/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></
+usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></u
+sr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></us
+r/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/
+local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/lo
+cal/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/loca
+l/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/
+texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/te
+xlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/te
+xlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texl
+ive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texliv
+e/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2
+025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025
+/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/te
+xmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf
+-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-di
+st/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dis
+t/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2025/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2025/texmf-dist/fo
+nts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/font
+s/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2025/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/ty
+pe1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/font
+s/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/texmf-dist/f
+onts/type1/urw/courier/ucrb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/typ
+e1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/c
+ourier/ucrro8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/ut
+mb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb>
+</usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/loca
+l/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on phil_movements_draft2.pdf (31 pages, 638369 bytes).
 PDF statistics:
- 700 PDF objects out of 1000 (max. 8388607)
- 574 compressed objects within 6 object streams
- 177 named destinations out of 1000 (max. 500000)
- 88245 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 898 PDF objects out of 1000 (max. 8388607)
+ 739 compressed objects within 8 object streams
+ 226 named destinations out of 1000 (max. 500000)
+ 94461 words of extra memory for PDF output out of 106986 (max. 10000000)
 

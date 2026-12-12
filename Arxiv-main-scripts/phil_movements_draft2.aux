@@ -3,13 +3,35 @@
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
 \providecommand \oddpage@label [2]{}
-\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction: From Static Action Projections to Lifetime Dynamics}{1}{section.1}\protected@file@percent }
-\newlabel{sec:intro}{{1}{1}{Introduction: From Static Action Projections to Lifetime Dynamics}{section.1}{}}
-\newlabel{sec:intro@cref}{{[section][1][]1}{[1][1][]1}{}{}{}}
 \citation{fleeson2001toward}
 \citation{bedini2016brownian,louriki2019brownian}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction: From Static Action Projections to Lifetime Dynamics}{2}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{2}{Introduction: From Static Action Projections to Lifetime Dynamics}{section.1}{}}
+\newlabel{sec:intro@cref}{{[section][1][]1}{[1][1][]2}{}{}{}}
 \@writefile{toc}{\contentsline {paragraph}{Why stochastic processes---rather than purely deterministic curves---for an individual's life?}{2}{section*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {paragraph}{Scope of Working Draft 2.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Intuitive Walkthrough: How a Linear Action Projection Influences the Brownian Bridge}{3}{section.2}\protected@file@percent }
+\newlabel{sec:action_bridge_walkthrough}{{2}{3}{Intuitive Walkthrough: How a Linear Action Projection Influences the Brownian Bridge}{section.2}{}}
+\newlabel{sec:action_bridge_walkthrough@cref}{{[section][2][]2}{[1][3][]3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Step 1: From 8D Action to 1D Scalar Score (Utilitarianism vs.\ Classical Kantian Absolutism)}{3}{subsection.2.1}\protected@file@percent }
+\newlabel{eq:walk_util_proj}{{1}{4}{Step 1: From 8D Action to 1D Scalar Score (Utilitarianism vs.\ Classical Kantian Absolutism)}{equation.1}{}}
+\newlabel{eq:walk_util_proj@cref}{{[equation][1][]1}{[1][3][]4}{}{}{}}
+\newlabel{eq:walk_1d_obs}{{2}{4}{Step 1: From 8D Action to 1D Scalar Score (Utilitarianism vs.\ Classical Kantian Absolutism)}{equation.2}{}}
+\newlabel{eq:walk_1d_obs@cref}{{[equation][2][]2}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Step 2A: How the Action Impacts the Bridge in the EVMS Perspective}{4}{subsection.2.2}\protected@file@percent }
+\newlabel{eq:walk_evms_line}{{3}{4}{Step 2A: How the Action Impacts the Bridge in the EVMS Perspective}{equation.3}{}}
+\newlabel{eq:walk_evms_line@cref}{{[equation][3][]3}{[1][4][]4}{}{}{}}
+\newlabel{eq:walk_evms_update}{{4}{4}{Step 2A: How the Action Impacts the Bridge in the EVMS Perspective}{equation.4}{}}
+\newlabel{eq:walk_evms_update@cref}{{[equation][4][]4}{[1][4][]4}{}{}{}}
+\newlabel{eq:walk_evms_bridge_shift}{{5}{5}{Step 2A: How the Action Impacts the Bridge in the EVMS Perspective}{equation.5}{}}
+\newlabel{eq:walk_evms_bridge_shift@cref}{{[equation][5][]5}{[1][4][]5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Step 2B: How the Action Impacts the Bridge in the T-IOU / \texttt  {AdaBridge+Jump} Perspective}{5}{subsection.2.3}\protected@file@percent }
+\newlabel{eq:walk_tiou_sde}{{6}{5}{Step 2B: How the Action Impacts the Bridge in the T-IOU / \texttt {AdaBridge+Jump} Perspective}{equation.6}{}}
+\newlabel{eq:walk_tiou_sde@cref}{{[equation][6][]6}{[1][5][]5}{}{}{}}
+\newlabel{eq:walk_tiou_update}{{7}{5}{Step 2B: How the Action Impacts the Bridge in the T-IOU / \texttt {AdaBridge+Jump} Perspective}{equation.7}{}}
+\newlabel{eq:walk_tiou_update@cref}{{[equation][7][]7}{[1][5][]5}{}{}{}}
+\newlabel{eq:walk_tiou_decomp}{{8}{5}{Step 2B: How the Action Impacts the Bridge in the T-IOU / \texttt {AdaBridge+Jump} Perspective}{equation.8}{}}
+\newlabel{eq:walk_tiou_decomp@cref}{{[equation][8][]8}{[1][5][]5}{}{}{}}
 \citation{rasmussen2006gaussian}
 \citation{hartikainen2010kalman}
 \citation{sarkka2019applied}
@@ -18,14 +40,18 @@
 \citation{oud2000continuous,voelkle2012sem,driver2017continuous}
 \citation{taylor1994stochastic}
 \citation{fleeson2001toward}
-\@writefile{toc}{\contentsline {section}{\numberline {2}State-of-the-Art Prediction Methods and the Role of Gaussian Processes}{3}{section.2}\protected@file@percent }
-\newlabel{sec:sota_gp}{{2}{3}{State-of-the-Art Prediction Methods and the Role of Gaussian Processes}{section.2}{}}
-\newlabel{sec:sota_gp@cref}{{[section][2][]2}{[1][3][]3}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Survey of State-of-the-Art Continuous-Time Prediction Methods}{3}{subsection.2.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{1. Nonparametric Gaussian Process (GP) Regression and State-Space Conversion.}{3}{section*.3}\protected@file@percent }
-\newlabel{eq:matern32}{{1}{3}{1. Nonparametric Gaussian Process (GP) Regression and State-Space Conversion}{equation.1}{}}
-\newlabel{eq:matern32@cref}{{[equation][1][]1}{[1][3][]3}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{2. Continuous-Time Longitudinal Stochastic Models (IOU and \texttt  {ctsem}).}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}Worked Single-Action Calculation and Visual Comparison}{6}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}State-of-the-Art Prediction Methods and the Role of Gaussian Processes}{6}{section.3}\protected@file@percent }
+\newlabel{sec:sota_gp}{{3}{6}{State-of-the-Art Prediction Methods and the Role of Gaussian Processes}{section.3}{}}
+\newlabel{sec:sota_gp@cref}{{[section][3][]3}{[1][6][]6}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Survey of State-of-the-Art Continuous-Time Prediction Methods}{6}{subsection.3.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{1. Nonparametric Gaussian Process (GP) Regression and State-Space Conversion.}{6}{section*.4}\protected@file@percent }
+\newlabel{eq:matern32}{{9}{6}{1. Nonparametric Gaussian Process (GP) Regression and State-Space Conversion}{equation.9}{}}
+\newlabel{eq:matern32@cref}{{[equation][9][]9}{[1][6][]6}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Visualizing how a linear action projection impacts the Brownian bridge under Utilitarianism ($\Pi _{\mathrm  {Util}}(\mathbf  {a}_k) = \langle \mathbf  {a}_k, \hat  {\mathbf  {w}}_{\mathrm  {Util}}\rangle $). \textbf  {(a)} Conceptual flow from an 8D act $\mathbf  {a}_k$ to scalar score $y_k$ and into EVMS vs.\ T-IOU / \texttt  {AdaBridge+Jump}. \textbf  {(b)} Smooth $C^1$ turn: EVMS fits one rigid straight chord ($+0.692 \to +0.278$, missing the surge), whereas \texttt  {AdaBridge+Jump} places $97.9\%$ posterior weight on T-IOU and adds the tapered momentum arc ($+0.18$ above the chord at $t=14$, peaking near $+0.20$ for pure T-IOU) driven by recent positive acts ($\hat  {v}_{10} = +0.301$), bending smoothly back toward $\hat  {Z}$ inside its $95\%$ band. \textbf  {(c)} Abrupt action shock at $t=6.0$: bare EVMS drags a single straight line down to $-1.614$, whereas both \texttt  {EVMS+Jump} and \texttt  {AdaBridge+Jump} detect the GLR jump at $t_c = 6.25$ and re-anchor a fresh post-shock bridge.}}{7}{figure.caption.3}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:action_to_bridge}{{1}{7}{Visualizing how a linear action projection impacts the Brownian bridge under Utilitarianism ($\Pi _{\mathrm {Util}}(\mathbf {a}_k) = \la \mathbf {a}_k, \hat {\mathbf {w}}_{\mathrm {Util}}\ra $). \textbf {(a)} Conceptual flow from an 8D act $\mathbf {a}_k$ to scalar score $y_k$ and into EVMS vs.\ T-IOU / \texttt {AdaBridge+Jump}. \textbf {(b)} Smooth $C^1$ turn: EVMS fits one rigid straight chord ($+0.692 \to +0.278$, missing the surge), whereas \texttt {AdaBridge+Jump} places $97.9\%$ posterior weight on T-IOU and adds the tapered momentum arc ($+0.18$ above the chord at $t=14$, peaking near $+0.20$ for pure T-IOU) driven by recent positive acts ($\hat {v}_{10} = +0.301$), bending smoothly back toward $\hat {Z}$ inside its $95\%$ band. \textbf {(c)} Abrupt action shock at $t=6.0$: bare EVMS drags a single straight line down to $-1.614$, whereas both \texttt {EVMS+Jump} and \texttt {AdaBridge+Jump} detect the GLR jump at $t_c = 6.25$ and re-anchor a fresh post-shock bridge}{figure.caption.3}{}}
+\newlabel{fig:action_to_bridge@cref}{{[figure][1][]1}{[1][6][]7}{}{}{}}
 \citation{kranstauber2012dynamic}
 \citation{linderman2017bayesian}
 \citation{adams2007bayesian}
@@ -41,142 +67,159 @@
 \citation{taylor1994stochastic,driver2017continuous}
 \citation{adams2007bayesian,linderman2017bayesian}
 \citation{rubanova2019latent,kidger2020neural,li2020scalable}
-\@writefile{toc}{\contentsline {paragraph}{3. Switching Linear Dynamical Systems and Online Changepoint Detection.}{4}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{4. Neural Continuous-Time Models (Neural ODEs, Latent ODEs, Neural CDEs, Neural SDEs).}{4}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{5. Linearly Solvable Stochastic Control and Path-Integral / Doob Conditioning.}{4}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Do Modern Predictive Models Rely on Gaussian Process Properties?}{4}{subsection.2.2}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparison of state-of-the-art continuous-time trajectory prediction families on assumptions, reliance on Gaussian process (GP) properties, complexity, and suitability for modeling an individual's moral development.}}{5}{table.caption.8}\protected@file@percent }
-\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:sota_methods}{{1}{5}{Comparison of state-of-the-art continuous-time trajectory prediction families on assumptions, reliance on Gaussian process (GP) properties, complexity, and suitability for modeling an individual's moral development}{table.caption.8}{}}
-\newlabel{tab:sota_methods@cref}{{[table][1][]1}{[1][4][]5}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Why stationary GPs are still not enough for personal/spiritual development.}{5}{section*.9}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {3}Coupling the 8-Axis Action Basis to Temporal Evolution}{5}{section.3}\protected@file@percent }
-\newlabel{sec:coupling}{{3}{5}{Coupling the 8-Axis Action Basis to Temporal Evolution}{section.3}{}}
-\newlabel{sec:coupling@cref}{{[section][3][]3}{[1][5][]5}{}{}{}}
-\newlabel{eq:enacted_model}{{2}{6}{Coupling the 8-Axis Action Basis to Temporal Evolution}{equation.2}{}}
-\newlabel{eq:enacted_model@cref}{{[equation][2][]2}{[1][5][]6}{}{}{}}
-\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~1\else \numberline {1}Proposition\fi \thmtformatoptarg {Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}}{6}{proposition.1}\protected@file@percent }
-\newlabel{prop:kant_vol_tax}{{1}{6}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{proposition.1}{}}
-\newlabel{prop:kant_vol_tax@cref}{{[proposition][1][]1}{[1][6][]6}{}{}{}}
-\newlabel{eq:linear_commute}{{3}{6}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{equation.3}{}}
-\newlabel{eq:linear_commute@cref}{{[equation][3][]3}{[1][6][]6}{}{}{}}
-\newlabel{eq:exact_pf}{{4}{6}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{equation.4}{}}
-\newlabel{eq:exact_pf@cref}{{[equation][4][]4}{[1][6][]6}{}{}{}}
-\newlabel{eq:jensen_clip_bound}{{5}{6}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{equation.5}{}}
-\newlabel{eq:jensen_clip_bound@cref}{{[equation][5][]5}{[1][6][]6}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Architectural implication: why Kantian filtering must remain $8$-dimensional.}{7}{section*.10}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Three Dynamic Formulations: EVMS, PRV, and Tapered Bridge-IOU}{7}{section.4}\protected@file@percent }
-\newlabel{sec:three_models}{{4}{7}{Three Dynamic Formulations: EVMS, PRV, and Tapered Bridge-IOU}{section.4}{}}
-\newlabel{sec:three_models@cref}{{[section][4][]4}{[1][7][]7}{}{}{}}
-\newlabel{eq:pop_prior}{{6}{7}{Three Dynamic Formulations: EVMS, PRV, and Tapered Bridge-IOU}{equation.6}{}}
-\newlabel{eq:pop_prior@cref}{{[equation][6][]6}{[1][7][]7}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Approach 1: Expected-Value Moral State (EVMS)}{7}{subsection.4.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{2. Continuous-Time Longitudinal Stochastic Models (IOU and \texttt  {ctsem}).}{8}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{3. Switching Linear Dynamical Systems and Online Changepoint Detection.}{8}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{4. Neural Continuous-Time Models (Neural ODEs, Latent ODEs, Neural CDEs, Neural SDEs).}{8}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{5. Linearly Solvable Stochastic Control and Path-Integral / Doob Conditioning.}{8}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Do Modern Predictive Models Rely on Gaussian Process Properties?}{8}{subsection.3.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comparison of state-of-the-art continuous-time trajectory prediction families on assumptions, reliance on Gaussian process (GP) properties, complexity, and suitability for modeling an individual's moral development.}}{9}{table.caption.9}\protected@file@percent }
+\newlabel{tab:sota_methods}{{1}{9}{Comparison of state-of-the-art continuous-time trajectory prediction families on assumptions, reliance on Gaussian process (GP) properties, complexity, and suitability for modeling an individual's moral development}{table.caption.9}{}}
+\newlabel{tab:sota_methods@cref}{{[table][1][]1}{[1][8][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Explaining the Modeling Gaps for Moral Life Trajectories}{9}{subsection.3.3}\protected@file@percent }
+\newlabel{subsec:gaps_moral}{{3.3}{9}{Explaining the Modeling Gaps for Moral Life Trajectories}{subsection.3.3}{}}
+\newlabel{subsec:gaps_moral@cref}{{[subsection][3][3]3.3}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{1. Gaps of stationary GPs, untapered IOU, BOCPD/SLDS, and Neural SDEs.}{9}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{2. Gap for Expected-Value Bridge (EVMS): what ``severe overconfidence'' means and when it holds.}{10}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{3. Gap for Tapered Bridge-IOU / \texttt  {AdaBridge+Jump}: unpacking the synthesis and remaining trade-offs.}{10}{section*.12}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Coupling the 8-Axis Action Basis to Temporal Evolution}{11}{section.4}\protected@file@percent }
+\newlabel{sec:coupling}{{4}{11}{Coupling the 8-Axis Action Basis to Temporal Evolution}{section.4}{}}
+\newlabel{sec:coupling@cref}{{[section][4][]4}{[1][11][]11}{}{}{}}
+\newlabel{eq:enacted_model}{{10}{11}{Coupling the 8-Axis Action Basis to Temporal Evolution}{equation.10}{}}
+\newlabel{eq:enacted_model@cref}{{[equation][10][]10}{[1][11][]11}{}{}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~1\else \numberline {1}Proposition\fi \thmtformatoptarg {Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}}{12}{proposition.1}\protected@file@percent }
+\newlabel{prop:kant_vol_tax}{{1}{12}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{proposition.1}{}}
+\newlabel{prop:kant_vol_tax@cref}{{[proposition][1][]1}{[1][11][]12}{}{}{}}
+\newlabel{eq:linear_commute}{{11}{12}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{equation.11}{}}
+\newlabel{eq:linear_commute@cref}{{[equation][11][]11}{[1][12][]12}{}{}{}}
+\newlabel{eq:exact_pf}{{12}{12}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{equation.12}{}}
+\newlabel{eq:exact_pf@cref}{{[equation][12][]12}{[1][12][]12}{}{}{}}
+\newlabel{eq:jensen_clip_bound}{{13}{12}{Linear Commutation vs.\ Exact Kantian Forbidden Probability and Volatility-Boundary Tax}{equation.13}{}}
+\newlabel{eq:jensen_clip_bound@cref}{{[equation][13][]13}{[1][12][]12}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Architectural implication: why Kantian filtering must remain $8$-dimensional.}{13}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Three Dynamic Formulations: EVMS, PRV, and Tapered Bridge-IOU}{13}{section.5}\protected@file@percent }
+\newlabel{sec:three_models}{{5}{13}{Three Dynamic Formulations: EVMS, PRV, and Tapered Bridge-IOU}{section.5}{}}
+\newlabel{sec:three_models@cref}{{[section][5][]5}{[1][13][]13}{}{}{}}
+\newlabel{eq:pop_prior}{{14}{13}{Three Dynamic Formulations: EVMS, PRV, and Tapered Bridge-IOU}{equation.14}{}}
+\newlabel{eq:pop_prior@cref}{{[equation][14][]14}{[1][13][]13}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Approach 1: Expected-Value Moral State (EVMS)}{13}{subsection.5.1}\protected@file@percent }
+\newlabel{eq:evms_ode}{{15}{13}{Approach 1: Expected-Value Moral State (EVMS)}{equation.15}{}}
+\newlabel{eq:evms_ode@cref}{{[equation][15][]15}{[1][13][]13}{}{}{}}
 \citation{kranstauber2012dynamic}
 \citation{doob1984classical}
 \citation{bedini2016brownian}
 \citation{louriki2019brownian}
-\newlabel{eq:evms_ode}{{7}{8}{Approach 1: Expected-Value Moral State (EVMS)}{equation.7}{}}
-\newlabel{eq:evms_ode@cref}{{[equation][7][]7}{[1][7][]8}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Why EVMS is a GP and why it excels mathematically.}{8}{section*.11}\protected@file@percent }
-\newlabel{eq:evms_prior}{{8}{8}{Why EVMS is a GP and why it excels mathematically}{equation.8}{}}
-\newlabel{eq:evms_prior@cref}{{[equation][8][]8}{[1][8][]8}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Where EVMS fails in prediction.}{8}{section*.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Approach 2: Pathwise Random-Variable Brownian Bridges (PRV)}{8}{subsection.4.2}\protected@file@percent }
-\newlabel{eq:prv_sde}{{9}{8}{Approach 2: Pathwise Random-Variable Brownian Bridges (PRV)}{equation.9}{}}
-\newlabel{eq:prv_sde@cref}{{[equation][9][]9}{[1][8][]8}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Strengths and structural pathologies of PRV.}{8}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why EVMS is a GP and why it excels mathematically.}{14}{section*.14}\protected@file@percent }
+\newlabel{eq:evms_prior}{{16}{14}{Why EVMS is a GP and why it excels mathematically}{equation.16}{}}
+\newlabel{eq:evms_prior@cref}{{[equation][16][]16}{[1][14][]14}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Where EVMS fails in prediction---and where it holds.}{14}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Approach 2: Pathwise Random-Variable Brownian Bridges (PRV)}{14}{subsection.5.2}\protected@file@percent }
+\newlabel{eq:prv_sde}{{17}{14}{Approach 2: Pathwise Random-Variable Brownian Bridges (PRV)}{equation.17}{}}
+\newlabel{eq:prv_sde@cref}{{[equation][17][]17}{[1][14][]14}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Strengths and structural pathologies of PRV.}{14}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Approach 3 (Candidate Third Way): Tapered Bridge-IOU and Unified 3-State SDE}{14}{subsection.5.3}\protected@file@percent }
 \citation{taylor1994stochastic}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Approach 3 (The Third Way): Tapered Bridge-IOU and Unified 3-State SDE}{9}{subsection.4.3}\protected@file@percent }
-\@writefile{loe}{\contentsline {definition}{\ifthmt@listswap Definition~1\else \numberline {1}Definition\fi \thmtformatoptarg {Unified 3-State Bridge-IOU SDE}}{9}{definition.1}\protected@file@percent }
-\newlabel{def:unified_bridge}{{1}{9}{Unified 3-State Bridge-IOU SDE}{definition.1}{}}
-\newlabel{def:unified_bridge@cref}{{[definition][1][]1}{[1][9][]9}{}{}{}}
-\newlabel{eq:ou_velocity}{{10}{9}{Unified 3-State Bridge-IOU SDE}{equation.10}{}}
-\newlabel{eq:ou_velocity@cref}{{[equation][10][]10}{[1][9][]9}{}{}{}}
-\newlabel{eq:unified_sde}{{11}{9}{Unified 3-State Bridge-IOU SDE}{equation.11}{}}
-\newlabel{eq:unified_sde@cref}{{[equation][11][]11}{[1][9][]9}{}{}{}}
-\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~1\else \numberline {1}Theorem\fi \thmtformatoptarg {Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}}{9}{theorem.1}\protected@file@percent }
-\newlabel{thm:tiou_exact}{{1}{9}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{theorem.1}{}}
-\newlabel{thm:tiou_exact@cref}{{[theorem][1][]1}{[1][9][]9}{}{}{}}
-\newlabel{eq:tiou_path}{{12}{9}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.12}{}}
-\newlabel{eq:tiou_path@cref}{{[equation][12][]12}{[1][9][]9}{}{}{}}
-\newlabel{eq:tiou_kernel}{{13}{9}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.13}{}}
-\newlabel{eq:tiou_kernel@cref}{{[equation][13][]13}{[1][9][]9}{}{}{}}
-\newlabel{eq:iou_kernel}{{14}{9}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.14}{}}
-\newlabel{eq:iou_kernel@cref}{{[equation][14][]14}{[1][9][]9}{}{}{}}
-\newlabel{eq:exact_phi_q}{{15}{10}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.15}{}}
-\newlabel{eq:exact_phi_q@cref}{{[equation][15][]15}{[1][9][]10}{}{}{}}
-\newlabel{eq:q_vv_mv}{{16}{10}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.16}{}}
-\newlabel{eq:q_vv_mv@cref}{{[equation][16][]16}{[1][10][]10}{}{}{}}
-\newlabel{eq:q_mm}{{17}{10}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.17}{}}
-\newlabel{eq:q_mm@cref}{{[equation][17][]17}{[1][10][]10}{}{}{}}
-\newlabel{eq:tiou_midlife_prior}{{18}{10}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.18}{}}
-\newlabel{eq:tiou_midlife_prior@cref}{{[equation][18][]18}{[1][10][]10}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Philosophical Meaning of the Markov Lift}{11}{subsection.4.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Prior-Free Step and Curvature Detection Across EVMS, T-IOU, and PRV}{11}{subsection.4.5}\protected@file@percent }
-\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~2\else \numberline {2}Proposition\fi \thmtformatoptarg {Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}}{11}{proposition.2}\protected@file@percent }
-\newlabel{prop:curvature_snr}{{2}{11}{Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}{proposition.2}{}}
-\newlabel{prop:curvature_snr@cref}{{[proposition][2][]2}{[1][11][]11}{}{}{}}
+\@writefile{loe}{\contentsline {definition}{\ifthmt@listswap Definition~1\else \numberline {1}Definition\fi \thmtformatoptarg {Unified 3-State Bridge-IOU SDE}}{15}{definition.1}\protected@file@percent }
+\newlabel{def:unified_bridge}{{1}{15}{Unified 3-State Bridge-IOU SDE}{definition.1}{}}
+\newlabel{def:unified_bridge@cref}{{[definition][1][]1}{[1][14][]15}{}{}{}}
+\newlabel{eq:ou_velocity}{{18}{15}{Unified 3-State Bridge-IOU SDE}{equation.18}{}}
+\newlabel{eq:ou_velocity@cref}{{[equation][18][]18}{[1][15][]15}{}{}{}}
+\newlabel{eq:unified_sde}{{19}{15}{Unified 3-State Bridge-IOU SDE}{equation.19}{}}
+\newlabel{eq:unified_sde@cref}{{[equation][19][]19}{[1][15][]15}{}{}{}}
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~1\else \numberline {1}Theorem\fi \thmtformatoptarg {Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}}{15}{theorem.1}\protected@file@percent }
+\newlabel{thm:tiou_exact}{{1}{15}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{theorem.1}{}}
+\newlabel{thm:tiou_exact@cref}{{[theorem][1][]1}{[1][15][]15}{}{}{}}
+\newlabel{eq:tiou_path}{{20}{15}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.20}{}}
+\newlabel{eq:tiou_path@cref}{{[equation][20][]20}{[1][15][]15}{}{}{}}
+\newlabel{eq:tiou_kernel}{{21}{15}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.21}{}}
+\newlabel{eq:tiou_kernel@cref}{{[equation][21][]21}{[1][15][]15}{}{}{}}
+\newlabel{eq:iou_kernel}{{22}{15}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.22}{}}
+\newlabel{eq:iou_kernel@cref}{{[equation][22][]22}{[1][15][]15}{}{}{}}
+\newlabel{eq:exact_phi_q}{{23}{15}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.23}{}}
+\newlabel{eq:exact_phi_q@cref}{{[equation][23][]23}{[1][15][]15}{}{}{}}
+\newlabel{eq:q_vv_mv}{{24}{16}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.24}{}}
+\newlabel{eq:q_vv_mv@cref}{{[equation][24][]24}{[1][15][]16}{}{}{}}
+\newlabel{eq:q_mm}{{25}{16}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.25}{}}
+\newlabel{eq:q_mm@cref}{{[equation][25][]25}{[1][15][]16}{}{}{}}
+\newlabel{eq:tiou_midlife_prior}{{26}{16}{Exact Kernel, Closed-Form Markov Transition, Mid-Life Prior, and Nesting}{equation.26}{}}
+\newlabel{eq:tiou_midlife_prior@cref}{{[equation][26][]26}{[1][16][]16}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Philosophical Meaning of the Markov Lift}{17}{subsection.5.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Prior-Free Step and Curvature Detection Across EVMS, T-IOU, and PRV}{17}{subsection.5.5}\protected@file@percent }
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~2\else \numberline {2}Proposition\fi \thmtformatoptarg {Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}}{17}{proposition.2}\protected@file@percent }
+\newlabel{prop:curvature_snr}{{2}{17}{Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}{proposition.2}{}}
+\newlabel{prop:curvature_snr@cref}{{[proposition][2][]2}{[1][17][]17}{}{}{}}
+\newlabel{eq:var_prv_curv}{{27}{17}{Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}{equation.27}{}}
+\newlabel{eq:var_prv_curv@cref}{{[equation][27][]27}{[1][17][]17}{}{}{}}
+\newlabel{eq:var_tiou_curv}{{28}{17}{Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}{equation.28}{}}
+\newlabel{eq:var_tiou_curv@cref}{{[equation][28][]28}{[1][17][]17}{}{}{}}
 \citation{adams2007bayesian}
-\newlabel{eq:var_prv_curv}{{19}{12}{Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}{equation.19}{}}
-\newlabel{eq:var_prv_curv@cref}{{[equation][19][]19}{[1][12][]12}{}{}{}}
-\newlabel{eq:var_tiou_curv}{{20}{12}{Prior-Free Step and Curvature SNR Across EVMS, T-IOU, and PRV}{equation.20}{}}
-\newlabel{eq:var_tiou_curv@cref}{{[equation][20][]20}{[1][12][]12}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Adaptive GP-Bridge Filtering and Life Decision Control}{12}{section.5}\protected@file@percent }
-\newlabel{sec:adaptive_control}{{5}{12}{Adaptive GP-Bridge Filtering and Life Decision Control}{section.5}{}}
-\newlabel{sec:adaptive_control@cref}{{[section][5][]5}{[1][12][]12}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Unified Nested GP-Bridge with Online Jump Switching (\texttt  {AdaBridge+Jump})}{12}{subsection.5.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Optimal Life Decision-Making and the Foreseeable Responsibility Boundary}{12}{subsection.5.2}\protected@file@percent }
-\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces \texttt  {AdaBridge+Jump}: Unified Nested GP-Bridge BMA with GLR Changepoint Switching}}{13}{algorithm.1}\protected@file@percent }
-\newlabel{alg:adabridge}{{1}{13}{\texttt {AdaBridge+Jump}: Unified Nested GP-Bridge BMA with GLR Changepoint Switching}{algorithm.1}{}}
-\newlabel{alg:adabridge@cref}{{[algorithm][1][]1}{[1][12][]13}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Adaptive GP-Bridge Filtering and Life Decision Control}{18}{section.6}\protected@file@percent }
+\newlabel{sec:adaptive_control}{{6}{18}{Adaptive GP-Bridge Filtering and Life Decision Control}{section.6}{}}
+\newlabel{sec:adaptive_control@cref}{{[section][6][]6}{[1][18][]18}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Unified Nested GP-Bridge with Online Jump Switching (\texttt  {AdaBridge+Jump})}{18}{subsection.6.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Optimal Life Decision-Making and the Foreseeable Responsibility Boundary}{18}{subsection.6.2}\protected@file@percent }
+\newlabel{eq:life_bellman}{{29}{18}{Optimal Life Decision-Making and the Foreseeable Responsibility Boundary}{equation.29}{}}
+\newlabel{eq:life_bellman@cref}{{[equation][29][]29}{[1][18][]18}{}{}{}}
+\@writefile{loe}{\contentsline {assumption}{\ifthmt@listswap Assumption~1\else \numberline {1}Assumption\fi \thmtformatoptarg {Foreseeable Responsibility Boundary}}{18}{assumption.1}\protected@file@percent }
+\newlabel{assump:responsibility}{{1}{18}{Foreseeable Responsibility Boundary}{assumption.1}{}}
+\newlabel{assump:responsibility@cref}{{[assumption][1][]1}{[1][18][]18}{}{}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {1}{\ignorespaces \texttt  {AdaBridge+Jump}: Unified Nested GP-Bridge BMA with GLR Changepoint Switching}}{19}{algorithm.1}\protected@file@percent }
+\newlabel{alg:adabridge}{{1}{19}{\texttt {AdaBridge+Jump}: Unified Nested GP-Bridge BMA with GLR Changepoint Switching}{algorithm.1}{}}
+\newlabel{alg:adabridge@cref}{{[algorithm][1][]1}{[1][18][]19}{}{}{}}
 \citation{ikeda1989stochastic}
-\newlabel{eq:life_bellman}{{21}{14}{Optimal Life Decision-Making and the Foreseeable Responsibility Boundary}{equation.21}{}}
-\newlabel{eq:life_bellman@cref}{{[equation][21][]21}{[1][14][]14}{}{}{}}
-\@writefile{loe}{\contentsline {assumption}{\ifthmt@listswap Assumption~1\else \numberline {1}Assumption\fi \thmtformatoptarg {Foreseeable Responsibility Boundary}}{14}{assumption.1}\protected@file@percent }
-\newlabel{assump:responsibility}{{1}{14}{Foreseeable Responsibility Boundary}{assumption.1}{}}
-\newlabel{assump:responsibility@cref}{{[assumption][1][]1}{[1][14][]14}{}{}{}}
-\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~2\else \numberline {2}Theorem\fi \thmtformatoptarg {Cross-Philosophical Pathwise vs.\ Expected Dominance and Kantian Breakdown}}{14}{theorem.2}\protected@file@percent }
-\newlabel{thm:cross_phil_dominance}{{2}{14}{Cross-Philosophical Pathwise vs.\ Expected Dominance and Kantian Breakdown}{theorem.2}{}}
-\newlabel{thm:cross_phil_dominance@cref}{{[theorem][2][]2}{[1][14][]14}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Reproducible Numerical Verification and Strategy Simulations}{15}{section.6}\protected@file@percent }
-\newlabel{sec:simulations}{{6}{15}{Reproducible Numerical Verification and Strategy Simulations}{section.6}{}}
-\newlabel{sec:simulations@cref}{{[section][6][]6}{[1][14][]15}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.1}Check 0: Verification of Exact Tapered Bridge-IOU Identities}{15}{subsection.6.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.2}Experiment 1: Kantian Volatility-Boundary Tax and Jensen Gap}{15}{subsection.6.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.3}Experiments 2 and 5: Out-of-Sample Forecasting and Calibration Across Four Regimes}{15}{subsection.6.3}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Experiment 1 ($N = 100{,}000$ realizations per cell): Enacted expectations ${\mathbb  E}[\Pi _{\mathrm  {Kant}}^{\mathrm  {strict}}(\mathbf  {M}_{\mathrm  {act}})]$ in unclipped $\mathbb  R^8$ (\textbf  {Unc}) and clipped $[-1,1]^8$ (\textbf  {Clp}), Jensen gap $g := \mathrm  {Unc} - \mathrm  {detK}$, forbidden-excursion rate $P_f$, and Utilitarian expectation ($\mathbf  {U}$).}}{16}{table.caption.14}\protected@file@percent }
-\newlabel{tab:exp1_kant_tax}{{2}{16}{Experiment 1 ($N = 100{,}000$ realizations per cell): Enacted expectations $\E [\Pi _{\mathrm {Kant}}^{\mathrm {strict}}(\mathbf {M}_{\mathrm {act}})]$ in unclipped $\R ^8$ (\textbf {Unc}) and clipped $[-1,1]^8$ (\textbf {Clp}), Jensen gap $g := \mathrm {Unc} - \mathrm {detK}$, forbidden-excursion rate $P_f$, and Utilitarian expectation ($\mathbf {U}$)}{table.caption.14}{}}
-\newlabel{tab:exp1_kant_tax@cref}{{[table][2][]2}{[1][15][]16}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Experiment 2 ($M = 600$ lives per regime, $\sigma _{\mathrm  {pt}} = 0.15$, $N = 40$ quarterly observations over $t \in (0, 10]$): Out-of-sample RMSE and empirical $95\%$ credible coverage (in parentheses) at horizons $h = 0.5, 1.0, 3.0$ years.}}{16}{table.caption.15}\protected@file@percent }
-\newlabel{tab:exp2_forecast}{{3}{16}{Experiment 2 ($M = 600$ lives per regime, $\sigma _{\mathrm {pt}} = 0.15$, $N = 40$ quarterly observations over $t \in (0, 10]$): Out-of-sample RMSE and empirical $95\%$ credible coverage (in parentheses) at horizons $h = 0.5, 1.0, 3.0$ years}{table.caption.15}{}}
-\newlabel{tab:exp2_forecast@cref}{{[table][3][]3}{[1][16][]16}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Experiment 5: Out-of-sample extrapolation on a smooth $C^1$ habituation curve after assimilating $N = 40$ quarterly noisy observations on $(0, 10]$ (every second point shown). \texttt  {EVMS} ignores deceleration and shoots straight upward with falsely narrow $95\%$ bands missing the true path; \texttt  {PRV-BMA} preserves linear extrapolation with overly wide Brownian cones; \texttt  {T-IOU-BMA} tracks the $C^1$ bend downward alongside \texttt  {Matern32-GP} while keeping calibrated $95\%$ credible coverage (blue band) across the full $6$-year horizon.}}{17}{figure.caption.16}\protected@file@percent }
-\newlabel{fig:exp5_extrap}{{1}{17}{Experiment 5: Out-of-sample extrapolation on a smooth $C^1$ habituation curve after assimilating $N = 40$ quarterly noisy observations on $(0, 10]$ (every second point shown). \texttt {EVMS} ignores deceleration and shoots straight upward with falsely narrow $95\%$ bands missing the true path; \texttt {PRV-BMA} preserves linear extrapolation with overly wide Brownian cones; \texttt {T-IOU-BMA} tracks the $C^1$ bend downward alongside \texttt {Matern32-GP} while keeping calibrated $95\%$ credible coverage (blue band) across the full $6$-year horizon}{figure.caption.16}{}}
-\newlabel{fig:exp5_extrap@cref}{{[figure][1][]1}{[1][17][]17}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.4}Experiment 3: Prior-Free Step-Betrayal and Curvature Detector SNR}{17}{subsection.6.4}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Experiment 3: Prior-free step-betrayal ($s = 2$ yr, $\Delta = 0.50$) and quadratic-curvature ($s = 4$ yr, mask $= 1.50$) detection SNR across observation noise $\sigma _{\mathrm  {obs}}$.}}{18}{table.caption.17}\protected@file@percent }
-\newlabel{tab:exp3_snr}{{4}{18}{Experiment 3: Prior-free step-betrayal ($s = 2$ yr, $\Delta = 0.50$) and quadratic-curvature ($s = 4$ yr, mask $= 1.50$) detection SNR across observation noise $\sigma _{\mathrm {obs}}$}{table.caption.17}{}}
-\newlabel{tab:exp3_snr@cref}{{[table][4][]4}{[1][17][]18}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Experiment 4: Time-averaged 20-year scores for four life strategies across all five Draft~1 conceptions, comparing Character evaluation $\Pi (\mathbf  {m}_t)$ against Enacted expectation ${\mathbb  E}[\Pi (\mathbf  {M}_{\mathrm  {act}, t})]$ (with Kantian forbidden rate $P_f$).}}{18}{table.caption.18}\protected@file@percent }
-\newlabel{tab:exp4_strategies}{{5}{18}{Experiment 4: Time-averaged 20-year scores for four life strategies across all five Draft~1 conceptions, comparing Character evaluation $\Pi (\mathbf {m}_t)$ against Enacted expectation $\E [\Pi (\mathbf {M}_{\mathrm {act}, t})]$ (with Kantian forbidden rate $P_f$)}{table.caption.18}{}}
-\newlabel{tab:exp4_strategies@cref}{{[table][5][]5}{[1][18][]18}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {6.5}Experiment 4: 20-Year Dynamic Life Strategies Across Five Philosophies}{18}{subsection.6.5}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Experiment 4: 20-year character trajectories $\Pi _{\mathcal  {P}}(\mathbf  {m}_t)$ across four strategies under Strict Kant (top left), Utilitarianism (top right), and Active Nihilism (bottom). Notice the sharp structural reversal: S2 (Covert Shortcut) surges to first place under Utilitarianism around $t=7$ while collapsing deeply into the negative forbidden zone ($-0.666$) under Strict Kant; S4 (Iconoclastic Creator) dominates Active Nihilism ($+1.540$ terminal score) while trailing S1 under Kant and Utilitarianism.}}{19}{figure.caption.19}\protected@file@percent }
-\newlabel{fig:exp4_strategies}{{2}{19}{Experiment 4: 20-year character trajectories $\Pi _{\cP }(\mathbf {m}_t)$ across four strategies under Strict Kant (top left), Utilitarianism (top right), and Active Nihilism (bottom). Notice the sharp structural reversal: S2 (Covert Shortcut) surges to first place under Utilitarianism around $t=7$ while collapsing deeply into the negative forbidden zone ($-0.666$) under Strict Kant; S4 (Iconoclastic Creator) dominates Active Nihilism ($+1.540$ terminal score) while trailing S1 under Kant and Utilitarianism}{figure.caption.19}{}}
-\newlabel{fig:exp4_strategies@cref}{{[figure][2][]2}{[1][18][]19}{}{}{}}
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~2\else \numberline {2}Theorem\fi \thmtformatoptarg {Cross-Philosophical Pathwise vs.\ Expected Dominance and Kantian Breakdown}}{20}{theorem.2}\protected@file@percent }
+\newlabel{thm:cross_phil_dominance}{{2}{20}{Cross-Philosophical Pathwise vs.\ Expected Dominance and Kantian Breakdown}{theorem.2}{}}
+\newlabel{thm:cross_phil_dominance@cref}{{[theorem][2][]2}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Philosophical Meaning of Moral Randomness and Developmental Freedom}{20}{section.7}\protected@file@percent }
+\newlabel{sec:phil_randomness}{{7}{20}{Philosophical Meaning of Moral Randomness and Developmental Freedom}{section.7}{}}
+\newlabel{sec:phil_randomness@cref}{{[section][7][]7}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}The Four Layers of Moral Randomness: $\sigma _{\mathrm  {act}}$, $\sigma _m$, $\sigma _v$, and GLR Jumps}{21}{subsection.7.1}\protected@file@percent }
+\newlabel{subsec:four_layers}{{7.1}{21}{The Four Layers of Moral Randomness: \texorpdfstring {$\sigma _{\mathrm {act}}$, $\sigma _m$, $\sigma _v$}{sigma(act), sigma(m), sigma(v)}, and GLR Jumps}{subsection.7.1}{}}
+\newlabel{subsec:four_layers@cref}{{[subsection][1][7]7.1}{[1][20][]21}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Philosophical Implications: $(\sigma _v = 0, \sigma _m = 0)$ vs.\ $(\sigma _v > 0, \sigma _m = 0)$}{22}{subsection.7.2}\protected@file@percent }
+\newlabel{subsec:phil_comparison}{{7.2}{22}{Philosophical Implications: \texorpdfstring {$(\sigma _v = 0, \sigma _m = 0)$ vs.\ $(\sigma _v > 0, \sigma _m = 0)$}{(sigma(v) = 0, sigma(m) = 0) vs. (sigma(v) > 0, sigma(m) = 0)}}{subsection.7.2}{}}
+\newlabel{subsec:phil_comparison@cref}{{[subsection][2][7]7.2}{[1][22][]22}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Case 1: $(\sigma _v = 0, \sigma _m = 0)$ --- EVMS (Teleological Essentialism).}{22}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Case 2: $(\sigma _v > 0, \sigma _m = 0)$ --- Tapered Bridge-IOU (Plastic Teleology / Aristotelian Habituation).}{23}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Summary in one line each.}{23}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Reproducible Numerical Verification and Strategy Simulations}{24}{section.8}\protected@file@percent }
+\newlabel{sec:simulations}{{8}{24}{Reproducible Numerical Verification and Strategy Simulations}{section.8}{}}
+\newlabel{sec:simulations@cref}{{[section][8][]8}{[1][23][]24}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}Check 0: Verification of Exact Tapered Bridge-IOU Identities}{24}{subsection.8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.2}Experiment 1: Kantian Volatility-Boundary Tax and Jensen Gap}{24}{subsection.8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.3}Experiments 2 and 5: Out-of-Sample Forecasting and Calibration Across Four Regimes}{24}{subsection.8.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Experiment 1 ($N = 100{,}000$ realizations per cell): Enacted expectations ${\mathbb  E}[\Pi _{\mathrm  {Kant}}^{\mathrm  {strict}}(\mathbf  {M}_{\mathrm  {act}})]$ in unclipped $\mathbb  R^8$ (\textbf  {Unc}) and clipped $[-1,1]^8$ (\textbf  {Clp}), Jensen gap $g := \mathrm  {Unc} - \mathrm  {detK}$, forbidden-excursion rate $P_f$, and Utilitarian expectation ($\mathbf  {U}$).}}{25}{table.caption.20}\protected@file@percent }
+\newlabel{tab:exp1_kant_tax}{{2}{25}{Experiment 1 ($N = 100{,}000$ realizations per cell): Enacted expectations $\E [\Pi _{\mathrm {Kant}}^{\mathrm {strict}}(\mathbf {M}_{\mathrm {act}})]$ in unclipped $\R ^8$ (\textbf {Unc}) and clipped $[-1,1]^8$ (\textbf {Clp}), Jensen gap $g := \mathrm {Unc} - \mathrm {detK}$, forbidden-excursion rate $P_f$, and Utilitarian expectation ($\mathbf {U}$)}{table.caption.20}{}}
+\newlabel{tab:exp1_kant_tax@cref}{{[table][2][]2}{[1][24][]25}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Experiment 2 ($M = 600$ lives per regime, $\sigma _{\mathrm  {pt}} = 0.15$, $N = 40$ quarterly observations over $t \in (0, 10]$): Out-of-sample RMSE and empirical $95\%$ credible coverage (in parentheses) at horizons $h = 0.5, 1.0, 3.0$ years.}}{25}{table.caption.21}\protected@file@percent }
+\newlabel{tab:exp2_forecast}{{3}{25}{Experiment 2 ($M = 600$ lives per regime, $\sigma _{\mathrm {pt}} = 0.15$, $N = 40$ quarterly observations over $t \in (0, 10]$): Out-of-sample RMSE and empirical $95\%$ credible coverage (in parentheses) at horizons $h = 0.5, 1.0, 3.0$ years}{table.caption.21}{}}
+\newlabel{tab:exp2_forecast@cref}{{[table][3][]3}{[1][25][]25}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Experiment 5: Out-of-sample extrapolation on a smooth $C^1$ habituation curve after assimilating $N = 40$ quarterly noisy observations on $(0, 10]$ (every second point shown). \texttt  {EVMS} ignores deceleration and shoots straight upward with falsely narrow $95\%$ bands missing the true path; \texttt  {PRV-BMA} preserves linear extrapolation with overly wide Brownian cones; \texttt  {T-IOU-BMA} tracks the $C^1$ bend downward alongside \texttt  {Matern32-GP} while keeping calibrated $95\%$ credible coverage (blue band) across the full $6$-year horizon.}}{26}{figure.caption.22}\protected@file@percent }
+\newlabel{fig:exp5_extrap}{{2}{26}{Experiment 5: Out-of-sample extrapolation on a smooth $C^1$ habituation curve after assimilating $N = 40$ quarterly noisy observations on $(0, 10]$ (every second point shown). \texttt {EVMS} ignores deceleration and shoots straight upward with falsely narrow $95\%$ bands missing the true path; \texttt {PRV-BMA} preserves linear extrapolation with overly wide Brownian cones; \texttt {T-IOU-BMA} tracks the $C^1$ bend downward alongside \texttt {Matern32-GP} while keeping calibrated $95\%$ credible coverage (blue band) across the full $6$-year horizon}{figure.caption.22}{}}
+\newlabel{fig:exp5_extrap@cref}{{[figure][2][]2}{[1][26][]26}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.4}Experiment 3: Prior-Free Step-Betrayal and Curvature Detector SNR}{26}{subsection.8.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Experiment 3: Prior-free step-betrayal ($s = 2$ yr, $\Delta = 0.50$) and quadratic-curvature ($s = 4$ yr, mask $= 1.50$) detection SNR across observation noise $\sigma _{\mathrm  {obs}}$.}}{27}{table.caption.23}\protected@file@percent }
+\newlabel{tab:exp3_snr}{{4}{27}{Experiment 3: Prior-free step-betrayal ($s = 2$ yr, $\Delta = 0.50$) and quadratic-curvature ($s = 4$ yr, mask $= 1.50$) detection SNR across observation noise $\sigma _{\mathrm {obs}}$}{table.caption.23}{}}
+\newlabel{tab:exp3_snr@cref}{{[table][4][]4}{[1][26][]27}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Experiment 4: Time-averaged 20-year scores for four life strategies across all five Draft~1 conceptions, comparing Character evaluation $\Pi (\mathbf  {m}_t)$ against Enacted expectation ${\mathbb  E}[\Pi (\mathbf  {M}_{\mathrm  {act}, t})]$ (with Kantian forbidden rate $P_f$).}}{27}{table.caption.24}\protected@file@percent }
+\newlabel{tab:exp4_strategies}{{5}{27}{Experiment 4: Time-averaged 20-year scores for four life strategies across all five Draft~1 conceptions, comparing Character evaluation $\Pi (\mathbf {m}_t)$ against Enacted expectation $\E [\Pi (\mathbf {M}_{\mathrm {act}, t})]$ (with Kantian forbidden rate $P_f$)}{table.caption.24}{}}
+\newlabel{tab:exp4_strategies@cref}{{[table][5][]5}{[1][27][]27}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.5}Experiment 4: 20-Year Dynamic Life Strategies Across Five Philosophies}{27}{subsection.8.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Experiment 4: 20-year character trajectories $\Pi _{\mathcal  {P}}(\mathbf  {m}_t)$ across four strategies under Strict Kant (top left), Utilitarianism (top right), and Active Nihilism (bottom). Notice the sharp structural reversal: S2 (Covert Shortcut) surges to first place under Utilitarianism around $t=7$ while collapsing deeply into the negative forbidden zone ($-0.666$) under Strict Kant; S4 (Iconoclastic Creator) dominates Active Nihilism ($+1.540$ terminal score) while trailing S1 under Kant and Utilitarianism.}}{28}{figure.caption.25}\protected@file@percent }
+\newlabel{fig:exp4_strategies}{{3}{28}{Experiment 4: 20-year character trajectories $\Pi _{\cP }(\mathbf {m}_t)$ across four strategies under Strict Kant (top left), Utilitarianism (top right), and Active Nihilism (bottom). Notice the sharp structural reversal: S2 (Covert Shortcut) surges to first place under Utilitarianism around $t=7$ while collapsing deeply into the negative forbidden zone ($-0.666$) under Strict Kant; S4 (Iconoclastic Creator) dominates Active Nihilism ($+1.540$ terminal score) while trailing S1 under Kant and Utilitarianism}{figure.caption.25}{}}
+\newlabel{fig:exp4_strategies@cref}{{[figure][3][]3}{[1][27][]28}{}{}{}}
 \citation{louriki2019brownian,ekstrom2017optimal}
 \citation{driver2017continuous}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Architectural synthesis: Stationary Mat\'ern-3/2 GP vs.\ EVMS vs.\ PRV vs.\ Tapered Bridge-IOU / \texttt  {AdaBridge+Jump}.}}{29}{table.caption.26}\protected@file@percent }
+\newlabel{tab:synthesis_4way}{{6}{29}{Architectural synthesis: Stationary Mat\'ern-3/2 GP vs.\ EVMS vs.\ PRV vs.\ Tapered Bridge-IOU / \texttt {AdaBridge+Jump}}{table.caption.26}{}}
+\newlabel{tab:synthesis_4way@cref}{{[table][6][]6}{[1][29][]29}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Synthesis: Analytical Power vs.\ Predictive Regression and Roadmap}{29}{section.9}\protected@file@percent }
+\newlabel{sec:synthesis}{{9}{29}{Synthesis: Analytical Power vs.\ Predictive Regression and Roadmap}{section.9}{}}
+\newlabel{sec:synthesis@cref}{{[section][9][]9}{[1][29][]29}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Comparative trade-offs (model selection kept open).}{29}{section*.27}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Scope boundaries and roadmap to Draft 3.}{29}{section*.28}\protected@file@percent }
 \bibstyle{plainnat}
 \bibdata{brownian_ethics,draft2_refs}
 \bibcite{adams2007bayesian}{{1}{2007}{{Adams and MacKay}}{{}}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Architectural synthesis: Stationary Mat\'ern-3/2 GP vs.\ EVMS vs.\ PRV vs.\ Tapered Bridge-IOU / \texttt  {AdaBridge+Jump}.}}{20}{table.caption.20}\protected@file@percent }
-\newlabel{tab:synthesis_4way}{{6}{20}{Architectural synthesis: Stationary Mat\'ern-3/2 GP vs.\ EVMS vs.\ PRV vs.\ Tapered Bridge-IOU / \texttt {AdaBridge+Jump}}{table.caption.20}{}}
-\newlabel{tab:synthesis_4way@cref}{{[table][6][]6}{[1][20][]20}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Synthesis: Analytical Power vs.\ Predictive Regression and Roadmap}{20}{section.7}\protected@file@percent }
-\newlabel{sec:synthesis}{{7}{20}{Synthesis: Analytical Power vs.\ Predictive Regression and Roadmap}{section.7}{}}
-\newlabel{sec:synthesis@cref}{{[section][7][]7}{[1][20][]20}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Final architectural verdict.}{20}{section*.21}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Scope boundaries and roadmap to Draft 3.}{20}{section*.22}\protected@file@percent }
 \bibcite{bedini2016brownian}{{2}{2016}{{Bedini et~al.}}{{Bedini, Buckdahn, and Engelbert}}}
 \bibcite{chen2018neural}{{3}{2018}{{Chen et~al.}}{{Chen, Rubanova, Bettencourt, and Duvenaud}}}
 \bibcite{doob1984classical}{{4}{1984}{{Doob}}{{}}}
@@ -201,4 +244,4 @@
 \bibcite{taylor1994stochastic}{{23}{1994}{{Taylor et~al.}}{{Taylor, Cumberland, and Sy}}}
 \bibcite{todorov2009efficient}{{24}{2009}{{Todorov}}{{}}}
 \bibcite{voelkle2012sem}{{25}{2012}{{Voelkle et~al.}}{{Voelkle, Oud, Davidov, and Schmidt}}}
-\gdef \@abspage@last{22}
+\gdef \@abspage@last{31}
