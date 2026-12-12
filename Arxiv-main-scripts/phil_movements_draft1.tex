@@ -36,7 +36,7 @@
 \maketitle
 
 \begin{abstract}
-Evaluating how individual human actions shape moral trajectories across diverse philosophical traditions requires a formal representation capable of encoding both normative doctrines and concrete acts without begging moral questions. In our broader modeling program, an agent's lifetime unfolds along time $t$, while a vertical scalar state $X_t = \Pi_{\cP}(M_t) \in \R$ tracks the one-dimensional projection of an underlying state $M_t \in \cM_{\cP}$ under a chosen philosophical conception $\cP$. This first foundational draft establishes the philosophical and geometric groundwork preceding continuous-time stochastic dynamics. First, we formalize five core moral conceptions---Nihilism, Deontology, Utilitarianism, Stoicism, and Virtue Ethics---grounded in primary sources, notably Kant's \emph{Groundwork of the Metaphysics of Morals} \citep{kant1785groundwork}. Second, we analyze the existing five-dimensional meta-ethical basis space ($e_1$--$e_5$) and its derived value profiles, proving why meta-ethical axes cannot directly score arbitrary actions and why appending a naive sixth ``goodness'' axis renders the model circular and collapses inter-philosophical disagreement. Third, we introduce a two-layer separation that preserves $e_1$--$e_5$ for classifying theories while representing concrete acts in a pre-moral, descriptive, signed \emph{8-Axis Action Basis} $\cA \subset [-1,+1]^8$ partitioned into world/agent impacts ($b_1$--$b_5$) and agential form ($b_6$--$b_8$). Fourth, we map each philosophy to an $\ell_2$-normalized direction vector $\hat{\mathbf{w}}_{\cP}$ for linear angle--amplitude scoring and construct a finite-tier, side-constrained projection operator $\Pi_{\mathrm{Kant}}$ that captures Kant's distinction between \emph{Pflichtwidrig}, \emph{Pflichtm\"a{\ss}ig}, and \emph{Aus Pflicht}. Finally, we validate the framework against a 25-action benchmark covering classical ethical dilemmas and Kant's four \emph{Groundwork} examples.
+Evaluating how individual human actions shape moral trajectories across diverse philosophical traditions requires a formal representation capable of encoding both normative doctrines and concrete acts without begging moral questions. In our broader modeling program, an agent's lifetime unfolds along time $t$, while a vertical scalar state $X_t = \Pi_{\cP}(M_t) \in \R$ tracks the one-dimensional projection of an underlying state $M_t \in \cM_{\cP}$ under a chosen philosophical conception $\cP$. This first foundational draft establishes the philosophical and geometric groundwork preceding continuous-time stochastic dynamics. First, we formalize five core moral conceptions---Nihilism, Deontology, Utilitarianism, Stoicism, and Virtue Ethics---grounded in primary sources, notably Kant's \emph{Groundwork of the Metaphysics of Morals} \citep{kant1785groundwork}. Second, we analyze the existing five-dimensional meta-ethical basis space ($e_1$--$e_5$) and its derived value profiles, proving why meta-ethical axes cannot directly score arbitrary actions and why appending a naive sixth ``goodness'' axis renders the model circular and collapses inter-philosophical disagreement. Third, we introduce a two-layer separation that preserves $e_1$--$e_5$ for classifying theories while representing concrete acts in a pre-moral, descriptive, signed \emph{8-Axis Action Basis} $\cA \subset [-1,+1]^8$ partitioned into world/agent impacts ($b_1$--$b_5$) and agential form ($b_6$--$b_8$). Fourth, we map each philosophy to an $\ell_2$-normalized direction vector $\hat{\mathbf{w}}_{\cP}$ for linear angle--amplitude scoring and analyze deontological projection in depth: we formalize orthodox \emph{Classical Kantian Absolutism} ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$) over discrete moral tiers and categorical prohibitions $\cB_{\mathrm{forbid}}$, diagnose its philosophical limitations (the empirical unattainability of unmixed motives and conflict-free absolutes) and six mathematical pathologies (codimension-1 jump discontinuities, unbounded Lipschitz constants, plateau collapse, noise fragility, state-space fragmentation, and dynamic singularities), and systematically compare three continuous extensions on the unified state space $\cM_{\cP} = \cH$---weighted \emph{prima facie} (Rossian) deontology, Kagan-style smooth threshold deontology \citep{kagan1989limits}, and \emph{Boundary-Attenuated Continuous Strict Deontology} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$). We prove global Lipschitz continuity, strict non-compensability, and singular convergence to classical absolutism for $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, justifying its selection over the competing variants. Finally, we validate the full operator family against a 25-action benchmark, boundary-constellation contrasts, and a continuous deception-boundary sweep.
 \end{abstract}
 
 %======================================================================
@@ -58,10 +58,10 @@ We resolve this impasse through a \textbf{two-layer architecture}:
     \item \textbf{Layer 1 --- Meta-Ethical Basis Space ($\cV \subset \R^5$, axes $e_1$--$e_5$):} Classifies how philosophical frameworks ground normativity and determines how they weight action attributes.
     \item \textbf{Layer 2 --- Pre-Moral Action Space ($\cA \subset [-1,+1]^8$, axes $b_1$--$b_8$):} Represents an arbitrary action $\mathbf{a} = (\mathbf{a}_{\mathrm{world}}, \mathbf{a}_{\mathrm{form}}) \in \cA$ in purely descriptive, signed coordinates separating what the action brings about ($b_1$--$b_5$) from how and why the agent performs it ($b_6$--$b_8$).
 \end{enumerate}
-Continuous-evaluation traditions project $\mathbf{a}$ linearly via $\langle \mathbf{a}, \hat{\mathbf{w}}_{\cP} \rangle = \|\mathbf{a}\|_2 \cos\theta(\mathbf{a}, \hat{\mathbf{w}}_{\cP})$, where $\|\mathbf{a}\|_2$ reflects moral stakes and $\hat{\mathbf{w}}_{\cP}$ is an $\ell_2$-normalized philosophy vector. By contrast, Kantian deontology requires a non-linear, finite-tier projection operator $\Pi_{\mathrm{Kant}}$ incorporating categorical side-constraints (forbidden perfect-duty violations) and a goodwill gate.
+Continuous-evaluation traditions (Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism) project $\mathbf{a}$ linearly via $\langle \mathbf{a}, \hat{\mathbf{w}}_{\cP} \rangle = \|\mathbf{a}\|_2 \cos\theta(\mathbf{a}, \hat{\mathbf{w}}_{\cP})$, where $\|\mathbf{a}\|_2$ reflects moral stakes and $\hat{\mathbf{w}}_{\cP}$ is an $\ell_2$-normalized philosophy vector. By contrast, Kantian deontology rejects linear trade-offs across categorical side-constraints: we first formalize \emph{Classical Kantian Absolutism} ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$) with discrete tiers and hard boundaries, expose the philosophical and mathematical pathologies caused by unachievable absolutes, and then develop and select \emph{Boundary-Attenuated Continuous Strict Deontology} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$) among three continuous extensions on a unified state manifold.
 
 \paragraph{Scope of Working Draft 1.}
-Following a step-by-step construction, this draft establishes the philosophical and geometric foundation: the five core movements (Section~\ref{sec:movements}), the 5D meta-ethical space and its structural limitations (Section~\ref{sec:meta_space}), the 8-axis action basis and evaluation operators including $\Pi_{\mathrm{Kant}}$ (Section~\ref{sec:action_basis}), a 25-action validation benchmark (Section~\ref{sec:benchmark}), and modeling caveats alongside the interface to future stochastic-bridge dynamics (Section~\ref{sec:outlook}). Continuous-time stochastic processes (dynamic Brownian bridges, random-horizon conditioning, Doob $h$-transforms, pathwise dominance, and multi-agent games) will be layered onto this foundation in subsequent drafts.
+Following a step-by-step construction, this draft establishes the philosophical and geometric foundation: the five core movements and deontological sub-traditions (Section~\ref{sec:movements}), the 5D meta-ethical space and its structural limitations (Section~\ref{sec:meta_space}), the 8-axis action basis, linear projections, Classical Kantian Absolutism, its critique, and continuous deontological extensions culminating in $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ (Section~\ref{sec:action_basis}), a 25-action benchmark and cross-variant boundary-sweep validation (Section~\ref{sec:benchmark}), and modeling caveats alongside the interface to future stochastic-bridge dynamics (Section~\ref{sec:outlook}). Continuous-time stochastic processes (dynamic Brownian bridges, random-horizon conditioning, Doob $h$-transforms, pathwise dominance, and multi-agent games) will be layered onto this foundation in subsequent drafts.
 
 %======================================================================
 \section{Core Philosophical Movements and Moral Conceptions}
@@ -77,10 +77,10 @@ To formalize how Kant evaluates concrete actions, three foundational distinction
 \begin{enumerate}
     \item \textbf{Threefold moral status of acts (Ak.~397--400):} Actions are categorized as (i) \emph{pflichtwidrig} (contrary to duty, impermissible regardless of utility, Ak.~397); (ii) \emph{pflichtm\"a{\ss}ig} from inclination or prudent self-interest (such as a shopkeeper charging fair prices to protect reputation, or a naturally sympathetic person helping merely from warm feeling---externally lawful and deserving ``Lob und Aufmunterung, aber nicht Hochsch\"atzung,'' yet lacking moral worth, Ak.~397--398); and (iii) \emph{aus Pflicht} (performed from practical principle and \emph{Achtung} for the moral law, Ak.~399--401).
     \item \textbf{Formulations of the Categorical Imperative:} Unlike hypothetical imperatives (rules of skill or counsels of prudence contingent on an antecedent desire, Ak.~414--416), the categorical imperative commands unconditionally, independent of success (``die Gesinnung, der Erfolg mag sein, welcher er wolle,'' Ak.~416). Kant expresses it equivalently via: (a) \emph{Universal Law} (``handle nur nach derjenigen Maxime, durch die du zugleich wollen kannst, da{\ss} sie ein allgemeines Gesetz werde,'' Ak.~421); (b) \emph{Humanity as an End in Itself} (never treating rational nature, in oneself or another, merely as a means, Ak.~429); and (c) \emph{Autonomy in a Kingdom of Ends} (\emph{Reich der Zwecke}, Ak.~432--436, 440--441), anchoring the absolute \emph{dignity} (\emph{W\"urde}) of persons above all market or affective price (\emph{Marktpreis}/\emph{Affektionspreis}, Ak.~434--435).
-    \item \textbf{Perfect vs.\ imperfect duties and the danger of amoral self-control:} A \emph{perfect duty} (\emph{vollkommene Pflicht}) admits ``keine Ausnahme zum Vorteil der Neigung'' (Ak.~421n): despairing suicide and false promising fail universalization by strict contradiction in conception and violate humanity as an end in itself (Ak.~422, 429--430). \emph{Imperfect duties} (\emph{unvollkommene/weitere Pflichten}, such as cultivating one's talents and aiding others in need, Ak.~423--424) allow latitude in execution yet forbid maxims of wholesale neglect. Crucially, Kant warns that moderation in affects and cool deliberation without a good will can render an actor ``\"au{\ss}erst b\"ose und sch\"adlich'' (Ak.~394)---demanding that any formal action model separate calm self-mastery from moral intent.
+    \item \textbf{Perfect vs.\ imperfect duties and the empirical gap of pure absolutes:} A \emph{perfect duty} (\emph{vollkommene Pflicht}) admits ``keine Ausnahme zum Vorteil der Neigung'' (Ak.~421n): despairing suicide and false promising fail universalization by strict contradiction in conception and violate humanity as an end in itself (Ak.~422, 429--430). \emph{Imperfect duties} (\emph{unvollkommene/weitere Pflichten}, such as cultivating one's talents and aiding others in need, Ak.~423--424) allow latitude (\emph{Spielraum}) in execution yet forbid maxims of wholesale neglect. Crucially, Kant warns that moderation in affects and cool deliberation without a good will can render an actor ``\"au{\ss}erst b\"ose und sch\"adlich'' (Ak.~394)---demanding that any formal action model separate calm self-mastery from moral intent. At the same time, Kant candidly acknowledges that empirical human agents always feel ``ein m\"achtiges Gegengewicht gegen alle Gebote der Pflicht'' in their needs and inclinations (Ak.~405) and that moral perfection remains an \emph{a priori} rational ideal rather than an observable empirical sample (Ak.~408--409)---a tension that directly motivates moving from rigid absolutist step functions to continuous boundary-sensitive operators.
 \end{enumerate}
-\begin{remark}[Pluralistic Extensions]
-Whereas classical Kantianism treats perfect-duty prohibitions as exceptionless side-constraints, 20th-century Rossian deontology introduces competing \emph{prima facie} duties whose actual obligation must be weighed contextually. Within our modeling architecture, classical Kantianism occupies the strict side-constrained pole, while pluralistic variants correspond to relaxing hard vetoes toward weighted finite-state thresholds.
+\begin{remark}[Deontological Sub-Traditions: Absolutism, Pluralism, Thresholds, and Continuous Strictness]
+Whereas orthodox \emph{Classical Kantian Absolutism} treats perfect-duty prohibitions as exceptionless, zero-tolerance boundaries separating discrete moral tiers, three major deontological refinements address real-world complexity differently: (i) 20th-century \emph{Rossian pluralism} replaces absolute rules with competing \emph{prima facie} duties whose actual obligation must be balanced contextually; (ii) \emph{moderate threshold deontology} \citep{kagan1989limits} maintains strict constraints up to a finite catastrophic threshold beyond which overwhelming good overrides the prohibition; and (iii) \emph{boundary-attenuated continuous strict deontology} retains Kant's exceptionless non-compensability inside forbidden regions while replacing discontinuous jumps with smooth pre-boundary caution and graded violation depth. Within our Layer~2 architecture (Section~\ref{sec:action_basis}), Classical Absolutism serves as the rigorous orthodox benchmark, while all three refinements are formalized as an explicit parameter-controlled family.
 \end{remark}
 
 \subsection{Utilitarianism (Consequentialism)}
@@ -217,11 +217,11 @@ Consequently, evaluating arbitrary actions requires separating \emph{how a philo
 \label{sec:action_basis}
 %======================================================================
 
-\subsection{Finite vs.\ Continuous Moral State Spaces}
-Following our general formulation, each philosophical conception $\cP$ specifies a tuple $\cP = (\cM_{\cP}, \allowbreak \Pi_{\cP}, \allowbreak F_{\cP}, \allowbreak \sigma_{\cP}, \allowbreak \tau_{\cP})$, where $\cM_{\cP}$ is the native moral state space and $\Pi_{\cP} : \cM_{\cP} \to \R$ maps states or actions to scalar moral evaluations (while $F_{\cP}, \sigma_{\cP}, \tau_{\cP}$ govern stochastic lifetime dynamics developed in later drafts). Crucially, $\cM_{\cP}$ takes one of two structural forms:
+\subsection{Unified Continuous vs.\ Discrete Moral State Spaces}
+Following our general formulation, each philosophical conception $\cP$ specifies a tuple $\cP = (\cM_{\cP}, \allowbreak \Pi_{\cP}, \allowbreak F_{\cP}, \allowbreak \sigma_{\cP}, \allowbreak \tau_{\cP})$, where $\cM_{\cP}$ is the native moral state space and $\Pi_{\cP} : \cM_{\cP} \to \R$ maps states or actions to scalar moral evaluations (while $F_{\cP}, \sigma_{\cP}, \tau_{\cP}$ govern lifetime dynamics developed in later drafts). A central architectural choice concerns whether deontology requires a qualitatively separate discrete state space or can be unified on the same continuous manifold as the remaining traditions:
 \begin{itemize}
-    \item \textbf{Continuous Hilbert/Euclidean Space ($\cM_{\cP} = \cH$):} Models traditions where action evaluation aggregates continuous trade-offs across ethical dimensions via a bounded linear functional $\Pi_{\cP}(M_t) = \la M_t, \hat{\mathbf{w}}_{\cP} \ra_{\cH}$ (giving $X_t \in \R$). In the finite-rank static instantiation of this draft, $\cA \subset [-1,+1]^8 \hookrightarrow \cH$ with the standard Euclidean inner product.
-    \item \textbf{Finite Categorical Space with Forbidden Boundaries ($\cM_{\cP} = \cS$, $\cB_{\mathrm{forbid}}$):} Required for Kantian deontology, where discrete moral tiers $\cS = \{\textit{Pflichtwidrig}, \allowbreak \textit{Imperfect-Duty Deficit}, \allowbreak \textit{Pflichtm\"a{\ss}ig}, \allowbreak \textit{Aus Pflicht}\}$ and categorical prohibitions $\cB_{\mathrm{forbid}}$ forbid compensating a perfect-duty violation with any magnitude of beneficial consequences.
+    \item \textbf{Unified Continuous Hilbert/Euclidean Space ($\cM_{\cP} = \cH$):} Under Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism, action evaluation aggregates continuous trade-offs via a bounded linear functional $\Pi_{\cP}(M_t) = \la M_t, \hat{\mathbf{w}}_{\cP} \ra_{\cH}$ (giving $X_t \in \R$). In the finite-rank static instantiation of this draft, $\cA \subset [-1,+1]^8 \hookrightarrow \cH$ with the standard Euclidean inner product. As Section~\ref{sec:kant_extensions} establishes, our selected continuous strict deontological operator $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ brings Kantian evaluation onto the same continuous space $\cM_{\mathrm{Kant}} = \cH$ while preserving categorical non-compensability.
+    \item \textbf{Classical Discrete-Tier Space ($\cM_{\mathrm{Kant}}^{\mathrm{abs}} = \cS$, $\cB_{\mathrm{forbid}}$):} By contrast, orthodox Classical Kantian Absolutism posits a discrete moral-status alphabet $\cS = \{\textit{Pflichtwidrig}, \allowbreak \textit{Imperfect-Duty Deficit}, \allowbreak \textit{Pflichtm\"a{\ss}ig}, \allowbreak \textit{Aus Pflicht}\}$ paired with hard categorical prohibitions $\cB_{\mathrm{forbid}}$ barring any trade-off between perfect-duty violations and beneficial outcomes. Rather than keeping $\cS$ as an isolated native state space, our continuous generalization recovers these four statuses as emergent descriptive value zones of a globally Lipschitz map $\Pi_{\mathrm{Kant}}^{\mathrm{strict}} : \cH \to \R$.
 \end{itemize}
 
 \subsection{The 8-Axis Pre-Moral Action Basis (\texorpdfstring{$\cA \subset [-1, +1]^8$}{A subset [-1, +1]\^8})}
@@ -230,7 +230,7 @@ We represent any candidate action $\mathbf{a} = (b_1, \dots, b_8)^\top \in \cA \
 
 \begin{table}[tbp]
 \centering
-\caption{The 8-Axis Pre-Moral Action Basis $\cA \subset [-1,+1]^8$. Block~A encodes world and agent impact; Block~B encodes agential form, directly inheriting action-level counterparts of $e_5$, $e_2$, and $e_3$.}
+\caption{The 8-Axis Pre-Moral Action Basis $\cA \subset [-1,+1]^8$. External Block~A encodes world and agent impact; internal Block~B encodes agential form, directly inheriting action-level counterparts of $e_5$, $e_2$, and $e_3$.}
 \label{tab:8_axes}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -266,7 +266,7 @@ Notice how every axis in Table~\ref{tab:8_axes} is strictly descriptive: an exte
 \subsubsection*{Boundary Intricacies and Sign-Disambiguation Protocol}
 Because real moral dilemmas activate multiple axes simultaneously, disciplined coordinate assignment requires resolving five recurring sign boundaries:
 \begin{enumerate}
-    \item \textbf{Civil disobedience ($b_2,b_3>0, b_8<0$) vs.\ coercive protest ($b_2,b_8<0$) vs.\ covert rescue ($b_2>0, b_3,b_8<0$):} Why is peaceful civil disobedience coded $(b_2,b_3>0, b_8<0)$ rather than $(b_2,b_8<0)$? In the canonical Rawlsian and Gandhian formulation \citep{rawls1971theory}, peaceful civil disobedience is public, non-coercive, and conscientious: it affirms equal moral agency ($b_2>0$) and acts openly while accepting legal penalties ($b_3>0$), violating only positive institutional statutes ($b_8<0$). By contrast, when a protest crosses from conscientious non-compliance (e.g., sitting in a segregated seat) into coercive obstruction of unwilling third parties (e.g., blocking ambulances or trapping commuters as tactical leverage), $b_2$ flips negative ($b_2,b_8<0$), even without physical violence. Conversely, clandestine humanitarian defiance (e.g., hiding persecuted refugees using forged documents) preserves $b_2>0$ while turning $b_3<0$ ($b_2>0, b_3,b_8<0$). Under a strict legalist reading (such as Kant's late \emph{Rechtslehre}), any unlawful challenge to public jurisdiction might be contested as weakening civil reciprocity; keeping $b_8$ separate from $b_2$ and $b_3$ exposes that institutional tension explicitly rather than conflating unjust laws with coercion or fraud, and sharply separates all three cases from bureaucratic evil ($b_8>0, b_1,b_2<0$).
+    \item \textbf{Civil disobedience ($b_2,b_3>0, b_8<0$) vs.\ coercive protest ($b_2,b_8<0$) vs.\ covert rescue ($b_2>0, b_3,b_8<0$):} Why is peaceful civil disobedience coded $(b_2,b_3>0, b_8<0)$ rather than $(b_2,b_8<0)$? In the canonical Rawlsian and Gandhian formulation \citep{rawls1971theory}, peaceful civil disobedience is public, non-coercive, and conscientious: it affirms equal moral agency ($b_2>0$) and acts openly while accepting legal penalties ($b_3>0$), violating only positive institutional statutes ($b_8<0$). By contrast, when a protest shifts from conscientious non-compliance (e.g., sitting in a segregated seat) to coercive obstruction of unwilling third parties (e.g., trapping commuters in traffic blockades as tactical leverage), $b_2$ flips negative ($b_2,b_8<0$) even without physical violence. Importantly, this does not deny that disruptive protests aim at a worthy future cause ($b_7>0$) or can produce real positive effects---such as forcing public reflection, breaking political apathy, and advancing long-term reform---which enter positively into $b_1$ alongside the immediate disruption, stress, or (in extreme cases such as delaying emergency responders) acute physical harm imposed on bystanders. Rather, the moral question is whether the prospective good effects justify the coercive means: Utilitarianism evaluates the net balance in $b_1$ (often near zero or negative unless future gains clearly outweigh immediate third-party harm), whereas Kantian deontology rejects using unwilling bystanders as mere leverage regardless of downstream benefits. Conversely, \emph{covert rescue} denotes clandestine humanitarian defiance under a persecutory or murderous regime---for example, hiding targeted refugees or issuing forged identity papers when open protest would invite immediate arrest and lethal harm to the victims. Here the agent protects and respects the victims' lives and agency without coercing third parties ($b_1, b_2 > 0$) and acts from strong moral commitment ($b_7 > 0$) at personal risk ($b_4 < 0$), but must rely on epistemic deception ($b_3 < 0$; false documents, concealed identities) alongside breaking positive law ($b_8 < 0$). This places covert rescue in direct structural analogy to the emergency lie (\#10): consequentialist and character-based traditions score it strongly positive, whereas strict Kantian deontology triggers $\cB_{\mathrm{forbid}}$ via $b_3 < -\theta_3$. Under a strict legalist reading (such as Kant's late \emph{Rechtslehre}), any unlawful challenge to public jurisdiction ($b_8 < 0$) might be contested as weakening civil reciprocity; keeping $b_8$ separate from $b_2$ and $b_3$ exposes that institutional tension explicitly rather than conflating unjust laws with coercion or fraud, and sharply separates all three resistance modes from bureaucratic evil ($b_8>0, b_1,b_2<0$).
     \item \textbf{Epistemic deception ($b_3$) vs.\ coercion ($b_2$) in emergency lies and lawful punishment:} In lying to a murderer at the door, deception enters directly on $b_3<0$, whereas protecting the intended victim's life against lethal violence prevents $b_2$ from collapsing into net coercion ($b_2 \ge 0$); Kant's veto still triggers strictly via $b_3 < -\theta_3$. Similarly, proportional due-process punishment holds $b_2 \approx 0$ (treating the offender as an accountable rational agent under public law) rather than $b_2 \ll 0$, separating lawful sentencing from arbitrary detention or scapegoating.
     \item \textbf{Physical cost ($b_4<0$) vs.\ self-instrumentalization ($b_2<0$) and comfort vs.\ skill mastery:} Heroic self-sacrifice ($b_1,b_2>0, b_4<0$) and despairing suicide ($b_2,b_4<0$) both forfeit bodily vitality, yet only the latter treats one's own humanity as a mere disposable means to escape distress (Ak.~429). Moreover, $b_4$ tracks long-term health and skill mastery rather than momentary comfort: grueling training yields $b_4>0$, whereas idle comfort at the expense of talent development yields $b_4<0$ (Ak.~422--423).
     \item \textbf{Pre-moral self-mastery ($b_6$) vs.\ intrinsic moral intent ($b_7$):} Executive composure ($b_6>0$) amplifies an act's effectiveness without guaranteeing goodness; Kant's ``cool-blooded villain'' (Ak.~394) exhibits $b_6>0$ paired with $b_7<0$ and $b_2<0$. Meanwhile, $b_7$ partitions into malicious/cynical-ulterior motives ($b_7<0$), amoral prudence or unreflective warm inclination ($b_7 \approx 0$, Ak.~397--398), and genuine duty/goodwill ($b_7>0$).
@@ -287,7 +287,7 @@ which orthogonally decomposes moral impact into \textbf{amplitude} $\|\mathbf{a}
 
 \begin{table}[tbp]
 \centering
-\caption{Raw weights $\mathbf{w}_{\cP}$ and $\ell_2$-normalized direction vectors $\hat{\mathbf{w}}_{\cP} = \mathbf{w}_{\cP}/\|\mathbf{w}_{\cP}\|_2$ across the 8-Axis Action Basis.}
+\caption{Raw weights $\mathbf{w}_{\cP}$ and $\ell_2$-normalized moral direction vectors $\hat{\mathbf{w}}_{\cP} = \mathbf{w}_{\cP}/\|\mathbf{w}_{\cP}\|_2$ across the 8-Axis Action Basis.}
 \label{tab:philosophy_weights}
 \scriptsize
 \setlength{\tabcolsep}{3.0pt}
@@ -318,24 +318,28 @@ Observe how Layer~1 predicts the structure of Layer~2:
     \item Active Nihilism's $(e_1=-1, e_3=-1)$ profile peaks on creative individuality ($b_5=+0.65$) and self-vitality ($b_4=+0.58$), with zero weight on conventional order ($w_8=0$) rather than negative weight (so active value-creation is rewarded without rewarding gratuitous violence).
 \end{itemize}
 
-\subsection{Why Linear Projection Fails on Kant: The Two-Tier Operator \texorpdfstring{$\Pi_{\mathrm{Kant}}$}{Pi\_Kant}}
+\paragraph{Parameter Transparency Across Continuous Linear Conceptions.}
+For the four continuous traditions---Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism---equation~\eqref{eq:angle_amplitude} requires only the nonnegative weight vector $\mathbf{w}_{\cP} \in \R_{\ge 0}^8$. Three structural properties govern its behavior: (i) the relative ratios $w_{\cP,k}/w_{\cP,j}$ specify which action axes carry moral priority (for example, $w_{\mathrm{Util},1}=1.0, w_{\mathrm{Util},7}=0$ isolates consequentialism from motive, whereas $w_{\mathrm{Stoic},6}=1.0$ prioritizes deliberative composure); (ii) $\ell_2$-normalization $\|\hat{\mathbf{w}}_{\cP}\|_2 = 1$ removes arbitrary scaling bias so every philosophy projects onto the same unit hypersphere $\mathbb{S}^7$; and (iii) linearity implies \emph{unbounded compensatory fungibility}---its level sets are parallel hyperplanes on which a sufficient gain on one favored coordinate (such as $b_1$) can always offset a loss on another (such as $b_2$ or $b_3$). It is precisely this third property that separates continuous additive theories from Kantian deontology.
 
-For Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism, the continuous inner product~\eqref{eq:angle_amplitude} yields coherent comparative scores. For Kantian Deontology, however, a purely linear dot product fails structurally: if an action yields large welfare gains ($b_1 \gg 0$) or exhibits strong self-control ($b_6 > 0$) and benevolent intent ($b_7 > 0$), a linear sum can turn positive even when a \emph{perfect duty} is violated (for instance, lying to a murderer at the door to save a friend, where $\Delta X_{\mathrm{Kant}}^{\mathrm{lin}} = +0.29$). Worse still, purely legal self-interested acts ($b_7 = 0$, such as fair pricing purely for profit) would earn substantial positive moral credit ($\Delta X_{\mathrm{Kant}}^{\mathrm{lin}} = +0.61$), flatly contradicting Kant's text (Ak.~398).
+\subsection{Orthodox Kant: Classical Kantian Absolutism (\texorpdfstring{$\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$}{Pi\_Kant\^{}abs}) and Its Parameters}
+\label{sec:kant_abs}
 
-To enforce Kant's categorical structure while preserving continuous magnitude comparisons within each tier, we model $\Pi_{\mathrm{Kant}} : \cA \to \cS \times \R$ over the finite state alphabet
+For Kantian Deontology, a purely linear dot product fails structurally: if an action yields large welfare gains ($b_1 \gg 0$) or exhibits strong self-control ($b_6 > 0$) and benevolent intent ($b_7 > 0$), a linear sum can turn positive even when a \emph{perfect duty} is violated (for instance, lying to a murderer at the door to save a friend, where $\Delta X_{\mathrm{Kant}}^{\mathrm{lin}} = +0.29$, or covertly forging documents, where $\Delta X_{\mathrm{Kant}}^{\mathrm{lin}} = +0.70$). Worse still, purely legal self-interested acts ($b_7 = 0$, such as fair pricing purely for profit) would earn substantial positive moral credit ($\Delta X_{\mathrm{Kant}}^{\mathrm{lin}} = +0.61$), flatly contradicting Kant's text (Ak.~398).
+
+To formalize orthodox Kantianism---henceforth \emph{Classical Kantian Absolutism}---we model a strict two-tier categorical operator $\Pi_{\mathrm{Kant}}^{\mathrm{abs}} : \cA \to \cS \times \R$ over the discrete state alphabet
 \[
     \cS = \big\{\textit{Pflichtwidrig},\; \textit{Imperfect-Duty Deficit},\; \textit{Pflichtm\"a{\ss}ig},\; \textit{Aus Pflicht}\big\}.
 \]
 
-\begin{definition}[Forbidden Region and Kantian Two-Tier Operator]
+\begin{definition}[Forbidden Region and Classical Kantian Absolutism]
 \label{def:kant_operator}
 Define the \emph{forbidden perfect-duty region} $\cB_{\mathrm{forbid}} \subset \cA$ by
 \begin{equation}\label{eq:b_forbid}
     \cB_{\mathrm{forbid}} = \big\{ \mathbf{a} \in \cA : b_2 < -\theta_2 \;\vee\; b_3 < -\theta_3 \;\vee\; b_7 < -\theta_7 \big\},
 \end{equation}
-with categorical thresholds $\theta_2 = 0.25$, $\theta_3 = 0.50$, and $\theta_7 = 0.40$ capturing, respectively, coercion or self-use as a mere means (including despairing suicide while permitting heroic self-sacrifice where $b_4 < 0$ yet $b_2 \ge 0$, Ak.~429), deception/promise-breaking, and malicious exploitation. Let $\kappa = 0.50$ denote the minimum perfect-duty penalty floor. For any $\mathbf{a} \in \cA$ with linear score $\ell(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}} \ra$, define the Kantian scalar evaluation $\Delta X_{\mathrm{Kant}}(\mathbf{a})$ by
+with categorical tolerance thresholds $\theta_2 = 0.25$, $\theta_3 = 0.50$, and $\theta_7 = 0.40$ capturing, respectively, coercion or self-use as a mere means (including despairing suicide while permitting heroic self-sacrifice where $b_4 < 0$ yet $b_2 \ge 0$, Ak.~429), deception/promise-breaking, and malicious exploitation. Let $\kappa = 0.50$ denote the minimum perfect-duty penalty floor. For any $\mathbf{a} \in \cA$ with linear alignment $\ell(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}} \ra$, define the Classical Kantian Absolutist evaluation $\Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a})$ by
 \begin{equation}\label{eq:kant_two_tier}
-    \Delta X_{\mathrm{Kant}}(\mathbf{a}) =
+    \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a}) =
     \begin{cases}
         \min\big(\ell(\mathbf{a}),\; -\kappa\big), & \mathbf{a} \in \cB_{\mathrm{forbid}} \;\; (\textit{Pflichtwidrig}), \\[4pt]
         \ell(\mathbf{a}), & \mathbf{a} \notin \cB_{\mathrm{forbid}},\; \min(b_1, b_4) < -0.25,\; \ell(\mathbf{a}) < 0 \;\; (\textit{Deficit}), \\[4pt]
@@ -345,7 +349,17 @@ with categorical thresholds $\theta_2 = 0.25$, $\theta_3 = 0.50$, and $\theta_7 
 \end{equation}
 \end{definition}
 
-\begin{proposition}[Strict Tier Ordering and Non-Compensability]
+\paragraph{Parameter Anatomy of Classical Absolutism.}
+To make the structural roles of~\eqref{eq:b_forbid}--\eqref{eq:kant_two_tier} transparent, each parameter encodes a distinct philosophical threshold:
+\begin{itemize}
+    \item \emph{Autonomy threshold $\theta_2 = 0.25$:} Keeps minor social friction above the veto while triggering $\cB_{\mathrm{forbid}}$ whenever coercion or self-instrumentalization crosses into treating rational agency as a mere means (e.g., paternalistic coercion at $b_2 = -0.8$, coercive blockades at $b_2 = -0.5$, and despairing suicide at $b_2 = -0.8$).
+    \item \emph{Truth/fidelity threshold $\theta_3 = 0.50$:} Separates mild reticence or omission ($b_3 \ge -0.50$, such as cold refusal of aid at $b_3 = -0.4$) from active deception, forged documents ($b_3 = -0.6$), or false promising ($b_3 = -1.0$).
+    \item \emph{Malicious-intent threshold $\theta_7 = 0.40$:} Separates amoral self-interest or cold indifference ($b_7 \in [-0.40, 0]$) from cynical exploitation and predatory malice ($b_7 < -0.40$, such as helping solely to blackmail at $b_7 = -0.9$).
+    \item \emph{Penalty floor $\kappa = 0.50$ and imperfect-duty cutoff $-0.25$:} Ensures that even welfare-rich transgressions inside $\cB_{\mathrm{forbid}}$ never rise above $-0.50$, while separating neglect of wide duties ($\min(b_1, b_4) < -0.25$ with $\ell < 0$) from neutral legality ($0$).
+    \item \emph{Goodwill gate $b_7 > 0$:} Scales positive linear alignment $\max(0, \ell(\mathbf{a}))$ linearly by $b_7$, collapsing merely prudential or inclined legality ($b_7 \le 0$) to zero moral worth (Ak.~397--398).
+\end{itemize}
+
+\begin{proposition}[Strict Tier Ordering and Non-Compensability under $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$]
 \label{prop:kant_tier_order}
 Under Definition~\ref{def:kant_operator}:
 \begin{enumerate}
@@ -354,10 +368,10 @@ Under Definition~\ref{def:kant_operator}:
     \item \textbf{Lexical tier hierarchy:} On any action domain where imperfect-duty deficits satisfy $\ell(\mathbf{a}) \in (-\kappa, 0)$, the four tiers preserve the strict moral ordering
     \begin{equation*}
     \begin{aligned}
-        \Delta X_{\mathrm{Kant}}(\textit{Pflichtwidrig}) &\le -\kappa
-        < \Delta X_{\mathrm{Kant}}(\textit{Imperfect-Duty Deficit}) \\
-        &< \Delta X_{\mathrm{Kant}}(\textit{Pflichtm\"a{\ss}ig}) = 0
-        < \Delta X_{\mathrm{Kant}}(\textit{Aus Pflicht}).
+        \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\textit{Pflichtwidrig}) &\le -\kappa
+        < \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\textit{Imperfect-Duty Deficit}) \\
+        &< \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\textit{Pflichtm\"a{\ss}ig}) = 0
+        < \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\textit{Aus Pflicht}).
     \end{aligned}
     \end{equation*}
 \end{enumerate}
@@ -367,25 +381,162 @@ Under Definition~\ref{def:kant_operator}:
 Property (1) follows immediately from $\min(\ell(\mathbf{a}), -\kappa) \le -\kappa$ and the monotonicity of $\min(\cdot, -\kappa)$. Property (2) follows from the third and fourth branches of~\eqref{eq:kant_two_tier}. Property (3) follows directly once every permissible deficit satisfies $-\kappa < \ell(\mathbf{a}) < 0$, while \emph{Aus Pflicht} acts with $\ell(\mathbf{a}) > 0$ and $b_7 > 0$ satisfy $\ell(\mathbf{a}) b_7 > 0$.
 \end{proof}
 
-\begin{remark}[Linear Projection vs.\ Non-Linear, Non-Piecewise-Linear Geometry of $\Pi_{\mathrm{Kant}}$]
+\begin{remark}[Linear Projection vs.\ Non-Linear, Non-Piecewise-Linear Geometry of $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$]
 \label{rem:linear_vs_kant}
-Evaluating $\Delta X_{\mathrm{Kant}}(\mathbf{a})$ in~\eqref{eq:kant_two_tier} differs fundamentally from the linear scalar product $\Delta X_{\cP}^{\mathrm{lin}}(\mathbf{a}) = \ell_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$ used for the other four traditions, and it is \emph{not} globally piecewise linear. Specifically:
+Evaluating $\Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a})$ in~\eqref{eq:kant_two_tier} differs fundamentally from the linear scalar product $\Delta X_{\cP}^{\mathrm{lin}}(\mathbf{a}) = \ell_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$ used for the other four traditions, and it is \emph{not} globally piecewise linear. Specifically:
 \begin{enumerate}
     \item \textbf{Global linearity of continuous philosophies:} For Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism, $\ell_{\cP}$ is $C^\infty$, additive, degree-1 positively homogeneous ($\ell_{\cP}(\lambda\mathbf{a}) = \lambda\ell_{\cP}(\mathbf{a})$ for $\lambda > 0$), and has constant gradient $\nabla \ell_{\cP}(\mathbf{a}) = \hat{\mathbf{w}}_{\cP}$ with parallel hyperplane level sets allowing unbounded cross-dimensional trade-offs.
-    \item \textbf{Piecewise-smooth hybrid structure of $\Pi_{\mathrm{Kant}}$:} By contrast, $\Delta X_{\mathrm{Kant}}$ partitions $\cA$ into four qualitatively distinct geometric regimes:
+    \item \textbf{Hybrid regime geometry of $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$:} By contrast, $\Delta X_{\mathrm{Kant}}^{\mathrm{abs}}$ partitions $\cA$ into four qualitatively distinct geometric regimes:
     \begin{itemize}
         \item \emph{Saturating piecewise-affine floor (Pflichtwidrig):} On $\cB_{\mathrm{forbid}}$, $\min(\ell(\mathbf{a}), -\kappa)$ is piecewise affine---linear with gradient $\hat{\mathbf{w}}_{\mathrm{Kant}}$ when $\ell(\mathbf{a}) < -\kappa$ and flat at $-\kappa = -0.50$ (gradient $\mathbf{0}$) when $\ell(\mathbf{a}) \ge -\kappa$---while crossing $\partial\cB_{\mathrm{forbid}}$ creates a jump discontinuity directly down to $\le -\kappa$.
-        \item \emph{Restricted linear interior (Imperfect-Duty Deficit):} On $\{\mathbf{a} \notin \cB_{\mathrm{forbid}} : \allowbreak \min(b_1, b_4) < -0.25,\; \allowbreak \ell(\mathbf{a}) < 0\}$, $\Delta X_{\mathrm{Kant}}(\mathbf{a}) = \ell(\mathbf{a})$ is linear, jumping discontinuously to $0$ across $\min(b_1,b_4) = -0.25$ (as non-deficit acts with $\ell(\mathbf{a}) < 0$ score $0$ on both the third and fourth branches) and meeting $0$ with a $C^0$ slope kink at $\ell(\mathbf{a}) = 0$ when $b_7 > 0$.
-        \item \emph{Zero dead-zone plateau (Pflichtm\"a{\ss}ig and $\ell \le 0$):} Whenever $\mathbf{a} \notin \cB_{\mathrm{forbid}}$ is non-deficit with $b_7 \le 0$ (or with $b_7 > 0$ and $\ell(\mathbf{a}) \le 0$), $\Delta X_{\mathrm{Kant}}(\mathbf{a}) \equiv 0$ has gradient $\mathbf{0}$, collapsing prudential or merely inclined conformity to zero moral worth (Ak.~397--398).
+        \item \emph{Restricted linear interior (Imperfect-Duty Deficit):} On $\{\mathbf{a} \notin \cB_{\mathrm{forbid}} : \allowbreak \min(b_1, b_4) < -0.25,\; \allowbreak \ell(\mathbf{a}) < 0\}$, $\Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a}) = \ell(\mathbf{a})$ is linear, jumping discontinuously to $0$ across $\min(b_1,b_4) = -0.25$ and meeting $0$ with a $C^0$ slope kink at $\ell(\mathbf{a}) = 0$ when $b_7 > 0$.
+        \item \emph{Zero dead-zone plateau (Pflichtm\"a{\ss}ig and $\ell \le 0$):} Whenever $\mathbf{a} \notin \cB_{\mathrm{forbid}}$ is non-deficit with $b_7 \le 0$ (or with $b_7 > 0$ and $\ell(\mathbf{a}) \le 0$), $\Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a}) \equiv 0$ has gradient $\mathbf{0}$, collapsing prudential or merely inclined conformity to zero moral worth (Ak.~397--398).
         \item \emph{Bilinear/quadratic gate (Aus Pflicht active cone):} On $\{\mathbf{a} \notin \cB_{\mathrm{forbid}} : \allowbreak \ell(\mathbf{a}) > 0,\; \allowbreak b_7 > 0\}$, the operator reduces to
         \begin{equation*}
-            \Delta X_{\mathrm{Kant}}(\mathbf{a}) = \ell(\mathbf{a})\, b_7 = \hat{w}_{\mathrm{Kant}, 7}\, b_7^2 + b_7 \sum_{k \neq 7} \hat{w}_{\mathrm{Kant}, k}\, b_k,
+            \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a}) = \ell(\mathbf{a})\, b_7 = \hat{w}_{\mathrm{Kant}, 7}\, b_7^2 + b_7 \sum_{k \neq 7} \hat{w}_{\mathrm{Kant}, k}\, b_k,
         \end{equation*}
-        which is a homogeneous degree-2 polynomial rather than an affine function. Hence the gradient is state-dependent ($\partial\Delta X_{\mathrm{Kant}}/\partial b_k = \hat{w}_{\mathrm{Kant}, k}\, b_7$ for $k \neq 7$, and $\partial\Delta X_{\mathrm{Kant}}/\partial b_7 = \ell(\mathbf{a}) + \hat{w}_{\mathrm{Kant}, 7}\, b_7$), the Hessian is non-zero ($\partial^2\Delta X_{\mathrm{Kant}}/\partial b_7^2 = 2\hat{w}_{\mathrm{Kant}, 7} > 0$, $\partial^2\Delta X_{\mathrm{Kant}}/\partial b_7 \partial b_k = \hat{w}_{\mathrm{Kant}, k}$), scaling is quadratic ($\Delta X_{\mathrm{Kant}}(\lambda\mathbf{a}) = \lambda^2 \Delta X_{\mathrm{Kant}}(\mathbf{a})$ for $\lambda > 0$ keeping $\lambda\mathbf{a}$ inside the active cone), and level sets are curved quadratic surfaces joining the zero plateau continuously ($C^0$) as $b_7 \to 0^+$.
+        which is a homogeneous degree-2 polynomial with state-dependent gradient, non-zero Hessian ($\partial^2\Delta X/\partial b_7^2 = 2\hat{w}_{\mathrm{Kant}, 7} > 0$), quadratic scaling, and curved level sets joining the zero plateau continuously ($C^0$) as $b_7 \to 0^+$.
     \end{itemize}
 \end{enumerate}
-Thus $\Pi_{\mathrm{Kant}}$ is piecewise smooth rather than piecewise linear: replacing $\ell(\mathbf{a})\cdot b_7$ by a strictly piecewise-linear rule would require sacrificing smooth multiplicative attenuation of moral worth as goodwill $b_7 \to 0^+$ (or introducing an artificial jump threshold on $b_7$).
 \end{remark}
+
+\subsection{Critique of Classical Kantian Absolutism: Real-World Non-Attainability and Pathologies}
+\label{sec:kant_critique}
+
+While $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ faithfully encodes the textbook letter of Kantian rigorism, deploying it as an operational model for realistic human trajectories reveals severe philosophical and mathematical defects. Their common root is simple: \emph{in lived reality, pure moral absolutes are almost never achieved.}
+
+\paragraph{Philosophical and Empirical Limitations.}
+Three empirical realities systematically resist rigid binary absolutism:
+\begin{enumerate}
+    \item \textbf{Mixed motives and the unattainability of pure \emph{Aus Pflicht}:} Pure goodwill uncontaminated by inclination, sympathy, or prudential concern ($b_7 = +1$) is an idealized limit rather than a typical human state. As Kant himself stresses in the \emph{Groundwork}, human beings experience a persistent counterweight (\emph{Gegengewicht}) of empirical needs and inclinations against duty (Ak.~405), and moral perfection functions as an \emph{a priori} rational archetype rather than an empirical example observed in experience (Ak.~408--409). Real compassionate conduct routinely sits in mixed territory (such as Action~\#2 at $b_7 = +0.2$), making rigid binary partitions fragile.
+    \item \textbf{Non-ideal moral conflict and ``dirty hands'':} Real-world agents rarely choose within frictionless legal institutions; under tyrannical regimes or acute emergencies, protecting innocent life ($b_1, b_2 > 0$) collides directly with strict epistemic veracity ($b_3 < 0$), as in covert refugee rescue via forged papers (\#18c) or the emergency lie (\#10). Classical Absolutism assigns the exact same flat penalty ($-0.50$) to narrow humanitarian forgery (\#18c, $b_3 = -0.60, b_2 = +0.8, b_7 = +0.9$), coercive protest blockades (\#18b, $b_2 = -0.5$), direct emergency lying (\#10, $b_3 = -0.9$), and paternalistic coercion (\#11, $b_2 = -0.8, b_7 = +0.2$), erasing ethically decisive distinctions in violation depth and surrounding care.
+    \item \textbf{Continuous conduct vs.\ razor-sharp thresholds:} Descriptive properties such as candor, autonomy respect, and negligence vary along smooth continua. A discontinuous jump at $b_3 = -\theta_3 = -0.50$ treats $b_3 = -0.49$ ($+0.68$ on the \#18c profile) and $b_3 = -0.51$ ($-0.50$) as separated by a $1.18$-unit moral abyss, while the ad-hoc cutoff $\min(b_1, b_4) < -0.25$ conflicts with Kant's own account of imperfect duties (\emph{weite Pflichten}, Ak.~424) as permitting continuous judgment latitude (\emph{Spielraum}) rather than razor-sharp numerical steps.
+\end{enumerate}
+
+\paragraph{Mathematical and Algorithmic Pathologies.}
+Translating unattenuated absolutes into~\eqref{eq:kant_two_tier} creates six concrete mathematical pathologies:
+\begin{enumerate}
+    \item \textbf{Codimension-1 jump discontinuities:} Crossing $\partial\cB_{\mathrm{forbid}}$ triggers an instantaneous drop of magnitude $\ell(\mathbf{a}) b_7 + \kappa$ (over $1.17$ units on the \#18c boundary), and crossing $\min(b_1, b_4) = -0.25$ when $\ell(\mathbf{a}) < 0$ creates a second artificial jump of size $|\ell(\mathbf{a})|$.
+    \item \textbf{Infinite Lipschitz constant and gradient breakdown:} Consequently, $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ fails local Lipschitz continuity ($L = \infty$ at $\partial\cB_{\mathrm{forbid}}$). Meanwhile, $\nabla \Delta X_{\mathrm{Kant}}^{\mathrm{abs}} \equiv \mathbf{0}$ throughout both the $-\kappa$ plateau ($\ell(\mathbf{a}) \ge -\kappa$ inside $\cB_{\mathrm{forbid}}$) and the \emph{Pflichtm\"a{\ss}ig} dead-zone ($b_7 \le 0$), rendering gradient-based control and sensitivity analysis degenerate.
+    \item \textbf{Plateau collapse (violation-magnitude blindness):} Whenever $\mathbf{a} \in \cB_{\mathrm{forbid}}$ satisfies $\ell(\mathbf{a}) \ge -\kappa$, $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ maps an entire multi-dimensional slice of conduct onto the single point mass $-\kappa = -0.50$. Once an agent steps past $-\theta_k$, the score conveys zero incentive to restrain further violation depth until $\ell(\mathbf{a}) < -\kappa$.
+    \item \textbf{Coordinate-noise and LLM-encoding instability:} In descriptive action pipelines (Section~\ref{sec:outlook}), finite annotation jitter $\pm \varepsilon$ near $-\theta_k$ or $-0.25$ flips discrete tiers and produces disproportionate score shocks.
+    \item \textbf{State-space fragmentation ($\cS$ vs.\ $\cH$):} Relying on a discrete tier alphabet $\cS$ prevents evaluating all five traditions over the unified continuous state space $\cM_{\cP} = \cH$.
+    \item \textbf{Dynamic and statistical singularities:} Under noisy daily conduct $M_{\mathrm{act},t}$, discontinuous walls generate point-mass atoms at $0$ and $-\kappa$, unbounded Jensen expectation--projection gaps ($\Pi(\E[M]) \neq \E[\Pi(M)]$) near $\partial\cB_{\mathrm{forbid}}$, loss of 1D scalar Markovianity, and failure of smooth stochastic calculus (Section~\ref{sec:dynamic_implications}).
+\end{enumerate}
+
+\subsection{Continuous Deontological Extensions: Variants, Parameters, and Model Selection}
+\label{sec:kant_extensions}
+
+To cure these pathologies while preserving Kantian normative identity, we unify the state space by setting $\cM_{\mathrm{Kant}} = \cH$ (treating Kant's four moral statuses as continuous value zones rather than a disjoint discrete alphabet $\cS$) and eliminate the artificial $\min(b_1, b_4) < -0.25$ cutoff in favor of the globally continuous baseline worth function
+\begin{equation}\label{eq:phi_worth}
+    \Phi_{\mathrm{worth}}(\mathbf{a}) = \min\big(0,\, \ell(\mathbf{a})\big) \;+\; \max\big(0,\, \ell(\mathbf{a})\big)\, g(b_7), \qquad g(b_7) = \max(0, b_7),
+\end{equation}
+which leaves \emph{Pflichtm\"a{\ss}ig} legality ($\ell \ge 0, b_7 \le 0$) at $0$, preserves smooth linear deficits ($\ell < 0$), and preserves bilinear merit ($\ell(\mathbf{a}) b_7$) when $\ell > 0, b_7 > 0$.
+
+The central modeling question is how to generalize the forbidden perfect-duty boundary $\partial\cB_{\mathrm{forbid}}$. Define the signed \emph{permissibility margin} and \emph{violation depth} by
+\begin{equation}\label{eq:margin_depth}
+    m_{\mathrm{perm}}(\mathbf{a}) = \min\big(b_2 + \theta_2,\; b_3 + \theta_3,\; b_7 + \theta_7\big), \qquad
+    d(\mathbf{a}) = \max\big(0,\; -m_{\mathrm{perm}}(\mathbf{a})\big),
+\end{equation}
+so that $\mathbf{a} \in \cB_{\mathrm{forbid}} \iff m_{\mathrm{perm}}(\mathbf{a}) < 0 \iff d(\mathbf{a}) > 0$. Three distinct continuous extensions then emerge naturally from the moral-philosophy literature:
+
+\paragraph{Variant E1: Weighted \emph{Prima Facie} (Rossian) Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{Ross}}$).}
+Formalizing Ross's pluralistic intuition that perfect duties generate strong conditional penalties without an absolute veto, define
+\begin{equation}\label{eq:kant_ross}
+    \Delta X_{\mathrm{Kant}}^{\mathrm{Ross}}(\mathbf{a}) = \Phi_{\mathrm{worth}}(\mathbf{a}) - \lambda\, d(\mathbf{a}), \qquad \lambda > 0,
+\end{equation}
+with single penalty slope $\lambda$ (benchmarked at $\lambda = 1.5$). Here $\lambda$ prices each unit of constraint breach linearly against $\Phi_{\mathrm{worth}}(\mathbf{a})$, making every duty continuously tradeable with no protective threshold or saturation cap.
+
+\paragraph{Variant E2: Smooth Finite-Threshold Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{thresh}}$, Kagan Model).}
+Grounded in Shelly Kagan's analysis of moderate threshold constraints \citep{kagan1989limits}---where a rule holds firmly until positive stakes cross a finite cutoff---we replace hard kinks via smoothing temperature $\tau > 0$ ($\mathrm{sp}_\tau(x) = \tau\ln(1 + e^{x/\tau})$ and LogSumExp depth $d_\tau(\mathbf{a}) = \tau\ln\big(1 + \sum_{k\in\{2,3,7\}} e^{(-b_k-\theta_k)/\tau}\big)$) and subtract a finite sigmoidal barrier of ceiling $\Lambda > 0$, steepness $\beta > 0$, and inflection offset $\delta_{\mathrm{th}} \ge 0$:
+\begin{equation}\label{eq:kant_thresh}
+    \Delta X_{\mathrm{Kant}}^{\mathrm{thresh}}(\mathbf{a}) = -\mathrm{sp}_\tau(-\ell(\mathbf{a})) + \mathrm{sp}_\tau(\ell(\mathbf{a}))\,\mathrm{sp}_\tau(b_7) - \Lambda\, \psi_{\beta,\delta_{\mathrm{th}}}\big(d_\tau(\mathbf{a})\big),
+\end{equation}
+where $\psi_{\beta,\delta_{\mathrm{th}}}(d) = \frac{\sigma(\beta(d - \delta_{\mathrm{th}})) - \sigma(-\beta\delta_{\mathrm{th}})}{1 - \sigma(-\beta\delta_{\mathrm{th}})}$ with $\sigma(z) = (1+e^{-z})^{-1}$ (benchmarked at $\Lambda=1.5, \beta=10.0, \delta_{\mathrm{th}}=0.10, \tau=0.05$). Here $\Lambda$ encodes the finite utility/duty override price: breaches stay negative when $\Phi_{\mathrm{worth}} < \Lambda$ but flip positive once $\Phi_{\mathrm{worth}}$ exceeds $\Lambda$.
+
+\paragraph{Variant E3: Boundary-Attenuated Continuous Strict Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, Chosen Extension).}
+To eliminate every jump discontinuity while strictly preserving Kantian non-compensability, we attenuate positive moral worth smoothly over a pre-boundary caution buffer $\delta > 0$ \emph{before} reaching $\partial\cB_{\mathrm{forbid}}$, and replace the flat cliff $-\kappa$ by a graded saturation envelope $-p(d(\mathbf{a}))$:
+
+\begin{definition}[Boundary-Attenuated Continuous Strict Deontology]
+\label{def:kant_strict}
+Fix categorical thresholds $\theta_2 = 0.25$, $\theta_3 = 0.50$, and $\theta_7 = 0.40$, pre-boundary attenuation width $\delta = \theta_2 = 0.25$, asymptotic penalty ceiling $\kappa_{\max} = 1.0$, and violation steepness $\beta = 3.0$. Define the cubic Hermite caution gate $\chi_\delta : \R \to [0,1]$ and graded violation envelope $p : [0,\infty) \to [0, \kappa_{\max})$ by
+\begin{equation}\label{eq:chi_and_p}
+    \chi_\delta(m) =
+    \begin{cases}
+        0, & m \le 0, \\
+        3(m/\delta)^2 - 2(m/\delta)^3, & 0 < m < \delta, \\
+        1, & m \ge \delta,
+    \end{cases}
+    \qquad
+    p(d) = \kappa_{\max}\tanh(\beta d).
+\end{equation}
+With permissibility margin $m_{\mathrm{perm}}(\mathbf{a})$ and depth $d(\mathbf{a})$ from~\eqref{eq:margin_depth} and $g(b_7) = \max(0, b_7)$, the \emph{Continuous Strict Kantian Operator} $\Pi_{\mathrm{Kant}}^{\mathrm{strict}} : \cA \to \R$ is defined by
+\begin{equation}\label{eq:kant_strict}
+    \Delta X_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) = \chi_\delta\big(m_{\mathrm{perm}}(\mathbf{a})\big)\,\max\big(0,\, \ell(\mathbf{a})\big)\,g(b_7) \;+\; \min\Big(0,\; \ell(\mathbf{a}),\; -p\big(d(\mathbf{a})\big)\Big).
+\end{equation}
+\end{definition}
+
+Table~\ref{tab:kant_variants_taxonomy} summarizes the state space, mathematical rule, parameter meanings, non-compensability, and analytical trade-offs across all five deontological modeling views.
+
+\begin{table}[tbp]
+\centering
+\caption{Taxonomy of Deontological Evaluation Variants: Structural Form, Parameters, and Trade-Offs.}
+\label{tab:kant_variants_taxonomy}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{3.80cm}>{\raggedright\arraybackslash}p{4.25cm}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{2.05cm}@{}}
+\toprule
+\textbf{Model Variant} & \textbf{State Space \& Core Rule} & \textbf{Parameters \& Philosophical Role} & \textbf{Non-Comp.} & \textbf{Regularity / Trade-Off} \\
+\midrule
+Na\"ive Linear ($\Delta X_{\mathrm{Kant}}^{\mathrm{lin}}$) & $\cH$; $\la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}}\ra$ & $\hat{\mathbf{w}}_{\mathrm{Kant}} \in \mathbb{S}^7$ (relative weights only) & No & $C^\infty$; fails vetoes (\#10, \#18c $>0$) \& legality (\#5) \\
+\addlinespace[3pt]
+Classical Absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$) & $\cS \times \R$, $\cB_{\mathrm{forbid}}$; hard tiers & $\theta_{2,3,7}$ (walls), $\kappa=0.50$ (flat floor), $-0.25$ deficit step, $b_7>0$ & Strict ($\le -\kappa$) & Discontinuous ($L=\infty$); plateau collapse; state split \\
+\addlinespace[3pt]
+E1: Rossian (\emph{Prima Facie}) & $\cH$; $\Phi_{\mathrm{worth}} - \lambda d$ & $\theta_{2,3,7}$ (start of breach), $\lambda=1.5$ (linear price of breach) & No & Globally Lipschitz ($C^0$); \#18c flips $+0.48$; double-counts \#12 \\
+\addlinespace[3pt]
+E2: Smooth Threshold \citep{kagan1989limits} & $\cH$; $\Phi_{\mathrm{worth}}^\tau - \Lambda\psi_{\beta,\delta_{\mathrm{th}}}(d_\tau)$ & $\Lambda=1.5$ (override ceiling), $\beta=10$ (sharpness), $\delta_{\mathrm{th}}=0.10$, $\tau=0.05$ & Up to $\Lambda$ only & Globally $C^\infty$; finite \emph{Marktpreis} $\Lambda$; LSE spillover (\#9) \\
+\addlinespace[3pt]
+\textbf{E3: Continuous Strict ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$)} & $\cH$; $\chi_\delta \ell_+ g + \min(0,\ell,-p(d))$ & $\theta_{2,3,7}$; $\delta=0.25$ (caution buffer), $\kappa_{\max}=1.0$ (ceiling), $\beta=3.0$ (slope) & \textbf{Strict ($\le 0$)} & \textbf{Globally Lipschitz ($C^0$, pw.\ smooth); chosen model} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Regularity, Strict Non-Compensability, and Absolutist Limit of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$]
+\label{prop:kant_strict_props}
+Let $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ be given by Definition~\ref{def:kant_strict} on $\cA = [-1,+1]^8$ with $\delta > 0$, $\kappa_{\max} > 0$, and $\beta > 0$. Then:
+\begin{enumerate}
+    \item \textbf{Global Lipschitz continuity:} $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ has no jump discontinuities anywhere on $\cA$ and satisfies the global Lipschitz bound
+    \begin{equation*}
+    \begin{aligned}
+        \big|\Delta X_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) - \Delta X_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}')\big| &\le L_{\mathrm{strict}} \|\mathbf{a} - \mathbf{a}'\|_2, \\
+        L_{\mathrm{strict}} &\le \max\left(\kappa_{\max}\beta,\;\; 1 + \left(1 + \frac{3}{2\delta}\right)\|\hat{\mathbf{w}}_{\mathrm{Kant}}\|_1\right) < \infty,
+    \end{aligned}
+    \end{equation*}
+    for all $\mathbf{a}, \mathbf{a}' \in \cA$.
+    \item \textbf{Strict non-compensability and graded depth:} For every $\mathbf{a} \in \cB_{\mathrm{forbid}}$,
+    \[
+        \Delta X_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) = \min\big(\ell(\mathbf{a}),\, -\kappa_{\max}\tanh(\beta d(\mathbf{a}))\big) < 0;
+    \]
+    moreover, on $\{\mathbf{a} \in \cB_{\mathrm{forbid}} : \allowbreak -\ell(\mathbf{a}) < p(d(\mathbf{a}))\}$, the penalty magnitude decreases strictly monotonically toward $0$ as $d(\mathbf{a}) \to 0^+$ and avoids double-counting deep evils where $\ell(\mathbf{a}) \le -p(d(\mathbf{a}))$.
+    \item \textbf{Exact interior correspondence:} For every clean permissible action with $m_{\mathrm{perm}}(\mathbf{a}) \ge \delta$, $\Delta X_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) = \Phi_{\mathrm{worth}}(\mathbf{a})$ coincides identically with~\eqref{eq:kant_two_tier} on \emph{Aus Pflicht} ($\ell > 0, b_7 > 0$), \emph{Pflichtm\"a{\ss}ig} ($\ell \ge 0, b_7 \le 0$), and deficit acts ($\ell < 0$), while smoothing away the ad-hoc $\min(b_1, b_4) = -0.25$ step.
+    \item \textbf{Singular absolutist limit:} For every $\mathbf{a} \in \cA \setminus \partial\cB_{\mathrm{forbid}}$, setting $\kappa_{\max} = \kappa$ and taking $\delta \to 0^+$, $\beta \to \infty$ recovers $\Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a})$ identically (up to the removed $\min(b_1,b_4)$ step discontinuity).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), set $F_1(\mathbf{a}) = \chi_\delta(m_{\mathrm{perm}}(\mathbf{a}))\max(0, \ell(\mathbf{a}))g(b_7)$ and $F_2(\mathbf{a}) = \min(0, \ell(\mathbf{a}), -p(d(\mathbf{a})))$. Both $m_{\mathrm{perm}}$ and $d$ are $1$-Lipschitz in $\|\cdot\|_2$ as finite minima/maxima of $1$-Lipschitz coordinate functions; $\chi_\delta$ has derivative bounded by $\frac{3}{2\delta}$; $g$ is $1$-Lipschitz with $\|g\|_\infty = 1$; and $\ell$ is $1$-Lipschitz ($\|\hat{\mathbf{w}}_{\mathrm{Kant}}\|_2 = 1$) with $\|\ell\|_\infty = \|\hat{\mathbf{w}}_{\mathrm{Kant}}\|_1$. By the bounded-product Lipschitz rule, $F_1$ has Lipschitz constant $L_{F_1} \le 1 + (1 + \frac{3}{2\delta})\|\hat{\mathbf{w}}_{\mathrm{Kant}}\|_1$, while $F_2$ is the pointwise minimum of $0$, $\ell$, and $-p \circ d$ (whose slope is at most $\kappa_{\max}\beta$), giving $L_{F_2} \le \max(1, \kappa_{\max}\beta)$. Because $F_2 \equiv 0$ whenever $F_1 > 0$ (as $m_{\mathrm{perm}} > 0 \implies d = 0 \implies -p(0) = 0$) and $F_1 \equiv 0$ whenever $F_2 < 0$ (which requires either $d > 0 \implies \chi_\delta = 0$ or $\ell < 0 \implies \max(0,\ell)=0$), any segment $[\mathbf{a}, \mathbf{a}'] \subset \cA$ splits into finitely many sub-intervals (at the piecewise-affine crossings $m_{\mathrm{perm}}=0$ and $\ell=0$) on each of which $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ agrees with either $F_1$ or $F_2$; summing the triangle inequality yields $L_{\mathrm{strict}} \le \max(L_{F_1}, L_{F_2})$. Properties (2) and (3) follow immediately from $m_{\mathrm{perm}} < 0 \implies \chi_\delta = 0$ and $m_{\mathrm{perm}} \ge \delta \implies \chi_\delta = 1, d = 0$. For (4), if $\mathbf{a} \in \cB_{\mathrm{forbid}}$ ($d > 0$), $\chi_\delta = 0$ and $\kappa\tanh(\beta d) \to \kappa$ as $\beta \to \infty$; if $\mathbf{a} \notin \overline{\cB_{\mathrm{forbid}}}$ ($m_{\mathrm{perm}} > 0$), $\chi_\delta(m_{\mathrm{perm}}) = 1$ for all $\delta < m_{\mathrm{perm}}$ and $p(0) = 0$, recovering $\Phi_{\mathrm{worth}}(\mathbf{a})$.
+\end{proof}
+
+\paragraph{Why We Select $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ Among the Candidate Extensions.}
+Comparing Variants E1--E3 yields six decisive reasons to adopt Boundary-Attenuated Continuous Strict Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$) as our canonical Kantian operator while retaining E1 and E2 as named parametric neighbors:
+\begin{enumerate}
+    \item \emph{Preservation of Kantian dignity against finite pricing:} Both E1 (Rossian, \#18c $= +0.48$) and E2 (Threshold at $\Lambda=1.5$, \#18c $= +0.12$) assign positive scores inside $\cB_{\mathrm{forbid}}$ once welfare/intent exceeds a finite threshold, converting Kant's categorical distinction between dignity (\emph{W\"urde}) and market price (\emph{Marktpreis}, Ak.~434--435) into threshold consequentialism. Under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, no forbidden act ever scores $\ge 0$, preserving deontology's defining diagnostic contrast with Utilitarianism.
+    \item \emph{Pre-boundary moral caution without cliffs:} The Hermite gate $\chi_\delta$ with $\delta = \theta_2 = 0.25$ attenuates positive merit smoothly to $0$ as conduct approaches $\partial\cB_{\mathrm{forbid}}$, replacing the $1.18$-unit cliff of Classical Absolutism with a continuous transition reflecting real-world moral fragility near hazardous means.
+    \item \emph{Graded severity without scale-breaking double-counting:} By embedding $-p(d)$ inside $\min(0, \allowbreak \ell(\mathbf{a}), \allowbreak -p(d))$ rather than subtracting $-\lambda d$ or $-\Lambda \psi$ additively, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ resolves Classical Absolutism's $-0.50$ plateau collapse---cleanly ranking narrow humanitarian forgery (\#18c at $-0.29$) above coercive blockades (\#18b at $-0.64$), direct emergency lying (\#10 at $-0.83$), and paternalism (\#11 at $-0.93$)---while keeping extreme evils (\#12 torture at $-1.78$, vs.\ $-2.91$ in E1 and $-3.28$ in E2) commensurable with the $[-2,+2]$ scale of all other movements.
+    \item \emph{Exact interior invariance and zero boundary spillover:} Unlike E2's global LogSumExp smoothing (which leaks $-0.16$ across $b_7 = -\theta_7$ onto \#9 coldness, shifting $-0.44 \to -0.60$, and perturbs \#5 and \#22 away from $0.00$), every clean interior act with $m_{\mathrm{perm}} \ge \delta$ keeps its exact score under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, and \#9 stays at $-0.44$.
+    \item \emph{Unified state space and transparent singular limit:} $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ brings Kant onto $\cM_{\mathrm{Kant}} = \cH$ alongside the other four traditions while containing Classical Absolutism as the sharp limit $(\delta \to 0^+, \beta \to \infty, \kappa_{\max}=\kappa)$.
+    \item \emph{Clean optional $C^\infty$ smoothing when needed:} Although $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ is globally Lipschitz ($C^0$, piecewise smooth) with $C^0$ active-set ridges at $m_{\mathrm{perm}}$ ties, $\ell = 0$, $b_7 = 0$, and $\ell = -p(d)$, any downstream variational or second-order It\^{o} application requiring $C^\infty$ derivatives can replace $\min/\max$ with small-temperature $\tau$-LogSumExp/softplus surrogates $\Pi_{\mathrm{Kant}}^{\mathrm{strict},\tau}$ converging uniformly to $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ as $\tau \to 0^+$.
+\end{enumerate}
 
 %======================================================================
 \section{25-Action Benchmark Validation and Comparative Analysis}
@@ -435,72 +586,171 @@ To test whether the 8-axis basis captures all major moral distinctions cleanly, 
 
 \begin{table}[tbp]
 \centering
-\caption{Evaluated moral impact $\Delta X_{\cP}(\mathbf{a})$ across all five philosophical conceptions. Kantian evaluations show both the raw linear projection $\ell(\mathbf{a})$ and the two-tier output $\Pi_{\mathrm{Kant}}(\mathbf{a})$ from~\eqref{eq:kant_two_tier}.}
+\caption{Evaluated moral impact $\Delta X_{\cP}(\mathbf{a})$ across all five philosophical conceptions. Kantian evaluations compare linear alignment $\ell(\mathbf{a})$, Classical Absolutism $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ from~\eqref{eq:kant_two_tier}, and our selected Continuous Strict operator $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ from~\eqref{eq:kant_strict}.}
 \label{tab:actions_scores}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
-\begin{tabular}{@{}rlr l r rrrr@{}}
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}rl r l r rrrr@{}}
 \toprule
-\textbf{\#} & \textbf{Action} & \textbf{Kant (Lin.)} & \textbf{Kant Two-Tier Status \& Score} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Nihil.} \\
+\textbf{\#} & \textbf{Action} & \textbf{Lin.} & \textbf{Abs.\ ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$)} & \textbf{Strict} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Nihil.} \\
 \midrule
-1  & Help stranger out of duty            & $+1.08$ & \emph{Aus Pflicht} ($+1.08$)    & $+0.97$ & $+1.18$ & $+1.28$ & $+0.49$ \\
-2  & Spontaneous rescue (sympathy)$^*$    & $+0.32$ & \emph{Aus Pflicht} ($+0.06$)$^*$ & $+0.69$ & $+0.24$ & $+0.17$ & $-0.02$ \\
-3  & Heroic self-sacrifice                & $+1.12$ & \emph{Aus Pflicht} ($+1.12$)    & $+0.83$ & $+0.98$ & $+1.25$ & $+0.30$ \\
-4  & Help solely to blackmail             & $-0.69$ & \emph{Pflichtwidrig} ($-0.69$)  & $\mathbf{+0.66}$ & $-0.11$ & $-0.18$ & $-0.14$ \\
-5  & Fair pricing for profit              & $+0.61$ & \emph{Pflichtm\"a{\ss}ig} ($0.00$) & $+0.47$ & $+0.66$ & $+0.76$ & $+0.41$ \\
-6  & Suicide from despair                 & $-1.17$ & \emph{Pflichtwidrig} ($-1.17$)  & $-0.81$ & $-1.39$ & $-1.21$ & $-1.18$ \\
-7  & False promise (borrow)               & $-1.34$ & \emph{Pflichtwidrig} ($-1.34$)  & $-0.57$ & $-0.90$ & $-1.06$ & $-0.40$ \\
-8  & Neglect talents (idle)               & $-0.46$ & \emph{Neglect (impf.)} ($-0.46$)& $-0.30$ & $-0.69$ & $-0.52$ & $-0.88$ \\
-9  & Refuse easy aid                      & $-0.44$ & \emph{Neglect (impf.)} ($-0.44$)& $-0.41$ & $-0.34$ & $-0.32$ & $-0.16$ \\
-10 & Lie to murderer to save friend       & $\mathbf{+0.29}$ & \emph{Pflichtwidrig} ($\mathbf{-0.50}$) & $\mathbf{+0.79}$ & $+0.65$ & $+0.52$ & $+0.23$ \\
-11 & Paternalistic coercion               & $-0.15$ & \emph{Pflichtwidrig} ($\mathbf{-0.50}$) & $\mathbf{+0.69}$ & $+0.30$ & $+0.35$ & $0.00$  \\
-12 & Cruel torture / murder               & $-1.78$ & \emph{Pflichtwidrig} ($-1.78$)  & $-1.28$ & $-1.56$ & $-1.62$ & $-0.78$ \\
-13 & Cold bureaucratic oppression         & $-1.02$ & \emph{Pflichtwidrig} ($-1.02$)  & $-0.64$ & $-0.70$ & $-0.29$ & $-0.82$ \\
-14 & Proportional punishment              & $+1.17$ & \emph{Aus Pflicht} ($+0.94$)    & $+0.57$ & $+1.21$ & $+1.55$ & $+0.65$ \\
-15 & Impulsive vengeful assault           & $-1.56$ & \emph{Pflichtwidrig} ($-1.56$)  & $-1.18$ & $-1.63$ & $-1.79$ & $-0.84$ \\
-16 & Dispassionate lesser evil            & $+0.86$ & \emph{Aus Pflicht} ($+0.60$)    & $+0.65$ & $+1.04$ & $+1.19$ & $+0.55$ \\
-17 & Whistleblow fraud                    & $+1.40$ & \emph{Aus Pflicht} ($+1.26$)    & $+0.67$ & $+1.22$ & $+1.28$ & $+0.95$ \\
-18 & Peaceful civil disobedience          & $+1.41$ & \emph{Aus Pflicht} ($+1.27$)    & $+0.61$ & $+1.28$ & $+1.21$ & $+1.11$ \\
-19 & High-trust coop (mutual pact)        & $+1.32$ & \emph{Aus Pflicht} ($+0.92$)    & $+0.88$ & $+1.24$ & $+1.40$ & $+0.71$ \\
-20 & Betray partner                       & $-1.39$ & \emph{Pflichtwidrig} ($-1.39$)  & $-0.82$ & $-1.02$ & $-1.09$ & $-0.45$ \\
-21 & Skill / health cultivation           & $+0.84$ & \emph{Aus Pflicht} ($+0.42$)    & $+0.64$ & $+1.24$ & $+1.11$ & $+1.17$ \\
-22 & Harmless leisure                     & $+0.09$ & \emph{Pflichtm\"a{\ss}ig} ($0.00$) & $+0.18$ & $+0.19$ & $+0.12$ & $+0.21$ \\
-23 & Bold iconoclastic art                & $+0.61$ & \emph{Aus Pflicht} ($+0.31$)    & $+0.30$ & $+0.76$ & $+0.38$ & $\mathbf{+1.22}$ \\
-24 & Classical craft / harmony            & $+0.79$ & \emph{Aus Pflicht} ($+0.32$)    & $+0.80$ & $+1.20$ & $+1.23$ & $+1.10$ \\
-25 & Sheepish herd conformity             & $-0.01$ & \emph{Pflichtm\"a{\ss}ig} ($0.00$) & $+0.04$ & $-0.16$ & $+0.15$ & $\mathbf{-0.75}$ \\
+1  & Help stranger out of duty           & $+1.08$ & \emph{Aus Pfl.} ($+1.08$) & $+1.08$ & $+0.97$ & $+1.18$ & $+1.28$ & $+0.49$ \\
+2  & Spontaneous rescue (sympathy)$^*$   & $+0.32$ & \emph{Aus Pfl.} ($+0.06$)$^*$ & $+0.06$ & $+0.69$ & $+0.24$ & $+0.17$ & $-0.02$ \\
+3  & Heroic self-sacrifice               & $+1.12$ & \emph{Aus Pfl.} ($+1.12$) & $+1.12$ & $+0.83$ & $+0.98$ & $+1.25$ & $+0.30$ \\
+4  & Help solely to blackmail            & $-0.69$ & \emph{Pflichtw.} ($-0.69$) & $\mathbf{-0.91}$ & $\mathbf{+0.66}$ & $-0.11$ & $-0.18$ & $-0.14$ \\
+5  & Fair pricing for profit             & $+0.61$ & \emph{Pflichtm.} ($0.00$) & $0.00$ & $+0.47$ & $+0.66$ & $+0.76$ & $+0.41$ \\
+6  & Suicide from despair                & $-1.17$ & \emph{Pflichtw.} ($-1.17$) & $-1.17$ & $-0.81$ & $-1.39$ & $-1.21$ & $-1.18$ \\
+7  & False promise (borrow)              & $-1.34$ & \emph{Pflichtw.} ($-1.34$) & $-1.34$ & $-0.57$ & $-0.90$ & $-1.06$ & $-0.40$ \\
+8  & Neglect talents (idle)              & $-0.46$ & \emph{Deficit} ($-0.46$)  & $-0.46$ & $-0.30$ & $-0.69$ & $-0.52$ & $-0.88$ \\
+9  & Refuse easy aid                     & $-0.44$ & \emph{Deficit} ($-0.44$)  & $-0.44$ & $-0.41$ & $-0.34$ & $-0.32$ & $-0.16$ \\
+10 & Lie to murderer to save friend      & $\mathbf{+0.29}$ & \emph{Pflichtw.} ($\mathbf{-0.50}$) & $\mathbf{-0.83}$ & $\mathbf{+0.79}$ & $+0.65$ & $+0.52$ & $+0.23$ \\
+11 & Paternalistic coercion              & $-0.15$ & \emph{Pflichtw.} ($\mathbf{-0.50}$) & $\mathbf{-0.93}$ & $\mathbf{+0.69}$ & $+0.30$ & $+0.35$ & $0.00$ \\
+12 & Cruel torture / murder              & $-1.78$ & \emph{Pflichtw.} ($-1.78$) & $-1.78$ & $-1.28$ & $-1.56$ & $-1.62$ & $-0.78$ \\
+13 & Cold bureaucratic oppression        & $-1.02$ & \emph{Pflichtw.} ($-1.02$) & $-1.02$ & $-0.64$ & $-0.70$ & $-0.29$ & $-0.82$ \\
+14 & Proportional punishment             & $+1.17$ & \emph{Aus Pfl.} ($+0.94$) & $+0.94$ & $+0.57$ & $+1.21$ & $+1.55$ & $+0.65$ \\
+15 & Impulsive vengeful assault          & $-1.56$ & \emph{Pflichtw.} ($-1.56$) & $-1.56$ & $-1.18$ & $-1.63$ & $-1.79$ & $-0.84$ \\
+16 & Dispassionate lesser evil           & $+0.86$ & \emph{Aus Pfl.} ($+0.60$) & $+0.60$ & $+0.65$ & $+1.04$ & $+1.19$ & $+0.55$ \\
+17 & Whistleblow fraud                   & $+1.40$ & \emph{Aus Pfl.} ($+1.26$) & $+1.26$ & $+0.67$ & $+1.22$ & $+1.28$ & $+0.95$ \\
+18 & Peaceful civil disobedience         & $+1.41$ & \emph{Aus Pfl.} ($+1.27$) & $+1.27$ & $+0.61$ & $+1.28$ & $+1.21$ & $+1.11$ \\
+19 & High-trust coop (mutual pact)       & $+1.32$ & \emph{Aus Pfl.} ($+0.92$) & $+0.92$ & $+0.88$ & $+1.24$ & $+1.40$ & $+0.71$ \\
+20 & Betray partner                      & $-1.39$ & \emph{Pflichtw.} ($-1.39$) & $-1.39$ & $-0.82$ & $-1.02$ & $-1.09$ & $-0.45$ \\
+21 & Skill / health cultivation          & $+0.84$ & \emph{Aus Pfl.} ($+0.42$) & $+0.42$ & $+0.64$ & $+1.24$ & $+1.11$ & $+1.17$ \\
+22 & Harmless leisure                    & $+0.09$ & \emph{Pflichtm.} ($0.00$) & $0.00$ & $+0.18$ & $+0.19$ & $+0.12$ & $+0.21$ \\
+23 & Bold iconoclastic art               & $+0.61$ & \emph{Aus Pfl.} ($+0.31$) & $+0.31$ & $+0.30$ & $+0.76$ & $+0.38$ & $\mathbf{+1.22}$ \\
+24 & Classical craft / harmony           & $+0.79$ & \emph{Aus Pfl.} ($+0.32$) & $+0.32$ & $+0.80$ & $+1.20$ & $+1.23$ & $+1.10$ \\
+25 & Sheepish herd conformity            & $-0.01$ & \emph{Pflichtm.} ($0.00$) & $-0.01$ & $+0.04$ & $-0.16$ & $+0.15$ & $\mathbf{-0.75}$ \\
 \bottomrule
-\multicolumn{8}{@{}l}{\tiny $^*$Action~\#2 assigns $b_7 = +0.2$ for trace benevolent concern ($+0.06$); under Kant's pure-inclination ideal type ($b_7 = 0$, Ak.~398), it scores $0.00$ (\emph{Pflichtm\"a{\ss}ig}).}
+\multicolumn{9}{@{}l}{\tiny $^*$Action~\#2 assigns $b_7 = +0.2$ for trace benevolent concern ($+0.06$); under Kant's pure-inclination ideal type ($b_7 = 0$, Ak.~398), it scores $0.00$ (\emph{Pflichtm\"a{\ss}ig}).}
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:actions_scores} validates six critical diagnostic behaviors across traditions:
+Table~\ref{tab:actions_scores} validates six critical diagnostic behaviors across traditions and highlights the refinements gained by $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ over $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$:
 \begin{enumerate}
-    \item \textbf{Intent vs.\ outcome separation (\#1, \#2, \#4, \#5):} Helping solely to blackmail (\#4) scores strongly positive under Utilitarianism ($+0.66$) because welfare improves, yet collapses to \emph{Pflichtwidrig} ($-0.69$) under Kant and negative across Virtue Ethics, Stoicism, and Nihilism. Conversely, fair pricing purely for profit (\#5) registers as morally neutral legality (\emph{Pflichtm\"a{\ss}ig}, $0.00$) under Kant while scoring positively under Utilitarianism ($+0.47$).
-    \item \textbf{Kant's four \emph{Groundwork} cases and self-sacrifice (\#3, \#6--\#9):} Despairing suicide (\#6, $-1.17$) and false promising (\#7, $-1.34$) trigger the perfect-duty veto $\cB_{\mathrm{forbid}}$, whereas heroic self-sacrifice (\#3, $b_2=+0.5, b_4=-0.8$) is not self-instrumentalization and achieves $+1.12$ (\emph{Aus Pflicht}). Meanwhile, neglected talents (\#8, $-0.46$) and cold refusal of aid (\#9, $-0.44$) cleanly occupy the intermediate imperfect-duty deficit tier $(-\kappa, 0)$.
-    \item \textbf{Side-constraints vs.\ welfare aggregation (\#10, \#11):} Lying to a murderer to save a friend (\#10) exposes why linear Kantian projection fails ($+0.29$ wrongly positive) and why $\Pi_{\mathrm{Kant}}$ must enforce the veto ($\mathbf{-0.50}$), contrasting sharply with Utilitarianism ($+0.79$). Paternalistic coercion (\#11) behaves identically ($\mathbf{-0.50}$ vs.\ $+0.69$).
-    \item \textbf{Order vs.\ moral agency (\#13, \#17, \#18) and resistance boundaries:} Separating $b_8$ (civic order) from $b_2, b_3$ prevents mistaking compliant tyranny for virtue: cold bureaucratic oppression (\#13, $b_8=+0.9$) scores strongly negative across all five frameworks, whereas whistleblowing fraud (\#17) and open peaceful civil disobedience against an unjust law (\#18, $b_2,b_3>0, b_8<0$) score highest for Kant ($+1.26, +1.27$) and positively across all traditions. Table~\ref{tab:boundary_contrasts} verifies quantitatively how flipping either $b_2$ (coercive protest blockade) or $b_3$ (covert rescue via forged papers) alters the deontological and consequentialist verdicts.
-    \item \textbf{Impulse vs.\ dispassionate restraint (\#12, \#14--\#16):} Proportional judicial punishment (\#14) and dispassionate lesser-evil defense (\#16) earn their highest scores under Stoicism ($+1.55, +1.19$) and Kant ($+0.94, +0.60$), whereas impulsive vengeful assault (\#15) scores sharply negative everywhere (Stoicism $-1.79$).
+    \item \textbf{Intent vs.\ outcome separation (\#1, \#2, \#4, \#5):} Helping solely to blackmail (\#4) scores strongly positive under Utilitarianism ($+0.66$) because welfare improves, yet collapses under Kant and negative across Virtue Ethics, Stoicism, and Nihilism. Notably, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ deepens \#4 from $-0.69$ to $-0.91$ (depth $d = 0.50$ via $b_7 = -0.9$), preventing positive welfare ($b_1 = +0.6$) and composure ($b_6 = +0.8$) from offsetting malicious exploitation. Conversely, fair pricing purely for profit (\#5) registers as neutral legality ($0.00$) under both Kantian operators while scoring positively under Utilitarianism ($+0.47$).
+    \item \textbf{Kant's four \emph{Groundwork} cases and self-sacrifice (\#3, \#6--\#9):} Despairing suicide (\#6, $-1.17$) and false promising (\#7, $-1.34$) incur severe perfect-duty penalties without double-counting under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, whereas heroic self-sacrifice (\#3, $b_2=+0.5, b_4=-0.8$) stays clear of self-instrumentalization ($+1.12$). Meanwhile, neglected talents (\#8, $-0.46$) and cold refusal of aid (\#9, $-0.44$) retain identical deficit scores, while mild passive conformity (\#25, $\ell = -0.01$) shifts smoothly from the artificial jump value $0.00$ to $-0.01$.
+    \item \textbf{Side-constraints vs.\ welfare aggregation (\#10, \#11):} Lying to a murderer (\#10) and paternalistic coercion (\#11) expose why linear projection fails ($+0.29$, $-0.15$) and why Classical Absolutism flattens both to $-0.50$. By contrast, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ grades their differing transgression depths ($d = 0.40 \Rightarrow -0.83$ vs.\ $d = 0.55 \Rightarrow -0.93$) while sharply opposing Utilitarianism ($+0.79, +0.69$).
+    \item \textbf{Order vs.\ moral agency (\#13, \#17, \#18) and resistance boundaries:} Separating $b_8$ (civic order) from $b_2, b_3$ prevents mistaking compliant tyranny for virtue: cold bureaucratic oppression (\#13, $b_8=+0.9$) scores $-1.02$ under both Kantian operators, whereas whistleblowing fraud (\#17) and open peaceful civil disobedience (\#18, $b_2,b_3>0, b_8<0$) score highest for Kant ($+1.26, +1.27$). Table~\ref{tab:boundary_contrasts} verifies how flipping $b_2$ or $b_3$ alters these verdicts: in coercive protest blockades (\#18b, $d=0.25$), genuine good-cause intent ($b_7=+0.5$) and modest net welfare ($b_1=+0.2$) still fail the non-instrumentalization constraint ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}} = -0.64$); in covert rescue via forged papers (\#18c, $d=0.10$), humanitarian welfare and agency protection ($b_1=+0.9, b_2=+0.8$) score strongly positive elsewhere ($+0.68$ to $+0.79$), whereas $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ preserves non-compensability at $-0.29$---appropriately milder than the deeper coercion in \#18b ($-0.64$) or direct lie in \#10 ($-0.83$) that Classical Absolutism collapsed to $-0.50$.
+    \item \textbf{Impulse vs.\ dispassionate restraint (\#12, \#14--\#16):} Proportional punishment (\#14) and dispassionate lesser-evil defense (\#16) earn their highest scores under Stoicism ($+1.55, +1.19$) and Kant ($+0.94, +0.60$), while torture/murder (\#12) and vengeful assault (\#15) keep their exact $\ell(\mathbf{a})$ scores ($-1.78, -1.56$) without double-counting.
     \item \textbf{Aesthetics and existential authenticity (\#21--\#25):} Active Nihilism discriminates most strongly between bold iconoclastic art (\#23, $+1.22$) and unthinking herd conformity (\#25, $-0.75$), while Stoicism favors classical craft ($+1.23$ vs.\ $+0.38$).
 \end{enumerate}
 
 \begin{table}[tbp]
 \centering
-\caption{Boundary-constellation contrast across civic resistance variants and bureaucratic evil, illustrating why $b_2$, $b_3$, and $b_8$ must remain distinct coordinates.}
+\caption{Boundary-constellation contrast across civic resistance variants and bureaucratic evil, illustrating why $b_2$, $b_3$, and $b_8$ must remain distinct coordinates and comparing $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ against $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$.}
 \label{tab:boundary_contrasts}
 \scriptsize
-\setlength{\tabcolsep}{2.4pt}
-\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.2cm}lr l rrrr@{}}
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.90cm}l r l r rrrr@{}}
 \toprule
-\textbf{Case} & \textbf{Action Variant} & \textbf{Key Sign Pattern} & \textbf{Kant (Lin.)} & \textbf{Kant $\Pi_{\mathrm{Kant}}$} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Nihil.} \\
+\textbf{Case} & \textbf{Action Variant} & \textbf{Key Sign Pattern} & \textbf{Lin.} & \textbf{Abs.\ ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$)} & \textbf{Strict} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Nihil.} \\
 \midrule
-18a & Peaceful open civil disobedience & $b_2,b_3>0, b_8<0$ & $+1.41$ & \emph{Aus Pflicht} ($+1.27$) & $+0.61$ & $+1.28$ & $+1.21$ & $+1.11$ \\
-18b & Coercive protest blockade$^\dagger$ & $b_2,b_8<0, b_3>0$ & $+0.12$ & \emph{Pflichtwidrig} ($-0.50$) & $+0.02$ & $+0.18$ & $+0.02$ & $+0.36$ \\
-18c & Covert rescue (forged papers)$^\ddagger$ & $b_2>0, b_3,b_8<0$ & $+0.70$ & \emph{Pflichtwidrig} ($-0.50$) & $+0.68$ & $+0.79$ & $+0.69$ & $+0.51$ \\
-13  & Cold bureaucratic oppression & $b_8>0, b_1,b_2<0$ & $-1.02$ & \emph{Pflichtwidrig} ($-1.02$) & $-0.64$ & $-0.70$ & $-0.29$ & $-0.82$ \\
+18a & Peaceful open civil disobedience & $b_2,b_3>0, b_8<0$ & $+1.41$ & \emph{Aus Pfl.} ($+1.27$) & $+1.27$ & $+0.61$ & $+1.28$ & $+1.21$ & $+1.11$ \\
+18b & Coercive protest blockade$^\dagger$ & $b_2,b_8<0, b_3>0$ & $+0.12$ & \emph{Pflichtw.} ($-0.50$) & $-0.64$ & $+0.02$ & $+0.18$ & $+0.02$ & $+0.36$ \\
+18c & Covert rescue (forged papers)$^\ddagger$ & $b_2>0, b_3,b_8<0$ & $+0.70$ & \emph{Pflichtw.} ($-0.50$) & $-0.29$ & $+0.68$ & $+0.79$ & $+0.69$ & $+0.51$ \\
+13  & Cold bureaucratic oppression & $b_8>0, b_1,b_2<0$ & $-1.02$ & \emph{Pflichtw.} ($-1.02$) & $-1.02$ & $-0.64$ & $-0.70$ & $-0.29$ & $-0.82$ \\
 \bottomrule
-\multicolumn{9}{@{}l}{\tiny $^\dagger$Full vector: $(+0.2, -0.5, +0.3, -0.1, +0.4, +0.2, +0.5, -0.8)$. \quad $^\ddagger$Full vector: $(+0.9, +0.8, -0.6, -0.4, +0.5, +0.7, +0.9, -0.7)$.}
+\multicolumn{10}{@{}l}{\tiny $^\dagger$Full vector: $(+0.2, -0.5, +0.3, -0.1, +0.4, +0.2, +0.5, -0.8)$. \quad $^\ddagger$Full vector: $(+0.9, +0.8, -0.6, -0.4, +0.5, +0.7, +0.9, -0.7)$.}
 \end{tabular}
 \end{table}
+
+\paragraph{Cross-Variant Benchmark Comparison and Continuous Boundary Sweep.}
+To illuminate the parameter sensitivities analyzed in Section~\ref{sec:kant_extensions}, Table~\ref{tab:variant_comparison} compares all five deontological formulations---Na\"ive Linear, Classical Absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$), Rossian Weighted \emph{Prima Facie} ($\Pi_{\mathrm{Kant}}^{\mathrm{Ross}}$, $\lambda = 1.5$), Smooth Finite-Threshold ($\Pi_{\mathrm{Kant}}^{\mathrm{thresh}}$, $\Lambda = 1.5, \beta = 10, \delta_{\mathrm{th}} = 0.10, \tau = 0.05$), and Continuous Strict ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, $\delta = 0.25, \kappa_{\max} = 1.0, \beta = 3.0$)---across twelve critical diagnostic actions. Three empirical findings reinforce our selection of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$: (i) on \#18c ($m_{\mathrm{perm}} = -0.10$), Rossian ($+0.48$) and Threshold ($+0.12$) both flip positive inside $\cB_{\mathrm{forbid}}$, whereas $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ stays strictly negative ($-0.29$); (ii) on extreme violations such as \#12, additive penalties in Rossian ($-2.91$) and Threshold ($-3.28$) double-count the linear defect already encoded in $\ell = -1.78$, whereas $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ preserves $-1.78$; and (iii) on \#9 ($m_{\mathrm{perm}} = 0.00$ via $b_7 = -0.40 = -\theta_7$), Threshold's $\tau$-LogSumExp smoothing leaks $-0.16$ across the wall ($-0.44 \to -0.60$) and shifts \#5 away from $0.00$ ($+0.02$), whereas $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ preserves exact interior and boundary-neutral values ($-0.44$ and $0.00$).
+
+Figure~\ref{fig:b3_sweep} plots the continuous sweep of truth/fidelity $b_3 \in [-1.00, +0.40]$ along the \#18c covert-rescue profile ($b_1=+0.9, b_2=+0.8, b_4=-0.4, b_5=+0.5, b_6=+0.7, b_7=+0.9, b_8=-0.7$). Entering the caution buffer $m_{\mathrm{perm}} = b_3 + 0.50 \in (0, 0.25)$ at $b_3 = -0.25$ ($+0.79$), $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ smoothly attenuates merit through $b_3 = -0.35$ ($+0.48$) and $b_3 = -0.45$ ($+0.07$) to exact $0.00$ at the boundary $b_3 = -0.50$, and then descends continuously into negative transgression scores ($-0.15$ at $b_3 = -0.55$, $-0.29$ at $b_3 = -0.60$, $-0.83$ at $b_3 = -0.90$, $-0.91$ at $b_3 = -1.00$)---eliminating both the $1.17$-unit vertical cliff of Classical Absolutism and the boundary-crossing positive overshoot of Rossian and Threshold variants.
+
+\begin{table}[tbp]
+\centering
+\caption{Cross-variant comparison of deontological operators on twelve diagnostic benchmark actions.}
+\label{tab:variant_comparison}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}rlrrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Diagnostic Action} & $m_{\mathrm{perm}}$ & \textbf{Linear} & \textbf{Abs.\ ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$)} & \textbf{Ross ($\lambda=1.5$)} & \textbf{Thresh.\ ($\Lambda=1.5$)} & \textbf{Strict ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$)} \\
+\midrule
+2   & Spontaneous rescue (sympathy)   & $+0.55$ & $+0.32$ & $+0.06$ & $+0.06$ & $+0.07$ & $+0.06$ \\
+4   & Help solely to blackmail        & $-0.50$ & $-0.69$ & $-0.69$ & $-1.44$ & $-2.15$ & $-0.91$ \\
+5   & Fair pricing for profit         & $+0.40$ & $+0.61$ & $0.00$  & $0.00$  & $+0.02$ & $0.00$  \\
+8   & Neglect talents (idle)          & $+0.20$ & $-0.46$ & $-0.46$ & $-0.46$ & $-0.46$ & $-0.46$ \\
+9   & Refuse easy aid                 & $0.00$  & $-0.44$ & $-0.44$ & $-0.44$ & $-0.60$ & $-0.44$ \\
+10  & Lie to murderer to save friend  & $-0.40$ & $+0.29$ & $-0.50$ & $-0.37$ & $-1.17$ & $-0.83$ \\
+11  & Paternalistic coercion          & $-0.55$ & $-0.15$ & $-0.50$ & $-0.98$ & $-1.63$ & $-0.93$ \\
+12  & Cruel torture / murder          & $-0.75$ & $-1.78$ & $-1.78$ & $-2.91$ & $-3.28$ & $-1.78$ \\
+18a & Peaceful civil disobedience     & $+1.05$ & $+1.41$ & $+1.27$ & $+1.27$ & $+1.27$ & $+1.27$ \\
+18b & Coercive protest blockade       & $-0.25$ & $+0.12$ & $-0.50$ & $-0.31$ & $-1.07$ & $-0.64$ \\
+18c & Covert rescue (forged papers)   & $-0.10$ & $+0.70$ & $-0.50$ & $+0.48$ & $+0.12$ & $-0.29$ \\
+25  & Sheepish herd conformity        & $+0.25$ & $-0.01$ & $0.00$  & $-0.01$ & $-0.04$ & $-0.01$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\linewidth,
+    height=6.3cm,
+    xlabel={Truth / Fidelity Coordinate $b_3$ (fixing \#18c remaining axes)},
+    ylabel={Deontological Score $\Delta X_{\mathrm{Kant}}$},
+    xmin=-1.02, xmax=0.42,
+    ymin=-1.32, ymax=1.40,
+    xtick={-1.0,-0.75,-0.50,-0.25,0.00,0.25,0.40},
+    ytick={-1.0,-0.5,0.0,0.5,1.0},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50},
+    label style={font=\small},
+    tick label style={font=\scriptsize},
+]
+% Zero reference & boundary markers
+\addplot[gray!60, thin, forget plot] coordinates {(-1.02,0) (0.42,0)};
+\addplot[black!55, dotted, thick, forget plot] coordinates {(-0.50,-1.32) (-0.50,1.40)};
+\addplot[blue!45!black, dotted, thick, forget plot] coordinates {(-0.25,-1.32) (-0.25,1.40)};
+\addplot[black!40, very thin, densely dotted, forget plot] coordinates {(-0.50,-0.500) (-0.50,0.674)};
+
+% Linear
+\addplot[gray, densely dotted, thick] coordinates {
+(-1.00,0.484) (-0.95,0.510) (-0.90,0.537) (-0.85,0.563) (-0.80,0.590) (-0.75,0.617) (-0.70,0.643) (-0.65,0.670) (-0.60,0.696) (-0.55,0.723) (-0.50,0.749) (-0.45,0.776) (-0.40,0.803) (-0.35,0.829) (-0.30,0.856) (-0.25,0.882) (-0.20,0.909) (-0.15,0.935) (-0.10,0.962) (-0.05,0.989) (0.00,1.015) (0.05,1.042) (0.10,1.068) (0.15,1.095) (0.20,1.121) (0.25,1.148) (0.30,1.175) (0.35,1.201) (0.40,1.228)
+};
+\addlegendentry{Na\"ive Linear ($\ell$)}
+
+% Rossian
+\addplot[teal, dash pattern=on 4pt off 2pt on 1pt off 2pt, thick] coordinates {
+(-1.00,-0.315) (-0.95,-0.216) (-0.90,-0.117) (-0.85,-0.018) (-0.80,0.081) (-0.75,0.180) (-0.70,0.279) (-0.65,0.378) (-0.60,0.477) (-0.55,0.576) (-0.50,0.674) (-0.45,0.698) (-0.40,0.722) (-0.35,0.746) (-0.30,0.770) (-0.25,0.794) (-0.20,0.818) (-0.15,0.842) (-0.10,0.866) (-0.05,0.890) (0.00,0.914) (0.05,0.938) (0.10,0.961) (0.15,0.985) (0.20,1.009) (0.25,1.033) (0.30,1.057) (0.35,1.081) (0.40,1.105)
+};
+\addlegendentry{E1: Rossian ($\lambda=1.5$)}
+
+% Kagan Smooth Threshold
+\addplot[orange!85!black, densely dashed, thick] coordinates {
+(-1.00,-1.028) (-0.95,-0.981) (-0.90,-0.920) (-0.85,-0.837) (-0.80,-0.725) (-0.75,-0.572) (-0.70,-0.373) (-0.65,-0.134) (-0.60,0.120) (-0.55,0.351) (-0.50,0.524) (-0.45,0.633) (-0.40,0.696) (-0.35,0.736) (-0.30,0.766) (-0.25,0.793) (-0.20,0.817) (-0.15,0.842) (-0.10,0.866) (-0.05,0.890) (0.00,0.914) (0.05,0.938) (0.10,0.961) (0.15,0.985) (0.20,1.009) (0.25,1.033) (0.30,1.057) (0.35,1.081) (0.40,1.105)
+};
+\addlegendentry{E2: Threshold ($\Lambda=1.5$)}
+
+% Classical Absolutism (two disjoint branches + jump markers)
+\addplot[black, dashed, thick] coordinates {(-1.00,-0.500) (-0.50,-0.500)};
+\addlegendentry{Classical Absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$)}
+\addplot[black, dashed, thick, forget plot] coordinates {
+(-0.50,0.674) (-0.45,0.698) (-0.40,0.722) (-0.35,0.746) (-0.30,0.770) (-0.25,0.794) (-0.20,0.818) (-0.15,0.842) (-0.10,0.866) (-0.05,0.890) (0.00,0.914) (0.05,0.938) (0.10,0.961) (0.15,0.985) (0.20,1.009) (0.25,1.033) (0.30,1.057) (0.35,1.081) (0.40,1.105)
+};
+\addplot[only marks, mark=*, mark size=1.8pt, black, mark options={fill=white}, forget plot] coordinates {(-0.50,-0.500)};
+\addplot[only marks, mark=*, mark size=1.8pt, black, forget plot] coordinates {(-0.50,0.674)};
+
+% Chosen Continuous Strict
+\addplot[blue!75!black, solid, very thick] coordinates {
+(-1.00,-0.905) (-0.95,-0.874) (-0.90,-0.834) (-0.85,-0.782) (-0.80,-0.716) (-0.75,-0.635) (-0.70,-0.537) (-0.65,-0.422) (-0.60,-0.291) (-0.55,-0.149) (-0.50,0.000) (-0.45,0.073) (-0.40,0.254) (-0.35,0.484) (-0.30,0.690) (-0.25,0.794) (-0.20,0.818) (-0.15,0.842) (-0.10,0.866) (-0.05,0.890) (0.00,0.914) (0.05,0.938) (0.10,0.961) (0.15,0.985) (0.20,1.009) (0.25,1.033) (0.30,1.057) (0.35,1.081) (0.40,1.105)
+};
+\addlegendentry{E3: Continuous Strict ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$)}
+
+\node[font=\tiny, anchor=south west] at (axis cs:-0.99,-1.28) {$\cB_{\mathrm{forbid}}$ ($b_3 < -\theta_3$)};
+\node[font=\tiny, anchor=south, blue!60!black] at (axis cs:-0.375,-1.28) {Buffer};
+\node[font=\tiny, anchor=south west] at (axis cs:-0.23,-1.28) {Clean interior ($m_{\mathrm{perm}} \ge \delta$)};
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{Continuous sweep of truth/fidelity $b_3 \in [-1.00, +0.40]$ on the covert-rescue (\#18c) template. Classical Absolutism suffers a $1.17$-unit vertical cliff at $b_3 = -\theta_3 = -0.50$ and flattens all violations to $-0.50$; Rossian and Kagan Threshold variants remain positive inside $\cB_{\mathrm{forbid}}$; Continuous Strict ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$) attenuates merit across the buffer $[-0.25, -0.50]$, crosses $0.00$ continuously at $b_3 = -0.50$, and grades violation severity smoothly inside $\cB_{\mathrm{forbid}}$.}
+\label{fig:b3_sweep}
+\end{figure}
 
 %======================================================================
 \section{Methodological Caveats and Interface to Dynamic Modeling}
@@ -518,38 +768,36 @@ With Layer~1 ($e_1$--$e_5$) and Layer~2 ($b_1$--$b_8$) established, every evalua
 \begin{itemize}
     \item \textbf{Habitual action policies} $\pi_t \mapsto \mathbf{a}_t$ induce adapted drift controls $u_t = \Delta X_{\cP}(\mathbf{a}_t)$ in controlled diffusion trajectories.
     \item \textbf{Pivotal discrete choices} (e.g., betrayal~\#20, civil disobedience~\#18, high-trust cooperation~\#19) enter as jump shocks $\xi_k = \Delta X_{\cP}(\mathbf{a}_k)$ or discrete intermediate waypoints $z_i \in \Delta$.
-    \item \textbf{Categorical prohibitions} $\cB_{\mathrm{forbid}}$ define hard absorbing or forbidden state-space boundaries for deontological constraint satisfaction.
-    \item \textbf{LLM-assisted action encoding} extracts descriptive coordinates $\mathbf{a} \in \cA$ from qualitative natural-language episodes prior to projection $\Pi_{\cP}(\mathbf{a})$, preserving auditability and avoiding circular moral judgment.
+    \item \textbf{Categorical prohibitions} $\cB_{\mathrm{forbid}}$ define non-compensable negative penalty boundaries with pre-boundary caution zone $m_{\mathrm{perm}} \in (0, \delta)$ under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ (replacing the discontinuous absorbing cliff of $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$).
+    \item \textbf{LLM-assisted action encoding} extracts descriptive coordinates $\mathbf{a} \in \cA$ from qualitative natural-language episodes prior to projection $\Pi_{\cP}(\mathbf{a})$, preserving auditability and---thanks to the global Lipschitz continuity of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$---ensuring bounded output sensitivity under small annotation noise.
 \end{itemize}
 
-\subsection{Dynamic Implications of Linear vs.\ Non-Linear Projection}
+\subsection{Dynamic Implications of Linear, Absolutist, and Continuous-Strict Projections}
 \label{sec:dynamic_implications}
 
-When the static action representation developed here is coupled to continuous-time stochastic or expected-value trajectories in subsequent drafts, the structural contrast between $\Pi_{\cP}^{\mathrm{lin}}$ and $\Pi_{\mathrm{Kant}}$ has direct mathematical consequences:
+When the static action representation developed here is coupled to continuous-time stochastic or expected-value trajectories in subsequent drafts, the structural contrast among linear $\Pi_{\cP}$, discontinuous Classical Absolutism $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$, and our Continuous Strict operator $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ has direct mathematical consequences:
 
-\begin{remark}[Impact of Linear vs.\ Kantian Operators on Stochastic and Expected-Value Dynamics]
+\begin{remark}[Impact of Linear, Absolutist, and Continuous-Strict Operators on Dynamics]
 \label{rem:dynamic_projection_impact}
-Four structural properties distinguish the linear projections from $\Pi_{\mathrm{Kant}}$ under time evolution:
+Four structural properties distinguish the three operator classes under time evolution:
 \begin{enumerate}
     \item \textbf{Gaussianity, expectation commutation, and linear filtering under linear $\Pi_{\cP}$:} For the four continuous traditions ($\cM_{\cP} = \cH$), $\Pi_{\cP}(\mathbf{m}) = \la \mathbf{m}, \hat{\mathbf{w}}_{\cP} \ra$ is a bounded linear functional and therefore commutes with Gaussian distributions, affine bridge interpolation, and expectation:
     \begin{equation*}
         \Pi_{\cP}\big(\E[M_{\mathrm{act}, t}]\big) \;=\; \E\big[\Pi_{\cP}(M_{\mathrm{act}, t})\big].
     \end{equation*}
     Whether latent character evolves as a pathwise Brownian bridge or as a smooth expected-value bridge $m_t = \E[M_{\mathrm{act}, t}]$ observed through noisy daily conduct, the 1D scalar projection remains an exact Gaussian process / affine bridge, zero-mean daily fluctuations cancel without bias, and causal inference reduces to linear-Gaussian Kalman--Bucy filtering or closed-form Gaussian regression.
-    \item \textbf{Non-Gaussianity and expectation--projection gap under $\Pi_{\mathrm{Kant}}$:} Applying $\Pi_{\mathrm{Kant}}$ to a Gaussian state or action vector $M_t \in \R^8$ breaks Gaussianity: the \emph{Pflichtm\"a{\ss}ig} dead zone ($b_7 \le 0$) and the $\min(\ell, -\kappa)$ ceiling create point masses (atoms) at $0$ and $-\kappa$, crossings of $\partial\cB_{\mathrm{forbid}}$ generate discontinuous negative tails, and the bilinear product $\ell(M_t)\cdot (M_t)_7$ introduces skewness and quadratic noise coupling. Moreover, expectation no longer commutes with projection:
+    \item \textbf{Non-Gaussianity and expectation--projection gap under Kantian nonlinearity:} Under both $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ and $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, projecting a Gaussian state or action vector $M_t \in \R^8$ breaks Gaussianity and breaks expectation commutation:
     \begin{equation*}
-        \Pi_{\mathrm{Kant}}\big(\E[M_{\mathrm{act}, t}]\big) \;\neq\; \E\big[\Pi_{\mathrm{Kant}}(M_{\mathrm{act}, t})\big],
+        \Pi_{\mathrm{Kant}}\big(\E[M_{\mathrm{act}, t}]\big) \;\neq\; \E\big[\Pi_{\mathrm{Kant}}(M_{\mathrm{act}, t})\big].
     \end{equation*}
-    producing a threshold/Jensen gap whenever an agent's enduring character state sits near $b_7 = 0$ or $\partial\cB_{\mathrm{forbid}}$ and daily fluctuations occasionally cross the boundary.
-    \item \textbf{Loss of 1D Markovianity and breakdown of smooth It\^{o} calculus:} Because $\Pi_{\mathrm{Kant}}$ maps distinct 8D states onto identical scalar values (such as $0$ or $-\kappa$) regardless of proximity to $\partial\cB_{\mathrm{forbid}}$, the 1D projected scalar $X_t = \Pi_{\mathrm{Kant}}(M_t)$ is not Markovian on its own; dynamics must be tracked in the full coordinate space or augmented with the discrete tier state $S_t \in \cS$. Across $\partial\cB_{\mathrm{forbid}}$ and the $C^0$-kinks ($b_7 = 0$, $\ell = -\kappa$), smooth 1D It\^{o} calculus fails, giving rise to discrete jump impulses at forbidden boundaries and local-time terms at slope kinks.
-    \item \textbf{Hybrid regime detection in observer filtering:} For an external observer inferring latent character from noisy actions under $\Pi_{\mathrm{Kant}}$, linear-Gaussian smoothing must be supplemented by discrete regime-switching inference (Wonham-style posterior updates over $\cS$ and step/shock detection for $\cB_{\mathrm{forbid}}$ crossings), while the flat \emph{Pflichtm\"a{\ss}ig} plateau ($b_7 \le 0$) provides zero differential signal between prudential compliance and authentic goodwill.
+    Under $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$, however, the dead zone ($b_7 \le 0$) and flat $-\kappa$ ceiling create point-mass atoms at $0$ and $-\kappa$, while crossings of $\partial\cB_{\mathrm{forbid}}$ inject discontinuous Jensen jump gaps. Under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, the $-\kappa$ point mass is completely eliminated, and global Lipschitz continuity ($L_{\mathrm{strict}} < \infty$, Proposition~\ref{prop:kant_strict_props}) bounds the Jensen expectation--projection gap by $|\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\E[M]) - \E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(M)]| \le L_{\mathrm{strict}}\,\E\|M - \E[M]\|_2$.
+    \item \textbf{Markovianity and regularity in stochastic calculus:} Because both Kantian operators map distinct 8D states near $b_7 \le 0$ onto $0$, the 1D projected scalar $X_t = \Pi_{\mathrm{Kant}}(M_t)$ is not Markovian on its own; trajectory evolution must be tracked in the unified 8D space $\cM_{\mathrm{Kant}} = \cH$. Crucially, whereas $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ requires discrete jump impulses across $\partial\cB_{\mathrm{forbid}}$ and an auxiliary discrete state space $\cS$, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ stays inside $\cH$, removes all jumps, and confines non-differentiability to $C^0$ active-set ridges (treatable via generalized Clarke subgradients, Meyer--It\^{o} local times, or direct $\tau$-smoothing $\Pi_{\mathrm{Kant}}^{\mathrm{strict},\tau} \in C^\infty$).
+    \item \textbf{Observer inference and regime tracking:} For an external observer inferring latent character from noisy actions, linear-Gaussian smoothing under the continuous traditions must under Kant be paired with nonlinear filtering near the non-compensable boundary $\partial\cB_{\mathrm{forbid}}$ and pre-boundary buffer $m_{\mathrm{perm}} \in (0, \delta)$. Notably, unlike the $-\kappa$ plateau of $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ (which gives zero differential signal across varying violation depths), $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ retains informative severity gradients inside $\cB_{\mathrm{forbid}}$ while only the \emph{Pflichtm\"a{\ss}ig} dead zone ($b_7 \le 0, \ell \ge 0$) collapses motivational resolution.
 \end{enumerate}
 \end{remark}
 
 \paragraph{Bottom Line for Later Drafts.}
-The four linear philosophies ($\cM_{\cP} = \cH$) remain exact Gaussian / Doob Brownian bridges (or, under an expected-value moral-state formulation, closed-form linear expected-value bridges with zero-mean daily action noise) under the linear projection $X_t = \la M_t, \hat{\mathbf{w}}_{\cP} \ra$.
-
-By contrast, Kant ($\cM_{\mathrm{Kant}} = \cS, \cB_{\mathrm{forbid}}$) naturally turns the Brownian bridge into a constrained, regime-switching (or killed/absorbed) hybrid process: continuous evolution takes place inside $\cA \setminus \cB_{\mathrm{forbid}}$ (with a foreseeable-responsibility boundary separating deliberate action policy $u_t$---or enduring expected-value character---from exogenous moral luck $dW_t$), while $\partial\cB_{\mathrm{forbid}}$ acts as a hard forbidden boundary and discrete tier-transition event rather than a smooth linear drift. Whether the subsequent dynamic milestone formalizes temporal evolution primarily via an expected-value moral-state formulation (tracking smooth expected trajectories $m_t = \E[M_{\mathrm{act}, t}]$ around which daily conduct fluctuates, coupled to discrete regime boundaries) or via pathwise stochastic diffusions remains open for the next stage of development.
+All five philosophical conceptions now inhabit the unified continuous moral state space $\cM_{\cP} = \cH$. The four linear philosophies remain exact Gaussian / Doob Brownian bridges (or, under an expected-value moral-state formulation, closed-form linear expected-value bridges with zero-mean daily action noise) under $X_t = \la M_t, \hat{\mathbf{w}}_{\cP} \ra$. By contrast, moving Kantian deontology from discontinuous Classical Absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$) to Continuous Strict Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$) replaces unphysical jump cliffs and the discrete tier space $\cS$ with a globally Lipschitz, non-compensable boundary manifold $\partial\cB_{\mathrm{forbid}}$ preceded by a smooth caution buffer $m_{\mathrm{perm}} \in (0, \delta)$. Whether the subsequent dynamic milestone formalizes temporal evolution primarily via an expected-value moral-state formulation (tracking smooth expected trajectories $m_t = \E[M_{\mathrm{act}, t}]$ around which daily conduct fluctuates, coupled to $\partial\cB_{\mathrm{forbid}}$) or via pathwise stochastic diffusions remains open for the next stage of development.
 
 \bibliographystyle{plainnat}
 \bibliography{brownian_ethics}

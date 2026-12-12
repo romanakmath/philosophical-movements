@@ -1,4 +1,4 @@
-\begin{thebibliography}{4}
+\begin{thebibliography}{5}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,6 +9,11 @@
 Aristotle.
 \newblock \emph{Nicomachean Ethics}.
 \newblock Hackett Publishing, 1999.
+
+\bibitem[Kagan(1989)]{kagan1989limits}
+Shelly Kagan.
+\newblock \emph{The Limits of Morality}.
+\newblock Clarendon Press, Oxford, 1989.
 
 \bibitem[Kant(1785)]{kant1785groundwork}
 Immanuel Kant.

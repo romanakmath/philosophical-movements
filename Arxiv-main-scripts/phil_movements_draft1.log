@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  11 DEC 2026 22:52
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  12 DEC 2026 14:42
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1462,13 +1462,14 @@ al/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
 [2]
 Package hyperref Info: bookmark level for unknown remark defaults to 0 on input
  line 82.
+
+
+[3]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 8
 9.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
-
-[3]
 
 [4]
 
@@ -1496,11 +1497,11 @@ input line 203.
 [9]
 
 [10]
-Package hyperref Info: bookmark level for unknown definition defaults to 0 on i
-nput line 330.
-
 
 [11]
+Package hyperref Info: bookmark level for unknown definition defaults to 0 on i
+nput line 334.
+
 
 [12]
 
@@ -1508,24 +1509,38 @@ nput line 330.
 
 [14]
 
-[15] (./phil_movements_draft1.bbl)
+[15]
 
-[16] (./phil_movements_draft1.aux)
+[16]
+
+[17]
+
+[18]
+
+[19]
+
+[20]
+
+[21]
+
+[22] (./phil_movements_draft1.bbl)
+
+[23] (./phil_movements_draft1.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `phil_movements_draft1.out' has not changed.
-(rerunfilecheck)             Checksum: 4F018D9CA01F6412B950E60ED8FF6D34;6085.
+(rerunfilecheck)             Checksum: 21F81B8955BC8699C439747B3B86F45E;7283.
  ) 
 Here is how much of TeX's memory you used:
- 50803 strings out of 473190
- 1169521 string characters out of 5715800
- 1689105 words of memory out of 5000000
- 72664 multiletter control sequences out of 15000+600000
- 644337 words of font info for 413 fonts, out of 8000000 for 9000
+ 51481 strings out of 473190
+ 1186068 string characters out of 5715800
+ 1734061 words of memory out of 5000000
+ 73230 multiletter control sequences out of 15000+600000
+ 647335 words of font info for 454 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 113i,13n,115p,2041b,1343s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 113i,19n,115p,2941b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb><
 /usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></u
@@ -1549,14 +1564,15 @@ fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2025/texmf-dist/fo
 nts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/font
 s/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/
 type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fo
-nts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
-1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
-s/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.
-pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on phil_movements_draft1.pdf (16 pages, 388333 bytes).
+nts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/texmf-dist
+/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/t
+ype1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/t
+imes/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr
+8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on phil_movements_draft1.pdf (23 pages, 456047 bytes).
 PDF statistics:
- 428 PDF objects out of 1000 (max. 8388607)
- 349 compressed objects within 4 object streams
- 109 named destinations out of 1000 (max. 500000)
- 77477 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 547 PDF objects out of 1000 (max. 8388607)
+ 457 compressed objects within 5 object streams
+ 160 named destinations out of 1000 (max. 500000)
+ 77493 words of extra memory for PDF output out of 89155 (max. 10000000)
 
