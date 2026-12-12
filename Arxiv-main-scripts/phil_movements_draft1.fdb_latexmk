@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex phil_movements_draft1"] 1797076607.80883 "phil_movements_draft1.aux" "phil_movements_draft1.bbl" "phil_movements_draft1" 1797076609.33611 0
-  "./brownian_ethics.bib" 1796113500.4282 3217 a6cfb2ad5f4652ba4b80388f4a87ef53 ""
+["bibtex phil_movements_draft1"] 1797090978.20739 "phil_movements_draft1.aux" "phil_movements_draft1.bbl" "phil_movements_draft1" 1797090980.2008 0
+  "./brownian_ethics.bib" 1797082636.21624 3392 ea78f3f12f8f7e4116a1592aa75a1bde ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "phil_movements_draft1.aux" 1797076609.05568 12555 d2a07c97347b3f207e58e1ea7e6e029a "pdflatex"
+  "phil_movements_draft1.aux" 1797090979.80724 21320 5196eebd7662fc7e7f8750c703047040 "pdflatex"
   (generated)
   "phil_movements_draft1.bbl"
   "phil_movements_draft1.blg"
   (rewritten before read)
-["pdflatex"] 1797076607.90953 "/Users/roman/Dropbox/Code/philosophical-movements/Arxiv-main-scripts/phil_movements_draft1.tex" "phil_movements_draft1.pdf" "phil_movements_draft1" 1797076609.33627 0
-  "/Users/roman/Dropbox/Code/philosophical-movements/Arxiv-main-scripts/phil_movements_draft1.tex" 1797076605.58478 72354 48f25ca86434b102d7c628eda9070d0e ""
+["pdflatex"] 1797090978.30623 "/Users/roman/Dropbox/Code/philosophical-movements/Arxiv-main-scripts/phil_movements_draft1.tex" "phil_movements_draft1.pdf" "phil_movements_draft1" 1797090980.20093 0
+  "/Users/roman/Dropbox/Code/philosophical-movements/Arxiv-main-scripts/phil_movements_draft1.tex" 1797090977.77681 119511 7898f7baec8c743b1b8266c91795ded7 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -93,6 +93,7 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb" 1248133631 32442 c975af247b6702f7ca0c299af3616b80 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb" 1248133631 35309 940e81a5b9e04201a07e8b33a3ae6e64 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb" 1136849748 45758 19968a0990191524e34e1994d4a31cb6 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb" 1136849748 44729 811d6c62865936705a31c797a1d5dada ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb" 1136849748 44656 0cbca70e0534538582128f6b54593cca ""
@@ -364,10 +365,10 @@
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1748409633 3345727 0ed979f3d345d0b925512ef30544b7fb ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
   "auxiliary.sty" 1796113500.42808 10656 3e6671048f38fd99de38af5ab3adf470 ""
-  "phil_movements_draft1.aux" 1797076609.05568 12555 d2a07c97347b3f207e58e1ea7e6e029a "pdflatex"
-  "phil_movements_draft1.bbl" 1797076607.90585 903 b78057788e8be61b532ce51ea091ba5a "bibtex phil_movements_draft1"
-  "phil_movements_draft1.out" 1797076609.05664 6085 4f018d9ca01f6412b950e60ed8ff6d34 "pdflatex"
-  "phil_movements_draft1.tex" 1797076605.58478 72354 48f25ca86434b102d7c628eda9070d0e ""
+  "phil_movements_draft1.aux" 1797090979.80724 21320 5196eebd7662fc7e7f8750c703047040 "pdflatex"
+  "phil_movements_draft1.bbl" 1797090978.30136 1039 648f3fa92a07ab38528bcc4a49135333 "bibtex phil_movements_draft1"
+  "phil_movements_draft1.out" 1797090979.80838 7283 21f81b8955bc8699c439747b3b86f45e "pdflatex"
+  "phil_movements_draft1.tex" 1797090977.77681 119511 7898f7baec8c743b1b8266c91795ded7 ""
   "privacy.sty" 1796113500.42871 436 d0af9ef5ba331b56c50246b23204041e ""
   (generated)
   "phil_movements_draft1.aux"
