@@ -13,7 +13,8 @@ Conclusion should be - one can efficiently model Action Outcomes Across Moral Co
 and derive useful conclusions which are in particular:
 ...
 
-- Auf einzelnes Leben, nicht Gruppen
+- Auf einzelnes Leben, nicht Gruppen.
+- Am besten bei dem Paper auf das Modellieren konzentrieren, die meisten Implikationen und Folgerungen können wir im separatem Paper veröffentlichen.
 
 ## Moriz
 
@@ -29,7 +30,7 @@ and derive useful conclusions which are in particular:
 - What is the relation between actions and intent, are both important, or just actions? Good actions out of bad intent?
 - Deterministische Funktion vs Brownsche Brücke, wieso modellieren wir stochastisch, welche philosophische und mathematische Implikationen macht es? Alleine für unsichere Vorhersage und Risikoabschätzung ist es natürlicher das ganze als Abfolge von Zufallsvariablen zu modellieren wenn man sowieso später das ganze als solches betrachtet.
 - The real moral state is the expected value of the process variables, not the value of the variable. We need to argument clearly what the advantages are.
-
+- Szenarien untersuchen mit unterschiedlichen Aktionen, einer schlechten, einer guten unter unterschiedlichen Philosophien
 
 ## Roman
 
