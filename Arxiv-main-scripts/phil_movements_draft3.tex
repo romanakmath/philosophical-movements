@@ -371,8 +371,8 @@ When character paths are c\`adl\`ag jump processes rather than Brownian motion, 
     \end{equation}
     where $\alpha(t) := K(t, T)/K(T, T)$ (assuming $X_0$ is fixed with $K(0, \cdot)=0$). Notice two limits:
     \begin{itemize}
-        \item \emph{Action-Count Bridge ($\sigma_c = \sigma_v = 0$, equal $\sigma_J^2$):} Here $\alpha(t) = N(t)/M$, replacing calendar fraction $t/T$ in the Brownian bridge by the discrete action fraction $N(t)/M$ and yielding covariance $\sigma_J^2 N(s \wedge t)\big(1 - N(s \vee t)/M\big)$.
-        \item \emph{C\`adl\`ag IOU-Jump Bridge ($\sigma_v > 0, \sigma_J > 0$):} Combining $k_{\mathrm{IOU}}(s, t)$ from Draft~2 with $k_{\mathrm{jump}}(s, t)$ in~\eqref{eq:schur_cadlag_bridge} produces $C^1$ smooth trajectories between actions, jumps at $\{t_k\}$, and exact pinning at $Z$ (Figure~\ref{fig:bridges_and_overshoot}(a)), computable equivalently in $O(N)$ via the forward Kalman filter~\eqref{eq:phi_q_cum} followed by a noiseless terminal update $X_T = Z$.
+        \item \emph{Action-Count Bridge ($\mathbf{r}_u \equiv \mathbf{0}, \sigma_c = \sigma_v = 0$, equal $\sigma_J^2$):} Here $\alpha(t) = N(t)/M$, replacing calendar fraction $t/T$ in the Brownian bridge by the discrete action fraction $N(t)/M$ and yielding covariance $\sigma_J^2 N(s \wedge t)\big(1 - N(s \vee t)/M\big)$; both $m_{\mathrm{br}}(t)$ and every sample path $X_t(\omega)$ are piecewise constant between acts.
+        \item \emph{C\`adl\`ag IOU-Jump Bridge ($\sigma_v > 0, \sigma_J > 0$, standard $\sigma_c = 0$):} Combining $k_{\mathrm{IOU}}(s, t)$ from Draft~2 with $k_{\mathrm{jump}}(s, t)$ in~\eqref{eq:schur_cadlag_bridge} produces non-constant $C^1$-smooth inter-action arcs for both $m_{\mathrm{br}}(t)$ and $X_t(\omega)$, discrete jumps at $\{t_k\}$, and exact pinning at $Z$ (Figure~\ref{fig:bridges_and_overshoot}(a)), computable equivalently in $O(N)$ via the forward Kalman filter~\eqref{eq:phi_q_cum} followed by a noiseless terminal update $X_T = Z$.
     \end{itemize}
 
     \item \textbf{Piecewise-Deterministic Markov Process (PDMP) Bridges:}
@@ -422,6 +422,15 @@ When the goal is \textbf{analytical tractability while staying true to possible 
     \item \textbf{Most expressive but hardest analytically --- General Doob $h$-Transform, PDMP, and Schr\"odinger Bridges:}
     State-dependent jump rates, heavy-tailed non-Gaussian Block~A shocks, nonlinear inter-jump ODEs, or distributional endpoint constraints $(\rho_0, \rho_T)$ leave closed-form GP and L\'evy algebra behind, requiring PIDE approximations for $h(t,x)$, Sinkhorn iterations, or particle/path-integral Monte Carlo. (In the special case of a constant-rate, constant-drift PDMP with Gaussian jumps, Doob conditioning reduces algebraically to a deterministically shifted Compound Poisson bridge.)
 \end{enumerate}
+
+\begin{remark}[Inter-Jump Behavior: Expected Values vs.\ Random Paths]
+\label{rem:interjump_regularity}
+Care is needed when reading ``constant'' vs.\ ``$C^1$'' between acts in Table~\ref{tab:bridge_comparison}, because expected paths and realized sample paths behave differently across fixed-time and random-time jump bridges:
+\begin{itemize}
+    \item \textbf{Action-Count Bridge ($\mathbf{r}_u \equiv \mathbf{0}, \sigma_c = \sigma_v = 0$):} \emph{Both} the bridge conditional expectation $m_{\mathrm{br}}(t) = x_0 + \frac{N(t)}{M}(Z - x_0)$ and every realized random-variable path $X_t(\omega)$ are strictly constant on $[t_{k-1}, t_k)$ (with bidirectional Gaussian jumps at $\{t_k\}$). If a deterministic habit drift $\mathbf{r}_u \neq \mathbf{0}$ is retained while keeping $\sigma_c = \sigma_v = 0$, both follow the same deterministic curve $\int_0^t \la \mathbf{r}_u, \hat{\mathbf{w}}_{\cP} \ra\,du$ between acts while the stochastic residual $X_t - \mu(t)$ remains constant. By contrast, in the random-time \textbf{Compound Poisson Bridge} ($\sigma_c = 0$, Poisson $T_k$), each realized path $X_t(\omega)$ is likewise piecewise constant between jumps, yet its conditional expectation $(1 - t/T)x_0 + (t/T)Z$ (Theorem~\ref{thm:jd_bridge}) is continuous and linear because averaging over random jump times smooths out the steps.
+    \item \textbf{C\`adl\`ag IOU-Jump Bridge ($\sigma_v > 0, \sigma_J > 0$):} Between jumps on $(t_{k-1}, t_k)$, neither the expected value nor the sample path is constant. Under the standard formulation ($\sigma_c = 0$), \emph{both} $m_{\mathrm{br}}(t)$ and every realized trajectory $X_t(\omega)$ are non-constant and $C^1$-differentiable ($\dot{X}_t(\omega) = \bar{r} + v_t(\omega)$ is continuous, even though the OU habit rate $v_t$ is nowhere differentiable). If optional direct positional diffusion $\sigma_c > 0$ is also enabled (Proposition~\ref{prop:discrete_continuous}), $m_{\mathrm{br}}(t)$ stays $C^1$-smooth between jumps while realized paths $X_t(\omega)$ drop from $C^1$ to $C^0$ (continuous, nowhere differentiable), in exact agreement with Proposition~\ref{prop:cadlag_continuity}.
+\end{itemize}
+\end{remark}
 
 \begin{table}[tbp]
 \centering
