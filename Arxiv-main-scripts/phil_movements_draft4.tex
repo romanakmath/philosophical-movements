@@ -1,0 +1,561 @@
+%%%%%%%% ARXIV WORKING DRAFT 4: DECISION FORMATION, THRESHOLD CROSSING, AND CHARACTER-COUPLED CADLAG EVOLUTION %%%%%%%%%
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{auxiliary}
+\usepackage{privacy}
+\usepgfplotslibrary{fillbetween}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+\title{Modeling Action Outcomes Across Moral Conceptions:\\Subconscious Decision Formation, Threshold-Crossing Dynamics,\\and Character-Coupled C\`adl\`ag Evolution}
+
+\author{Roman Krawtschenko \and Moriz Zatko}
+\date{Working Draft 4 --- Decision Formation, First-Passage Thresholds, and Endogenous Action Timing}
+
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Working Draft~1 introduced a descriptive 8-axis action space $\cA \subset \R^8$ partitioned into external world/agent impact (Block~A, $b_1$--$b_5$) and agential form (Block~B, $b_6$--$b_8$), alongside linear philosophical projections $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$ and Continuous Strict Kantian Deontology $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$. Working Draft~2 developed continuous-time filtering via Expected-Value Moral States (EVMS), Pathwise Random Variables (PRV), and Tapered Bridge-IOU (T-IOU), while Working Draft~3 shifted the core state to cumulative character development $\mathbf{C}_t^{\mathrm{obs}}$ in Skorokhod space $D([0, T])$ driven by smooth integrated Ornstein--Uhlenbeck (IOU) habits plus discrete c\`adl\`ag action jumps at exogenous or known epochs $\{t_k\}$.
+
+This fourth working draft opens the black box between actions by modeling \textbf{how discrete decisions actually form}. Psychological and moral reality shows that choices rarely erupt instantaneously from nowhere: even when an outside observer perceives a sudden or abrupt decision, the actor has often delved on that decision subconsciously for months or years before crossing an internal threshold of commitment. We embed an explicit \emph{two-layer coupled stochastic architecture}: (i) an inner pre-decisional formation process $D_t$ evolving continuously within deliberative boundaries $(-\theta_-, +\theta_+)$ until hitting an endogenous stopping time $\tau_k$, and (ii) an outer cumulative character process $\mathbf{C}_t^{\mathrm{obs}}$ that evolves $C^1$-smoothly during silent gestation and fires a discrete c\`adl\`ag action jump $\mathbf{A}_k$ only when $\tau_k$ is reached. We prove exact Wald--Logit equivalence showing that two-barrier threshold crossing strictly enriches static distribution sampling with joint gestation latency; formalize leaky Ornstein--Uhlenbeck subconscious incubation with collapsing urgency or trigger cues to explain ``seemingly sudden'' actions; couple deliberation drift and threshold depth to character $(\mathbf{C}_t, v_t)$ across all five moral conceptions; derive a closed-form Utilitarian speed--accuracy optimal threshold $\theta^*_{\mathrm{Util}}$; show how conditioned on realized decision times $\{t_k = \tau_k\}$ the outer filter reduces identically to Draft~3's $O(N)$ C\`adl\`ag Jump IOU Gaussian process while pre-decisional cues permit early jump anticipation; and generalize Draft~3's bridge theory to Inverse-Gaussian/Wald renewal jump bridges. All theorems and figures are verified in \texttt{python\_simulations/sim\_draft4\_decision\_forming.py}.
+\end{abstract}
+
+%======================================================================
+\section{From Exogenous Action Epochs to Subconscious Decision Formation}
+\label{sec:intro_formation}
+%======================================================================
+
+In Working Draft~3, cumulative character evolved over $[0, T]$ as the integral-plus-sum c\`adl\`ag process
+\begin{equation}\label{eq:draft3_recap}
+    \mathbf{C}_t^{\mathrm{obs}} \;=\; \mathbf{C}_0 + \int_0^t \mathbf{r}_u\,du + \mathbf{M}_t^c + \sum_{k=1}^{N_t} \mathbf{A}_k,
+    \qquad X_t^{\cP, \mathrm{obs}} \;=\; \Pi_{\cP}\big(\mathbf{C}_t^{\mathrm{obs}}\big) \;=\; \la \mathbf{C}_t^{\mathrm{obs}}, \hat{\mathbf{w}}_{\cP} \ra,
+\end{equation}
+where continuous background habit development $\mathbf{r}_u = \bar{\mathbf{r}} + \mathbf{v}_u$ followed an integrated Ornstein--Uhlenbeck (IOU) law ($d\mathbf{v}_u = -\kappa\mathbf{v}_u\,du + \Sigma_v^{1/2}d\mathbf{W}_u^{(v)}$, $\Sigma_c = \mathbf{0}$) and discrete acts $\mathbf{A}_k$ arrived either at known decision times $\{t_k\}_{k=1}^M$ (Regime~1) or via an exogenous Poisson process $N_t$ (Regime~2).
+
+While assuming known $\{t_k\}$ provides a clear baseline for empirical filtering---and remains the tractable benchmark whenever an actor logs conscious decision dates---exogenous point arrivals omit a central phenomenological truth about human agency: \emph{decisions are not instantaneous miracles that happen only at the moment of execution}. Even when an individual appears to make a sudden, seemingly impulsive turn---ending a long relationship, blowing the whistle on institutional corruption, rescuing a stranger, or breaking a moral principle---they have frequently deliberated and subconsciously accumulated tension around that choice long before acting. What looks instantaneous from the outside is the crossing of an internal commitment threshold after a prolonged, silent period of gestation. Conversely, genuine ``rush'' or unreflective decisions correspond mathematically to shallow or collapsed deliberation boundaries that amplify impulsive noise.
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}[
+    node distance=0.85cm and 1.1cm,
+    box/.style={draw=blue!55!black, rounded corners=4pt, fill=blue!5, align=center, font=\scriptsize, inner sep=6pt, minimum height=1.25cm},
+    act/.style={draw=teal!65!black, rounded corners=4pt, fill=teal!6, align=center, font=\scriptsize, inner sep=6pt, minimum height=1.25cm},
+    outer/.style={draw=orange!75!black, rounded corners=4pt, fill=orange!6, align=center, font=\scriptsize, inner sep=6pt, minimum height=1.25cm},
+    arr/.style={-{Stealth[length=5pt]}, thick, draw=black!75}
+]
+\node[box, text width=3.8cm] (inner) {\textbf{Layer 1: Inner Decision Formation}\\Latent state $D_t \in (-\theta_-, +\theta_+)$\\$dD_t = (\mu_D(\mathbf{C}_t, v_t) - \gamma D_t)\,dt + \sigma_D\,dW_t^{(D)}$\\(silent gestation; $\mathbf{C}_t^{\mathrm{obs}}$ stays $C^1$)};
+\node[act, right=of inner, text width=3.5cm] (thresh) {\textbf{Threshold Crystallization}\\First-passage time $\tau_k$\\$D_{\tau_k} \notin (-\theta_-, +\theta_+)$\\$\Rightarrow$ Act $\mathbf{A}_k$ (Block~B $b_6(\theta, \Delta\tau_k)$\\$+$ Block~A luck $\boldsymbol{\varepsilon}_k^{(A)}$); reset $D_{\tau_k}=0$};
+\node[outer, right=of thresh, text width=3.8cm] (outer) {\textbf{Layer 2: Outer Character}\\C\`adl\`ag IOU $+$ Jump $\mathbf{C}_t^{\mathrm{obs}}$\\$C^1$ IOU arcs between $\tau_k$\\$+$ jump $\mathbf{A}_k$ at $\tau_k$\\$\Pi_{\cP}(\mathbf{C}_t^{\mathrm{obs}}),\ \Pi_{\mathrm{Kant}}^{\mathrm{strict}}$};
+
+\draw[arr] (inner) -- node[above, font=\tiny] {Hits $\pm\theta$} (thresh);
+\draw[arr] (thresh) -- node[above, font=\tiny] {Fires jump} (outer);
+\draw[arr, dashed, draw=blue!70!black] (outer.south) -- ++(0,-0.55) -| node[pos=0.25, below, font=\tiny] {Aristotelian \emph{hexis} feedback: $(\mathbf{C}_t, v_t) \mapsto \mu_D(\mathbf{C}_t, v_t),\, \theta_\pm$} (inner.south);
+\end{tikzpicture}
+\tikzexternalenable
+\caption{Two-layer decision-forming architecture of Working Draft~4. Subconscious deliberation $D_t$ evolves continuously inside $(-\theta_-, +\theta_+)$ without altering outward character until reaching a threshold at the endogenous stopping time $\tau_k$, which triggers a discrete c\`adl\`ag action jump $\mathbf{A}_k$ on the outer IOU character trajectory $\mathbf{C}_t^{\mathrm{obs}}$ and updates future deliberative bias via habit feedback.}
+\label{fig:arch_two_layer}
+\end{figure}
+
+Figure~\ref{fig:arch_two_layer} summarizes Draft~4's two-layer extension. The model keeps Draft~3's outer C\`adl\`ag IOU + Jump formulation intact---preserving its compatibility across \emph{all} linear traditions including Utilitarianism---while replacing exogenous action jumps with an endogenous decision-forming layer.
+
+%======================================================================
+\section{Modeling Paradigms for Decision Formation}
+\label{sec:paradigms}
+%======================================================================
+
+Moving beyond sudden exogenous shocks opens a rich spectrum of mathematical formulations for how an action $\mathbf{A}_k$ arises. We contrast static distributional sampling against three dynamic threshold-crossing stochastic processes (summarized in Table~\ref{tab:paradigms}).
+
+\begin{table}[tbp]
+\centering
+\caption{Comparison of action-generation paradigms in cumulative moral modeling.}
+\label{tab:paradigms}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.7cm}@{}}
+\toprule
+\textbf{Paradigm} & \textbf{Choice Mechanism} & \textbf{Timing / Latency Law} & \textbf{Philosophical \& Empirical Scope} \\
+\midrule
+\textbf{A. Static Distribution Sampling} & Draw $\mathbf{A}_k \sim \mathbb{P}_{\mathrm{act}}(\cdot \mid \mathbf{C}_{t_k^-})$ at preset $t_k$ (e.g.\ Softmax logit). & Exogenous $\{t_k\}$ or Poisson $\{T_k\}$ (memoryless Exponential). & Tractable baseline when action dates are logged; misses gestation and speed--accuracy trade-offs. \\
+\textbf{B. Two-Barrier DDM / Wald Process} & $dD_t = \mu_D\,dt + \sigma_D\,dW_t^{(D)}$ until $D_t$ hits $+\theta_+$ or $-\theta_-$. & Endogenous $\Delta\tau_k$: two-barrier Wald / Inverse-Gaussian (unimodal). & Strictly generalizes Softmax ($p_+ = \sigma(2\mu_D\theta/\sigma_D^2)$); formalizes rush vs.\ deliberation via $\theta_\pm$. \\
+\textbf{C. Leaky OU + Trigger / Collapse} & $dD_t = (\mu_{\mathrm{sub}} - \gamma D_t)\,dt + \sigma_D\,dW_t^{(D)} + \Delta D^{\mathrm{trig}}$ with $\theta_\pm(t) \downarrow$. & Long sub-threshold simmering; fast crossing once cue or urgency hits. & Directly explains \emph{seemingly sudden} decisions backed by long subconscious delving. \\
+\textbf{D. Multi-Choice LCA \& Jump-DDM} & $K$ competing accumulators $D_t^{(j)}$ (in $\cA \subset \R^8$) race to $\theta_j$; epiphanies $\Delta D$. & $\tau_k = \min_j \tau_k^{(j)}$ (race-to-threshold winner selects $\mathbf{a}^{(j^*)}$). & Models multi-option moral dilemmas, non-binary choices, and sudden insight shocks. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Static Distribution Sampling vs.\ Two-Barrier Threshold Crossing}
+
+Under \textbf{Paradigm~A (Static Distribution Sampling)}, at a predetermined time $t_k$ the actor samples a binary choice $Y_k \in \{+1, -1\}$ from a logit or random-utility distribution $p_+ = (1 + e^{-\beta \Delta U})^{-1}$ (or samples a continuous 8D vector $\mathbf{A}_k \sim \cN(\boldsymbol{\mu}_k, \Sigma_k)$). While analytically light, static sampling treats choice probability as independent of deliberation time and cannot distinguish a snap impulse from a carefully weighed decision.
+
+Under \textbf{Paradigm~B (Two-Barrier Drift-Diffusion / Wald Process)} \citep{wald1947sequential,ratcliff1978theory,ratcliff2008diffusion,bogacz2006physics}, each binary dilemma $(+, -)$ initiates an internal evidence-and-conviction accumulator $D_t$ starting at $D_{\tau_{k-1}} = d_0 \in (-\theta_-, +\theta_+)$ and evolving over $t > \tau_{k-1}$ via
+\begin{equation}\label{eq:ddm_sde}
+    dD_t \;=\; \mu_D\,dt + \sigma_D\,dW_t^{(D)}, \qquad
+    \tau_k \;:=\; \inf\big\{t > \tau_{k-1} : D_t \notin (-\theta_-, +\theta_+)\big\}, \qquad
+    Y_k \;:=\; \operatorname{sign}(D_{\tau_k}).
+\end{equation}
+Here $\mu_D \in \R$ is the actor's net moral inclination toward pole $+$, $\sigma_D > 0$ captures fluctuating temptations, doubts, and attentional noise, and $\theta_+, \theta_- > 0$ are the commitment thresholds required before the decision becomes definite. Only at $\tau_k$ is $D_{\tau_k}$ converted into an enacted deed $\mathbf{A}_k$ (and reset to $D_{\tau_k} = 0$ or $d_0$ for the subsequent episode). The next theorem proves that Paradigm~B contains Paradigm~A's logistic choice law as an exact marginal special case while adding full temporal structure.
+
+\begin{theorem}[Wald--Logit Choice Equivalence and Gestation Latency Law]
+\label{thm:wald_logit}
+Let $D_t$ follow~\eqref{eq:ddm_sde} on $(\tau_{k-1}, \tau_k]$ with constant drift $\mu_D$, volatility $\sigma_D > 0$, thresholds $-\theta_- < d_0 < \theta_+$, and write $\Delta\tau_k := \tau_k - \tau_{k-1}$ and $a := 2\mu_D/\sigma_D^2$. Then:
+\begin{enumerate}
+    \item \textbf{Exact hitting probability and Softmax/Logit equivalence:} For $\mu_D \neq 0$,
+    \begin{equation}\label{eq:wald_pplus}
+        p_+(d_0) \;:=\; \mP\big(D_{\tau_k} = +\theta_+ \mid D_{\tau_{k-1}} = d_0\big)
+        \;=\; \frac{1 - e^{-a(\theta_- + d_0)}}{1 - e^{-a(\theta_+ + \theta_-)}},
+    \end{equation}
+    with limit $p_+(d_0) = (\theta_- + d_0)/(\theta_+ + \theta_-)$ as $\mu_D \to 0$. In the symmetric unbiased case ($\theta_+ = \theta_- = \theta$, $d_0 = 0$),~\eqref{eq:wald_pplus} reduces identically to the logistic Softmax probability
+    \begin{equation}\label{eq:logit_equiv}
+        p_+ \;=\; \frac{1}{1 + \exp\left(-\frac{2\theta}{\sigma_D^2}\,\mu_D\right)}
+        \;=\; \sigma\left(\beta_{\mathrm{eff}}\,\mu_D\right), \qquad \beta_{\mathrm{eff}} := \frac{2\theta}{\sigma_D^2},
+    \end{equation}
+    so threshold height $\theta$ acts directly as the inverse temperature (rationality/precision) of choice.
+    \item \textbf{Exact expected decision latency:} For $\mu_D \neq 0$,
+    \begin{equation}\label{eq:wald_etau}
+        \E[\Delta\tau_k \mid D_{\tau_{k-1}} = d_0] \;=\; \frac{p_+(d_0)\,\theta_+ - \big(1 - p_+(d_0)\big)\,\theta_- - d_0}{\mu_D},
+    \end{equation}
+    which simplifies in the symmetric unbiased case ($\theta_\pm = \theta, d_0 = 0$) to $\frac{\theta}{\mu_D}\tanh\left(\frac{\mu_D\theta}{\sigma_D^2}\right)$, and for $\mu_D = 0$ to $\E[\Delta\tau_k] = (\theta_+ - d_0)(\theta_- + d_0)/\sigma_D^2$.
+    \item \textbf{Unimodal gestation vs.\ memoryless Poisson arrivals:} For symmetric barriers $\pm\theta$ ($d_0 = 0$), the first-passage density $g(t) = g_+(t) + g_-(t)$ admits the exact eigenfunction expansion
+    \begin{equation}\label{eq:ddm_density}
+        g(t) \;=\; \left(e^{\mu_D\theta/\sigma_D^2} + e^{-\mu_D\theta/\sigma_D^2}\right) e^{-\frac{\mu_D^2 t}{2\sigma_D^2}}\,\frac{\pi\sigma_D^2}{4\theta^2} \sum_{m=0}^{\infty} (-1)^m (2m+1) \exp\left(-\frac{(2m+1)^2 \pi^2 \sigma_D^2 t}{8\theta^2}\right),
+    \end{equation}
+    and as $\theta_- \to \infty$ ($\mu_D > 0$), $\Delta\tau_k$ converges to the \textbf{Inverse Gaussian} law $\mathrm{IG}(\theta_+/\mu_D,\, \theta_+^2/\sigma_D^2)$ with density $\frac{\theta_+}{\sigma_D\sqrt{2\pi t^3}}\exp\big(-\frac{(\theta_+-\mu_D t)^2}{2\sigma_D^2 t}\big)$. Unlike the memoryless Exponential density ($\lambda e^{-\lambda t}$, maximized at $t=0$), both~\eqref{eq:ddm_density} and $\mathrm{IG}$ satisfy $\lim_{t \downarrow 0} g(t) = 0$, encoding a genuine \textbf{gestation lag} before action.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since the infinitesimal generator $\cL f = \mu_D f' + \frac{1}{2}\sigma_D^2 f''$ annihilates $s(x) = e^{-ax}$ ($a = 2\mu_D/\sigma_D^2$), $s(D_{t \wedge \tau_k})$ is a bounded martingale on $[-\theta_-, \theta_+]$. Optional stopping at $\tau_k$ ($\tau_k < \infty$ a.s.\ by boundedness of the strip) yields $e^{-a d_0} = p_+(d_0) e^{-a\theta_+} + (1 - p_+(d_0)) e^{a\theta_-}$, solving to~\eqref{eq:wald_pplus} and reducing to~\eqref{eq:logit_equiv} at $\theta_+ = \theta_- = \theta, d_0 = 0$. Similarly, $D_t - \mu_D t$ is a martingale, so optional stopping gives $\E[D_{\tau_k}] - d_0 = \mu_D \E[\Delta\tau_k]$, proving~\eqref{eq:wald_etau} (and optional stopping on $D_t^2 - \sigma_D^2 t$ gives $(\theta_+ - d_0)(\theta_- + d_0)/\sigma_D^2$ when $\mu_D = 0$). For~\eqref{eq:ddm_density}, separating variables in the killed heat equation $\partial_t p = \frac{1}{2}\sigma_D^2 \partial_{xx} p$ on $[-\theta, \theta]$ with absorbing Dirichlet boundaries gives the zero-drift flux series, and Girsanov change of measure with Radon--Nikodym derivative $\exp(\frac{\mu_D}{\sigma_D^2} D_t - \frac{\mu_D^2}{2\sigma_D^2} t)$ yields the exponential tilt \citep{karatzas1991brownian}.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    name=ax1L,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (a) First-Passage Latency vs.\ Memoryless Exponential},
+    xlabel={\scriptsize Deliberation duration $\Delta\tau$ (yr)},
+    ylabel={\scriptsize Probability density},
+    xmin=0, xmax=6.0, ymin=0, ymax=0.90,
+    xtick={0,1,2,3,4,5,6},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.98,0.98)}, anchor=north east, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[blue!80!black, solid, very thick] coordinates {(0.050,0.0000) (0.200,0.2403) (0.350,0.5916) (0.500,0.6821) (0.650,0.6533) (0.800,0.5884) (0.950,0.5178) (1.100,0.4516) (1.250,0.3924) (1.400,0.3405) (1.550,0.2953) (1.700,0.2560) (1.850,0.2219) (2.000,0.1924) (2.150,0.1667) (2.300,0.1445) (2.450,0.1253) (2.600,0.1086) (2.750,0.0941) (2.900,0.0816) (3.050,0.0707) (3.200,0.0613) (3.350,0.0531) (3.500,0.0461) (3.650,0.0399) (3.800,0.0346) (3.950,0.0300) (4.100,0.0260) (4.250,0.0225) (4.400,0.0195) (4.550,0.0169) (4.700,0.0147) (4.850,0.0127) (5.000,0.0110) (5.150,0.0096) (5.300,0.0083) (5.450,0.0072) (5.600,0.0062) (5.750,0.0054) (5.900,0.0047)};
+\addlegendentry{Balanced ($\theta=0.90, \E=1.36$y)}
+\addplot[teal!75!black, solid, very thick] coordinates {(0.050,0.0000) (0.200,0.0004) (0.350,0.0229) (0.500,0.0932) (0.650,0.1759) (0.800,0.2422) (0.950,0.2854) (1.100,0.3088) (1.250,0.3175) (1.400,0.3161) (1.550,0.3084) (1.700,0.2966) (1.850,0.2826) (2.000,0.2675) (2.150,0.2520) (2.300,0.2366) (2.450,0.2216) (2.600,0.2073) (2.750,0.1936) (2.900,0.1807) (3.050,0.1685) (3.200,0.1571) (3.350,0.1464) (3.500,0.1364) (3.650,0.1271) (3.800,0.1184) (3.950,0.1103) (4.100,0.1027) (4.250,0.0957) (4.400,0.0891) (4.550,0.0830) (4.700,0.0772) (4.850,0.0719) (5.000,0.0670) (5.150,0.0624) (5.300,0.0581) (5.450,0.0541) (5.600,0.0504) (5.750,0.0469) (5.900,0.0437)};
+\addlegendentry{Deliberate ($\theta=1.50, \E=2.93$y)}
+\addplot[gray!75!black, densely dashed, thick] coordinates {(0.050,0.7101) (0.200,0.6359) (0.350,0.5693) (0.500,0.5098) (0.650,0.4564) (0.800,0.4087) (0.950,0.3659) (1.100,0.3276) (1.250,0.2933) (1.400,0.2626) (1.550,0.2352) (1.700,0.2106) (1.850,0.1885) (2.000,0.1688) (2.150,0.1511) (2.300,0.1353) (2.450,0.1212) (2.600,0.1085) (2.750,0.0971) (2.900,0.0870) (3.050,0.0779) (3.200,0.0697) (3.350,0.0624) (3.500,0.0559) (3.650,0.0500) (3.800,0.0448) (3.950,0.0401) (4.100,0.0359) (4.250,0.0322) (4.400,0.0288) (4.550,0.0258) (4.700,0.0231) (4.850,0.0207) (5.000,0.0185) (5.150,0.0166) (5.300,0.0148) (5.450,0.0133) (5.600,0.0119) (5.750,0.0106) (5.900,0.0095)};
+\addlegendentry{Poisson Exp.\ ($\E=1.36$y)}
+\addplot[red!80!black, solid, thick] coordinates {(0.050,3.0499) (0.200,2.3614) (0.350,1.0933) (0.500,0.5056) (0.650,0.2338) (0.800,0.1081) (0.950,0.0500) (1.100,0.0231) (1.250,0.0107) (1.400,0.0050) (1.550,0.0023) (1.700,0.0011) (1.850,0.0005) (2.000,0.0002) (2.150,0.0001) (2.300,0.0001) (2.450,0.0000) (2.600,0.0000) (2.750,0.0000) (2.900,0.0000) (3.050,0.0000) (3.200,0.0000) (3.350,0.0000) (3.500,0.0000) (3.650,0.0000) (3.800,0.0000) (3.950,0.0000) (4.100,0.0000) (4.250,0.0000) (4.400,0.0000) (4.550,0.0000) (4.700,0.0000) (4.850,0.0000) (5.000,0.0000) (5.150,0.0000) (5.300,0.0000) (5.450,0.0000) (5.600,0.0000) (5.750,0.0000) (5.900,0.0000)};
+\addlegendentry{Rush ($\theta=0.35$, peak $3.72$)}
+\end{axis}
+
+\begin{axis}[
+    name=ax1R,
+    at={(ax1L.south east)}, xshift=1.25cm,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (b) Exact Wald--Logit Equivalence $p_+ = \sigma(2\mu_D\theta/\sigma_D^2)$},
+    xlabel={\scriptsize Subconscious drift $\mu_D$},
+    ylabel={\scriptsize $\mP(\text{hit } +\theta \text{ first})$},
+    xmin=-1.2, xmax=1.2, ymin=0, ymax=1.03,
+    xtick={-1.2,-0.6,0,0.6,1.2}, ytick={0,0.25,0.5,0.75,1.0},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[red!80!black, densely dashed, thick] coordinates {(-1.200,0.1526) (-1.140,0.1640) (-1.080,0.1761) (-1.020,0.1889) (-0.960,0.2024) (-0.900,0.2166) (-0.840,0.2315) (-0.780,0.2471) (-0.720,0.2634) (-0.660,0.2803) (-0.600,0.2979) (-0.540,0.3162) (-0.480,0.3350) (-0.420,0.3543) (-0.360,0.3742) (-0.300,0.3945) (-0.240,0.4151) (-0.180,0.4361) (-0.120,0.4572) (-0.060,0.4786) (0.000,0.5000) (0.060,0.5214) (0.120,0.5427) (0.180,0.5639) (0.240,0.5849) (0.300,0.6055) (0.360,0.6258) (0.420,0.6457) (0.480,0.6650) (0.540,0.6838) (0.600,0.7021) (0.660,0.7197) (0.720,0.7366) (0.780,0.7529) (0.840,0.7685) (0.900,0.7834) (0.960,0.7976) (1.020,0.8111) (1.080,0.8239) (1.140,0.8360) (1.200,0.8474)};
+\addlegendentry{$\theta=0.35$ (Rush)}
+\addplot[blue!80!black, solid, very thick] coordinates {(-1.200,0.0120) (-1.140,0.0149) (-1.080,0.0186) (-1.020,0.0231) (-0.960,0.0286) (-0.900,0.0354) (-0.840,0.0437) (-0.780,0.0539) (-0.720,0.0663) (-0.660,0.0813) (-0.600,0.0994) (-0.540,0.1209) (-0.480,0.1464) (-0.420,0.1761) (-0.360,0.2104) (-0.300,0.2494) (-0.240,0.2928) (-0.180,0.3405) (-0.120,0.3916) (-0.060,0.4451) (0.000,0.5000) (0.060,0.5549) (0.120,0.6085) (0.180,0.6595) (0.240,0.7072) (0.300,0.7506) (0.360,0.7896) (0.420,0.8239) (0.480,0.8536) (0.540,0.8791) (0.600,0.9006) (0.660,0.9187) (0.720,0.9337) (0.780,0.9461) (0.840,0.9563) (0.900,0.9646) (0.960,0.9714) (1.020,0.9769) (1.080,0.9814) (1.140,0.9850) (1.200,0.9880)};
+\addlegendentry{$\theta=0.90$ (Balanced)}
+\addplot[teal!75!black, solid, very thick] coordinates {(-1.200,0.0006) (-1.140,0.0009) (-1.080,0.0013) (-1.020,0.0019) (-0.960,0.0028) (-0.900,0.0040) (-0.840,0.0058) (-0.780,0.0084) (-0.720,0.0120) (-0.660,0.0173) (-0.600,0.0248) (-0.540,0.0354) (-0.480,0.0503) (-0.420,0.0710) (-0.360,0.0994) (-0.300,0.1374) (-0.240,0.1870) (-0.180,0.2494) (-0.120,0.3242) (-0.060,0.4092) (0.000,0.5000) (0.060,0.5908) (0.120,0.6758) (0.180,0.7506) (0.240,0.8130) (0.300,0.8626) (0.360,0.9006) (0.420,0.9290) (0.480,0.9497) (0.540,0.9646) (0.600,0.9752) (0.660,0.9827) (0.720,0.9880) (0.780,0.9916) (0.840,0.9942) (0.900,0.9960) (0.960,0.9972) (1.020,0.9981) (1.080,0.9987) (1.140,0.9991) (1.200,0.9994)};
+\addlegendentry{$\theta=1.50$ (Deliberate)}
+\addplot[only marks, mark=*, mark size=1.7pt, blue!80!black] coordinates {(-0.45,0.1578) (0.45,0.8422) (0.80,0.9492)};
+\addplot[only marks, mark=*, mark size=1.7pt, red!80!black, forget plot] coordinates {(0.45,0.6608)};
+\addplot[only marks, mark=*, mark size=1.7pt, teal!75!black, forget plot] coordinates {(0.45,0.9389)};
+\addlegendentry{10k MC verification}
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{Verification of Theorem~\ref{thm:wald_logit} ($\sigma_D = 0.70$). \textbf{(a)} Unlike the memoryless Exponential baseline (which peaks at $\Delta\tau = 0$), threshold crossing creates a unimodal gestation lag ($\lim_{\Delta\tau \downarrow 0} g(\Delta\tau) = 0$) whose depth scales with $\theta$. \textbf{(b)} Choice probability matches the exact logistic curve $\sigma(2\mu_D\theta/\sigma_D^2)$, verified against $10{,}000$ Monte Carlo paths per configuration.}
+\label{fig:wald_logit}
+\end{figure}
+
+Figure~\ref{fig:wald_logit} illustrates Theorem~\ref{thm:wald_logit}. Raising $\theta$ from $0.35$ (Rush) to $1.50$ (Deliberate) simultaneously steepens the logistic choice sensitivity from $p_+ = 0.6554$ to $0.9402$ (at $\mu_D = 0.45$) and shifts the gestation mode rightward from $0.10\text{ yr}$ ($\E[\Delta\tau] = 0.242\text{ yr}$) to $1.25\text{ yr}$ ($\E[\Delta\tau] = 2.935\text{ yr}$).
+
+\subsection{Subconscious Incubation, Collapsing Thresholds, and ``Seemingly Sudden'' Decisions}
+
+Pure constant-drift DDM~\eqref{eq:ddm_sde} still assumes monotonic build-up without forgetting. To capture prolonged subconscious ambivalence---where an issue simmers below conscious action for years before crystallizing suddenly---we introduce \textbf{Paradigm~C (Leaky OU Incubation with Collapsing Boundaries / Precipitating Triggers)}:
+\begin{equation}\label{eq:leaky_ou_inc}
+    dD_t \;=\; \big(\mu_{\mathrm{sub}}(t, \mathbf{C}_t) - \gamma D_t\big)\,dt + \sigma_D\,dW_t^{(D)} + \Delta D_t^{\mathrm{trig}},
+    \qquad \theta_{\pm}(t) \;=\; \theta_{\min} + (\theta_{\pm,0} - \theta_{\min}) e^{-\eta (t - \tau_{k-1})_+}.
+\end{equation}
+Here $\gamma > 0$ is cognitive leakage/habituation: absent extreme pressure, $D_t$ hovers in stationary equilibrium around $\mu_{\mathrm{sub}}/\gamma \in (-\theta_-, \theta_+)$, accumulating subconscious tension without triggering an overt deed. An apparent ``sudden decision'' then occurs through either (i) gradual urgency decay $\theta_\pm(t) \downarrow$ meeting the simmering $D_t$, or (ii) a modest external precipitating cue $\Delta D_t^{\mathrm{trig}}$ pushing already-incubated $D_t$ across the threshold.
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    name=ax2L,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (a) Inner Formation $D_t$: Silent Gestation vs.\ Rush},
+    xlabel={\scriptsize Time $t$ (years)},
+    ylabel={\scriptsize Latent Deliberation $D_t$},
+    xmin=0, xmax=6.0, ymin=-0.65, ymax=1.95,
+    xtick={0,1,2,3,4,5,6},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.98,0.03)}, anchor=south east, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[gray!45, dotted, thick, forget plot] coordinates {(0,0) (6,0)};
+\addplot[orange!80!black, densely dotted, thick, forget plot] coordinates {(0,0.35) (6,0.35)};
+\addplot[orange!80!black, densely dotted, thick, forget plot] coordinates {(0,-0.35) (6,-0.35)};
+\addplot[blue!60, densely dashed, thick, forget plot] coordinates {(3.85,-0.65) (3.85,1.95)};
+\addplot[blue!80!black, solid, very thick] coordinates {(0.000,0.0000) (0.050,-0.0570) (0.100,-0.0905) (0.150,-0.0196) (0.200,-0.0043) (0.250,0.0994) (0.300,0.1653) (0.350,0.2241) (0.400,0.3862) (0.450,0.4303) (0.500,0.4321) (0.550,0.4300) (0.600,0.4973) (0.650,0.6243) (0.700,0.6217) (0.750,0.7330) (0.800,0.7968) (0.850,0.8886) (0.900,0.9765) (0.950,1.0594) (1.000,1.1212) (1.050,1.0490) (1.100,0.9912) (1.150,0.9540) (1.200,1.0087) (1.250,1.0074) (1.300,0.9958) (1.350,0.9031) (1.400,0.9307) (1.450,0.9648) (1.500,0.9295) (1.550,0.9156) (1.600,0.8503) (1.650,0.8340) (1.700,0.9022) (1.750,0.8758) (1.800,0.9157) (1.850,0.9935) (1.900,1.1042) (1.950,1.1370) (2.000,1.1073) (2.050,1.0612) (2.100,0.9944) (2.150,0.8828) (2.200,0.9001) (2.250,0.8702) (2.300,0.8376) (2.350,0.7180) (2.400,0.6252) (2.450,0.8077) (2.500,0.8968) (2.550,0.9670) (2.600,0.9693) (2.650,0.9521) (2.700,0.9201) (2.750,0.9958) (2.800,0.9838) (2.850,1.0541) (2.900,1.1010) (2.950,1.1280) (3.000,1.1864) (3.050,1.1948) (3.100,1.2486) (3.150,1.2356) (3.200,1.2417) (3.250,1.3118) (3.300,1.3919) (3.350,1.3796) (3.400,1.4081) (3.450,1.2998) (3.500,1.2695) (3.550,1.4344) (3.600,1.3608) (3.650,1.4590) (3.700,1.4128) (3.750,1.4234) (3.800,1.4236) (3.840,1.4250) (3.850,1.5587) (3.860,1.5248) (3.900,1.3964) (3.950,1.2509) (4.000,1.1206) (4.050,1.0039) (4.100,0.8993) (4.150,0.8056) (4.200,0.7217) (4.250,0.6465) (4.300,0.5792) (4.350,0.5189) (4.400,0.4648) (4.450,0.4164) (4.500,0.3730) (4.550,0.3342) (4.600,0.2994) (4.650,0.2682) (4.700,0.2402) (4.750,0.2152) (4.800,0.1928) (4.850,0.1727) (4.900,0.1547) (4.950,0.1386) (5.000,0.1242) (5.050,0.1112) (5.100,0.0996) (5.150,0.0893) (5.200,0.0800) (5.250,0.0716) (5.300,0.0642) (5.350,0.0575) (5.400,0.0515) (5.450,0.0461) (5.500,0.0413) (5.550,0.0370) (5.600,0.0332) (5.650,0.0297) (5.700,0.0266) (5.750,0.0238) (5.800,0.0214) (5.850,0.0191) (5.900,0.0171) (5.950,0.0154) (6.000,0.0138)};
+\addlegendentry{Incubated $D_t$ (leaky OU)}
+\addplot[red!75!black, densely dashed, thick] coordinates {(0.000,1.6500) (0.050,1.6500) (0.100,1.6500) (0.150,1.6500) (0.200,1.6500) (0.250,1.6500) (0.300,1.6500) (0.350,1.6500) (0.400,1.6500) (0.450,1.6500) (0.500,1.6500) (0.550,1.6500) (0.600,1.6500) (0.650,1.6500) (0.700,1.6500) (0.750,1.6500) (0.800,1.6500) (0.850,1.6500) (0.900,1.6500) (0.950,1.6500) (1.000,1.6500) (1.050,1.6500) (1.100,1.6500) (1.150,1.6500) (1.200,1.6500) (1.250,1.6500) (1.300,1.6500) (1.350,1.6500) (1.400,1.6500) (1.450,1.6500) (1.500,1.6500) (1.550,1.6500) (1.600,1.6500) (1.650,1.6500) (1.700,1.6500) (1.750,1.6500) (1.800,1.6500) (1.850,1.6500) (1.900,1.6500) (1.950,1.6500) (2.000,1.6500) (2.050,1.6472) (2.100,1.6444) (2.150,1.6417) (2.200,1.6390) (2.250,1.6362) (2.300,1.6335) (2.350,1.6309) (2.400,1.6282) (2.450,1.6256) (2.500,1.6230) (2.550,1.6204) (2.600,1.6178) (2.650,1.6152) (2.700,1.6127) (2.750,1.6101) (2.800,1.6076) (2.850,1.6051) (2.900,1.6026) (2.950,1.6002) (3.000,1.5977) (3.050,1.5953) (3.100,1.5929) (3.150,1.5905) (3.200,1.5881) (3.250,1.5858) (3.300,1.5834) (3.350,1.5811) (3.400,1.5788) (3.450,1.5765) (3.500,1.5742) (3.550,1.5720) (3.600,1.5697) (3.650,1.5675) (3.700,1.5653) (3.750,1.5631) (3.800,1.5609) (3.840,1.5592) (3.850,1.5587) (3.860,1.5583) (3.900,1.5566) (3.950,1.5544) (4.000,1.5523) (4.050,1.5502) (4.100,1.5481) (4.150,1.5460) (4.200,1.5440) (4.250,1.5419) (4.300,1.5399) (4.350,1.5379) (4.400,1.5358) (4.450,1.5339) (4.500,1.5319) (4.550,1.5299) (4.600,1.5280) (4.650,1.5260) (4.700,1.5241) (4.750,1.5222) (4.800,1.5203) (4.850,1.5184) (4.900,1.5165) (4.950,1.5147) (5.000,1.5128) (5.050,1.5110) (5.100,1.5092) (5.150,1.5074) (5.200,1.5056) (5.250,1.5038) (5.300,1.5020) (5.350,1.5003) (5.400,1.4985) (5.450,1.4968) (5.500,1.4951) (5.550,1.4933) (5.600,1.4916) (5.650,1.4900) (5.700,1.4883) (5.750,1.4866) (5.800,1.4850) (5.850,1.4833) (5.900,1.4817) (5.950,1.4801) (6.000,1.4785)};
+\addlegendentry{Threshold $\theta_+(t)$}
+\addplot[orange!85!black, densely dotted, thick] coordinates {(0.000,0.0000) (0.050,-0.0570) (0.100,-0.0905) (0.150,-0.0196) (0.200,-0.0043) (0.250,0.0994) (0.300,0.1653) (0.350,0.2241) (0.400,0.0000) (0.450,0.0000) (0.500,0.0000) (0.550,0.0000) (0.600,0.0000) (0.650,0.0410) (0.700,0.0600) (0.750,0.1921) (0.800,0.2758) (0.850,0.0000) (0.900,0.0000) (0.950,0.0000) (1.000,0.0000) (1.050,0.0000) (1.100,0.0000) (1.150,-0.0006) (1.200,0.0893) (1.250,0.1220) (1.300,0.1431) (1.350,0.0819) (1.400,0.1399) (1.450,0.2032) (1.500,0.1960) (1.550,0.2092) (1.600,0.1700) (1.650,0.1788) (1.700,0.2713) (1.750,0.2681) (1.800,0.0000) (1.850,0.0000) (1.900,0.0000) (1.950,0.0000) (2.000,0.0000) (2.050,-0.0087) (2.100,-0.0359) (2.150,-0.1095) (2.200,-0.0555) (2.250,-0.0501) (2.300,-0.0487) (2.350,-0.1355) (2.400,-0.1969) (2.450,0.0160) (2.500,0.1344) (2.550,0.2327) (2.600,0.2622) (2.650,0.2711) (2.700,0.2643) (2.750,0.0000) (2.800,0.0000) (2.850,0.0000) (2.900,0.0000) (2.950,0.0000) (3.000,0.0000) (3.050,0.0522) (3.100,0.1482) (3.150,0.1758) (3.200,0.2212) (3.250,0.3289) (3.300,0.0000) (3.350,0.0000) (3.400,0.0000) (3.450,0.0000) (3.500,0.0000) (3.550,0.1531) (3.600,0.1268) (3.650,0.2706) (3.700,0.2683) (3.750,0.3212) (3.800,0.0000) (3.840,0.0000) (3.850,0.0000) (3.860,0.0000) (3.900,0.0000) (3.950,0.0000) (4.000,0.0000) (4.050,0.0000) (4.100,0.0692) (4.150,0.0737) (4.200,0.1298) (4.250,0.0565) (4.300,0.0405) (4.350,0.0312) (4.400,-0.0078) (4.450,-0.0029) (4.500,0.0247) (4.550,0.0447) (4.600,0.0953) (4.650,0.1148) (4.700,0.1974) (4.750,0.1890) (4.800,0.2306) (4.850,0.2164) (4.900,0.2696) (4.950,0.0000) (5.000,0.0000) (5.050,0.0000) (5.100,0.0000) (5.150,0.0000) (5.200,0.0000) (5.250,0.0072) (5.300,-0.0142) (5.350,0.0071) (5.400,0.0441) (5.450,0.0476) (5.500,0.0072) (5.550,0.0412) (5.600,0.0381) (5.650,0.0684) (5.700,0.0693) (5.750,0.1480) (5.800,0.2217) (5.850,0.1662) (5.900,0.2416) (5.950,0.0000) (6.000,0.0000)};
+\addlegendentry{Rush $D_t$ ($\theta=0.35$)}
+\node[font=\tiny, anchor=south west, text=blue!80!black] at (axis cs:3.92,1.62) {Crosses $\tau_1=3.85$y};
+\node[font=\tiny, anchor=south, text=blue!65!black] at (axis cs:1.8,1.18) {Simmers below $\theta_+$};
+\end{axis}
+
+\begin{axis}[
+    name=ax2R,
+    at={(ax2L.south east)}, xshift=1.25cm,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (b) Outward $C_t^{\mathrm{obs}}$: Why Decisions Look Sudden},
+    xlabel={\scriptsize Time $t$ (years)},
+    ylabel={\scriptsize Observed Character $C_t^{\mathrm{obs}}$},
+    xmin=0, xmax=6.0, ymin=-0.1, ymax=3.4,
+    xtick={0,1,2,3,4,5,6},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[blue!60, densely dashed, thick, forget plot] coordinates {(3.85,-0.1) (3.85,3.4)};
+\addplot[blue!80!black, solid, very thick] coordinates {(0.000,0.0000) (0.050,0.0060) (0.100,0.0120) (0.150,0.0180) (0.200,0.0240) (0.250,0.0300) (0.300,0.0360) (0.350,0.0420) (0.400,0.0480) (0.450,0.0540) (0.500,0.0600) (0.550,0.0660) (0.600,0.0720) (0.650,0.0780) (0.700,0.0840) (0.750,0.0900) (0.800,0.0960) (0.850,0.1020) (0.900,0.1080) (0.950,0.1140) (1.000,0.1200) (1.050,0.1260) (1.100,0.1320) (1.150,0.1380) (1.200,0.1440) (1.250,0.1500) (1.300,0.1560) (1.350,0.1620) (1.400,0.1680) (1.450,0.1740) (1.500,0.1800) (1.550,0.1860) (1.600,0.1920) (1.650,0.1980) (1.700,0.2040) (1.750,0.2100) (1.800,0.2160) (1.850,0.2220) (1.900,0.2280) (1.950,0.2340) (2.000,0.2400) (2.050,0.2460) (2.100,0.2520) (2.150,0.2580) (2.200,0.2640) (2.250,0.2700) (2.300,0.2760) (2.350,0.2820) (2.400,0.2880) (2.450,0.2940) (2.500,0.3000) (2.550,0.3060) (2.600,0.3120) (2.650,0.3180) (2.700,0.3240) (2.750,0.3300) (2.800,0.3360) (2.850,0.3420) (2.900,0.3480) (2.950,0.3540) (3.000,0.3600) (3.050,0.3660) (3.100,0.3720) (3.150,0.3780) (3.200,0.3840) (3.250,0.3900) (3.300,0.3960) (3.350,0.4020) (3.400,0.4080) (3.450,0.4140) (3.500,0.4200) (3.550,0.4260) (3.600,0.4320) (3.650,0.4380) (3.700,0.4440) (3.750,0.4500) (3.800,0.4560) (3.840,0.4608) (3.850,1.6120) (3.860,1.6132) (3.900,1.6180) (3.950,1.6240) (4.000,1.6300) (4.050,1.6360) (4.100,1.6420) (4.150,1.6480) (4.200,1.6540) (4.250,1.6600) (4.300,1.6660) (4.350,1.6720) (4.400,1.6780) (4.450,1.6840) (4.500,1.6900) (4.550,1.6960) (4.600,1.7020) (4.650,1.7080) (4.700,1.7140) (4.750,1.7200) (4.800,1.7260) (4.850,1.7320) (4.900,1.7380) (4.950,1.7440) (5.000,1.7500) (5.050,1.7560) (5.100,1.7620) (5.150,1.7680) (5.200,1.7740) (5.250,1.7800) (5.300,1.7860) (5.350,1.7920) (5.400,1.7980) (5.450,1.8040) (5.500,1.8100) (5.550,1.8160) (5.600,1.8220) (5.650,1.8280) (5.700,1.8340) (5.750,1.8400) (5.800,1.8460) (5.850,1.8520) (5.900,1.8580) (5.950,1.8640) (6.000,1.8700)};
+\addlegendentry{Incubated life ($1$ deliberate jump)}
+\addplot[orange!85!black, densely dashed, thick] coordinates {(0.000,0.0000) (0.050,0.0060) (0.100,0.0120) (0.150,0.0180) (0.200,0.0240) (0.250,0.0300) (0.300,0.0360) (0.350,0.0420) (0.400,0.4680) (0.450,0.4740) (0.500,0.4800) (0.550,0.4860) (0.600,0.4920) (0.650,0.4980) (0.700,0.5040) (0.750,0.5100) (0.800,0.5160) (0.850,0.9420) (0.900,0.9480) (0.950,0.9540) (1.000,0.9600) (1.050,0.9660) (1.100,0.9720) (1.150,0.9780) (1.200,0.9840) (1.250,0.9900) (1.300,0.9960) (1.350,1.0020) (1.400,1.0080) (1.450,1.0140) (1.500,1.0200) (1.550,1.0260) (1.600,1.0320) (1.650,1.0380) (1.700,1.0440) (1.750,1.0500) (1.800,1.4760) (1.850,1.4820) (1.900,1.4880) (1.950,1.4940) (2.000,1.5000) (2.050,1.5060) (2.100,1.5120) (2.150,1.5180) (2.200,1.5240) (2.250,1.5300) (2.300,1.5360) (2.350,1.5420) (2.400,1.5480) (2.450,1.5540) (2.500,1.5600) (2.550,1.5660) (2.600,1.5720) (2.650,1.5780) (2.700,1.5840) (2.750,2.0100) (2.800,2.0160) (2.850,2.0220) (2.900,2.0280) (2.950,2.0340) (3.000,2.0400) (3.050,2.0460) (3.100,2.0520) (3.150,2.0580) (3.200,2.0640) (3.250,2.0700) (3.300,2.4960) (3.350,2.5020) (3.400,2.5080) (3.450,2.5140) (3.500,2.5200) (3.550,2.5260) (3.600,2.5320) (3.650,2.5380) (3.700,2.5440) (3.750,2.5500) (3.800,2.9760) (3.840,2.9808) (3.850,2.9820) (3.860,2.9832) (3.900,2.9880) (3.950,2.9940) (4.000,3.0000) (4.050,3.0060) (4.100,3.0120) (4.150,3.0180) (4.200,3.0240) (4.250,3.0300) (4.300,3.0360) (4.350,3.0420) (4.400,3.0480) (4.450,3.0540) (4.500,3.0600) (4.550,3.0660) (4.600,3.0720) (4.650,3.0780) (4.700,3.0840) (4.750,3.0900) (4.800,3.0960) (4.850,3.1020) (4.900,3.1080) (4.950,3.5340) (5.000,3.5400) (5.050,3.5460) (5.100,3.5520) (5.150,3.5580) (5.200,3.5640) (5.250,3.5700) (5.300,3.5760) (5.350,3.5820) (5.400,3.5880) (5.450,3.5940) (5.500,3.6000) (5.550,3.6060) (5.600,3.6120) (5.650,3.6180) (5.700,3.6240) (5.750,3.6300) (5.800,3.6360) (5.850,3.6420) (5.900,3.6480) (5.950,4.0740) (6.000,4.0800)};
+\addlegendentry{Rush life ($8$ erratic crossings)}
+\node[font=\tiny, anchor=north west, text=blue!80!black] at (axis cs:3.92,1.60) {C\`adl\`ag jump at $\tau_1$};
+\node[font=\tiny, anchor=south, text=blue!65!black] at (axis cs:1.85,0.40) {Smooth $C^1$ externally};
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{Simulation of~\eqref{eq:leaky_ou_inc} ($\gamma=0.75, \mu_{\mathrm{sub}}=0.86, \sigma_D=0.30$) under identical driving noise. \textbf{(a)} Under a deep threshold ($\theta_{+,0}=1.65$), $D_t$ simmers quietly around $\mu_{\mathrm{sub}}/\gamma \approx 1.15$ for nearly four years until collapsing urgency plus a $+0.48$ trigger cue at $t=3.85\text{ yr}$ pushes it across $\theta_+(t)$; a shallow rush threshold ($\theta=0.35$) fires $8$ erratic times on the same noise. \textbf{(b)} Outwardly, the incubated life stays $C^1$-smooth until jumping abruptly at $\tau_1 = 3.85\text{ yr}$, explaining why deeply formed choices appear sudden from outside.}
+\label{fig:subconscious_incubation}
+\end{figure}
+
+Figure~\ref{fig:subconscious_incubation} visualizes this mechanism directly: an external witness observing only $C_t^{\mathrm{obs}}$ sees smooth background life for $3.85\text{ yr}$ followed by a sudden jump, unaware that over $80\%$ of the internal threshold distance was already traversed during silent subconscious incubation.
+
+\subsection{Multi-Alternative Races and Internal Insight Jumps (Paradigm~D)}
+
+Real moral life frequently presents more than two poles (e.g., \emph{courageous aid}, \emph{prudent compromise}, \emph{passive avoidance}, or \emph{cynical defection}). Extending~\eqref{eq:leaky_ou_inc} to $K$ candidate 8-axis action prototypes $\{\mathbf{a}^{(1)}, \dots, \mathbf{a}^{(K)}\} \subset \cA$ yields a \textbf{Leaky Competing Accumulator (LCA)} \citep{usher2001time} with lateral inhibition $\beta_{jl} \ge 0$:
+\begin{align}\label{eq:lca_race}
+    dD_t^{(j)} &\;=\; \Big(\mu_j(\mathbf{C}_t, v_t) - \gamma D_t^{(j)} - \sum_{l \neq j} \beta_{jl} D_t^{(l)}\Big)\,dt + \sigma_{D,j}\,dW_t^{(j)} + dJ_t^{(D,j)}, \nonumber \\
+    \tau_k &\;=\; \inf\big\{t > \tau_{k-1} : \max_j D_t^{(j)} \ge \theta_j\big\}.
+\end{align}
+Here $J_t^{(D,j)}$ allows occasional internal epiphanies or sudden emotional shocks to jolt deliberation mid-stream, while $\beta_{jl} > 0$ creates competition among incompatible maxims until a single winner $j^* = \arg\max_j D_{\tau_k}^{(j)}$ crosses threshold and executes $\mathbf{a}^{(j^*)}$. Notice that even in multi-alternative 8D choice, the structural relationship to the outer trajectory remains identical: continuous silent formation inside the simplex followed by a single discrete jump at $\tau_k$.
+
+Beyond threshold diffusion and LCA races, two complementary creative formulations arise naturally in this setting: (i) \textbf{self-exciting Hawkes cascades} \citep{hawkes1971spectra}, where each resolved act or moral micro-commitment raises near-term decision intensity $\lambda_t = \lambda_0 + \int_0^t \alpha e^{-\beta(t-s)}\,dN_s$ to model behavioral snowballing and clustered crises, and (ii) \textbf{Bayesian log-odds accumulation}, where $D_t = \log\frac{p_t}{1 - p_t}$ integrates subjective moral evidence until posterior confidence reaches an optimal-stopping boundary $\theta_\pm$. Both preserve the core two-layer separation between latent deliberation and overt c\`adl\`ag execution.
+
+%======================================================================
+\section{Coupling Decision Formation to Character (\texorpdfstring{$\mathbf{C}_t, v_t$}{C\_t, v\_t}) and Filtering}
+\label{sec:coupled_filtering}
+%======================================================================
+
+We now couple the inner threshold-forming layer directly to Working Draft~3's cumulative 8-axis character $\mathbf{C}_t$ and IOU habit velocity $v_t$, formalizing bidirectional feedback between \emph{who the agent is becoming} and \emph{how their decisions form}.
+
+\begin{definition}[Character-Coupled Two-Layer C\`adl\`ag System]
+\label{def:coupled_two_layer}
+Fix linear philosophical projection $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ (or multi-axis vector $\mathbf{C}_t$), IOU habit parameters $(\bar{\mathbf{r}}, \kappa, \Sigma_v)$, and dilemma opportunity schedule (or point process) generating active deliberative episodes.
+\begin{enumerate}
+    \item \textbf{Outer habit evolution (between decisions):} On $(\tau_{k-1}, \tau_k)$, cumulative character $\mathbf{C}_t^{\mathrm{obs}}$ evolves continuously with $\Sigma_c = \mathbf{0}$ via $\mathbf{C}_t^{\mathrm{obs}} = \mathbf{C}_{\tau_{k-1}}^{\mathrm{obs}} + \int_{\tau_{k-1}}^t (\bar{\mathbf{r}} + \mathbf{v}_u)\,du$ where $d\mathbf{v}_u = -\kappa\mathbf{v}_u\,du + \Sigma_v^{1/2}d\mathbf{W}_u^{(v)}$.
+    \item \textbf{Character-to-deliberation feedback:} During an active dilemma starting at $t_{\mathrm{ep}}$, internal formation $D_t$ follows~\eqref{eq:ddm_sde} or~\eqref{eq:leaky_ou_inc} with character-coupled drift
+    \begin{equation}\label{eq:char_feedback}
+        \mu_D(\mathbf{C}_t, v_t) \;=\; \mu_0 + \alpha_v\, v_t + \alpha_C\, \la \mathbf{C}_t, \hat{\mathbf{w}}_{\cP} \ra,
+    \end{equation}
+    so sustained positive habit momentum ($v_t > 0$) and accumulated virtue ($\alpha_C \ge 0$) bias deliberation toward the constructive boundary $+\theta_+$.
+    \item \textbf{Threshold-to-action mapping at $\tau_k$:} Upon hitting $+\theta_+$ or $-\theta_-$ at $\tau_k$, the executed 8D act $\mathbf{A}_k = \mathbf{a}^{\mathrm{true}}(Y_k, \theta_\pm, \Delta\tau_k) + \boldsymbol{\varepsilon}_k^{(A)}$ sets Deliberative Self-Mastery $b_6$ as an increasing function of threshold depth (e.g.\ $b_6(\theta) = b_{\min} + (b_{\max}-b_{\min})\tanh(\theta/\theta_{\mathrm{ref}})$), degrades Block~A/B precision under shallow rush thresholds, and adds exogenous external moral luck $\boldsymbol{\varepsilon}_k^{(A)}$ to Blocks~A upon execution $\mathbf{C}_{\tau_k}^{\mathrm{obs}} = \mathbf{C}_{\tau_k^-}^{\mathrm{obs}} + \mathbf{A}_k$.
+\end{enumerate}
+\end{definition}
+
+A critical structural property connects this richer generative model back to Draft~3's empirical inference pipeline:
+
+\begin{proposition}[Ex-Ante Semi-Markov Dynamics vs.\ Ex-Post Regime~1 GP Equivalence]
+\label{prop:expost_equivalence}
+Let $(\mathbf{C}_t^{\mathrm{obs}}, D_t)$ obey Definition~\ref{def:coupled_two_layer}. Then:
+\begin{enumerate}
+    \item \textbf{Ex-ante non-Poisson semi-Markov law:} Marginalizing out $D_t$, inter-decision times $\Delta\tau_k$ follow non-exponential first-passage laws (e.g.\ Inverse Gaussian / Wald~\eqref{eq:ddm_density} with underdispersed Fano factor $< 1$ when $\mu_D > 0$), making unconditioned $\mathbf{C}_t^{\mathrm{obs}}$ a character-coupled semi-Markov c\`adl\`ag process rather than a Gaussian process or Poisson jump-diffusion.
+    \item \textbf{Ex-post Regime~1 Kalman equivalence:} Conditioned on an actor's logged conscious decision epochs $\{t_k = \tau_k\}_{k=1}^M$ (and Gaussian jump approximations given boundary outcome), the outer scalar projection $X_t^{\cP,\mathrm{obs}} = \la \mathbf{C}_t^{\mathrm{obs}}, \hat{\mathbf{w}}_{\cP}\ra$ reduces \textbf{identically} to Draft~3's Regime~1 C\`adl\`ag IOU + Jump Gaussian process, retaining exact $O(N)$ Kalman filtering and zero post-jump momentum overshoot via $P_{XX} \leftarrow P_{XX} + \sigma_{J,k}^2$ ($Q_{Xv}^{\mathrm{jump}} = 0$).
+    \item \textbf{Pre-decisional jump anticipation:} When an observer additionally receives noisy pre-decisional cues $y_s^{(D)} = D_s + \eta_s$ ($\eta_s \sim \cN(0, R_D)$), filtering $(\hat{D}_t, \hat{\mu}_D)$ yields a dynamic $h$-step crossing probability $\hat{p}_{\mathrm{hit}}(t, h) := \mP(\tau_{k+1} \le t + h \mid y^{(D)}_{1:t})$ that anticipates an impending jump well ahead of $\tau_{k+1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Conditional on $(\mathbf{C}_t, v_t)$, the first-passage law of $D_t$ depends on the full elapsed sojourn since $t_{\mathrm{ep}}$ and satisfies~\eqref{eq:ddm_density} in the constant-drift limit, violating the memoryless property of Poisson arrivals. (2) Once $\{t_k\}$ are observed and fixed, the outer transition between $t_k$ and $t_{k+1}$ uses only the exact linear-Gaussian IOU semigroup $\bm{\Phi}_{\mathrm{cum}}(d), \mathbf{Q}_{\mathrm{cum}}(d)$ from Draft~3 Proposition~2, while jump variance enters exclusively at $P_{XX}(t_k)$. (3) With linear Gaussian observation $y_s^{(D)}$, exact 2-state Kalman filtering updates $(\hat{D}_t, \hat{\mu}_D)$ with posterior variance $P_t^{(D)}$; substituting remaining gap $g_t = \theta_+ - \hat{D}_t$ into the Bachelier/Inverse-Gaussian hitting CDF $\Phi(\frac{\hat{\mu}_D h - g_t}{\sigma_{\mathrm{eff}}}) + \exp(\frac{2\hat{\mu}_D g_t}{\sigma_{\mathrm{eff}}^2/h})\Phi(\frac{-\hat{\mu}_D h - g_t}{\sigma_{\mathrm{eff}}})$ ($\sigma_{\mathrm{eff}}^2 = \sigma_D^2 h + P_{t,DD}^{(D)}$) provides a calibrated imminent-jump forecast.
+\end{proof}
+
+\begin{table}[tbp]
+\centering
+\caption{Character-coupled 20-year life simulation ($250$ Monte Carlo lives per regime, $14$ moral dilemmas with deadline $W=2.6\text{ yr}$) in \texttt{sim\_draft4\_decision\_forming.py}.}
+\label{tab:coupled_regimes}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l|cccc|ccccc@{}}
+\toprule
+\textbf{Deliberation Regime} & \textbf{Acts} & \textbf{Missed} & \textbf{Err.\ (\%)} & \textbf{Mean $\Delta\tau$} & $\mathbf{Util_{\mathrm{net}}}$ & $\mathbf{Virtue}$ & $\mathbf{Stoic}$ & $\mathbf{Kant}$ & \textbf{Forbid.\ Hits} \\
+\midrule
+\textbf{Rush ($\theta_\pm = 0.30$)} & $14.0$ & $0.0$ & $29.3\%$ & $0.26\text{ y}$ & $3.02$ & $4.93$ & $4.26$ & $5.26$ & $4.12$ \\
+\textbf{Balanced ($\theta_+ = 0.85,\ \theta_- = 1.05$)} & $11.8$ & $2.1$ & $3.2\%$ & $1.01\text{ y}$ & $\mathbf{7.78}$ & $\mathbf{16.65}$ & $\mathbf{16.72}$ & $\mathbf{12.72}$ & $0.38$ \\
+\textbf{Paralysis ($\theta_\pm = 2.40$)} & $1.7$ & $11.9$ & $0.2\%$ & $2.08\text{ y}$ & $-5.91$ & $4.08$ & $4.07$ & $2.30$ & $\mathbf{0.00}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:coupled_regimes} and Figure~\ref{fig:coupled_anticipation} validate the coupled two-layer dynamics across all moral traditions:
+\begin{itemize}
+    \item \textbf{Rush vs.\ Balanced vs.\ Paralysis:} Shallow rush thresholds ($\theta = 0.30$) react quickly ($0.26\text{ yr}$) but commit $29.3\%$ wrong-pole errors and $4.12$ Kantian forbidden boundary violations per life. Over-deliberate paralysis ($\theta = 2.40$) eliminates violations ($0.00$) yet forfeits $11.9$ of $14$ life opportunities, driving net Utilitarian payoff negative ($-5.91$). Balanced deliberation ($\theta_+ = 0.85, \theta_- = 1.05$) cuts errors nearly tenfold ($3.2\%$) and achieves the highest cumulative score across \emph{every} philosophy.
+    \item \textbf{Ex-post filter \& pre-decisional anticipation:} Conditioned on the Balanced trajectory's realized crossing times $\{\tau_k\}$, Draft~3's C\`adl\`ag Jump IOU filter lowers noisy observation RMSE from $0.3913$ (Pure IOU) to $0.0729$ ($81.4\%$ reduction). Simultaneously, tracking noisy internal cues $y_s^{(D)}$ drives $0.5$-yr crossing anticipation from $0.000$ up to $0.840$ just before the actual jump at $\tau_1 = 5.90\text{ yr}$, far outperforming a static Poisson hazard ($0.120$, Figure~\ref{fig:coupled_anticipation}(b)).
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    name=ax3L,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (a) 20-Year Character-Coupled Trajectories},
+    xlabel={\scriptsize Time $t$ (years)},
+    ylabel={\scriptsize Cumulative Score},
+    xmin=0, xmax=20.0, ymin=-0.8, ymax=17.5,
+    xtick={0,4,8,12,16,20},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[teal!75!black, solid, very thick] coordinates {(0.000,0.0000) (0.200,0.0119) (0.400,0.0227) (0.600,0.0337) (0.800,0.0445) (1.000,0.0575) (1.200,0.0694) (1.400,0.0810) (1.600,0.0928) (1.719,0.1002) (1.720,1.5989) (1.800,1.6042) (2.000,1.6180) (2.119,1.6264) (2.120,3.2237) (2.200,3.2284) (2.400,3.2392) (2.600,3.2486) (2.800,3.2576) (3.000,3.2671) (3.200,3.2762) (3.400,3.2855) (3.559,3.2941) (3.560,4.8077) (3.600,4.8099) (3.800,4.8209) (4.000,4.8313) (4.200,4.8411) (4.400,4.8516) (4.600,4.8625) (4.800,4.8733) (5.000,4.8825) (5.200,4.8914) (5.400,4.9007) (5.600,4.9092) (5.800,4.9173) (6.000,4.9265) (6.200,4.9356) (6.400,4.9449) (6.600,4.9548) (6.800,4.9627) (7.000,4.9693) (7.200,4.9773) (7.400,4.9850) (7.600,4.9931) (7.800,5.0012) (7.839,5.0028) (7.840,6.2286) (8.000,6.2350) (8.200,6.2449) (8.400,6.2561) (8.600,6.2690) (8.800,6.2838) (9.000,6.2990) (9.099,6.3070) (9.100,7.6363) (9.200,7.6450) (9.400,7.6620) (9.600,7.6774) (9.800,7.6932) (10.000,7.7077) (10.200,7.7200) (10.400,7.7311) (10.519,7.7373) (10.520,9.0874) (10.600,9.0917) (10.800,9.1027) (11.000,9.1147) (11.200,9.1283) (11.400,9.1405) (11.600,9.1524) (11.800,9.1643) (12.000,9.1769) (12.200,9.1912) (12.239,9.1940) (12.240,10.8069) (12.400,10.8169) (12.600,10.8285) (12.800,10.8393) (13.000,10.8498) (13.200,10.8605) (13.400,10.8721) (13.600,10.8840) (13.800,10.8939) (14.000,10.9028) (14.200,10.9109) (14.400,10.9173) (14.600,10.9242) (14.800,10.9350) (15.000,10.9470) (15.200,10.9596) (15.400,10.9722) (15.600,10.9832) (15.779,10.9913) (15.780,12.4598) (15.800,12.4608) (16.000,12.4707) (16.200,12.4800) (16.400,12.4871) (16.600,12.4970) (16.800,12.5081) (17.000,12.5181) (17.200,12.5275) (17.400,12.5365) (17.539,12.5425) (17.540,14.1415) (17.600,14.1443) (17.800,14.1549) (18.000,14.1646) (18.200,14.1741) (18.400,14.1838) (18.600,14.1945) (18.800,14.2081) (19.000,14.2220) (19.200,14.2343) (19.400,14.2454) (19.600,14.2570) (19.800,14.2686) (20.000,14.2792)};
+\addlegendentry{Stoic (Balanced)}
+\addplot[blue!80!black, densely dashed, very thick] coordinates {(0.000,0.0000) (0.200,0.0127) (0.400,0.0242) (0.600,0.0360) (0.800,0.0475) (1.000,0.0614) (1.200,0.0741) (1.400,0.0865) (1.600,0.0991) (1.719,0.1070) (1.720,1.6294) (1.800,1.6350) (2.000,1.6498) (2.119,1.6588) (2.120,3.2891) (2.200,3.2941) (2.400,3.3056) (2.600,3.3156) (2.800,3.3253) (3.000,3.3354) (3.200,3.3451) (3.400,3.3550) (3.559,3.3642) (3.560,4.8185) (3.600,4.8209) (3.800,4.8326) (4.000,4.8437) (4.200,4.8542) (4.400,4.8654) (4.600,4.8770) (4.800,4.8886) (5.000,4.8984) (5.200,4.9079) (5.400,4.9178) (5.600,4.9269) (5.800,4.9355) (6.000,4.9453) (6.200,4.9551) (6.400,4.9650) (6.600,4.9755) (6.800,4.9840) (7.000,4.9911) (7.200,4.9996) (7.400,5.0078) (7.600,5.0164) (7.800,5.0251) (7.839,5.0269) (7.840,6.2180) (8.000,6.2248) (8.200,6.2353) (8.400,6.2473) (8.600,6.2610) (8.800,6.2769) (9.000,6.2931) (9.099,6.3016) (9.100,7.6581) (9.200,7.6673) (9.400,7.6855) (9.600,7.7019) (9.800,7.7188) (10.000,7.7343) (10.200,7.7474) (10.400,7.7592) (10.519,7.7659) (10.520,9.1749) (10.600,9.1794) (10.800,9.1911) (11.000,9.2039) (11.200,9.2185) (11.400,9.2316) (11.600,9.2442) (11.800,9.2569) (12.000,9.2704) (12.200,9.2857) (12.239,9.2886) (12.240,10.9495) (12.400,10.9602) (12.600,10.9727) (12.800,10.9841) (13.000,10.9954) (13.200,11.0068) (13.400,11.0192) (13.600,11.0319) (13.800,11.0425) (14.000,11.0519) (14.200,11.0607) (14.400,11.0674) (14.600,11.0748) (14.800,11.0863) (15.000,11.0991) (15.200,11.1126) (15.400,11.1261) (15.600,11.1379) (15.779,11.1464) (15.780,12.5837) (15.800,12.5847) (16.000,12.5953) (16.200,12.6052) (16.400,12.6129) (16.600,12.6234) (16.800,12.6353) (17.000,12.6459) (17.200,12.6560) (17.400,12.6656) (17.539,12.6720) (17.540,14.3437) (17.600,14.3468) (17.800,14.3580) (18.000,14.3685) (18.200,14.3786) (18.400,14.3889) (18.600,14.4003) (18.800,14.4148) (19.000,14.4296) (19.200,14.4428) (19.400,14.4547) (19.600,14.4671) (19.800,14.4795) (20.000,14.4908)};
+\addlegendentry{Virtue (Balanced)}
+\addplot[violet!80!black, solid, thick] coordinates {(0.000,0.0000) (0.200,0.0084) (0.400,0.0160) (0.600,0.0238) (0.800,0.0314) (1.000,0.0405) (1.200,0.0489) (1.400,0.0570) (1.600,0.0654) (1.719,0.0706) (1.720,1.1677) (1.800,1.1714) (2.000,1.1812) (2.119,1.1871) (2.120,2.3869) (2.200,2.3903) (2.400,2.3979) (2.600,2.4045) (2.800,2.4108) (3.000,2.4175) (3.200,2.4239) (3.400,2.4304) (3.559,2.4365) (3.560,3.5102) (3.600,3.5118) (3.800,3.5195) (4.000,3.5268) (4.200,3.5337) (4.400,3.5411) (4.600,3.5488) (4.800,3.5564) (5.000,3.5629) (5.200,3.5691) (5.400,3.5757) (5.600,3.5817) (5.800,3.5874) (6.000,3.5938) (6.200,3.6003) (6.400,3.6068) (6.600,3.6138) (6.800,3.6194) (7.000,3.6240) (7.200,3.6296) (7.400,3.6351) (7.600,3.6408) (7.800,3.6465) (7.839,3.6476) (7.840,4.4499) (8.000,4.4544) (8.200,4.4613) (8.400,4.4692) (8.600,4.4783) (8.800,4.4887) (9.000,4.4994) (9.099,4.5051) (9.100,5.7763) (9.200,5.7823) (9.400,5.7944) (9.600,5.8052) (9.800,5.8163) (10.000,5.8265) (10.200,5.8352) (10.400,5.8430) (10.519,5.8474) (10.520,7.0689) (10.600,7.0719) (10.800,7.0797) (11.000,7.0881) (11.200,7.0977) (11.400,7.1063) (11.600,7.1146) (11.800,7.1231) (12.000,7.1319) (12.200,7.1420) (12.239,7.1439) (12.240,8.4114) (12.400,8.4185) (12.600,8.4267) (12.800,8.4342) (13.000,8.4416) (13.200,8.4492) (13.400,8.4574) (13.600,8.4657) (13.800,8.4727) (14.000,8.4789) (14.200,8.4847) (14.400,8.4892) (14.600,8.4940) (14.800,8.5016) (15.000,8.5101) (15.200,8.5190) (15.400,8.5279) (15.600,8.5356) (15.779,8.5413) (15.780,9.6906) (15.800,9.6912) (16.000,9.6982) (16.200,9.7048) (16.400,9.7098) (16.600,9.7167) (16.800,9.7246) (17.000,9.7316) (17.200,9.7383) (17.400,9.7446) (17.539,9.7488) (17.540,10.9011) (17.600,10.9031) (17.800,10.9105) (18.000,10.9174) (18.200,10.9241) (18.400,10.9309) (18.600,10.9384) (18.800,10.9480) (19.000,10.9577) (19.200,10.9664) (19.400,10.9743) (19.600,10.9824) (19.800,10.9906) (20.000,10.9981)};
+\addlegendentry{Util.\ (Balanced)}
+\addplot[red!80!black, densely dashed, thick] coordinates {(0.000,0.0000) (0.200,0.0128) (0.400,0.0259) (0.600,0.0395) (0.800,0.0525) (0.959,0.0625) (0.960,0.9070) (1.000,0.9097) (1.200,0.9235) (1.400,0.9369) (1.600,0.9512) (1.800,0.9664) (2.000,0.9822) (2.099,0.9901) (2.100,1.9347) (2.200,1.9425) (2.400,1.9578) (2.600,1.9743) (2.800,1.9922) (3.000,2.0118) (3.200,2.0304) (3.400,2.0466) (3.600,2.0621) (3.800,2.0781) (3.819,2.0797) (3.820,0.5791) (4.000,0.5929) (4.200,0.6087) (4.400,0.6247) (4.600,0.6386) (4.800,0.6529) (5.000,0.6673) (5.079,0.6734) (5.080,-0.7396) (5.200,-0.7309) (5.400,-0.7159) (5.600,-0.7010) (5.800,-0.6847) (6.000,-0.6682) (6.019,-0.6668) (6.020,0.3680) (6.200,0.3796) (6.400,0.3916) (6.600,0.4033) (6.800,0.4166) (7.000,0.4310) (7.200,0.4447) (7.400,0.4557) (7.439,0.4580) (7.440,1.3928) (7.600,1.4005) (7.800,1.4111) (8.000,1.4223) (8.200,1.4354) (8.400,1.4485) (8.600,1.4642) (8.739,1.4767) (8.740,2.6705) (8.800,2.6762) (9.000,2.6937) (9.200,2.7101) (9.400,2.7259) (9.600,2.7398) (9.800,2.7545) (10.000,2.7715) (10.200,2.7888) (10.279,2.7955) (10.280,3.8593) (10.400,3.8691) (10.600,3.8844) (10.800,3.8992) (11.000,3.9146) (11.200,3.9292) (11.400,3.9430) (11.600,3.9561) (11.739,3.9650) (11.740,5.0183) (11.800,5.0221) (12.000,5.0337) (12.200,5.0476) (12.400,5.0634) (12.600,5.0799) (12.800,5.0975) (12.819,5.0992) (12.820,6.2996) (13.000,6.3150) (13.200,6.3313) (13.400,6.3463) (13.600,6.3600) (13.800,6.3716) (14.000,6.3836) (14.119,6.3907) (14.120,7.0839) (14.200,7.0885) (14.400,7.0986) (14.600,7.1094) (14.800,7.1209) (15.000,7.1337) (15.200,7.1469) (15.400,7.1604) (15.600,7.1736) (15.619,7.1749) (15.620,8.1170) (15.800,8.1285) (16.000,8.1418) (16.200,8.1561) (16.400,8.1697) (16.600,8.1812) (16.799,8.1919) (16.800,9.2834) (16.800,9.2834) (17.000,9.2952) (17.200,9.3066) (17.400,9.3195) (17.600,9.3317) (17.800,9.3435) (18.000,9.3568) (18.159,9.3680) (18.160,10.6241) (18.200,10.6269) (18.400,10.6399) (18.600,10.6536) (18.800,10.6675) (19.000,10.6818) (19.200,10.6954) (19.400,10.7086) (19.600,10.7220) (19.800,10.7361) (20.000,10.7506)};
+\addlegendentry{Virtue (Rush $\theta=0.30$)}
+\end{axis}
+
+\begin{axis}[
+    name=ax3R,
+    at={(ax3L.south east)}, xshift=1.25cm,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (b) Pre-Decisional Cue Anticipation ($\tau_1 = 5.90\text{ y}$)},
+    xlabel={\scriptsize Time $t$ (years)},
+    ylabel={\scriptsize $\mP(\tau_1 \le t+0.5\text{y})$},
+    xmin=0, xmax=6.2, ymin=0, ymax=1.05,
+    xtick={0,1,2,3,4,5,6}, ytick={0,0.25,0.5,0.75,1.0},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[blue!60, densely dashed, thick, forget plot] coordinates {(5.90,0) (5.90,1.05)};
+\addplot[blue!80!black, solid, very thick] coordinates {(0.000,0.0000) (0.200,0.0000) (0.400,0.0000) (0.600,0.0000) (0.800,0.0000) (1.000,0.0000) (1.200,0.0000) (1.400,0.0000) (1.600,0.0000) (1.800,0.0000) (2.000,0.0001) (2.200,0.0003) (2.400,0.0003) (2.600,0.0012) (2.800,0.0003) (3.000,0.0003) (3.200,0.0028) (3.400,0.0152) (3.600,0.0004) (3.800,0.0277) (4.000,0.0246) (4.200,0.0171) (4.400,0.0134) (4.600,0.1359) (4.800,0.1642) (5.000,0.3340) (5.200,0.2323) (5.400,0.3216) (5.600,0.7296) (5.800,0.8396)};
+\addlegendentry{Cue-filtered $\hat{p}_{\mathrm{hit}}(t,0.5)$}
+\addplot[teal!75!black, densely dotted, very thick] coordinates {(0.000,-0.0390) (0.200,0.0197) (0.400,-0.0720) (0.600,-0.1287) (0.800,0.0068) (1.000,-0.2517) (1.200,-0.2403) (1.400,-0.1395) (1.600,-0.0086) (1.800,0.0933) (2.000,0.2786) (2.200,0.3175) (2.400,0.3134) (2.600,0.3794) (2.800,0.3277) (3.000,0.3271) (3.200,0.4274) (3.400,0.5202) (3.600,0.3490) (3.800,0.5624) (4.000,0.5576) (4.200,0.5379) (4.400,0.5256) (4.600,0.6897) (4.800,0.7089) (5.000,0.7852) (5.200,0.7466) (5.400,0.7842) (5.600,0.9110) (5.800,0.9449)};
+\addlegendentry{Filtered $\hat{D}_t/\theta$}
+\addplot[gray!75!black, densely dashed, thick] coordinates {(0.000,0.1201) (0.200,0.1201) (0.400,0.1201) (0.600,0.1201) (0.800,0.1201) (1.000,0.1201) (1.200,0.1201) (1.400,0.1201) (1.600,0.1201) (1.800,0.1201) (2.000,0.1201) (2.200,0.1201) (2.400,0.1201) (2.600,0.1201) (2.800,0.1201) (3.000,0.1201) (3.200,0.1201) (3.400,0.1201) (3.600,0.1201) (3.800,0.1201) (4.000,0.1201) (4.200,0.1201) (4.400,0.1201) (4.600,0.1201) (4.800,0.1201) (5.000,0.1201) (5.200,0.1201) (5.400,0.1201) (5.600,0.1201) (5.800,0.1201)};
+\addlegendentry{Blind Poisson ($0.120$)}
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{\textbf{(a)} Sample 20-year trajectories under Definition~\ref{def:coupled_two_layer}: Balanced deliberation builds smooth IOU habit arcs punctuated by accurate constructive leaps, whereas Rush suffers early wrong-pole setbacks and lower quality. \textbf{(b)} Noisy pre-decisional cues $y_s^{(D)}$ let an observer forecast the impending jump at $\tau_1 = 5.90\text{ yr}$ ($\hat{p}_{\mathrm{hit}} \to 0.840$) while a constant-Poisson baseline stays flat at $0.120$.}
+\label{fig:coupled_anticipation}
+\end{figure}
+
+%======================================================================
+\section{Philosophical Consequences Across Moral Conceptions}
+\label{sec:phil_consequences}
+%======================================================================
+
+Introducing an explicit decision-formation layer changes the moral interpretation asymmetrically across Working Draft~1's five traditions:
+
+\subsection{Utilitarianism (\texorpdfstring{$\Pi_{\mathrm{Util}}$}{Pi\_Util}): Optimal Deliberation Threshold \texorpdfstring{$\theta^*_{\mathrm{Util}}$}{theta*\_Util}}
+
+Because $\Pi_{\mathrm{Util}}$ assigns $w_7 = 0$ to internal intent and focuses on welfare consequences ($b_1 \approx 0.89$), \textbf{deliberation time is not morally free}: waiting while others suffer incurs an opportunity cost $c > 0$ per unit time, whereas rushing causes wrong-pole harm $U_- < U_+$. Under symmetric two-barrier formation~\eqref{eq:ddm_sde}, expected net welfare per decision is
+\begin{equation}\label{eq:util_obj}
+    V_{\mathrm{Util}}(\theta) \;:=\; p_+(\theta)\,U_+ + \big(1 - p_+(\theta)\big)\,U_- - c\,\E[\Delta\tau(\theta)]
+    \;=\; U_- + \frac{U_+ - U_-}{1 + e^{-2\mu_D\theta/\sigma_D^2}} - \frac{c\,\theta}{\mu_D}\tanh\left(\frac{\mu_D\theta}{\sigma_D^2}\right).
+\end{equation}
+
+\begin{proposition}[Unique Utilitarian Speed--Accuracy Optimal Threshold]
+\label{prop:util_opt}
+Suppose $\mu_D > 0$, $\sigma_D > 0$, stakes satisfy $U_+ > U_-$, and delay cost $c > 0$. Then:
+\begin{enumerate}
+    \item $V_{\mathrm{Util}}'(0^+) = \frac{(U_+ - U_-)\mu_D}{2\sigma_D^2} > 0$, proving that pure instantaneous action ($\theta = 0$) is strictly suboptimal even under urgent consequentialism.
+    \item There exists a \textbf{unique global maximizer} $\theta^*_{\mathrm{Util}} \in (0, \infty)$ solving the exact transcendental first-order condition
+    \begin{equation}\label{eq:util_foc}
+        \sinh\left(\frac{2\mu_D \theta^*_{\mathrm{Util}}}{\sigma_D^2}\right) + \frac{2\mu_D \theta^*_{\mathrm{Util}}}{\sigma_D^2}
+        \;=\; \frac{\mu_D^2\,(U_+ - U_-)}{c\,\sigma_D^2}.
+    \end{equation}
+    \item Consequently, $\theta^*_{\mathrm{Util}}$ increases strictly with moral stakes $(U_+ - U_-)$ and decreases strictly with crisis urgency $c$. Moreover, conditioned on known decision epochs $\{t_k\}$, Utilitarianism still embeds effortlessly in Draft~3's C\`adl\`ag IOU + Jump GP~\eqref{eq:draft3_recap}.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\beta := \mu_D/\sigma_D^2 > 0$ and $x := 2\beta\theta > 0$. Differentiating~\eqref{eq:util_obj} yields
+$V_{\mathrm{Util}}'(\theta) = \frac{(U_+ - U_-)\beta}{2\cosh^2(\beta\theta)} - \frac{c}{\mu_D}\big(\tanh(\beta\theta) + \frac{\beta\theta}{\cosh^2(\beta\theta)}\big) = \frac{1}{2\cosh^2(\beta\theta)}\big[(U_+ - U_-)\beta - \frac{c}{\mu_D}(\sinh(x) + x)\big]$. At $\theta = 0$, $V_{\mathrm{Util}}'(0^+) = \frac{1}{2}(U_+ - U_-)\beta > 0$. Since $f(x) := \sinh(x) + x$ is strictly increasing with $f(0)=0$ and $f(\infty)=\infty$, $V_{\mathrm{Util}}'(\theta)$ is positive for $x < x^*$ and negative for $x > x^*$, yielding the unique global optimum~\eqref{eq:util_foc}.
+\end{proof}
+
+\subsection{Kantianism, Virtue Ethics, Stoicism, and Active Nihilism}
+
+\begin{enumerate}
+    \item \textbf{Continuous Strict Kantian Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$):} Pre-threshold fluctuations $D_t \in (-\theta_-, +\theta_+)$ correspond to internal inclination, doubt, or temptation \emph{before} adopting a definite maxim---no forbidden deed $\mathbf{A}_k \in \cB_{\mathrm{forbid}}$ has occurred. Crossing $+\theta_+$ with deep deliberation ($\theta$ high $\Rightarrow b_6, b_7 > 0$) separates rational duty (\emph{Aus Pflicht}, \citealp{kant1785groundwork}) from lucky impulse, whereas shallow rush thresholds ($\theta = 0.30$) expose the agent to frequent noise-driven boundary violations ($4.12$ vs.\ $0.38$ in Table~\ref{tab:coupled_regimes}).
+    \item \textbf{Virtue Ethics \& Stoicism:} In Aristotelian \emph{hexis} \citep{aristotle_nicomachean} and Stoic \emph{prohairesis}, moral character and decision formation form a closed feedback loop~\eqref{eq:char_feedback}: cultivating daily virtues ($v_t > 0$) biases $\mu_D$ positively and builds high resistance $\theta_-$ against vicious impulses, so right action becomes progressively steadier and less conflicted. Moreover, external adversities and temptations act as triggers $\Delta D^{\mathrm{trig}}$ forcing inner deliberation out of passive inertia---matching the developmental catalyst of Goethe's Mephistophelean inversion \citep{goethe1808faust} noted in Draft~3.
+    \item \textbf{Active Nihilism:} Under leaky OU dynamics~\eqref{eq:leaky_ou_inc}, passive nihilism corresponds to stagnation trapped inside $(-\theta_-, +\theta_+)$ where herd inertia $\gamma$ dissipates conviction; Active Nihilism \citep{nietzsche1887genealogy} demands enough creative drift or bold variance $\sigma_D$ to breach the creative threshold $\theta_{\mathrm{create}}$ into self-authored action ($b_5 > 0$).
+\end{enumerate}
+
+%======================================================================
+\section{Non-Brownian Renewal Bridges and Numerical Verification}
+\label{sec:bridges_verification}
+%======================================================================
+
+How does threshold-triggered action timing alter Working Draft~3's non-Brownian bridge classification pinning $(X_0 = x_0, X_T = Z)$? When action epochs $\{\tau_k\}$ arise from first-passage crossings of~\eqref{eq:ddm_sde} ($\sigma_c = 0$, i.i.d.\ jump sizes $\Delta_k$ independent of arrival times), the outer jump process $X_t = x_0 + \sum_{k=1}^{N_t} \Delta_k$ becomes a \textbf{Renewal Jump Process} rather than a Compound Poisson process.
+
+\begin{proposition}[Wald / Inverse-Gaussian Renewal Jump Bridge Conditional Mean]
+\label{prop:ig_renewal_bridge}
+Let $X_t = x_0 + \sum_{k=1}^{N_t} \Delta_k$ on $[0, T]$ with i.i.d.\ Gaussian jumps $\Delta_k \sim \cN(\mu_J, \sigma_J^2)$ independent of a general renewal counting process $N_t$ having hitting intervals $\Delta\tau_k$ (e.g., Inverse Gaussian $\mathrm{IG}(\theta/\mu_D, \theta^2/\sigma_D^2)$). Conditioned on $X_0 = x_0$, $X_T = Z$, and $N_T = n \ge 1$:
+\begin{equation}\label{eq:renewal_bridge_moments}
+    \E[X_t \mid X_0 = x_0, X_T = Z, N_T = n] \;=\; x_0 + \frac{\E[N_t \mid N_T = n]}{n}\,(Z - x_0),
+\end{equation}
+with conditional variance $\Var(X_t \mid x_0, Z, n) = \frac{\sigma_J^2}{n}\E[N_t(n - N_t) \mid N_T = n] + \frac{(Z-x_0)^2}{n^2}\Var(N_t \mid N_T = n)$.
+\end{proposition}
+
+\begin{proof}
+Given $N_T = n$ and the arrival path $(N_s)_{s \in [0, T]}$, exchangeability of the i.i.d.\ Gaussian increments $\{\Delta_1, \dots, \Delta_n\}$ conditioned on their sum $S_J = Z - x_0$ gives $\E[X_t \mid N_t, N_T = n, Z] = x_0 + \frac{N_t}{n}(Z - x_0)$ and $\Var(X_t \mid N_t, N_T = n, Z) = \frac{N_t(n - N_t)}{n}\sigma_J^2$. Applying the laws of iterated expectation and total variance over $N_t \mid (N_T = n)$ yields~\eqref{eq:renewal_bridge_moments}.
+\end{proof}
+
+Notice how Proposition~\ref{prop:ig_renewal_bridge} unifies Draft~3's bridges across timing regularity:
+\begin{itemize}
+    \item In the \textbf{Compound Poisson Bridge}, exponential inter-arrivals satisfy $\E[N_t \mid N_T = n]/n = t/T$ with Binomial count variance $n\frac{t}{T}(1-\frac{t}{T})$.
+    \item In the \textbf{Action-Count Bridge} (known $\{t_k\}$), $N_t = N(t)$ is deterministic so $\Var(N_t \mid N_T = n) = 0$.
+    \item In the \textbf{IG/Wald Threshold Renewal Bridge} ($\mu_D > 0$), gestation intervals $\Delta\tau_k$ are underdispersed (more rhythmic than Poisson), smoothing the step-mean slightly while cutting mid-life uncertainty substantially: in Figure~\ref{fig:util_and_bridges}(b) ($X_0=0 \to X_{20}=5$, $N_{20}=6$, $\sigma_J=0.45$), mid-life standard deviation at $t=10$ drops by \textbf{$37.9\%$} from $1.138$ (Poisson) to $0.707$ (IG renewal).
+\end{itemize}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    name=ax4L,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (a) Utilitarian Speed--Accuracy Optimum $\theta^*_{\mathrm{Util}}$},
+    xlabel={\scriptsize Decision threshold $\theta$},
+    ylabel={\scriptsize Net Utilitarian Payoff $V_{\mathrm{Util}}(\theta)$},
+    xmin=0, xmax=2.5, ymin=-0.6, ymax=1.25,
+    xtick={0,0.5,1.0,1.5,2.0,2.5},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.98,0.03)}, anchor=south east, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[gray!45, dashed, forget plot] coordinates {(0,0) (2.5,0)};
+\addplot[teal!75!black, solid, very thick] coordinates {(0.050,0.2196) (0.100,0.2877) (0.150,0.3539) (0.200,0.4180) (0.250,0.4794) (0.300,0.5380) (0.350,0.5935) (0.400,0.6457) (0.450,0.6945) (0.500,0.7398) (0.550,0.7817) (0.600,0.8200) (0.650,0.8549) (0.700,0.8865) (0.750,0.9148) (0.800,0.9401) (0.850,0.9624) (0.900,0.9820) (0.950,0.9990) (1.000,1.0135) (1.050,1.0259) (1.100,1.0361) (1.150,1.0445) (1.200,1.0511) (1.250,1.0561) (1.300,1.0597) (1.350,1.0620) (1.400,1.0631) (1.450,1.0631) (1.500,1.0621) (1.550,1.0603) (1.600,1.0577) (1.650,1.0543) (1.700,1.0504) (1.750,1.0459) (1.800,1.0408) (1.850,1.0354) (1.900,1.0295) (1.950,1.0232) (2.000,1.0167) (2.050,1.0098) (2.100,1.0028) (2.150,0.9954) (2.200,0.9879) (2.250,0.9802) (2.300,0.9724) (2.350,0.9644) (2.400,0.9562) (2.450,0.9480) (2.500,0.9397)};
+\addlegendentry{Low urgency ($c=0.10$)}
+\addplot[red!80!black, solid, very thick] coordinates {(0.050,0.2180) (0.100,0.2816) (0.150,0.3403) (0.200,0.3939) (0.250,0.4421) (0.300,0.4849) (0.350,0.5221) (0.400,0.5538) (0.450,0.5801) (0.500,0.6011) (0.550,0.6169) (0.600,0.6278) (0.650,0.6341) (0.700,0.6360) (0.750,0.6339) (0.800,0.6280) (0.850,0.6186) (0.900,0.6060) (0.950,0.5906) (1.000,0.5726) (1.050,0.5522) (1.100,0.5298) (1.150,0.5054) (1.200,0.4795) (1.250,0.4521) (1.300,0.4233) (1.350,0.3935) (1.400,0.3626) (1.450,0.3309) (1.500,0.2985) (1.550,0.2654) (1.600,0.2317) (1.650,0.1976) (1.700,0.1631) (1.750,0.1281) (1.800,0.0930) (1.850,0.0575) (1.900,0.0218) (1.950,-0.0140) (2.000,-0.0500) (2.050,-0.0861) (2.100,-0.1223) (2.150,-0.1587) (2.200,-0.1950) (2.250,-0.2314) (2.300,-0.2679) (2.350,-0.3044) (2.400,-0.3409) (2.450,-0.3775) (2.500,-0.4140)};
+\addlegendentry{High urgency ($c=0.40$)}
+\addplot[only marks, mark=*, mark size=2.0pt, teal!75!black, forget plot] coordinates {(1.4250,1.0632)};
+\addplot[only marks, mark=*, mark size=2.0pt, red!80!black, forget plot] coordinates {(0.6980,0.6360)};
+\node[font=\tiny, anchor=south, text=teal!75!black] at (axis cs:1.425,1.08) {$\theta^* = 1.43$};
+\node[font=\tiny, anchor=south, text=red!80!black] at (axis cs:0.698,0.66) {$\theta^* = 0.70$};
+\end{axis}
+
+\begin{axis}[
+    name=ax4R,
+    at={(ax4L.south east)}, xshift=1.25cm,
+    width=0.47\linewidth,
+    height=4.05cm,
+    title={\footnotesize (b) Non-Brownian Jump Bridges ($0 \to 5$, $N_{20}=6$)},
+    xlabel={\scriptsize Time $t$ (years)},
+    ylabel={\scriptsize Cumulative Character $C_t$},
+    xmin=0, xmax=20.0, ymin=-1.05, ymax=6.2,
+    xtick={0,5,10,15,20},
+    grid=both, grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[name path=P_hi, draw=none, forget plot] coordinates {(0.000,0.0000) (0.500,0.8214) (1.000,1.2221) (1.500,1.5499) (2.000,1.8382) (2.500,2.1002) (3.000,2.3427) (3.500,2.5699) (4.000,2.7842) (4.500,2.9876) (5.000,3.1815) (5.500,3.3667) (6.000,3.5441) (6.500,3.7142) (7.000,3.8775) (7.500,4.0344) (8.000,4.1852) (8.500,4.3300) (9.000,4.4691) (9.500,4.6025) (10.000,4.7303) (10.500,4.8525) (11.000,4.9691) (11.500,5.0800) (12.000,5.1852) (12.500,5.2844) (13.000,5.3775) (13.500,5.4642) (14.000,5.5441) (14.500,5.6167) (15.000,5.6815) (15.500,5.7376) (16.000,5.7842) (16.500,5.8199) (17.000,5.8427) (17.500,5.8502) (18.000,5.8382) (18.500,5.7999) (19.000,5.7221) (19.500,5.5714) (20.000,5.0000)};
+\addplot[name path=P_lo, draw=none, forget plot] coordinates {(0.000,0.0000) (0.500,-0.5714) (1.000,-0.7221) (1.500,-0.7999) (2.000,-0.8382) (2.500,-0.8502) (3.000,-0.8427) (3.500,-0.8199) (4.000,-0.7842) (4.500,-0.7376) (5.000,-0.6815) (5.500,-0.6167) (6.000,-0.5441) (6.500,-0.4642) (7.000,-0.3775) (7.500,-0.2844) (8.000,-0.1852) (8.500,-0.0800) (9.000,0.0309) (9.500,0.1475) (10.000,0.2697) (10.500,0.3975) (11.000,0.5309) (11.500,0.6700) (12.000,0.8148) (12.500,0.9656) (13.000,1.1225) (13.500,1.2858) (14.000,1.4559) (14.500,1.6333) (15.000,1.8185) (15.500,2.0124) (16.000,2.2158) (16.500,2.4301) (17.000,2.6573) (17.500,2.8998) (18.000,3.1618) (18.500,3.4501) (19.000,3.7779) (19.500,4.1786) (20.000,5.0000)};
+\addplot[gray!35, fill opacity=0.45, forget plot] fill between[of=P_hi and P_lo];
+\addplot[name path=IG_hi, draw=none, forget plot] coordinates {(0.000,0.0000) (0.500,0.0000) (1.000,0.0505) (1.500,0.3090) (2.000,0.7495) (2.500,1.1662) (3.000,1.4651) (3.500,1.6295) (4.000,1.7538) (4.500,1.9106) (5.000,2.1087) (5.500,2.3278) (6.000,2.5212) (6.500,2.6735) (7.000,2.8134) (7.500,2.9557) (8.000,3.1135) (8.500,3.2834) (9.000,3.4453) (9.500,3.5913) (10.000,3.7218) (10.500,3.8474) (11.000,3.9801) (11.500,4.1262) (12.000,4.2616) (12.500,4.3816) (13.000,4.4950) (13.500,4.6032) (14.000,4.7090) (14.500,4.8285) (15.000,4.9534) (15.500,5.0636) (16.000,5.1531) (16.500,5.2188) (17.000,5.2894) (17.500,5.3955) (18.000,5.5167) (18.500,5.6043) (19.000,5.6134) (19.500,5.5066) (20.000,5.0000)};
+\addplot[name path=IG_lo, draw=none, forget plot] coordinates {(0.000,0.0000) (0.500,0.0000) (1.000,-0.0492) (1.500,-0.2665) (2.000,-0.5214) (2.500,-0.6219) (3.000,-0.5582) (3.500,-0.4177) (4.000,-0.2912) (4.500,-0.2096) (5.000,-0.1638) (5.500,-0.1019) (6.000,-0.0032) (6.500,0.1112) (7.000,0.2353) (7.500,0.3511) (8.000,0.4562) (8.500,0.5615) (9.000,0.6726) (9.500,0.8120) (10.000,0.9516) (10.500,1.0822) (11.000,1.2115) (11.500,1.3409) (12.000,1.4746) (12.500,1.6295) (13.000,1.7878) (13.500,1.9453) (14.000,2.1042) (14.500,2.2390) (15.000,2.3881) (15.500,2.5558) (16.000,2.7491) (16.500,2.9545) (17.000,3.1299) (17.500,3.2869) (18.000,3.4522) (18.500,3.6576) (19.000,3.9289) (19.500,4.2847) (20.000,5.0000)};
+\addplot[blue!22, fill opacity=0.45, forget plot] fill between[of=IG_hi and IG_lo];
+\addplot[blue!80!black, solid, very thick] coordinates {(0.000,0.0000) (0.500,0.0000) (1.000,0.0006) (1.500,0.0213) (2.000,0.1140) (2.500,0.2722) (3.000,0.4535) (3.500,0.6059) (4.000,0.7313) (4.500,0.8505) (5.000,0.9724) (5.500,1.1129) (6.000,1.2590) (6.500,1.3924) (7.000,1.5244) (7.500,1.6534) (8.000,1.7849) (8.500,1.9224) (9.000,2.0590) (9.500,2.2017) (10.000,2.3367) (10.500,2.4648) (11.000,2.5958) (11.500,2.7335) (12.000,2.8681) (12.500,3.0056) (13.000,3.1414) (13.500,3.2742) (14.000,3.4066) (14.500,3.5337) (15.000,3.6708) (15.500,3.8097) (16.000,3.9511) (16.500,4.0867) (17.000,4.2096) (17.500,4.3412) (18.000,4.4844) (18.500,4.6310) (19.000,4.7712) (19.500,4.8957) (20.000,5.0000)};
+\addlegendentry{IG/Wald Bridge ($95\%$)}
+\addplot[gray!75!black, densely dashed, thick] coordinates {(0.000,0.0000) (0.500,0.1250) (1.000,0.2500) (1.500,0.3750) (2.000,0.5000) (2.500,0.6250) (3.000,0.7500) (3.500,0.8750) (4.000,1.0000) (4.500,1.1250) (5.000,1.2500) (5.500,1.3750) (6.000,1.5000) (6.500,1.6250) (7.000,1.7500) (7.500,1.8750) (8.000,2.0000) (8.500,2.1250) (9.000,2.2500) (9.500,2.3750) (10.000,2.5000) (10.500,2.6250) (11.000,2.7500) (11.500,2.8750) (12.000,3.0000) (12.500,3.1250) (13.000,3.2500) (13.500,3.3750) (14.000,3.5000) (14.500,3.6250) (15.000,3.7500) (15.500,3.8750) (16.000,4.0000) (16.500,4.1250) (17.000,4.2500) (17.500,4.3750) (18.000,4.5000) (18.500,4.6250) (19.000,4.7500) (19.500,4.8750) (20.000,5.0000)};
+\addlegendentry{Compound Poisson ($95\%$)}
+\addplot[orange!85!black, densely dashed, thick] coordinates {(0.000,0.0000) (0.500,0.0000) (1.000,0.0000) (1.500,0.0000) (2.000,0.0000) (2.499,0.0000) (2.500,0.8333) (3.000,0.8333) (3.500,0.8333) (4.000,0.8333) (4.500,0.8333) (4.999,0.8333) (5.000,1.6667) (5.500,1.6667) (6.000,1.6667) (6.500,1.6667) (7.000,1.6667) (7.500,1.6667) (7.999,1.6667) (8.000,2.5000) (8.500,2.5000) (9.000,2.5000) (9.500,2.5000) (10.000,2.5000) (10.500,2.5000) (11.000,2.5000) (11.500,2.5000) (11.999,2.5000) (12.000,3.3333) (12.500,3.3333) (13.000,3.3333) (13.500,3.3333) (14.000,3.3333) (14.500,3.3333) (14.999,3.3333) (15.000,4.1667) (15.500,4.1667) (16.000,4.1667) (16.500,4.1667) (17.000,4.1667) (17.500,4.1667) (17.999,4.1667) (18.000,5.0000) (18.500,5.0000) (19.000,5.0000) (19.500,5.0000) (20.000,5.0000)};
+\addlegendentry{Action-Count Bridge}
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{\textbf{(a)} Exact Utilitarian speed--accuracy optimization (Proposition~\ref{prop:util_opt}, $\mu_D=0.55, \sigma_D=0.70, U_+=1.40, U_-=-1.10$): higher crisis urgency shifts the unique optimum from $\theta^*_{\mathrm{Util}} = 1.425$ ($c=0.10$) to $0.698$ ($c=0.40$). \textbf{(b)} Conditional mean and $95\%$ credible bands pinning $X_0=0 \to X_{20}=5$ ($N_{20}=6$): threshold-triggered IG renewal timing narrows mid-life spread compared to memoryless Poisson jumps.}
+\label{fig:util_and_bridges}
+\end{figure}
+
+\subsection*{Reproducible Verification Summary}
+All simulation and plotting scripts live in \texttt{python\_simulations/} (\texttt{sim\_draft2\_dynamics.py},\\ \texttt{sim\_draft3\_cumulative.py}, \texttt{sim\_draft4\_decision\_forming.py} in pure Python~3 stdlib, and \texttt{plot\_draft4\_depictions.py}):
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Theorem~\ref{thm:wald_logit}:} Analytical $p_+$ and $\E[\Delta\tau]$ match $10{,}000$-path Monte Carlo across all five configurations (e.g., Balanced: $p_+ = 0.8393$ vs.\ $0.8422$, $\E[\Delta\tau] = 1.3572$ vs.\ $1.3768$; Deliberate: $0.9402$ vs.\ $0.9389$, $2.9347$ vs.\ $2.9324$), with eigenfunction density~\eqref{eq:ddm_density} integrating to $1.0000$ (Balanced) and $0.9999$ (Deliberate).
+    \item \textbf{Proposition~\ref{prop:expost_equivalence} \& Table~\ref{tab:coupled_regimes}:} $250$-life coupled simulations confirm Balanced deliberation dominates Rush and Paralysis across all traditions, while ex-post Regime~1 C\`adl\`ag Jump IOU achieves $0.0729$ RMSE vs.\ $0.3913$ for Pure IOU.
+    \item \textbf{Propositions~\ref{prop:util_opt}--\ref{prop:ig_renewal_bridge}:} Exact optimality~\eqref{eq:util_foc} verified at $\theta^*_{\mathrm{Util}} = 0.6980$ ($V^*=0.6360$) and $1.4250$ ($V^*=1.0632$); $12{,}000$-path conditional IG renewal bridge confirms tightened mid-life spread ($0.707$ vs.\ $1.138$ SD).
+\end{itemize}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+Extending Working Draft~3's cumulative c\`adl\`ag framework with a latent \textbf{decision-formation layer} bridges psychological realism and stochastic calculus:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Silent gestation behind sudden acts:} Two-barrier threshold processes and leaky OU incubation explain why seemingly sudden choices frequently crystallize after prolonged subconscious deliberation, while shallow thresholds model impulsive rush.
+    \item \textbf{Unification across philosophies and tractability:} C\`adl\`ag IOU + Jumps unifies Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism on one backbone (with Utilitarianism admitting a unique optimal speed--accuracy threshold $\theta^*_{\mathrm{Util}}$), drops identically into Draft~3's $O(N)$ Kalman filter whenever realized epochs $\{t_k = \tau_k\}$ are recorded, and unlocks pre-decisional jump anticipation when internal cues are observed.
+    \item \textbf{From Poisson to renewal timing:} Threshold-triggered action timing naturally replaces memoryless Poisson inter-arrivals with unimodal Inverse-Gaussian/Wald renewal laws and narrower conditional bridges.
+\end{enumerate}
+
+\renewcommand{\bibfont}{\footnotesize}
+\setlength{\bibsep}{0.8pt}
+\bibliographystyle{plainnat}
+\bibliography{brownian_ethics,draft2_refs,draft4_refs}
+
+\end{document}

@@ -1,0 +1,48 @@
+This is BibTeX, Version 0.99d (TeX Live 2025)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: phil_movements_draft4.aux
+The style file: plainnat.bst
+Database file #1: brownian_ethics.bib
+Database file #2: draft2_refs.bib
+Database file #3: draft4_refs.bib
+You've used 11 entries,
+            2773 wiz_defined-function locations,
+            650 strings with 6241 characters,
+and the built_in function-call counts, 3705 in all, are:
+= -- 306
+> -- 181
+< -- 10
++ -- 65
+- -- 54
+* -- 222
+:= -- 603
+add.period$ -- 33
+call.type$ -- 11
+change.case$ -- 48
+chr.to.int$ -- 11
+cite$ -- 22
+duplicate$ -- 206
+empty$ -- 344
+format.name$ -- 71
+if$ -- 769
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 13
+newline$ -- 63
+num.names$ -- 44
+pop$ -- 124
+preamble$ -- 1
+purify$ -- 40
+quote$ -- 0
+skip$ -- 153
+stack$ -- 0
+substring$ -- 22
+swap$ -- 11
+text.length$ -- 0
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 101
+warning$ -- 0
+while$ -- 33
+width$ -- 0
+write$ -- 142
