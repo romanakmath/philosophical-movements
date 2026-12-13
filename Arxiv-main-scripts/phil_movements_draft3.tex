@@ -1,0 +1,585 @@
+%%%%%%%% ARXIV WORKING DRAFT 3: CUMULATIVE CHARACTER, CADLAG JUMP PROCESSES, AND NON-BROWNIAN BRIDGES %%%%%%%%%
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subfigure}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usepackage{auxiliary}
+\usepackage{privacy}
+\usepgfplotslibrary{fillbetween}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{remark}{Remark}
+\newtheorem{example}{Example}
+
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+
+\title{Modeling Action Outcomes Across Moral Conceptions:\\Cumulative Character Development, C\`adl\`ag Jump Processes,\\and Non-Brownian Bridge Formulations}
+
+\author{Roman Krawtschenko \and Moriz Zatko}
+\date{Working Draft 3 --- Cumulative Virtue, Observed vs.\ True Character, and Jump-GP Bridges}
+
+\usepackage[a4paper, total={6in, 8in}]{geometry}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Working Draft~1 introduced a descriptive 8-axis action basis $\cA \subset \R^8$ partitioned into external world/agent impact (Block~A, $b_1$--$b_5$) and agential form (Block~B, $b_6$--$b_8$), together with linear philosophical projections $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$ and Continuous Strict Kantian Deontology $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$. Working Draft~2 analyzed continuous-time state filtering via Expected-Value Moral States (EVMS), Pathwise Random Variables (PRV), and Tapered Bridge-IOU (T-IOU), treating actions primarily as noisy probes around an instantaneous character level.
+
+This third working draft shifts the fundamental mathematical object to \emph{cumulative character development} (cumulative virtue) up to time $T$, computed as the integral of continuous background development plus the sum of discrete action impacts projected onto $\hat{\mathbf{w}}_{\cP}$. Within this cumulative view, we separate the \emph{observed cumulative character} $X_t^{\mathrm{obs}}$ (a realized random variable) from the \emph{true cumulative character} $m(t)$ (an expected-value trajectory), trace the philosophical origins of moral stochasticity to the Block~A vs.\ Block~B asymmetry---illustrating the divergence via an anonymous river-rescue moral-luck example---and show why trajectories are not pathwise continuous. We construct a consistent discrete-time and continuous-time \emph{c\`adl\`ag} ($D([0, T])$) integral-plus-jump formulation in which $m(t)$ exhibits almost-sure continuity at fixed times under continuous arrival intensities alongside genuine jump discontinuities at action epochs. We then analyze how moving from standard continuous Gaussian processes (GPs) to \emph{C\`adl\`ag / Jump Gaussian Processes} (and Poisson-jump mixtures) alters stationary GPs, EVMS, and T-IOU---demonstrating and resolving T-IOU's post-jump momentum overshoot---and classify the non-Brownian bridge structures (Doob $h$-transform bridges, L\'evy / Compound Poisson / Jump-Diffusion / Gamma bridges, C\`adl\`ag Jump-GP bridges, PDMP bridges, and Schr\"odinger bridges) that preserve endpoint pinning $(X_0, Z)$ beyond Brownian motion.
+\end{abstract}
+
+%======================================================================
+\section{From Single-Act Projections to Cumulative Character}
+\label{sec:cumulative_setup}
+%======================================================================
+
+A central clarification is needed relative to Working Drafts~1 and~2. Working Draft~1 evaluated isolated actions $\mathbf{a} \in \cA \subset \R^8$ via linear projections $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$ (for Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism) and $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$. Working Draft~2 modeled an \emph{instantaneous} latent character level $\mathbf{m}_t \in \R^8$ around which daily conduct fluctuated as noisy point samples $\mathbf{M}_{\mathrm{act}, t} = \mathbf{m}_t + \sigma_{\mathrm{act}}\boldsymbol{\xi}_t$. Yet classical ethics---especially Aristotelian \emph{hexis} \citep{aristotle_nicomachean} and longitudinal moral assessment---concerns not isolated acts or an arbitrary snapshot level, but \emph{cumulative character development} and \emph{cumulative virtue} built over a life horizon $[0, T]$.
+
+\begin{definition}[Cumulative Moral State and Linear Projection]
+\label{def:cum_state}
+Let $(\Omega, \cF, (\cF_t)_{t \ge 0}, \mP)$ be a filtered probability space and $T > 0$ a life or evaluation horizon. Let $\mathbf{C}_0 \in \R^8$ denote initial disposition, let $(\mathbf{r}_u)_{u \in [0,T]}$ be an $\R^8$-valued continuous developmental rate (daily habit, reflection, and ongoing conduct), let $\mathbf{M}_t^c = \int_0^t \Sigma_c^{1/2}\,d\mathbf{W}_u$ be an optional continuous martingale diffusion, and let $0 < T_1 < T_2 < \dots < T_{N_T} \le T$ be discrete action epochs delivering $8$-dimensional action impacts $\mathbf{A}_k \in \R^8$. The \emph{observed cumulative character vector} at time $t \in [0, T]$ is the integral-plus-sum c\`adl\`ag process
+\begin{equation}\label{eq:cum_8d}
+    \mathbf{C}_t^{\mathrm{obs}} \;:=\; \mathbf{C}_0 + \int_0^t \mathbf{r}_u\,du + \mathbf{M}_t^c + \sum_{k=1}^{N_t} \mathbf{A}_k
+    \;=\; \mathbf{C}_0 + \int_0^t d\mathbf{C}_u^{\mathrm{cont}} + \sum_{0 < u \le t} \Delta \mathbf{C}_u^{\mathrm{obs}},
+\end{equation}
+where $N_t := \sum_{k \ge 1} \bbm{1}_{\{T_k \le t\}}$ counts discrete actions up to $t$. For any linear philosophical tradition $\cP \in \{\mathrm{Util}, \mathrm{Virtue}, \mathrm{Stoic}, \mathrm{Nihil}\}$ with fixed normalized vector $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ from Draft~1, the \emph{observed cumulative character score} is the scalar projection
+\begin{equation}\label{eq:cum_1d_lin}
+    X_t^{\cP,\mathrm{obs}} \;:=\; \Pi_{\cP}\big(\mathbf{C}_t^{\mathrm{obs}}\big) \;=\; \la \mathbf{C}_t^{\mathrm{obs}}, \hat{\mathbf{w}}_{\cP} \ra.
+\end{equation}
+\end{definition}
+
+When background drift is negligible ($\mathbf{r}_u \equiv \mathbf{0}, \Sigma_c = \mathbf{0}$), \eqref{eq:cum_8d} reduces purely to the cumulative sum of discrete acts $\sum_{k=1}^{N_t} \mathbf{A}_k$; when discrete actions are accompanied by ongoing daily habituation, \eqref{eq:cum_8d} combines a Riemann/Lebesgue integral of continuous cultivation with discrete Lebesgue--Stieltjes point-mass jumps at action times $T_k$.
+
+\begin{proposition}[Linear Integral--Sum Additivity vs.\ Kantian Non-Additivity]
+\label{prop:lin_additivity}
+For every linear conception $\cP \in \{\mathrm{Util}, \mathrm{Virtue}, \mathrm{Stoic}, \mathrm{Nihil}\}$, projection onto $\hat{\mathbf{w}}_{\cP}$ commutes identically with cumulative integration and action summation:
+\begin{equation}\label{eq:cum_commute}
+    X_T^{\cP,\mathrm{obs}} \;=\; \la \mathbf{C}_0, \hat{\mathbf{w}}_{\cP} \ra + \int_0^T \la \mathbf{r}_u, \hat{\mathbf{w}}_{\cP} \ra\,du + \int_0^T \la \Sigma_c^{1/2}\,d\mathbf{W}_u, \hat{\mathbf{w}}_{\cP} \ra + \sum_{k=1}^{N_T} \underbrace{\la \mathbf{A}_k, \hat{\mathbf{w}}_{\cP} \ra}_{\Delta X_{T_k}^{\cP,\mathrm{obs}}}.
+\end{equation}
+Under Continuous Strict Kantian Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$), by contrast, non-compensable boundary penalties and the \emph{Pflichtm\"a{\ss}ig} dead zone break additivity ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\sum_k \mathbf{A}_k) \neq \sum_k \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_k)$), requiring act-wise aggregation $\sum_{k=1}^{N_T} \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_k)$ rather than projecting the net sum $\mathbf{C}_T^{\mathrm{obs}}$.
+\end{proposition}
+
+\begin{proof}
+Equation~\eqref{eq:cum_commute} follows directly from linearity and continuity of the inner product $\la \cdot, \hat{\mathbf{w}}_{\cP} \ra$ on $\R^8$. For $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, super-additivity/sub-additivity fails both across the threshold $m_{\mathrm{perm}} = 0$ (where a single boundary violation incurs $-p(d) < 0$ uncompensated by later positive acts) and across the bilinear goodwill term $\ell(\mathbf{a})g(b_7)$.
+\end{proof}
+
+Throughout the analytical sections below, we focus primarily on the linear projection case~\eqref{eq:cum_commute}, noting where Kantian non-additivity changes the interpretation.
+
+%======================================================================
+\section{Observed vs.\ True Cumulative Character and the Origins of Moral Stochasticity}
+\label{sec:obs_vs_true}
+%======================================================================
+
+\subsection{Decomposing Action Impacts: External Block~A vs.\ Deliberate Block~B}
+
+Recall from Working Draft~1 that the 8-axis basis partitions every act $\mathbf{A}_k \in \R^8$ into two functionally distinct blocks:
+\begin{equation}\label{eq:block_split}
+    \mathbf{A}_k \;=\; \begin{pmatrix} \mathbf{A}_k^{(A)} \\ \mathbf{A}_k^{(B)} \end{pmatrix}
+    \;=\; \underbrace{\begin{pmatrix} \boldsymbol{\mu}_k^{(A)} \\ \boldsymbol{\mu}_k^{(B)} \end{pmatrix}}_{\mathbf{a}_k^{\mathrm{true}} \,:=\, \E[\mathbf{A}_k \mid \cF_{T_k^-}]}
+    \;+\; \underbrace{\begin{pmatrix} \boldsymbol{\varepsilon}_k^{(A)} \\ \boldsymbol{\varepsilon}_k^{(B)} \end{pmatrix}}_{\boldsymbol{\varepsilon}_k},
+\end{equation}
+where:
+\begin{itemize}
+    \item \textbf{Block~A ($b_1$--$b_5$: External World \& Agent Impact)} records Other-Welfare ($b_1$), Autonomy ($b_2$), Truth/Fidelity ($b_3$), Self-Vitality/Skill ($b_4$), and Creative Individuality ($b_5$). Once an act leaves the agent's hands at $T_k$, its realized Block~A effect depends on physical contingencies, third-party reactions, and cascading causal chains. Hence $\boldsymbol{\varepsilon}_k^{(A)} := \mathbf{A}_k^{(A)} - \E[\mathbf{A}_k^{(A)} \mid \cF_{T_k^-}]$ can exhibit non-trivial variance $\Sigma_A(\mathbf{a}_k)$ as well as heavy-tailed skewness (rare extreme gains or catastrophes far from average).
+    \item \textbf{Block~B ($b_6$--$b_8$: Agential Form)} records Deliberative Self-Mastery ($b_6$), Intrinsic Moral Intent ($b_7$), and Orientation toward Civic/Cosmic Order ($b_8$). When an agent decides \emph{deliberately and willfully} rather than impulsively ($b_6 \gg 0$), Block~B is governed internally by the will itself, making agential noise $\boldsymbol{\varepsilon}_k^{(B)}$ near-zero ($\Sigma_B \to \mathbf{0}$). Residual Block~B randomness arises mainly under impulsivity or weakness of will ($b_6 < 0$), plus one nuance on $b_8$: while an actor's \emph{deliberate alignment or principled dissent} toward institutional order is volitionally deterministic, secondary institutional repercussions can introduce mild external coupling into realized $b_8$.
+\end{itemize}
+
+\subsection{Philosophical Origins of Stochasticity}
+\label{subsec:origins_stochasticity}
+
+Why, philosophically, does cumulative character require stochastic modeling instead of a purely deterministic tally? Four distinct sources explain the randomness in $\mathbf{C}_t^{\mathrm{obs}}$:
+\begin{enumerate}
+    \item \textbf{External world contingency and moral luck (Block~A):} Actions with pure goodwill ($b_7 > 0$) and sound foreseeable prudence ($\boldsymbol{\mu}_k^{(A)} \succ \mathbf{0}$) must execute through an opaque, multi-agent world. Unforeseen downstream events can turn a conscientious rescue or policy into either a windfall or a catastrophe ($\boldsymbol{\varepsilon}_k^{(A)} \ll \mathbf{0}$). This is the quantitative counterpart to classical \emph{resultant moral luck}.
+    \item \textbf{Exogenous timing of moral tests ($N_t$):} Whether and when high-stakes moral opportunities arise (a crisis, a temptation, an emergency) is largely outside the agent's scheduling control, making the jump-counting process $N_t$ stochastic (\emph{circumstantial luck}).
+    \item \textbf{Residual akrasia vs.\ willful self-mastery (Block~B):} Under calm deliberation ($b_6 > 0$), internal character form is deterministic; under fatigue, stress, or unreflective impulse ($b_6 < 0$), small random execution slips enter $\boldsymbol{\varepsilon}_k^{(B)}$ (and $\Sigma_c$).
+    \item \textbf{Observer epistemic opacity:} An external observer rarely sees $\boldsymbol{\mu}_k^{(B)}$ (especially hidden intent $b_7$) directly; they witness realized Block~A outcomes $\mathbf{A}_k^{(A)}$ plus measurement error, creating an epistemic gap between outward historical reputation and true inner character.
+\end{enumerate}
+
+\subsection{Observed vs.\ True Cumulative Character and C\`adl\`ag Continuity}
+
+Separating agential decisions from external world surprises isolates the two central objects of Working Draft~3. Let $\cG_{\mathrm{ag}, t}$ denote the agential history up to $t$ specifying when the agent acted ($N_s$, $\{T_k\}_{T_k \le t}$) and their $\cF_{T_k^-}$-foreseeable deliberate profile $\mathbf{a}_k^{\mathrm{true}}$ (plus continuous deliberate effort $\mathbf{r}_u^{\mathrm{true}}$), while averaging out external world realizations $\boldsymbol{\varepsilon}_k^{(A)}$ and continuous exogenous shocks $\mathbf{M}_t^c$.
+
+\begin{definition}[Observed vs.\ True Cumulative Character]
+\label{def:obs_vs_true}
+Fix linear conception $\cP$ with vector $\hat{\mathbf{w}}_{\cP}$.
+\begin{enumerate}
+    \item The \textbf{observed cumulative character} $X_t^{\mathrm{obs}} := X_t^{\cP, \mathrm{obs}}$ is the realized random variable~\eqref{eq:cum_commute}, incorporating both deliberate contributions and realized external surprises $\la \boldsymbol{\varepsilon}_k, \hat{\mathbf{w}}_{\cP} \ra$.
+    \item The \textbf{true cumulative character} $m(t)$ is the conditional expected value integrating out external stochasticity given the agential action history:
+    \begin{equation}\label{eq:true_m_def}
+        m(t) \;:=\; \E\big[X_t^{\mathrm{obs}} \;\big|\; \cG_{\mathrm{ag}, t}\big]
+        \;=\; X_0 + \int_0^t \la \mathbf{r}_u^{\mathrm{true}}, \hat{\mathbf{w}}_{\cP} \ra\,du + \sum_{k=1}^{N_t} \underbrace{\la \mathbf{a}_k^{\mathrm{true}}, \hat{\mathbf{w}}_{\cP} \ra}_{\Delta m(T_k)}.
+    \end{equation}
+    The discrepancy $R_t := X_t^{\mathrm{obs}} - m(t) = \int_0^t \la \Sigma_c^{1/2}\,d\mathbf{W}_u, \hat{\mathbf{w}}_{\cP} \ra + \sum_{k=1}^{N_t} \la \boldsymbol{\varepsilon}_k, \hat{\mathbf{w}}_{\cP} \ra$ is the \textbf{cumulative moral-luck residual}.
+\end{enumerate}
+\end{definition}
+
+This immediately resolves a core modeling question: \emph{is our cumulative process continuous at all?} No---neither $X_t^{\mathrm{obs}}$ nor $m(t)$ is pathwise continuous whenever discrete decisive actions occur, because individual acts produce discrete above-average or below-average increments at action instants $T_k$. The natural function space is instead the \textbf{Skorokhod space $D([0, T]; \R)$ of c\`adl\`ag functions} (right-continuous with finite left limits: $f(t) = \lim_{s \downarrow t} f(s)$ and $f(t^-) = \lim_{s \uparrow t} f(s)$ exists). Yet $m(t)$ retains a sharp regularity structure that reconciles continuity with action jumps:
+
+\begin{proposition}[C\`adl\`ag Structure and Almost-Sure Continuity of $m(t)$]
+\label{prop:cadlag_continuity}
+Suppose $u \mapsto \mathbf{r}_u^{\mathrm{true}}$ is continuous on $[0, T]$ and $\sum_{k=1}^{N_T} \|\mathbf{a}_k^{\mathrm{true}}\|_2 < \infty$ a.s. Then:
+\begin{enumerate}
+    \item \textbf{Pathwise c\`adl\`ag regularity:} Almost every sample path $t \mapsto X_t^{\mathrm{obs}}(\omega)$ and $t \mapsto m(t, \omega)$ belongs to $D([0, T]; \R)$, is $C^1$-smooth (for $m$) or continuous (for $X^{\mathrm{obs}}$ with $\Sigma_c \neq \mathbf{0}$) on every open inter-action interval $(T_{k-1}, T_k)$, and exhibits jump discontinuities $\Delta m(T_k) = \la \mathbf{a}_k^{\mathrm{true}}, \hat{\mathbf{w}}_{\cP} \ra$ and $\Delta X_{T_k}^{\mathrm{obs}} = \la \mathbf{A}_k, \hat{\mathbf{w}}_{\cP} \ra$ exclusively at the discrete action epochs $\{T_k\}$.
+    \item \textbf{Scheduled vs.\ random-arrival continuity:}
+    \begin{enumerate}
+        \item If action times $0 < t_1 < \dots < t_M \le T$ are \emph{deterministic/scheduled}, then $m(t)$ is continuous everywhere on $[0, T] \setminus \{t_1, \dots, t_M\}$ with deterministic jumps at $\{t_k\}$.
+        \item If action times $\{T_k\}$ arrive according to a point process with continuous (atomless) compensator $\Lambda(t) = \int_0^t \lambda(u)\,du$, then for every fixed $t \in [0, T]$, $\mP(\Delta m(t) \neq 0) = \mP(t \in \{T_k\}) = 0$; that is, $m(t)$ (and $X_t^{\mathrm{obs}}$) is \textbf{almost surely continuous at each fixed $t$} (stochastically continuous), and its unconditional population expectation $\bar{m}(t) := \E[X_t^{\mathrm{obs}}] = X_0 + \int_0^t \big(\la \mathbf{r}_u^{\mathrm{true}}, \hat{\mathbf{w}}_{\cP} \ra + \lambda(u)\E[\Delta m_u]\big)\,du$ is continuous everywhere, even while every realized trajectory $m(\cdot, \omega)$ jumps discontinuously at its action times $\{T_k(\omega)\}$.
+    \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Between jumps, $N_t$ is constant so $m(t)$ equals $X_0 + \text{const} + \int_0^t \la \mathbf{r}_u^{\mathrm{true}}, \hat{\mathbf{w}}_{\cP}\ra\,du$, which is $C^1$. Right-continuity of $\mathbf{1}_{\{T_k \le t\}}$ and finiteness of $N_T$ yield $D([0, T]; \R)$. Under atomless compensator $\Lambda(t)$, $\mP(\Delta N_t > 0) = 0$ at any fixed $t$, giving $\mP(\lim_{s\to t} m(s) = m(t)) = 1$ at fixed $t$, while Campbell's / martingale compensator formula gives $\E[\sum_{T_k \le t} \Delta m(T_k)] = \int_0^t \lambda(u)\E[\Delta m_u]\,du$, which is continuous in $t$.
+\end{proof}
+
+\subsection{Worked Illustration: The Anonymous River Rescue (Moral Luck Without Names)}
+
+\begin{example}[Anonymous River Rescue vs.\ Unexpected Windfall]
+\label{ex:river_rescue}
+Consider a $20$-year trajectory simulated in \texttt{sim\_draft3\_cumulative.py} combining continuous background habit cultivation $\mathbf{r}_u$ with $15$ deliberate actions (Figure~\ref{fig:obs_vs_true}). At $t = 6.0$~yr, an anonymous bystander sees an unknown person drowning in an icy river and rescues them calmly out of genuine duty and compassion. Under Draft~1's 8-axis basis, the ex-ante expected act vector is
+\[
+    \mathbf{a}_{\mathrm{rescue}}^{\mathrm{true}} = \big(\underbrace{+0.90,\, +0.30,\, +0.20,\, -0.10,\, 0.00}_{\text{Block A (foreseeable)}},\; \underbrace{+0.70,\, +1.00,\, +0.20}_{\text{Block B (deliberate)}}\big)^\top.
+\]
+Decades later, wholly unforeseeably at $t = 6.0$ ($\notin \cF_{6.0^-}$), the rescued stranger instigates widespread harm, creating an extreme ex-post retrospective welfare shock $\varepsilon_{b_1}^{(A)} = -4.20$ when downstream consequences are attributed back to the rescue (while keeping $\boldsymbol{\varepsilon}^{(B)} = \mathbf{0}$). Conversely, at $t = 12.6$~yr, a routine honest act of fair aid triggers an unexpected positive Block~A windfall ($\varepsilon_{b_1}^{(A)} = +1.95$).
+\end{example}
+
+Table~\ref{tab:rescue_comparison} reports the exact single-act jump and $T=20$ cumulative totals across all five Draft~1 conceptions, revealing two clear philosophical laws:
+\begin{enumerate}
+    \item \textbf{True vs.\ observed split across conceptions:} On the river rescue, \emph{true expected virtue} $\Delta m(6.0)$ is strongly positive under every philosophy ($+0.971$ Utilitarian, $+1.181$ Virtue, $+1.278$ Stoic, $+0.493$ Active Nihilism, $+1.084$ Continuous Strict Kant). Under retrospective outcome attribution, however, Utilitarianism ($w_1 \approx 0.89, w_7 = 0$) plunges to $\Delta X^{\mathrm{obs}} = -2.771$ because it puts almost all weight on Block~A welfare $b_1$ and zero on intent $b_7$. Stoicism ($+0.376$), Active Nihilism ($+0.493$), and Continuous Strict Kant ($+0.415$, zero boundary violation) remain strictly positive because Block~B self-mastery, goodwill, and autonomy/truthfulness shield character from pure external welfare luck.
+    \item \textbf{Role of the Foreseeable Responsibility Boundary:} Under Assumption~1 of Draft~2 (\emph{Foreseeable Responsibility Boundary}: accountability attaches to $\cF_{t^-}$-measurable choices, not unforeseeable downstream cascades), moral appraisal evaluates the rescue by $\Delta m(6.0) > 0$, even while empirical historical accounting records $X_t^{\mathrm{obs}}$ (and note also the timing nuance: in immediate medical or engineering mishaps, $\Delta X_{t_k}^{\mathrm{obs}}$ drops instantaneously at $t_k$, whereas in long-horizon cascades the negative attribution accrues later when consequences materialize).
+\end{enumerate}
+
+\begin{remark}[The Inverse Paradox: Goethe's Mephistophelean Inversion]
+\label{rem:goethe_mephisto}
+Example~\ref{ex:river_rescue} exhibits high expected value turning negative ($\Delta m > 0 \to \Delta X^{\mathrm{obs}} \ll 0$). Its exact stochastic inverse is Goethe's Mephistophelean formulation in \emph{Faust~I} (\emph{``[Ich bin] ein Teil von jener Kraft, / Die stets das B\"ose will und stets das Gute schafft''}---\emph{``part of that power which always wills evil and always creates the good''}; \citealp[\emph{Studierzimmer}]{goethe1808faust}): a low or strictly negative expected moral value ($\Delta m(T_k) < 0$) that nonetheless yields sudden positive random-variable realizations ($\Delta X_{T_k}^{\mathrm{obs}} > 0$ or net cumulative gains over $[T_k, T]$) \emph{despite} the actor's will and expected value. In our 8-axis c\`adl\`ag model, this maps onto three structural mechanisms:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Paradox of Intention and Effect (\emph{Paradoxon von Absicht und Wirkung}):} Mephistopheles wills harm, negation, and chaos ($b_7 < 0$, $\boldsymbol{\mu}_k^{(A)} \prec \mathbf{0}$), giving $\Delta m(T_k) < 0$ (nor do Block-B traditions---Stoicism, Virtue Ethics, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$---excuse malice under the Foreseeable Responsibility Boundary). Yet external Block~A contingency $\boldsymbol{\varepsilon}_k^{(A)}$ and systemic feedback can still produce a sudden positive realization $\Delta X_{T_k}^{\mathrm{obs}} = \Delta m(T_k) + \la \boldsymbol{\varepsilon}_k^{(A)}, \hat{\mathbf{w}}_{\cP} \ra > 0$ (especially under welfare-dominated Utilitarianism): $\E[\Delta X_{T_k}^{\mathrm{obs}} \mid \cF_{T_k^-}] < 0$ does not preclude $\mP(\Delta X_{T_k}^{\mathrm{obs}} > 0) > 0$.
+    \item \textbf{Part of Creation Rather Than Counter-Pole (\emph{Teil der Sch\"opfung statt Gegenpol}):} Calling himself \emph{``ein Teil von jener Kraft''}, Mephistopheles is no co-equal counter-god opposing creation, but a subordinated local component inside an interplay of light and shadow. Inside~\eqref{eq:cum_8d} and Section~\ref{sec:non_brownian_bridges}, an antagonistic jump $\Delta m(T_k) < 0$ is a bounded local perturbation embedded within broader upward drift $\mathbf{r}_u$, compensatory couplings, or a Doob $h$-transformed / Schr\"odinger-bridged global law anchored toward constructive order $Z$.
+    \item \textbf{Catalyst for Human Development (\emph{Katalysator f\"ur den Menschen}):} Conflicts, setbacks, and temptations act as exogenous moral tests $\{T_k\}$ (\S\ref{subsec:origins_stochasticity}, Source~2) that disrupt passive complacency ($v_t \approx 0$). In a state-dependent extension of~\eqref{eq:cum_8d}, an adversarial shock at $T_k$ compels agents to test their values, exert self-mastery ($b_6 \uparrow$), and build resilience ($b_4, b_7 \uparrow$), triggering a post-shock rebound ($\delta \mathbf{r}_{u > T_k} > \mathbf{0}$) and positive subsequent jumps whose integral outweighs the initial harm.
+\end{enumerate}
+\end{remark}
+
+\begin{table}[tbp]
+\centering
+\caption{Anonymous river rescue ($t=6.0$), routine windfall ($t=12.6$), and $20$-year cumulative totals from \texttt{sim\_draft3\_cumulative.py}: true expected character $m$ vs.\ ex-post observed realization $X^{\mathrm{obs}}$.}
+\label{tab:rescue_comparison}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}l|cc|cc|cc@{}}
+\toprule
+& \multicolumn{2}{c|}{\textbf{River Rescue ($t=6.0$)}} & \multicolumn{2}{c|}{\textbf{Routine Aid Windfall ($t=12.6$)}} & \multicolumn{2}{c}{\textbf{Cumulative Total ($T=20$)}} \\
+\textbf{Conception $\cP$} & $\Delta m_{\mathrm{true}}$ & $\Delta X^{\mathrm{obs}}$ & $\Delta m_{\mathrm{true}}$ & $\Delta X^{\mathrm{obs}}$ & $m(20)$ & $X^{\mathrm{obs}}(20)$ \\
+\midrule
+\textbf{Utilitarianism} ($\Pi_{\mathrm{Util}}$)   & $+0.971$ & $\mathbf{-2.771}$ & $+0.650$ & $+2.441$ & $+11.384$ & $+9.720$ \\
+\textbf{Virtue Ethics} ($\Pi_{\mathrm{Virtue}}$)& $+1.181$ & $-0.136$ & $+1.035$ & $+1.835$ & $+17.847$ & $+17.164$ \\
+\textbf{Stoicism} ($\Pi_{\mathrm{Stoic}}$)      & $+1.278$ & $\mathbf{+0.376}$ & $+1.146$ & $+1.769$ & $+18.718$ & $+18.433$ \\
+\textbf{Active Nihilism} ($\Pi_{\mathrm{Nihil}}$)& $+0.493$ & $+0.493$ & $+0.596$ & $+0.726$ & $+11.692$ & $+11.459$ \\
+\textbf{Strict Kant} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$) & $+1.084$ & $+0.415$ & $+0.670$ & $+1.111$ & \multicolumn{2}{c}{\emph{(non-additive; act-summed)}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\linewidth,
+    height=6.2cm,
+    xlabel={Age / Time $t$ (years); continuous habit cultivation $+$ $15$ discrete action jumps},
+    ylabel={Cumulative Moral Value},
+    xmin=0, xmax=20.2,
+    ymin=-1.6, ymax=19.0,
+    xtick={0,2,4,6,8,10,12,14,16,18,20},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50, legend columns=2},
+    label style={font=\small},
+    tick label style={font=\scriptsize},
+]
+\addplot[gray!50, dotted, thick, forget plot] coordinates {(6.0,-1.6) (6.0,19.0)};
+\addplot[gray!50, dotted, thick, forget plot] coordinates {(12.6,-1.6) (12.6,19.0)};
+\node[font=\tiny, anchor=south west, text=red!75!black] at (axis cs:6.15,-1.40) {River rescue shock ($t=6.0$)};
+\node[font=\tiny, anchor=west, text=teal!75!black] at (axis cs:12.75,2.40) {Windfall ($t=12.6$)};
+
+% Virtue true m(t)
+\addplot[blue!80!black, solid, very thick] coordinates {
+(0.000,0.000) (0.800,0.034) (0.999,0.042) (1.000,1.252) (1.400,1.271) (2.199,1.309) (2.200,2.310) (2.800,2.340) (3.499,2.376) (3.500,3.481) (4.000,3.508) (4.799,3.552) (4.800,3.097) (5.400,3.131) (5.999,3.165) (6.000,4.346) (6.800,4.393) (7.399,4.429) (7.400,5.780) (8.200,5.828) (8.799,5.865) (8.800,7.093) (9.600,7.143) (9.999,7.168) (10.000,8.417) (10.200,8.429) (11.000,8.480) (11.299,8.499) (11.300,9.808) (11.400,9.815) (12.200,9.865) (12.599,9.891) (12.600,10.926) (12.800,10.939) (13.600,10.990) (13.999,11.016) (14.000,12.328) (14.200,12.341) (15.000,12.393) (15.399,12.419) (15.400,13.475) (15.600,13.488) (16.400,13.541) (16.799,13.567) (16.800,15.015) (17.000,15.028) (17.800,15.080) (17.999,15.094) (18.000,16.385) (18.400,16.411) (19.199,16.464) (19.200,17.794) (19.800,17.834) (20.000,17.847)
+};
+\addlegendentry{Virtue: True $m(t)$}
+
+% Virtue obs
+\addplot[teal!75!black, densely dashed, thick] coordinates {
+(0.000,0.000) (0.800,0.047) (0.999,0.064) (1.000,1.268) (1.400,1.297) (2.199,1.339) (2.200,2.226) (2.800,2.232) (3.499,2.278) (3.500,3.400) (4.000,3.442) (4.799,3.490) (4.800,3.016) (5.400,3.059) (5.999,3.089) (6.000,2.953) (6.800,3.015) (7.399,3.023) (7.400,4.347) (8.200,4.402) (8.799,4.436) (8.800,5.565) (9.600,5.612) (9.999,5.629) (10.000,6.843) (10.200,6.847) (11.000,6.874) (11.299,6.894) (11.300,8.199) (11.400,8.204) (12.200,8.258) (12.599,8.292) (12.600,10.126) (12.800,10.142) (13.600,10.189) (13.999,10.213) (14.000,11.588) (14.200,11.595) (15.000,11.636) (15.399,11.664) (15.400,12.802) (15.600,12.812) (16.400,12.850) (16.799,12.857) (16.800,14.411) (17.000,14.420) (17.800,14.452) (17.999,14.462) (18.000,15.691) (18.400,15.721) (19.199,15.772) (19.200,17.116) (19.800,17.162) (20.000,17.164)
+};
+\addlegendentry{Virtue: Obs.\ $X_t^{\mathrm{obs}}$}
+
+% Util true m(t)
+\addplot[red!80!black, solid, very thick] coordinates {
+(0.000,0.000) (0.800,0.024) (0.999,0.030) (1.000,0.592) (1.400,0.605) (2.199,0.632) (2.200,1.282) (2.800,1.304) (3.499,1.330) (3.500,2.190) (4.000,2.209) (4.799,2.240) (4.800,1.897) (5.400,1.922) (5.999,1.946) (6.000,2.917) (6.800,2.951) (7.399,2.977) (7.400,3.872) (8.200,3.907) (8.799,3.933) (8.800,4.601) (9.600,4.637) (9.999,4.655) (10.000,5.296) (10.200,5.305) (11.000,5.341) (11.299,5.355) (11.300,6.264) (11.400,6.268) (12.200,6.305) (12.599,6.323) (12.600,6.974) (12.800,6.983) (13.600,7.020) (13.999,7.038) (14.000,7.769) (14.200,7.778) (15.000,7.816) (15.399,7.834) (15.400,8.489) (15.600,8.499) (16.400,8.536) (16.799,8.555) (16.800,9.571) (17.000,9.580) (17.800,9.618) (17.999,9.627) (18.000,10.269) (18.400,10.288) (19.199,10.326) (19.200,11.346) (19.800,11.374) (20.000,11.384)
+};
+\addlegendentry{Util.: True $m(t)$}
+
+% Util obs
+\addplot[orange!85!black, densely dashed, thick] coordinates {
+(0.000,0.000) (0.800,0.033) (0.999,0.039) (1.000,0.668) (1.400,0.692) (2.199,0.729) (2.200,1.266) (2.800,1.271) (3.499,1.305) (3.500,2.289) (4.000,2.324) (4.799,2.367) (4.800,2.048) (5.400,2.080) (5.999,2.099) (6.000,-0.672) (6.800,-0.609) (7.399,-0.600) (7.400,0.346) (8.200,0.365) (8.799,0.376) (8.800,1.021) (9.600,1.078) (9.999,1.096) (10.000,1.705) (10.200,1.710) (11.000,1.730) (11.299,1.740) (11.300,2.581) (11.400,2.587) (12.200,2.629) (12.599,2.657) (12.600,5.098) (12.800,5.105) (13.600,5.141) (13.999,5.149) (14.000,5.935) (14.200,5.947) (15.000,5.984) (15.399,5.991) (15.400,6.753) (15.600,6.754) (16.400,6.757) (16.799,6.761) (16.800,7.902) (17.000,7.906) (17.800,7.921) (17.999,7.928) (18.000,8.550) (18.400,8.577) (19.199,8.612) (19.200,9.681) (19.800,9.712) (20.000,9.720)
+};
+\addlegendentry{Util.: Obs.\ $X_t^{\mathrm{obs}}$}
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{Observed cumulative character $X_t^{\mathrm{obs}}$ (dashed) vs.\ true expected cumulative character $m(t)$ (solid) over $20$ years for Utilitarianism and Virtue Ethics (Example~\ref{ex:river_rescue}). Between discrete acts, $m(t)$ integrates smooth habit development; at acts, both processes exhibit c\`adl\`ag jumps. The anonymous river rescue at $t=6.0$ lifts $m(t)$ upward ($+0.971$ Util., $+1.181$ Virtue) while an unforeseeable Block~A catastrophe drives observed Utilitarian cumulative value sharply negative ($\Delta X^{\mathrm{obs}} = -2.771$).}
+\label{fig:obs_vs_true}
+\end{figure}
+
+%======================================================================
+\section{Consistent Discrete-Time and Continuous-Time C\`adl\`ag Formulation}
+\label{sec:discrete_cadlag}
+%======================================================================
+
+To make the model mathematically consistent across discrete decision records and continuous-time stochastic calculus, consider an arbitrary time partition $0 = \tau_0 < \tau_1 < \dots < \tau_M = T$ with step sizes $\Delta \tau_n = \tau_n - \tau_{n-1}$. On this discrete grid, let the cumulative state evolve via
+\begin{equation}\label{eq:discrete_model}
+    \mathbf{C}_n^{\mathrm{obs}} \;=\; \mathbf{C}_{n-1}^{\mathrm{obs}} + \mathbf{D}_n^{\mathrm{cont}} + \mathbb{I}_n \mathbf{A}_n, \qquad
+    \mathbf{A}_n \;=\; \mathbf{a}_n^{\mathrm{true}} + \boldsymbol{\varepsilon}_n^{(A)} + \left(1 - \alpha_{\mathrm{delib},n}\right)\boldsymbol{\varepsilon}_n^{(B)},
+\end{equation}
+where:
+\begin{itemize}
+    \item $\mathbf{D}_n^{\mathrm{cont}} = \int_{\tau_{n-1}}^{\tau_n} \mathbf{r}_u\,du + \Sigma_c^{1/2}(\mathbf{W}_{\tau_n} - \mathbf{W}_{\tau_{n-1}})$ is the exact continuous developmental increment (for example, an integrated Ornstein--Uhlenbeck habit rate $\mathbf{r}_u = \bar{\mathbf{r}} + \mathbf{v}_u$ where $d\mathbf{v}_u = -\kappa\mathbf{v}_u\,du + \Sigma_v^{1/2} d\mathbf{W}_u^{(v)}$);
+    \item $\mathbb{I}_n \in \{0, 1\}$ indicates whether a discrete decisive action occurs in $(\tau_{n-1}, \tau_n]$---either deterministic ($\mathbb{I}_n = 1$ at scheduled action steps $n \in \cI_{\mathrm{act}}$) or Bernoulli with thinning probability $\mP(\mathbb{I}_n = 1 \mid \cF_{\tau_{n-1}}) = 1 - \exp(-\int_{\tau_{n-1}}^{\tau_n} \lambda_u\,du) \approx \lambda_{\tau_n}\Delta\tau_n$;
+    \item $\alpha_{\mathrm{delib},n} \in [0, 1]$ reflects deliberative self-mastery ($b_6$): $\alpha_{\mathrm{delib},n} = 1$ under willful deliberation (killing $\boldsymbol{\varepsilon}_n^{(B)}$), leaving external Block~A surprise $\boldsymbol{\varepsilon}_n^{(A)}$ as the dominant jump stochasticity.
+\end{itemize}
+
+\begin{proposition}[Exact Discrete--Continuous C\`adl\`ag Consistency]
+\label{prop:discrete_continuous}
+Let continuous background development follow an integrated Ornstein--Uhlenbeck habit rate $r_t = \bar{r} + v_t$ ($dv_t = -\kappa v_t\,dt + \sigma_v\,dW_t^{(v)}$) plus optional diffusion $\sigma_c\,dW_t^{(c)}$, and let discrete actions at times $\{T_k\}$ deliver Gaussian or general finite-variance jumps $\Delta_k$. Then:
+\begin{enumerate}
+    \item \textbf{Skorokhod limit:} As $\max_n \Delta\tau_n \to 0$, the piecewise-constant embedding $\tilde{X}_t^{(M)} := \la \mathbf{C}_n^{\mathrm{obs}}, \hat{\mathbf{w}}_{\cP} \ra$ ($t \in [\tau_n, \tau_{n+1})$) converges in distribution in the Skorokhod $J_1$ topology on $D([0, T]; \R)$ to the c\`adl\`ag integral-plus-jump semimartingale~\eqref{eq:cum_commute}.
+    \item \textbf{Zero-error state-space recursion on discrete grids:} For any inter-action subinterval $[s, t]$ containing no jump ($d := t - s$), the 3-state vector $S_t^{\mathrm{cum}} := (X_t, \bar{r}, v_t)^\top$ obeys the exact linear-Gaussian Markov transition $S_t^{\mathrm{cum}} = \bm{\Phi}_{\mathrm{cum}}(d) S_s^{\mathrm{cum}} + \boldsymbol{\eta}_{\mathrm{cum}}(d)$, $\boldsymbol{\eta}_{\mathrm{cum}}(d) \sim \cN(\mathbf{0}, \mathbf{Q}_{\mathrm{cum}}(d))$, where
+    \begin{equation}\label{eq:phi_q_cum}
+        \bm{\Phi}_{\mathrm{cum}}(d) =
+        \begin{pmatrix}
+            1 & d & \frac{1 - e^{-\kappa d}}{\kappa} \\
+            0 & 1 & 0 \\
+            0 & 0 & e^{-\kappa d}
+        \end{pmatrix}, \qquad
+        \mathbf{Q}_{\mathrm{cum}}(d) =
+        \begin{pmatrix}
+            q_{cc} & 0 & q_{cv} \\
+            0 & 0 & 0 \\
+            q_{cv} & 0 & q_{vv}
+        \end{pmatrix},
+    \end{equation}
+    with $q_{vv} = \frac{\sigma_v^2}{2\kappa}(1 - e^{-2\kappa d})$, $q_{cv} = \frac{\sigma_v^2}{2\kappa^2}(1 - e^{-\kappa d})^2$, and $q_{cc} = \sigma_c^2 d + \frac{\sigma_v^2}{\kappa^2}\big(d - \frac{2(1 - e^{-\kappa d})}{\kappa} + \frac{1 - e^{-2\kappa d}}{2\kappa}\big)$. Across an action time $T_k \in (s, t]$, inserting the discrete jump transition $S_{T_k} = S_{T_k^-} + (\Delta_k, 0, 0)^\top$ yields exact consistency between continuous evolution and discrete sampling at any resolution.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Integrating $dX_t = (\bar{r} + v_t)\,dt + \sigma_c\,dW_t^{(c)}$ over $[s, t]$ with $v_{s+u} = e^{-\kappa u}v_s + \sigma_v\int_0^u e^{-\kappa(u-w)}\,dW_{s+w}^{(v)}$ and applying It\^o's isometry gives~\eqref{eq:phi_q_cum} with zero Euler error (the untapered limit $T \to \infty$ of Draft~2 Theorem~1). Adding $\Delta_k$ solely to coordinate $X_{T_k^-}$ preserves $\mathbf{Q}_{\mathrm{cum}}$ between jumps.
+\end{proof}
+
+%======================================================================
+\section{How C\`adl\`ag / Jump Gaussian Processes Affect EVMS, T-IOU, and Standard GPs}
+\label{sec:impact_methods}
+%======================================================================
+
+Draft~2 relied heavily on continuous Gaussian process (GP) closure: Mat\'ern-$3/2$ GPs, EVMS, PRV, and Tapered Bridge-IOU all produced everywhere-continuous trajectories (aside from rare exogenous GLR resets in \texttt{AdaBridge+Jump}). What changes when actions enter systematically as c\`adl\`ag jumps?
+
+\subsection{When Is a C\`adl\`ag Jump Process Still a Gaussian Process?}
+
+A sharp mathematical boundary separates two regimes:
+\begin{itemize}
+    \item \textbf{Regime~1 (C\`adl\`ag Jump Gaussian Process, JGP):} When action timestamps $\{t_k\}_{k=1}^M$ are known or conditioned upon (scheduled decisions or observed event times) and jump amplitudes are Gaussian ($\Delta_k \sim \cN(\mu_{J,k}, \sigma_{J,k}^2)$), the jump sum $J_t = \sum_{k=1}^M \Delta_k \bbm{1}_{\{t_k \le t\}}$ has non-stationary step covariance kernel
+    \begin{equation}\label{eq:jump_kernel}
+        k_{\mathrm{jump}}(s, t) \;=\; \sum_{k=1}^M \sigma_{J,k}^2\,\bbm{1}_{\{t_k \le s \wedge t\}}.
+    \end{equation}
+    Summing $J_t$ with any continuous GP (such as IOU, T-IOU, or Mat\'ern-$3/2$) produces an \textbf{exact C\`adl\`ag Jump Gaussian Process} with mean $\mu_{\mathrm{cont}}(t) + \sum_{t_k \le t}\mu_{J,k}$ and kernel $K(s, t) = k_{\mathrm{cont}}(s, t) + k_{\mathrm{jump}}(s, t)$. Every finite collection $(X_{\tau_1}, \dots, X_{\tau_N})$ remains multivariate normal, linear projections $\Pi_{\cP}$ still preserve exact GP structure, and exact closed-form Kalman filtering~\eqref{eq:phi_q_cum} holds by adding $(\mu_{J,k}, 0, 0)^\top$ to the mean and $\operatorname{diag}(\sigma_{J,k}^2, 0, 0)$ to $P$ at each $t_k$.
+    \item \textbf{Regime~2 (Random Poisson Arrivals or Heavy-Tailed Block~A Shocks):} When jump times $N_t \sim \mathrm{Poisson}(\lambda t)$ are unobserved/random or Block~A shocks $\varepsilon_k^{(A)}$ follow heavy-tailed distributions (like the rare rescue cascade of Example~\ref{ex:river_rescue}), $X_t^{\mathrm{obs}}$ \textbf{leaves the Gaussian process class}: its marginals are Poisson--Gaussian or heavy-tailed L\'evy mixtures with positive excess kurtosis. Exact closed-form GP conditioning fails unconditionally, requiring either conditional Gaussian inference (via GLR jump localization, IMM switching, or particle filtering) or non-Gaussian L\'evy bridge conditioning (Section~\ref{sec:non_brownian_bridges}).
+\end{itemize}
+
+\subsection{Method-by-Method Consequences and Empirical Verification}
+
+Table~\ref{tab:method_impact} summarizes how c\`adl\`ag jump dynamics reshape every prediction family studied in Draft~2:
+\begin{enumerate}
+    \item \textbf{Standard Stationary GPs (RBF / Mat\'ern-$3/2$):} Stationary kernels $k(|t - t'|)$ enforce translation-invariant correlation and $C^\infty$/$C^1$ continuity. Confronted with action jumps, maximum marginal likelihood forces the lengthscale $\ell \to 0$ (destroying multi-year extrapolation) or smears sharp discontinuities across adjacent years. Replacing $k$ with $k_{\mathrm{Mat}} + k_{\mathrm{jump}}$ fixes jump tracking, at the cost of losing stationarity and requiring known jump epochs.
+    \item \textbf{EVMS (Expected-Value Moral State):} Under Draft~2, EVMS modeled an intensive state along a rank-$2$ deterministic line $(X_0, Z)$, treating acts as noisy probes. In Draft~3's cumulative framework:
+    \begin{itemize}
+        \item[(a)] True character $m(t)$ itself is piecewise smooth with jumps $\Delta m(T_k)$, breaking rank-$2$ global linearity; even with Gaussian jumps at known $\{t_k\}$, cumulative uncertainty grows across jumps via~\eqref{eq:jump_kernel}.
+        \item[(b)] Draft~2's prior-free affine-orthogonal curvature test $Q_s[\psi] = \int_0^s \psi(u)\,d\cY_{t_0+u}$ ($\psi \perp \spn\{1, u\}$) no longer annihilates $m(t)$ whenever action jumps occur inside $[t_0, t_0+s]$, unless $\psi$ is also orthogonal to the step indicators $\bbm{1}_{\{t_k \le u\}}$ or restricted to inter-jump intervals.
+        \item[(c)] GLR changepoint resets (\texttt{EVMS+Jump}) were designed for \emph{rare} macro crises; when routine discrete actions occur frequently, GLR cannot replace explicit jump variance $\sigma_{J,k}^2$ inside the state transition.
+    \end{itemize}
+    \item \textbf{Tapered Bridge-IOU (T-IOU) and \texttt{AdaBridge+Jump} (Momentum Overshoot):} Pure $C^1$ T-IOU ($\sigma_m = 0, \sigma_v > 0$) forbids instantaneous jumps. If a pure T-IOU filter is run over c\`adl\`ag jump observations without jump covariance injection, any positive action jump $\Delta X_{t_k} > 0$ forces the Kalman gain $K_v = P_{Cv}/(P_{CC}+R_{\mathrm{obs}}) > 0$ to interpret the discrete jump as persistent \emph{moral momentum} $\hat{v}_{t_k} > 0$, causing severe \textbf{post-jump forecast overshoot}.
+    The exact fix is \textbf{C\`adl\`ag Jump IOU / T-IOU}: propagate $(X_t, \bar{r}, v_t)$ continuously via~\eqref{eq:phi_q_cum} between acts, and at action epoch $t_k$ inject $\sigma_{J,k}^2$ \emph{exclusively into the $(X, X)$ variance entry} (keeping $Q_{Xv}^{\mathrm{jump}} = 0$ unless the act also intentionally shifts long-run habit velocity). Because $P_{XX}$ jumps relative to $P_{Xv}$, the Kalman filter attributes the sudden step cleanly to the discrete action without corrupting $\hat{v}_{t_k}$.
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Impact of c\`adl\`ag action jumps on Draft~2 GP methods and Monte Carlo forecasting over $M = 400$ simulated $20$-year cumulative lives ($N=40$ quarterly obs.\ on $(0,10]$, $7$ action epochs, $\sigma_{\mathrm{obs}} = 0.12$).}
+\label{tab:method_impact}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.35cm}p{5.15cm}ccc@{}}
+\toprule
+\textbf{Method} & \textbf{Structural Effect of C\`adl\`ag Action Jumps} & \textbf{$h=0.5$ RMSE (Cov)} & \textbf{$h=1.0$ RMSE (Cov)} & \textbf{$h=3.0$ RMSE (Cov)} \\
+\midrule
+\textbf{EVMS-Line} & Rank-2 global line misses both $C^1$ rate curvature and cumulative action steps; severe undercoverage. & $0.4833\ (11.8\%)$ & $0.7357\ (7.8\%)$ & $1.0234\ (11.0\%)$ \\
+\textbf{Mat\'ern-3/2 GP} & Stationary smooth kernel smears jumps and reverts toward population mean, failing long-horizon trend. & $0.3320\ (100.0\%)$ & $0.9878\ (100.0\%)$ & $2.0725\ (98.8\%)$ \\
+\textbf{Pure T-IOU} & Misreads discrete jump $\Delta X_{t_k}$ as persistent velocity $\hat{v}_{t_k}$, causing post-jump momentum overshoot. & $0.2343\ (74.0\%)$ & $0.5400\ (53.8\%)$ & $0.8590\ (78.2\%)$ \\
+\textbf{C\`adl\`ag Jump IOU} & Exact~\eqref{eq:phi_q_cum} between acts $+$ $\sigma_{J,k}^2$ on $P_{XX}$ at $t_k$ eliminates overshoot and restores calibration. & $\mathbf{0.1359}\ (96.5\%)$ & $\mathbf{0.4791}\ (96.2\%)$ & $\mathbf{0.6763}\ (96.0\%)$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Table~\ref{tab:method_impact} and Figure~\ref{fig:bridges_and_overshoot}(b) verify this mechanism quantitatively in \texttt{sim\_draft3\_cumulative.py}: on a stylized step of $+1.20$ at $t=5.0$ superimposed on smooth drift $0.20$/yr, pure T-IOU spikes to false velocity $\hat{v}_{6.0} = +0.296$ and overshoots the $t=10.0$ target ($3.200$) to $4.457$ (error $+1.257$), whereas C\`adl\`ag Jump IOU keeps $\hat{v}_{6.0} = +0.013$ and predicts $3.256$ (error $+0.056$). Across $M=400$ multi-act cumulative lives, C\`adl\`ag Jump IOU cuts $0.5$-yr RMSE by $42\%$ vs.\ pure T-IOU ($0.1359$ vs.\ $0.2343$) and maintains $96.0\%$--$96.5\%$ empirical coverage across all horizons.
+
+%======================================================================
+\section{Non-Brownian Bridge Equivalents with Fixed Start and Endpoint}
+\label{sec:non_brownian_bridges}
+%======================================================================
+
+When character paths are c\`adl\`ag jump processes rather than Brownian motion, how do we name and construct bridges that mimic the Brownian bridge principle---starting at $X_0 = x_0$ and pinning at a terminal cumulative target $X_T = Z$? Five mathematically rigorous bridge families play this role:
+
+\begin{enumerate}
+    \item \textbf{Doob $h$-Transform Markovian Bridges (Universal Conditioning Principle):}
+    Given \emph{any} Markov process (diffusion, jump-diffusion, or pure-jump) with transition kernels $p_{s,t}(x, dy)$, conditioning on $X_T = Z$ transforms its law via Doob's $h$-transform \citep{doob1984classical} using $h(t, x) = p_{t, T}(x, Z) / p_{0, T}(x_0, Z)$. For a jump-diffusion with drift $b$, diffusion $\sigma_c$, and L\'evy jump measure $\nu(dy)$, the bridge generator tilts \emph{both} the continuous drift ($b \mapsto b + \sigma_c^2 \partial_x \ln h$) and the jump compensator:
+    \begin{equation}\label{eq:doob_jump_tilt}
+        \nu^h(t, x, dy) \;=\; \frac{h(t, x + y)}{h(t, x)}\,\nu(dy),
+    \end{equation}
+    increasing the arrival rate of jumps that move $X_t$ toward $Z$ as $t \uparrow T$.
+
+    \item \textbf{L\'evy Bridges (Compound Poisson, Jump-Diffusion, and Gamma Bridges):}
+    Conditioning a L\'evy process $L_t$ (stationary independent c\`adl\`ag increments) on $L_0 = x_0$ and $L_T = Z$ yields a \textbf{L\'evy bridge}. Three special cases matter directly for cumulative ethics:
+    \begin{itemize}
+        \item \emph{Binomial / Order-Statistic Bridge:} If $N_t$ is a Poisson counting process conditioned on $N_T = n$, then $N_t \sim \mathrm{Binomial}(n, t/T)$ and the jump times are the order statistics of $n$ i.i.d.\ $\mathrm{Uniform}(0, T)$ variables.
+        \item \emph{Jump-Diffusion / Compound Poisson Bridge:} When $X_t = X_0 + \sigma_c W_t + \sum_{k=1}^{N_t} \Delta_k$ is conditioned on $X_T = Z$, Theorem~\ref{thm:jd_bridge} below provides exact closed-form conditional mean and variance.
+        \item \emph{Gamma Bridge:} When cumulative virtue is strictly non-decreasing (positive-only increments, e.g., pure cultivation without moral regressions), replacing Brownian motion by a Gamma subordinator $\Gamma_t$ yields the \textbf{Gamma bridge} $\gamma_t = X_0 + (Z - X_0)\Gamma_t/\Gamma_T$ (extended to random horizons in \citealp{erraoui2018gamma}).
+    \end{itemize}
+
+    \item \textbf{C\`adl\`ag Gaussian Bridges (Schur-Complement Jump-GP Bridges):}
+    Whenever action times $\{t_k\}_{k=1}^M$ are given and increments are Gaussian with kernel $K(s, t) = k_{\mathrm{cont}}(s, t) + k_{\mathrm{jump}}(s, t)$, conditioning on $(X_0, X_T = Z)$ via the Schur complement gives an exact \textbf{C\`adl\`ag Gaussian Bridge}:
+    \begin{equation}\label{eq:schur_cadlag_bridge}
+        m_{\mathrm{br}}(t) = \mu(t) + \alpha(t)\big(Z - \mu(T)\big), \qquad
+        k_{\mathrm{br}}(s, t) = K(s, t) - \frac{K(s, T)K(T, t)}{K(T, T)},
+    \end{equation}
+    where $\alpha(t) := K(t, T)/K(T, T)$ (assuming $X_0$ is fixed with $K(0, \cdot)=0$). Notice two limits:
+    \begin{itemize}
+        \item \emph{Action-Count Bridge ($\sigma_c = \sigma_v = 0$, equal $\sigma_J^2$):} Here $\alpha(t) = N(t)/M$, replacing calendar fraction $t/T$ in the Brownian bridge by the discrete action fraction $N(t)/M$ and yielding covariance $\sigma_J^2 N(s \wedge t)\big(1 - N(s \vee t)/M\big)$.
+        \item \emph{C\`adl\`ag IOU-Jump Bridge ($\sigma_v > 0, \sigma_J > 0$):} Combining $k_{\mathrm{IOU}}(s, t)$ from Draft~2 with $k_{\mathrm{jump}}(s, t)$ in~\eqref{eq:schur_cadlag_bridge} produces $C^1$ smooth trajectories between actions, jumps at $\{t_k\}$, and exact pinning at $Z$ (Figure~\ref{fig:bridges_and_overshoot}(a)), computable equivalently in $O(N)$ via the forward Kalman filter~\eqref{eq:phi_q_cum} followed by a noiseless terminal update $X_T = Z$.
+    \end{itemize}
+
+    \item \textbf{Piecewise-Deterministic Markov Process (PDMP) Bridges:}
+    When continuous development follows a deterministic ODE ($dC_t = r(t, C_t)\,dt$, zero Brownian diffusion $\sigma_c = 0$) punctuated solely by stochastic action jumps at random times $T_k$, the unconditioned process is a \textbf{PDMP} (or shot-noise process), and conditioning on $(X_0, X_T = Z)$ via~\eqref{eq:doob_jump_tilt} yields a \textbf{PDMP Bridge}. This aligns closely with our philosophical regime of smooth willful living interrupted only by Block~A action shocks.
+
+    \item \textbf{Schr\"odinger Bridges (Entropic Optimal Control):}
+    For general non-Gaussian, state-dependent, or controlled jump dynamics bridging initial and terminal laws while minimizing $D_{\mathrm{KL}}(\mQ \,\|\, \mP)$ relative to a reference jump law $\mP$ (generalizing path-integral control; \citealp{kappen2005linear,todorov2009efficient}), the unique optimal law $\mQ^*$ is a \textbf{Schr\"odinger bridge}.
+\end{enumerate}
+
+\begin{theorem}[Exact Moments of the Jump-Diffusion / Compound Poisson Bridge]
+\label{thm:jd_bridge}
+Let $X_t = X_0 + \sigma_c W_t + \sum_{k=1}^{N_t} \Delta_k$ on $[0, T]$, where $W_t$ is standard Brownian motion, $N_t$ is a homogeneous Poisson process, and $\Delta_k \stackrel{\mathrm{iid}}{\sim} \cN(\mu_J, \sigma_J^2)$ are independent of $(W, N)$. Fix $X_0 = x_0$, terminal value $X_T = Z$ ($S := Z - x_0$), and write $\tau_W^2 := \sigma_c^2 T$, $\tau_J^2 := n\sigma_J^2$, $\tau_{\mathrm{tot}}^2 := \tau_W^2 + \tau_J^2$, and $p := t/T$. Then:
+\begin{enumerate}
+    \item \textbf{Exact linear bridge mean (even for general finite-mean L\'evy jumps):}
+    \begin{equation}\label{eq:jd_bridge_mean}
+        \E[X_t \mid X_0 = x_0, X_T = Z, N_T = n] \;=\; \E[X_t \mid X_0 = x_0, X_T = Z] \;=\; \left(1 - \frac{t}{T}\right)x_0 + \frac{t}{T}Z.
+    \end{equation}
+    \item \textbf{Exact conditional variance given $N_T = n \ge 1$:} Let $S_J := \sum_{k=1}^n \Delta_k$ have posterior mean $\hat{S}_J := \frac{\tau_J^2 S + \tau_W^2 n\mu_J}{\tau_{\mathrm{tot}}^2}$ and posterior variance $v_J := \frac{\tau_W^2 \tau_J^2}{\tau_{\mathrm{tot}}^2}$ given $(S, N_T=n)$. Then
+    \begin{equation}\label{eq:jd_bridge_var}
+        \Var(X_t \mid X_0 = x_0, X_T = Z, N_T = n) \;=\; \frac{t}{T}\left(1 - \frac{t}{T}\right)\left[\sigma_c^2 T + (n - 1)\sigma_J^2 + \frac{\hat{S}_J^2 + v_J}{n}\right].
+    \end{equation}
+    In the pure-jump Compound Poisson limit ($\sigma_c = 0$), $\hat{S}_J = S$ and $v_J = 0$, simplifying~\eqref{eq:jd_bridge_var} to $\frac{t}{T}(1 - \frac{t}{T})\big[(n - 1)\sigma_J^2 + \frac{(Z - x_0)^2}{n}\big]$---splitting neatly into jump-size variance $(n-1)\sigma_J^2$ and jump-timing variance $(Z-x_0)^2/n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Given $N_T = n$ and $S = W_T^{\sigma_c} + S_J$ (with $W_T^{\sigma_c} := \sigma_c W_T \sim \cN(0, \tau_W^2)$ independent of $S_J \sim \cN(n\mu_J, \tau_J^2)$), standard Gaussian conditioning yields $S_J \mid (S, n) \sim \cN(\hat{S}_J, v_J)$, while conditional on $N_T = n$, $N_t \sim \mathrm{Binomial}(n, p)$ is independent of $(W_T^{\sigma_c}, S_J, \{\Delta_k\})$. Decompose $X_t - x_0 - pS$ into three terms:
+\[
+    X_t - x_0 - pS \;=\; \underbrace{\big(\sigma_c W_t - p W_T^{\sigma_c}\big)}_{B_t^{\mathrm{cont}}} \;+\; \underbrace{\left(\sum_{k=1}^{N_t}\Delta_k - \frac{N_t}{n}S_J\right)}_{D_t^{\mathrm{size}}} \;+\; \underbrace{\left(\frac{N_t}{n} - p\right)S_J}_{T_t^{\mathrm{time}}}.
+\]
+Conditioned on $(S, n)$: $\E[B_t^{\mathrm{cont}}] = 0$ with $\Var(B_t^{\mathrm{cont}}) = \sigma_c^2 T p(1-p)$; $\E[D_t^{\mathrm{size}} \mid N_t, S_J] = 0$ with conditional variance $\frac{N_t(n - N_t)}{n}\sigma_J^2$, whose expectation over $N_t \sim \mathrm{Binomial}(n, p)$ is $(n-1)p(1-p)\sigma_J^2$; and since $N_t \perp S_J \mid (S, n)$, $\E[T_t^{\mathrm{time}}] = 0$ with $\Var(T_t^{\mathrm{time}}) = \Var(N_t/n)\E[S_J^2 \mid S, n] = \frac{p(1-p)}{n}(\hat{S}_J^2 + v_J)$. All three components are mutually orthogonal in $L^2$ because $B_t^{\mathrm{cont}} \perp (N_t, S_J, \{\Delta_k\})$ and $\E[D_t^{\mathrm{size}} T_t^{\mathrm{time}} \mid N_t, S_J] = (\frac{N_t}{n}-p)S_J \E[D_t^{\mathrm{size}} \mid N_t, S_J] = 0$. Summing variances gives~\eqref{eq:jd_bridge_var} and taking $\E[\cdot]$ gives~\eqref{eq:jd_bridge_mean}.
+\end{proof}
+
+Notice that despite the linear conditional mean~\eqref{eq:jd_bridge_mean}, the marginal distribution of $X_t$ in a Jump-Diffusion Bridge is a \emph{Binomial mixture of Gaussians} rather than a single Gaussian (because of random jump timing $N_t$), confirming structurally why L\'evy bridges generalize Brownian bridges beyond the Gaussian family.
+
+\subsection{Differences Across Bridge Families and Tractability for Sudden Jumps}
+\label{subsec:bridge_comparison}
+
+The five non-Brownian bridge families above differ along four structural dimensions (summarized in Table~\ref{tab:bridge_comparison}): (i)~\emph{whether action timestamps are fixed/known ($\{t_k\}$) or random/unobserved ($T_k$)}, (ii)~\emph{how terminal pinning at $Z$ is enforced} (linear Schur-complement conditioning, Doob $h$-transform tilting of drift and jump intensity, subordinator rescaling, or KL-optimal control), (iii)~\emph{inter-jump smoothness and jump sign} (piecewise-constant, $C^1$ IOU, diffusive, or deterministic ODE; bidirectional vs.\ strictly positive jumps), and (iv)~\emph{marginal distribution} (joint Gaussian, Binomial--Gaussian mixture, Beta, or general non-Gaussian).
+
+When the goal is \textbf{analytical tractability while staying true to possible sudden jumps}, the easiest families split cleanly by whether jump epochs are observed:
+\begin{enumerate}
+    \item \textbf{Easiest when action times $\{t_k\}_{k=1}^M$ are known --- C\`adl\`ag Gaussian Bridges (Schur-Complement Jump-GPs):}
+    Because conditioning on $\{t_k\}$ keeps the joint law multivariate normal under~\eqref{eq:jump_kernel}, Schur-complement algebra~\eqref{eq:schur_cadlag_bridge} delivers exact closed-form means, variances, credible bands, and likelihoods without PDEs or sampling. Within this family, the \textbf{Action-Count Bridge} ($\sigma_c=\sigma_v=0$, equal $\sigma_J^2$) is the simplest pure-jump closed form---replacing calendar fraction $t/T$ by discrete action fraction $N(t)/M$ with single-line covariance $\sigma_J^2 N(s\wedge t)(1-N(s\vee t)/M)$---while the \textbf{C\`adl\`ag IOU-Jump Bridge} is the easiest realistic hybrid model, pairing $C^1$ smooth inter-action development with sudden jumps at $\{t_k\}$ and $O(N)$ Kalman pinning without velocity overshoot.
+    \item \textbf{Easiest when jump times $T_k$ are random/unobserved --- Compound Poisson / Jump-Diffusion and Gamma Bridges (L\'evy Bridges):}
+    Among processes that preserve genuine stochastic jump arrival times, \textbf{L\'evy bridges} avoid coupled integro-differential equations because stationary independent increments preserve conditional independence. Specifically, the \textbf{Compound Poisson Bridge} ($\sigma_c=0$ in Theorem~\ref{thm:jd_bridge}, or its Jump-Diffusion extension $\sigma_c > 0$) remains faithful to both positive and negative sudden shocks while preserving the exact linear mean $(1-t/T)x_0 + (t/T)Z$ and closed-form conditional variance~\eqref{eq:jd_bridge_var} given $N_T=n$ (with unconditional inference requiring only a 1D Poisson-weighted mixture over $n$). If cumulative virtue is strictly non-decreasing (no negative regressions), the \textbf{Gamma Bridge} is analytically lighter still, yielding exact $\mathrm{Beta}(\alpha t,\alpha(T-t))$ normalized increments.
+    \item \textbf{Most expressive but hardest analytically --- General Doob $h$-Transform, PDMP, and Schr\"odinger Bridges:}
+    State-dependent jump rates, heavy-tailed non-Gaussian Block~A shocks, nonlinear inter-jump ODEs, or distributional endpoint constraints $(\rho_0, \rho_T)$ leave closed-form GP and L\'evy algebra behind, requiring PIDE approximations for $h(t,x)$, Sinkhorn iterations, or particle/path-integral Monte Carlo. (In the special case of a constant-rate, constant-drift PDMP with Gaussian jumps, Doob conditioning reduces algebraically to a deterministically shifted Compound Poisson bridge.)
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Comparison of Non-Brownian Bridge Equivalents pinning $(X_0, X_T=Z)$: structural differences and analytical tractability for models with sudden jumps.}
+\label{tab:bridge_comparison}
+\scriptsize
+\setlength{\tabcolsep}{6.0pt}
+\renewcommand{\arraystretch}{1.18}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{3.25cm}@{}}
+\toprule
+\textbf{Bridge Family / Variant} & \textbf{Jump Timing} & \textbf{Pinning Mechanism} & \textbf{Inter-Jump \& Jump Law} & \textbf{Analytical Tractability} \\
+\midrule
+\textbf{Action-Count Bridge} (Jump-GP limit) & Known $\{t_k\}_{k=1}^M$ & Schur complement~\eqref{eq:schur_cadlag_bridge} with $\alpha(t)=N(t)/M$ & Constant between acts; bidirectional Gaussian jumps & \textbf{Highest (trivial closed form):} exact Gaussian; 1-line variance. \\
+\textbf{C\`adl\`ag IOU-Jump Bridge} (Jump-GP) & Known $\{t_k\}_{k=1}^M$ & Schur complement~\eqref{eq:schur_cadlag_bridge} or $O(N)$ Kalman + $X_T=Z$ & $C^1$ IOU arcs between acts; bidirectional Gaussian jumps & \textbf{High (exact GP + $O(N)$):} closed-form mean/cov, no overshoot. \\
+\textbf{Compound Poisson / Jump-Diff.\ Bridge} & Random Poisson $T_k$ & Conditional $(N_t \mid N_T) \sim \mathrm{Binom}$ + Gaussian sum & Constant or BM between acts; signed jumps (or heavy-tailed*) & \textbf{High (exact moments):} closed-form Thm.~\ref{thm:jd_bridge} given $n$; 1D mixture over $n$. \\
+\textbf{Gamma Bridge} (L\'evy subordinator) & Random (dense positive) & Subordinator ratio $\Gamma_t/\Gamma_T$ & Strictly non-decreasing pure-jump growth (no regressions) & \textbf{High (exact Beta):} closed-form $\mathrm{Beta}(\alpha t, \alpha(T-t))$ marginals. \\
+\textbf{PDMP Bridge} & Random (possibly state-dep.) & Doob $h$-tilt~\eqref{eq:doob_jump_tilt} of hazard & Deterministic ODE $r(t,C_t)$ + pure jumps & \textbf{Low--Moderate:} closed form only for constant rate/drift; else PIDE/MC. \\
+\textbf{General Doob $h$-Transform Bridge} & Random (Markovian) & $h(t,x) = \frac{p_{t,T}(x,Z)}{p_{0,T}(x_0,Z)}$ & General Markov drift/diffusion + $\nu^h(t,x,dy)$ jumps & \textbf{Low (general case):} needs transition density $p_{t,T}$ or PIDE solve. \\
+\textbf{Schr{\"o}dinger Bridge} & Random / Controlled & KL-minimization $\min_{\mQ} D_{\mathrm{KL}}(\mQ\,\|\,\mP)$ & Non-Gaussian / controlled dynamics; marginal laws $(\rho_0,\rho_T)$ & \textbf{Lowest (most general):} coupled forward--backward PDE/Sinkhorn/MC. \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+{\raggedright\tiny *Theorem~\ref{thm:jd_bridge} exact linear mean~\eqref{eq:jd_bridge_mean} holds for general finite-mean L\'evy jumps; closed-form variance~\eqref{eq:jd_bridge_var} assumes Gaussian $\Delta_k \sim \cN(\mu_J,\sigma_J^2)$.\par}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\tikzexternaldisable
+\begin{tikzpicture}
+\begin{axis}[
+    name=axL,
+    width=0.48\linewidth,
+    height=4.0cm,
+    title={\footnotesize (a) Non-Brownian Bridges ($X_0=0 \to Z=5$)},
+    xlabel={\scriptsize Time $t$ (yr); $6$ action epochs},
+    ylabel={\scriptsize Cumulative Character $C_t$},
+    xmin=0, xmax=20.2,
+    ymin=-0.5, ymax=5.6,
+    xtick={0,5,10,15,20},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+% 95% band of Cadlag IOU-Jump Bridge
+\addplot[name path=JB_up, draw=none, forget plot] coordinates {
+(0.000,0.000) (0.500,0.226) (1.000,0.439) (1.500,0.640) (2.000,0.831) (2.499,1.011) (2.500,1.653) (3.000,1.790) (3.500,1.926) (4.000,2.058) (4.500,2.186) (4.999,2.309) (5.000,2.813) (5.500,2.921) (6.000,3.026) (6.500,3.126) (7.000,3.222) (7.500,3.315) (7.999,3.403) (8.000,3.841) (8.500,3.919) (9.000,3.993) (9.500,4.063) (10.000,4.129) (10.500,4.192) (11.000,4.251) (11.500,4.306) (11.999,4.357) (12.000,4.732) (12.500,4.773) (13.000,4.809) (13.500,4.842) (14.000,4.870) (14.500,4.894) (14.999,4.915) (15.000,5.225) (15.500,5.229) (16.000,5.230) (16.500,5.226) (17.000,5.218) (17.500,5.208) (17.999,5.198) (18.000,5.327) (18.500,5.264) (19.000,5.188) (19.500,5.101) (20.000,5.000)
+};
+\addplot[name path=JB_lo, draw=none, forget plot] coordinates {
+(0.000,0.000) (0.500,-0.101) (1.000,-0.188) (1.500,-0.264) (2.000,-0.327) (2.499,-0.380) (2.500,-0.208) (3.000,-0.218) (3.500,-0.226) (4.000,-0.230) (4.500,-0.229) (4.999,-0.225) (5.000,0.085) (5.500,0.106) (6.000,0.130) (6.500,0.158) (7.000,0.191) (7.500,0.227) (7.999,0.268) (8.000,0.643) (8.500,0.694) (9.000,0.749) (9.500,0.808) (10.000,0.871) (10.500,0.937) (11.000,1.007) (11.500,1.081) (11.999,1.158) (12.000,1.597) (12.500,1.685) (13.000,1.778) (13.500,1.874) (14.000,1.974) (14.500,2.079) (14.999,2.187) (15.000,2.691) (15.500,2.814) (16.000,2.942) (16.500,3.074) (17.000,3.210) (17.500,3.347) (17.999,3.484) (18.000,4.169) (18.500,4.360) (19.000,4.561) (19.500,4.774) (20.000,5.000)
+};
+\addplot[blue!18, fill opacity=0.45, forget plot] fill between[of=JB_up and JB_lo];
+
+% Action-Count Bridge Mean
+\addplot[orange!85!black, densely dashed, thick] coordinates {
+(0.000,0.000) (2.499,0.000) (2.500,0.833) (4.999,0.833) (5.000,1.667) (7.999,1.667) (8.000,2.500) (11.999,2.500) (12.000,3.333) (14.999,3.333) (15.000,4.167) (17.999,4.167) (18.000,5.000) (20.000,5.000)
+};
+\addlegendentry{Action-Count Bridge}
+
+% Cadlag IOU-Jump Bridge Mean
+\addplot[blue!80!black, solid, very thick] coordinates {
+(0.000,0.000) (0.500,0.062) (1.000,0.125) (1.500,0.188) (2.000,0.252) (2.499,0.315) (2.500,0.722) (3.000,0.786) (3.500,0.850) (4.000,0.914) (4.500,0.978) (4.999,1.042) (5.000,1.449) (5.500,1.514) (6.000,1.578) (6.500,1.642) (7.000,1.707) (7.500,1.771) (7.999,1.835) (8.000,2.242) (8.500,2.307) (9.000,2.371) (9.500,2.436) (10.000,2.500) (10.500,2.564) (11.000,2.629) (11.500,2.693) (11.999,2.758) (12.000,3.165) (12.500,3.229) (13.000,3.293) (13.500,3.358) (14.000,3.422) (14.500,3.486) (14.999,3.551) (15.000,3.958) (15.500,4.022) (16.000,4.086) (16.500,4.150) (17.000,4.214) (17.500,4.278) (17.999,4.341) (18.000,4.748) (18.500,4.812) (19.000,4.875) (19.500,4.938) (20.000,5.000)
+};
+\addlegendentry{C\`adl\`ag IOU-Jump Mean}
+
+% Sample path
+\addplot[teal!80!black, solid, thick] coordinates {
+(0.000,0.000) (0.500,0.108) (1.000,0.182) (1.500,0.299) (2.000,0.503) (2.499,0.675) (2.500,1.294) (3.000,1.456) (3.500,1.616) (4.000,1.812) (4.500,2.001) (4.999,2.124) (5.000,2.694) (5.500,2.788) (6.000,2.817) (6.500,2.849) (7.000,2.868) (7.500,2.918) (7.999,2.984) (8.000,3.537) (8.500,3.586) (9.000,3.551) (9.500,3.487) (10.000,3.449) (10.500,3.404) (11.000,3.387) (11.500,3.437) (11.999,3.505) (12.000,3.773) (12.500,3.854) (13.000,3.935) (13.500,3.986) (14.000,4.056) (14.500,4.159) (14.999,4.204) (15.000,4.762) (15.500,4.764) (16.000,4.715) (16.500,4.697) (17.000,4.730) (17.500,4.803) (17.999,4.823) (18.000,4.655) (18.500,4.718) (19.000,4.798) (19.500,4.872) (20.000,5.000)
+};
+\addlegendentry{Sample Bridge Path}
+\end{axis}
+
+\begin{axis}[
+    name=axR,
+    at={(axL.south east)},
+    xshift=1.20cm,
+    width=0.48\linewidth,
+    height=4.0cm,
+    title={\footnotesize (b) Post-Jump Momentum Overshoot vs.\ Jump-IOU},
+    xlabel={\scriptsize Time $t$ (yr); obs.\ on $(0,6]$, forecast $[6.25,10]$},
+    ylabel={\scriptsize Filtered / Forecast $C_t$},
+    xmin=0, xmax=10.2,
+    ymin=-0.1, ymax=5.2,
+    xtick={0,2,4,6,8,10},
+    grid=both,
+    grid style={line width=0.2pt, draw=gray!25},
+    legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
+    tick label style={font=\scriptsize},
+]
+\addplot[black!50, dotted, thick, forget plot] coordinates {(6.0,-0.1) (6.0,5.2)};
+
+% Forecast 95% band for Cadlag Jump IOU
+\addplot[name path=F_up, draw=none, forget plot] coordinates {
+(6.000,2.406) (6.250,2.667) (6.500,2.799) (6.750,2.941) (7.000,3.088) (7.250,3.239) (7.500,3.393) (7.750,3.548) (8.000,3.705) (8.250,3.863) (8.500,4.020) (8.750,4.178) (9.000,4.336) (9.250,4.494) (9.500,4.651) (9.750,4.807) (10.000,4.963)
+};
+\addplot[name path=F_lo, draw=none, forget plot] coordinates {
+(6.000,2.406) (6.250,2.255) (6.500,2.231) (6.750,2.198) (7.000,2.158) (7.250,2.114) (7.500,2.067) (7.750,2.018) (8.000,1.968) (8.250,1.916) (8.500,1.863) (8.750,1.811) (9.000,1.758) (9.250,1.705) (9.500,1.653) (9.750,1.601) (10.000,1.549)
+};
+\addplot[blue!18, fill opacity=0.45, forget plot] fill between[of=F_up and F_lo];
+
+% Observations
+\addplot[only marks, mark=o, mark size=1.4pt, gray!75!black] coordinates {
+(0.50,0.100) (1.00,0.200) (1.50,0.300) (2.00,0.400) (2.50,0.500) (3.00,0.600) (3.50,0.700) (4.00,0.800) (4.50,0.900) (5.00,2.200) (5.50,2.300) (6.00,2.400)
+};
+\addlegendentry{Obs.\ $y_k$ (jump at $t=5$)}
+
+% True continuation
+\addplot[black, solid, very thick] coordinates {
+(6.000,2.400) (10.000,3.200)
+};
+\addlegendentry{True $C_t$}
+
+% Pure T-IOU (overshoots)
+\addplot[red!80!black, densely dashed, thick] coordinates {
+(0.000,0.000) (4.750,0.950) (5.000,1.611) (5.250,2.061) (5.500,2.331) (5.750,2.475) (6.000,2.542) (6.500,2.841) (7.000,3.117) (7.500,3.372) (8.000,3.611) (8.500,3.837) (9.000,4.052) (9.500,4.258) (10.000,4.457)
+};
+\addlegendentry{Pure T-IOU (overshoots)}
+
+% Cadlag Jump IOU
+\addplot[blue!80!black, solid, very thick] coordinates {
+(0.000,0.000) (4.999,1.000) (5.000,2.168) (5.250,2.241) (5.500,2.302) (5.750,2.356) (6.000,2.406) (6.500,2.515) (7.000,2.623) (7.500,2.730) (8.000,2.836) (8.500,2.942) (9.000,3.047) (9.500,3.152) (10.000,3.256)
+};
+\addlegendentry{C\`adl\`ag Jump IOU (95\%)}
+\end{axis}
+\end{tikzpicture}
+\tikzexternalenable
+\caption{\textbf{(a)} Equivalent non-Brownian bridge constructions pinning $C_0 = 0 \to C_{20} = 5$: the pure Action-Count Bridge replaces $t/T$ by $N(t)/M$, while the C\`adl\`ag IOU-Jump Bridge blends $C^1$ inter-action arcs with action jumps inside its $95\%$ credible band. \textbf{(b)} Eliminating post-jump momentum overshoot: after a $+1.20$ action jump at $t=5.0$, pure T-IOU charges false velocity ($\hat{v}_{6.0}=+0.296$) and overshoots to $4.457$, whereas C\`adl\`ag Jump IOU isolates the jump variance in $P_{XX}$ and tracks $3.256 \approx 3.200$.}
+\label{fig:bridges_and_overshoot}
+\end{figure}
+
+%======================================================================
+\section{Numerical Verification Summary}
+\label{sec:verification}
+%======================================================================
+
+All analytical expressions and simulations in this draft are verified in \texttt{sim\_draft3\_cumulative.py} (Python~3 standard library, deterministic seeds):
+\begin{itemize}
+    \item \textbf{Theorem~\ref{thm:jd_bridge} (Jump-Diffusion Bridge moments):} With $X_0 = 0.20, Z = 3.00, T = 20, n = 8, \mu_J = 0.25, \sigma_J = 0.40, \sigma_c = 0.15$, exact formula~\eqref{eq:jd_bridge_var} gives $\Var = 0.39222, 0.61284, 0.39222$ at $t = 4, 10, 16$ against $50{,}000$-path exact conditional Monte Carlo $0.38965, 0.61047, 0.39632$ ($\le 1.05\%$ error), with exact mean matching $0.760, 1.600, 2.440$.
+    \item \textbf{Schur-complement vs.\ $O(N)$ Kalman pinning:} At $t = 8.0$ and $14.0$ ($\alpha(t) = 0.39250, 0.72146$), closed-form~\eqref{eq:schur_cadlag_bridge} matches sequential Kalman filtering plus terminal $X_T=Z$ conditioning to $6$ decimal places (means $1.366551, 2.174704$; variances $0.708533, 0.570778$).
+    \item \textbf{Example~\ref{ex:river_rescue} and Table~\ref{tab:method_impact}:} Verified directly in \texttt{run\_observed\_vs\_true\_trajectory()} and \texttt{run\_cadlag\_filtering\_experiment()} ($0.85$~s total runtime).
+\end{itemize}
+
+%======================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%======================================================================
+
+Re-centering our framework on cumulative character development $X_t^{\cP} = \la \mathbf{C}_t, \hat{\mathbf{w}}_{\cP} \ra$ naturally resolves the interplay between agential ethics, stochastic world outcomes, and continuous-time filtering:
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Observed ($X_t^{\mathrm{obs}}$) vs.\ True ($m(t)$) cumulative character:} Realized conduct reflects external Block~A outcome luck (extreme negative or positive surprises as in the river rescue or Goethe's Mephistophelean inversion, Remark~\ref{rem:goethe_mephisto}), while Block~B form stays near-deterministic under self-mastery ($b_6 > 0$). Under the Foreseeable Responsibility Boundary, true character tracks $m(t) = \E[X_t^{\mathrm{obs}} \mid \cG_{\mathrm{ag}, t}]$.
+    \item \textbf{C\`adl\`ag regularity and discrete consistency:} Neither $X_t^{\mathrm{obs}}$ nor $m(t)$ is pathwise continuous; both live in $D([0, T]; \R)$, uniting smooth background cultivation with discrete action jumps while remaining almost-surely continuous at fixed times under atomless arrival rates.
+    \item \textbf{GP impact and non-Brownian bridges:} C\`adl\`ag Jump GPs retain exact $O(N)$ Kalman filtering when $\sigma_{J,k}^2$ is injected solely into $P_{XX}$---curing T-IOU's overshoot---while Doob $h$-transforms, L\'evy, Schur-complement Jump-GP, PDMP, and Schr\"odinger bridges generalize endpoint pinning $(X_0, Z)$ beyond Brownian motion. C\`adl\`ag Jump-GPs (known $\{t_k\}$) and Compound Poisson / Jump-Diffusion or Gamma bridges (random $T_k$) are the easiest closed-form models preserving sudden jumps.
+\end{enumerate}
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2.0pt}
+\bibliographystyle{plainnat}
+\bibliography{brownian_ethics,draft2_refs}
+
+\end{document}

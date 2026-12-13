@@ -1,0 +1,39 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aristotle(1999)]{aristotle_nicomachean}
+Aristotle.
+\newblock \emph{Nicomachean Ethics}.
+\newblock Hackett Publishing, 1999.
+
+\bibitem[Doob(1984)]{doob1984classical}
+Joseph~L. Doob.
+\newblock \emph{Classical Potential Theory and Its Probabilistic Counterpart}.
+\newblock Springer, 1984.
+
+\bibitem[Erraoui et~al.(2018)Erraoui, Hilbert, and Louriki]{erraoui2018gamma}
+Mohamed Erraoui, Astrid Hilbert, and Mohammed Louriki.
+\newblock Bridges with random length: Gamma case, 2018.
+
+\bibitem[Goethe(1808)]{goethe1808faust}
+Johann Wolfgang~von Goethe.
+\newblock \emph{Faust. Der Trag{\"o}die erster Teil}.
+\newblock J. G. Cotta'sche Buchhandlung, T{\"u}bingen, 1808.
+
+\bibitem[Kappen(2005)]{kappen2005linear}
+Hilbert~J. Kappen.
+\newblock Linear theory for control of nonlinear stochastic systems.
+\newblock \emph{Physical Review Letters}, 95\penalty0 (20):\penalty0 200201,
+  2005.
+
+\bibitem[Todorov(2009)]{todorov2009efficient}
+Emanuel Todorov.
+\newblock Efficient computation of optimal actions.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 106\penalty0
+  (28):\penalty0 11478--11483, 2009.
+
+\end{thebibliography}
