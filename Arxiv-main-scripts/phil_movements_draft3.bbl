@@ -1,4 +1,4 @@
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -23,6 +23,11 @@ Mohamed Erraoui, Astrid Hilbert, and Mohammed Louriki.
 Johann Wolfgang~von Goethe.
 \newblock \emph{Faust. Der Trag{\"o}die erster Teil}.
 \newblock J. G. Cotta'sche Buchhandlung, T{\"u}bingen, 1808.
+
+\bibitem[Hume(1739)]{hume1739treatise}
+David Hume.
+\newblock \emph{A Treatise of Human Nature}.
+\newblock John Noon, London, 1739.
 
 \bibitem[Kappen(2005)]{kappen2005linear}
 Hilbert~J. Kappen.

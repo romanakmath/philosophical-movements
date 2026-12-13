@@ -16,6 +16,7 @@
 \newtheorem{assumption}{Assumption}
 \newtheorem{remark}{Remark}
 \newtheorem{example}{Example}
+\newtheorem{principle}{Principle}
 
 \providecommand{\theHalgorithm}{\arabic{algorithm}}
 
@@ -33,7 +34,7 @@
 \begin{abstract}
 Working Draft~1 introduced a descriptive 8-axis action basis $\cA \subset \R^8$ partitioned into external world/agent impact (Block~A, $b_1$--$b_5$) and agential form (Block~B, $b_6$--$b_8$), together with linear philosophical projections $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP} \ra$ and Continuous Strict Kantian Deontology $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$. Working Draft~2 analyzed continuous-time state filtering via Expected-Value Moral States (EVMS), Pathwise Random Variables (PRV), and Tapered Bridge-IOU (T-IOU), treating actions primarily as noisy probes around an instantaneous character level.
 
-This third working draft shifts the fundamental mathematical object to \emph{cumulative character development} (cumulative virtue) up to time $T$, computed as the integral of continuous background development plus the sum of discrete action impacts projected onto $\hat{\mathbf{w}}_{\cP}$. Within this cumulative view, we separate the \emph{observed cumulative character} $X_t^{\mathrm{obs}}$ (a realized random variable) from the \emph{true cumulative character} $m(t)$ (an expected-value trajectory), trace the philosophical origins of moral stochasticity to the Block~A vs.\ Block~B asymmetry---illustrating the divergence via an anonymous river-rescue moral-luck example---and show why trajectories are not pathwise continuous. We construct a consistent discrete-time and continuous-time \emph{c\`adl\`ag} ($D([0, T])$) integral-plus-jump formulation in which $m(t)$ exhibits almost-sure continuity at fixed times under continuous arrival intensities alongside genuine jump discontinuities at action epochs. We then analyze how moving from standard continuous Gaussian processes (GPs) to \emph{C\`adl\`ag / Jump Gaussian Processes} (and Poisson-jump mixtures) alters stationary GPs, EVMS, and T-IOU---demonstrating and resolving T-IOU's post-jump momentum overshoot---and classify the non-Brownian bridge structures (Doob $h$-transform bridges, L\'evy / Compound Poisson / Jump-Diffusion / Gamma bridges, C\`adl\`ag Jump-GP bridges, PDMP bridges, and Schr\"odinger bridges) that preserve endpoint pinning $(X_0, Z)$ beyond Brownian motion.
+This third working draft shifts the fundamental mathematical object to \emph{cumulative character development} (cumulative virtue) up to time $T$, computed as the integral of continuous background development plus the sum of discrete action impacts projected onto $\hat{\mathbf{w}}_{\cP}$. Within this cumulative view, we separate the \emph{observed cumulative character} $X_t^{\mathrm{obs}}$ (a realized random variable) from the \emph{true cumulative character} $m(t)$ (an expected-value trajectory), trace the philosophical origins of moral stochasticity to the Block~A vs.\ Block~B asymmetry---illustrating the divergence via an anonymous river-rescue moral-luck example---and show why trajectories are not pathwise continuous. We construct a consistent discrete-time and continuous-time \emph{c\`adl\`ag} ($D([0, T])$) integral-plus-jump formulation in which $m(t)$ exhibits almost-sure continuity at fixed times under continuous arrival intensities alongside genuine jump discontinuities at action epochs. We then analyze how moving from standard continuous Gaussian processes (GPs) to \emph{C\`adl\`ag / Jump Gaussian Processes} (and Poisson-jump mixtures) alters stationary GPs, EVMS, and T-IOU---demonstrating and resolving T-IOU's post-jump momentum overshoot---and classify the non-Brownian bridge structures (Doob $h$-transform bridges, L\'evy / Compound Poisson / Jump-Diffusion / Gamma bridges, C\`adl\`ag Jump-GP bridges, PDMP bridges, and Schr\"odinger bridges) that preserve endpoint pinning $(X_0, Z)$ beyond Brownian motion. Finally, we formalize an \emph{Agential Character Invariance Principle} and adjudicate between C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$) and Compound Poisson Jump-Diffusion ($\sigma_c > 0$) across five foundational philosophical criteria.
 \end{abstract}
 
 %======================================================================
@@ -563,11 +564,98 @@ Care is needed when reading ``constant'' vs.\ ``$C^1$'' between acts in Table~\r
 \end{figure}
 
 %======================================================================
+\section{Philosophical Comparison: C\`adl\`ag IOU + Jumps vs.\ Compound Poisson Jump-Diffusion}
+\label{sec:phil_comparison_cpjd}
+%======================================================================
+
+Having established both mathematical tractability (Sections~\ref{sec:discrete_cadlag}--\ref{sec:non_brownian_bridges}) and empirical filtering accuracy (Table~\ref{tab:method_impact}), we now evaluate the deeper philosophical choice between two competing stochastic architectures for cumulative character:
+\begin{enumerate}
+    \item \textbf{C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$):} $dX_t^{\mathrm{cont}} = (\bar{r} + v_t)\,dt$ with $dv_t = -\kappa v_t\,dt + \sigma_v\,dW_t^{(v)}$, plus discrete jumps $\Delta_k$ at action epochs $\{T_k\}$ (including the rigid/linear baseline $\sigma_v = 0, \sigma_c = 0$).
+    \item \textbf{Compound Poisson Jump-Diffusion (CPJD, $\sigma_c > 0$):} $dX_t = b\,dt + \sigma_c\,dW_t^{(c)} + dJ_t$ with direct Brownian diffusion $\sigma_c > 0$ on the character level and $v_t \equiv 0$.
+\end{enumerate}
+
+\subsection{Clarifying Noise Parameters and the Agential Character Invariance Principle}
+\label{subsec:param_clarification_invariance}
+
+To avoid any ambiguity across Working Drafts~2 and~3, three distinct variance parameters must be kept strictly separate:
+\begin{itemize}
+    \item \textbf{$\sigma_{J,k}$ (Discrete Action / Moral-Luck Deviation):} Governs the randomness of the discrete action jump $\Delta_k = \la \mathbf{A}_k, \hat{\mathbf{w}}_{\cP} \ra$ itself---primarily unforeseeable external Block~A outcome covariance $\Sigma_A$ plus any residual akrasia $(1 - \alpha_{\mathrm{delib},k})\boldsymbol{\varepsilon}_k^{(B)}$ in~\eqref{eq:discrete_model}.
+    \item \textbf{$\sigma_v$ (Habit-Velocity / Momentum Volatility):} Governs the Brownian innovations in the \emph{rate of continuous habit development} $dv_t = -\kappa v_t\,dt + \sigma_v\,dW_t^{(v)}$. Because $X_t$ integrates $r_t = \bar{r} + v_t$, $\sigma_v$ is \emph{neither} the deviation of discrete actions \emph{nor} direct noise on $X_t$: it acts one derivative higher, curving $X_t$ smoothly ($C^1$) between jumps. Setting $\sigma_v = 0$ recovers a completely rigid linear ($\bar{r} \neq 0$) or flat ($\bar{r} = 0$) inter-action character baseline, which remains fully valid within the $\sigma_c = 0$ class.
+    \item \textbf{$\sigma_c$ (Direct Character Diffusion; Draft~2's $\sigma_m$):} Injects Gaussian white noise $\sigma_c\,dW_t^{(c)}$ \emph{directly into the character state $X_t$} at every instant $dt$, forcing $X_t$ to jitter continuously ($C^0$, nowhere differentiable) even during total agential stillness.
+\end{itemize}
+
+This structural distinction crystallizes a unifying invariance principle spanning Working Draft~2 (where $\sigma_m = 0$ and the \emph{Foreseeable Responsibility Boundary} separated character from luck) and Working Draft~3:
+
+\begin{principle}[Agential Character Invariance Under Mere Luck]
+\label{princ:agential_invariance}
+Between decisive events, true moral character $m(t)$---and observed cumulative character $\mathbf{C}_t^{\mathrm{obs}}$ whenever $\Sigma_c = \mathbf{0}$---is invariant under pure ambient luck. Moral character can change only through:
+\begin{enumerate}
+    \item \textbf{Enacted actions} $\mathbf{A}_k$ (and, in threshold-coupled extensions, deliberate internal thought or decision commitments),
+    \item \textbf{Willful or habitual cultivation} $\mathbf{r}_u = \bar{\mathbf{r}} + \mathbf{v}_u$ (flat if $\bar{\mathbf{r}}=\mathbf{0}, \sigma_v=0$; linear if $\bar{\mathbf{r}}$ is constant and $\sigma_v=0$; $C^1$-plastic if $\sigma_v > 0$), or
+    \item \textbf{Explicit exogenous structural forces} (external moral tests $T_k$ or existential GLR ruptures compelling reorientation).
+\end{enumerate}
+Specifically, on any inter-action interval $[s, t] \subset (T_{k-1}, T_k)$ with zero actions and zero structural shocks, $\Sigma_c = \mathbf{0}$ guarantees $\mathbf{C}_t^{\mathrm{obs}} - \mathbf{C}_s^{\mathrm{obs}} = \int_s^t \mathbf{r}_u\,du$ (identically $\mathbf{0}$ for flat rigid character), independent of ambient world randomness. By contrast, CPJD with $\sigma_c > 0$ forces $\Var(X_t^{\mathrm{obs}} - X_s^{\mathrm{obs}}) \ge \sigma_c^2 (t - s) > 0$ even when the agent does nothing decisive.
+\end{principle}
+
+\subsection{Point-by-Point Philosophical Evaluation (Criteria A--E)}
+\label{subsec:five_criteria_ae}
+
+Applying Principle~\ref{princ:agential_invariance} and the Draft~1--3 architecture yields a systematic comparison across five philosophical dimensions (summarized in Table~\ref{tab:cadlag_vs_cpjd_phil}):
+
+\begin{enumerate}
+    \item[\textbf{A.}] \textbf{Ontology of Character: Aristotelian \emph{Hexis} vs.\ Humean Bundle / Episodic Atomism.}
+    Setting $\sigma_c = 0$ makes complete ontological sense under both habit plasticity ($\sigma_v > 0$) and rigid/linear character ($\sigma_v = 0$). In the $\sigma_v > 0, \sigma_c = 0$ model, character embodies Aristotelian \emph{hexis} \citep{aristotle_nicomachean}: a settled disposition that has inertia and $C^1$ continuity, reshaping only gradually through sustained practice or abruptly through decisive acts. Even when $\sigma_v = 0, \sigma_c = 0$ is chosen so that character stays strictly flat or linear between acts, the ontology remains coherent: an agent does not drift aimlessly out of thin air, and every character change traces to concrete acts, deliberate thoughts, or external shocks. By contrast, CPJD ($\sigma_c > 0$) embeds a Humean ``bundle'' ontology \citep{hume1739treatise} directly into character: $X_t$ undergoes unanchored, nowhere-differentiable $C^0$ Brownian wandering at every infinitesimal $dt$ even in sleep or rest. \emph{More natural: C\`adl\`ag IOU + Jumps ($\sigma_c = 0$).}
+
+    \item[\textbf{B.}] \textbf{Separation of Internal Agential Form (Block~B) from External Moral Luck (Block~A).}
+    As shown in Section~\ref{sec:obs_vs_true}, external world contingency $\boldsymbol{\varepsilon}_k^{(A)}$ arises when an act enters the physical and social world at epoch $T_k$, whereas willful deliberation ($b_6 > 0$) keeps Block~B form deterministic. Under C\`adl\`ag IOU + Jumps ($\sigma_c = 0$), external moral luck is strictly localized to action jumps $\Delta_k$ (keeping $m(t) = \E[X_t^{\mathrm{obs}} \mid \cG_{\mathrm{ag},t}]$ insulated via Principle~\ref{princ:agential_invariance}). CPJD ($\sigma_c > 0$) violates this boundary by injecting continuous unattributed diffusion $\sigma_c\,dW_t^{(c)}$ into character even when the agent is idle, conflating passive ambient luck with agential change. \emph{More natural: C\`adl\`ag IOU + Jumps ($\sigma_c = 0$).}
+
+    \item[\textbf{C.}] \textbf{Alignment Across the Five Moral Conceptions ($\Pi_{\mathrm{Util}}, \Pi_{\mathrm{Virtue}}, \Pi_{\mathrm{Stoic}}, \Pi_{\mathrm{Nihil}}, \Pi_{\mathrm{Kant}}^{\mathrm{strict}}$).}
+    Each of Working Draft~1's five ethical traditions exposes a structural asymmetry between the two dynamics:
+    \begin{itemize}
+        \item \emph{Virtue Ethics ($\Pi_{\mathrm{Virtue}}$)} requires settled habits ($\sigma_v \ge 0, \sigma_c = 0$), not $C^0$ white-noise diffusion.
+        \item \emph{Stoicism ($\Pi_{\mathrm{Stoic}}$)} hinges on the dichotomy of control (\emph{prohairesis} vs.\ externals): $\sigma_c = 0$ prevents external ambient randomness from altering inner moral standing without an act of assent.
+        \item \emph{Continuous Strict Kantian Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$)} is non-additive (Proposition~\ref{prop:lin_additivity}) and scores discrete maxims $\mathbf{A}_k$ act-by-act. Injecting unbounded-variation Brownian noise $\sigma_c\,dW_t^{(c)}$ directly into character would create unattributable infinitesimal fluctuations and dense boundary crossings near $\partial\cB_{\mathrm{forbid}}$ (an unphysical continuous volatility-boundary collapse), whereas C\`adl\`ag IOU + Jumps ($\sigma_c = 0$) confines maxims cleanly to $\{T_k\}$.
+        \item \emph{Active Nihilism ($\Pi_{\mathrm{Nihil}}$)} attributes creative self-overcoming ($b_5 > 0$) to intentional velocity shifts and bold decisive leaps rather than undirected random-walk scatter.
+        \item \emph{Utilitarianism ($\Pi_{\mathrm{Util}}$):} Under known action times $\{t_k\}$, Utilitarianism embeds uniformly into C\`adl\`ag IOU + Jumps for both true expected character $m(t)$ and Regime~1 Kalman filtering (Proposition~\ref{prop:lin_additivity} and Example~\ref{ex:river_rescue}), differing only via higher Block~A jump variance $\sigma_{J,k}^2$. The sole nuanced niche where $\sigma_c > 0$ has partial plausibility is strictly \emph{phenomenological}: if an observer tracks \emph{observed historical world welfare} $X_t^{\mathrm{Util,obs}}$ amid ongoing unattributed external welfare ripples (e.g., slow omissions or environmental cascades between acts), a Block-A diffusion $\sigma_{c,A} > 0$ can proxy those world ripples---yet under Principle~\ref{princ:agential_invariance} and the Foreseeable Responsibility Boundary, such ripples belong to $X_t^{\mathrm{obs}}$ rather than true character $m(t)$.
+    \end{itemize}
+    \emph{More natural overall across all five traditions: C\`adl\`ag IOU + Jumps ($\sigma_c = 0$).}
+
+    \item[\textbf{D.}] \textbf{Velocity Overshoot as Moral Attribution Error.}
+    In Table~\ref{tab:method_impact} and Figure~\ref{fig:bridges_and_overshoot}(b), pure continuous T-IOU ($\sigma_{J,k}=0$) misreads a discrete $+1.20$ action jump as persistent velocity $\hat{v}_{6.0} = +0.296$ and overshoots future character by $+1.257$---the mathematical formalization of \emph{single-act essentialism} (extrapolating one extraordinary deed or one burst of Block~A luck into permanent developmental slope). C\`adl\`ag IOU + Jumps solves this error without sacrificing habit memory: isolating $\sigma_{J,k}^2$ inside $P_{XX}$ ($Q_{Xv}^{\mathrm{jump}} = 0$) separates single-act steps from multi-year momentum $v_t$ ($\hat{v}_{6.0} = +0.013$). CPJD ($\sigma_c > 0$) avoids velocity overshoot only trivially by \emph{eliminating habit momentum $v_t$ altogether} ($v_t \equiv 0$), replacing overshoot attribution error with developmental amnesia and diffusive smearing of genuine growth trends whenever $\sigma_c$ is large. \emph{More natural: C\`adl\`ag IOU + Jumps ($\sigma_c = 0$ with $P_{XX}$ jump isolation).}
+
+    \item[\textbf{E.}] \textbf{Epistemic Humility, Observer Legibility, and Hidden Action Timing.}
+    Echoing Working Draft~2's Fubini analysis, $\sigma_v > 0, \sigma_c = 0$ strikes an optimal epistemic balance: $C^1$ inter-act trajectories remain intelligible to finite observers (yielding $96.0\%$--$96.5\%$ calibrated coverage in Table~\ref{tab:method_impact} and clearing the $2\sigma$ curvature-detection threshold), while non-zero $(\sigma_v, \sigma_{J,k})$ preserve \emph{epistemic humility} against overconfident judgment. Turning on $\sigma_c > 0$ degrades short-horizon legibility toward Draft~2's $<2\sigma$ PRV Fubini ceiling, collapsing calibrated humility into white-noise skepticism. The \emph{only} setting where Compound Poisson retains an analytical advantage is when an outsider observes endpoints $(X_0, Z)$ while action epochs $\{T_k\}$ are hidden (Regime~2, Section~\ref{sec:non_brownian_bridges}): there, Theorem~\ref{thm:jd_bridge} yields closed-form bridge moments---and even then, the pure-jump Compound Poisson specialization ($\sigma_c = 0$) upholds Principle~\ref{princ:agential_invariance} better than $\sigma_c > 0$. \emph{More natural: C\`adl\`ag IOU + Jumps ($\sigma_c = 0$) as primary ontology and filter; pure-jump Compound Poisson as hidden-time analytical companion.}
+\end{enumerate}
+
+\begin{table}[tbp]
+\centering
+\caption{Point-by-point philosophical comparison between C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$) and Compound Poisson Jump-Diffusion (CPJD, $\sigma_c > 0$).}
+\label{tab:cadlag_vs_cpjd_phil}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+\textbf{Philosophical Criterion} & \textbf{C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$)} & \textbf{Compound Poisson JD ($\sigma_c > 0$)} & \textbf{More Natural} \\
+\midrule
+\textbf{A. Ontology of Character} & Aristotelian \emph{hexis} ($C^1$ habit inertia when $\sigma_v > 0$) or rigid/linear invariance ($\sigma_v=0$); zero random drift at rest. & Humean bundle / episodic atomism; continuous $C^0$ Brownian jitter at every $dt$ even in inaction. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{B. Block~B Form vs.\ Block~A Luck} & Upholds Principle~\ref{princ:agential_invariance}; external Block~A shocks localize strictly to jump instants $\{T_k\}$. & Injects continuous unattributed diffusion $\sigma_c\,dW_t$ into character during passive intervals. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{C. Five Moral Conceptions} & Natural for Virtue, Stoicism, Strict Kant (discrete maxims, no $\partial\cB_{\mathrm{forbid}}$ noise artifact), Active Nihilism, and Utilitarian $m(t)$. & Breaks Kantian discrete maxim scoring; only a phenomenological proxy for ongoing Block~A welfare ripples in $X_t^{\mathrm{Util,obs}}$. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{D. Moral Attribution Error} & Isolates jumps in $P_{XX}$ ($Q_{Xv}^{\mathrm{jump}}=0$): prevents single-act overshoot while keeping real momentum $v_t$. & Avoids overshoot only by amputating habit momentum ($v_t \equiv 0$) and smearing trends under $\sigma_c$. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{E. Epistemic Humility \& Timing} & Calibrated $O(N)$ filtering ($96\%$ cov.) and structured humility; keeps legibility above Fubini wall. & Pushes short-horizon inference toward $<2\sigma$ skepticism; useful only as Theorem~\ref{thm:jd_bridge} companion when $\{T_k\}$ are hidden (best with $\sigma_c=0$). & \textbf{C\`adl\`ag IOU + Jumps} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Overall Verdict and Forward Extension:} Across all five philosophical criteria (A--E), \textbf{C\`adl\`ag IOU + Jumps ($\sigma_c = 0$)} is decisively more faithful to moral agency than Compound Poisson Jump-Diffusion ($\sigma_c > 0$), unifying Utilitarianism and all linear traditions under known $\{t_k\}$. Crucially, two complementary questions arise naturally from this synthesis and form the subject of Working Draft~4: (i) replacing exogenous epochs $\{t_k\}$ with endogenous threshold-triggered decision formation $\tau_k := \inf\{t > \tau_{k-1} : D_t \notin (-\theta_-, +\theta_+)\}$, and (ii) studying how continuous-looking trajectories can emerge \emph{endogenously without passive luck} when a rigid/flat baseline character is extended to an unceasing stream of consciousness ($N_T \to \infty$ micro-thoughts and micro-decisions up to death).
+
+%======================================================================
 \section{Numerical Verification Summary}
 \label{sec:verification}
 %======================================================================
 
-All analytical expressions and simulations in this draft are verified in \texttt{sim\_draft3\_cumulative.py} (Python~3 standard library, deterministic seeds):
+All analytical expressions and simulations in this draft are verified in \texttt{python\_\allowbreak simulations/\allowbreak sim\_\allowbreak draft3\_\allowbreak cumulative.py} (Python~3 standard library, deterministic seeds):
 \begin{itemize}
     \item \textbf{Theorem~\ref{thm:jd_bridge} (Jump-Diffusion Bridge moments):} With $X_0 = 0.20, Z = 3.00, T = 20, n = 8, \mu_J = 0.25, \sigma_J = 0.40, \sigma_c = 0.15$, exact formula~\eqref{eq:jd_bridge_var} gives $\Var = 0.39222, 0.61284, 0.39222$ at $t = 4, 10, 16$ against $50{,}000$-path exact conditional Monte Carlo $0.38965, 0.61047, 0.39632$ ($\le 1.05\%$ error), with exact mean matching $0.760, 1.600, 2.440$.
     \item \textbf{Schur-complement vs.\ $O(N)$ Kalman pinning:} At $t = 8.0$ and $14.0$ ($\alpha(t) = 0.39250, 0.72146$), closed-form~\eqref{eq:schur_cadlag_bridge} matches sequential Kalman filtering plus terminal $X_T=Z$ conditioning to $6$ decimal places (means $1.366551, 2.174704$; variances $0.708533, 0.570778$).
@@ -584,6 +672,7 @@ Re-centering our framework on cumulative character development $X_t^{\cP} = \la 
     \item \textbf{Observed ($X_t^{\mathrm{obs}}$) vs.\ True ($m(t)$) cumulative character:} Realized conduct reflects external Block~A outcome luck (extreme negative or positive surprises as in the river rescue or Goethe's Mephistophelean inversion, Remark~\ref{rem:goethe_mephisto}), while Block~B form stays near-deterministic under self-mastery ($b_6 > 0$). Under the Foreseeable Responsibility Boundary, true character tracks $m(t) = \E[X_t^{\mathrm{obs}} \mid \cG_{\mathrm{ag}, t}]$.
     \item \textbf{C\`adl\`ag regularity and discrete consistency:} Neither $X_t^{\mathrm{obs}}$ nor $m(t)$ is pathwise continuous; both live in $D([0, T]; \R)$, uniting smooth background cultivation with discrete action jumps while remaining almost-surely continuous at fixed times under atomless arrival rates.
     \item \textbf{GP impact and non-Brownian bridges:} C\`adl\`ag Jump GPs retain exact $O(N)$ Kalman filtering when $\sigma_{J,k}^2$ is injected solely into $P_{XX}$---curing T-IOU's overshoot---while Doob $h$-transforms, L\'evy, Schur-complement Jump-GP, PDMP, and Schr\"odinger bridges generalize endpoint pinning $(X_0, Z)$ beyond Brownian motion. C\`adl\`ag Jump-GPs (known $\{t_k\}$) and Compound Poisson / Jump-Diffusion or Gamma bridges (random $T_k$) are the easiest closed-form models preserving sudden jumps.
+    \item \textbf{Invariance Principle and superiority over $\sigma_c > 0$ jump-diffusion:} Under the \emph{Agential Character Invariance Principle} (Principle~\ref{princ:agential_invariance}), character changes only through enacted acts, deliberate thoughts/cultivation, or explicit external forces---never ambient luck $\sigma_c\,dW_t$. Point-by-point evaluation across Criteria~A--E (Section~\ref{sec:phil_comparison_cpjd}, Table~\ref{tab:cadlag_vs_cpjd_phil}) confirms that C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$) is philosophically superior to Compound Poisson Jump-Diffusion ($\sigma_c > 0$) across ontology, Block~A/B separation, all five moral traditions (including Utilitarianism under known $\{t_k\}$), moral attribution, and calibrated epistemic humility, opening directly into endogenous threshold-triggered decision formation and continuous stream-of-consciousness limits in Working Draft~4.
 \end{enumerate}
 
 \renewcommand{\bibfont}{\small}

@@ -1,4 +1,4 @@
-\begin{thebibliography}{11}
+\begin{thebibliography}{16}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,6 +9,11 @@
 Aristotle.
 \newblock \emph{Nicomachean Ethics}.
 \newblock Hackett Publishing, 1999.
+
+\bibitem[Billingsley(1999)]{billingsley1999convergence}
+Patrick Billingsley.
+\newblock \emph{Convergence of Probability Measures}.
+\newblock John Wiley \& Sons, 2nd edition, 1999.
 
 \bibitem[Bogacz et~al.(2006)Bogacz, Brown, Moehlis, Holmes, and
   Cohen]{bogacz2006physics}
@@ -27,6 +32,11 @@ Alan~G. Hawkes.
 \newblock Spectra of some self-exciting and mutually exciting point processes.
 \newblock \emph{Biometrika}, 1971.
 
+\bibitem[James(1890)]{james1890principles}
+William James.
+\newblock \emph{The Principles of Psychology}.
+\newblock Henry Holt and Company, New York, 1890.
+
 \bibitem[Kant(1785)]{kant1785groundwork}
 Immanuel Kant.
 \newblock Groundwork of the metaphysics of morals.
@@ -36,6 +46,18 @@ Immanuel Kant.
 Ioannis Karatzas and Steven~E. Shreve.
 \newblock \emph{Brownian Motion and Stochastic Calculus}.
 \newblock Springer, 2nd edition, 1991.
+
+\bibitem[K{\"u}chler and Tappe(2008)]{kuchler2008bilateral}
+Uwe K{\"u}chler and Stefan Tappe.
+\newblock Bilateral gamma distributions and processes in financial mathematics.
+\newblock \emph{Stochastic Processes and their Applications}, 118\penalty0
+  (2):\penalty0 261--283, 2008.
+
+\bibitem[Madan et~al.(1998)Madan, Carr, and Chang]{madan1998variance}
+Dilip~B. Madan, Peter~P. Carr, and Eric~C. Chang.
+\newblock The variance gamma process and option pricing.
+\newblock \emph{European Finance Review}, 2\penalty0 (1):\penalty0 79--105,
+  1998.
 
 \bibitem[Nietzsche(1887)]{nietzsche1887genealogy}
 Friedrich Nietzsche.
@@ -52,6 +74,11 @@ Roger Ratcliff and Gail McKoon.
 \newblock The diffusion decision model: Theory and data for two-choice decision
   tasks.
 \newblock \emph{Neural Computation}, 2008.
+
+\bibitem[Sato(1999)]{sato1999levy}
+Ken-Iti Sato.
+\newblock \emph{L{\'e}vy Processes and Infinitely Divisible Distributions}.
+\newblock Cambridge University Press, 1999.
 
 \bibitem[Usher and McClelland(2001)]{usher2001time}
 Marius Usher and James~L. McClelland.
