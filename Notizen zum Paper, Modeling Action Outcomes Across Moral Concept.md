@@ -73,6 +73,9 @@ Accepted calmly as a natural phase of cosmic transformation ist eine bessere Pos
 
 ## Improvement needs, Anmerkungen
 
+[RSI Unleashed: AI Rewrites Its Own Weights (WSP)](https://www.youtube.com/watch?v=tRGGAFfL8Hg)
+Optimales Handeln ist ähnlich zum RSI Problem in der Hinsicht, dass man versucht das beste Modell anhand von Entscheidungen über die Architektur und der Gewichte über die Zeit zu erreichen.
+
 L2(Ξ, ν) does is a bad variable choice. We need to avoid Ξ variable.
 Aber im Paper https://arxiv.org/pdf/2609.01166 wird es ebenfalls verwendet!
 Nonparametric inference for density-dependent
@@ -183,3 +186,9 @@ Learning Algorithms
 - Does there exist a positive deceipt? Probably yes. But do not overinterpret and overuse it.
 - What should you do if you don't know the right path? Similar to nietzsche or common sense rule a more chaotic movement to stabilize and get a clear powerful direction.
 - Einfluss von Elternhaus und Liebe, Sozialleben
+
+
+### Additional interesting philosophies
+
+American billionaire philosophy
+[Атлант расправил плечи](https://www.youtube.com/shorts/lSWomAsoC7I)
