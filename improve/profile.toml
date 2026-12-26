@@ -13,15 +13,18 @@ target_ref = "HEAD"
 prompts_override_dir = "."
 push_reports = false
 
+[rubrics]
+# Maps core agent names to domain-named rubric files inside prompts_override_dir.
+errors = "rubric_weaknesses.md"
+
 [runner]
 # Uses tsi default model unless TSI_MODEL is set in the environment.
 timeout_s = 300
 max_retries = 2
 
 [limits]
-# Only improve + rsi are active here (no daily errors/summary/solutions loop).
-max_new_tasks_per_run = 0
-max_solutions_per_run = 0
+max_new_tasks_per_run = 5
+max_solutions_per_run = 5
 
 [improve]
 max_per_week = 2
@@ -32,7 +35,7 @@ allowed_areas = ["math-parity", "reproducibility", "latex", "simulation", "simpl
 [rsi]
 max_per_week = 2
 manifest_window_days = 7
-daily_agents = ["improve"]
+daily_agents = ["errors", "summary", "solutions"]
 allowed_areas = ["pipeline", "harness", "model", "research"]
 
 [alerts]
