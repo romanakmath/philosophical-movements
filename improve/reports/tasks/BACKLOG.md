@@ -17,7 +17,7 @@ Safe to extend:
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
 - count: 1
-- evidence: Verified via read: Arxiv-main-scripts/!main.log line ~1554 ends with 'LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.' — the committed !main.pdf is one latex pass behind its aux, so its cross-refs/page numbers can be wrong for readers (static scan i...[truncated]
+- evidence: Read Arxiv-main-scripts/!main.log (~line 1554): run still ends with 'LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.'; none of the 3 recent commits or changed_files touch Arxiv-main-scripts/, so the committed !main.pdf is still one pass behind its a...[truncated]
 - solution: none
 - area: reproducibility
 - auto_spec: no
@@ -31,8 +31,19 @@ Safe to extend:
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
 - count: 1
-- evidence: Verified via read: phil_movements_draft4.tex duplicates ~30 coordinate series from draft4_plot_coords.tex (all byte-identical today for figs 1–5, incl. \figFiveMortHist) and hand-transcribes ~20 scalars from draft4_sim_data.json (regime_table 14.0/29.34%/3.018, 11.756/-5.905/11.9...[truncated]
+- evidence: Read python_simulations/sim_draft4_decision_forming.py main(): rng = random.Random(20261213) — fully deterministic regen of draft4_sim_data.json is possible, but no stdlib parity-guard script exists yet; no commit touches python_simulations/ or the draft4 tex artifacts.
 - solution: none
 - area: math-parity
 - auto_spec: no
 - effort: M
+
+## [T-0003] Rerun pdflatex for Arxiv-main-scripts/!main to fix stale cross-references
+- state: open
+- src: checks
+- prio: p2
+- fp: d442c778cfbd59a9
+- first_seen: 2026-12-26
+- last_seen: 2026-12-26
+- count: 1
+- evidence: latex_log_warning in Arxiv-main-scripts/!main.log:1554 — 'LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.' verified by read of the log (pdfTeX build of main.tex dated 1 Dec 2026, log ends without a final clean pass); rubric-classified actionable bui...[truncated]
+- solution: solutions/T-0003.md

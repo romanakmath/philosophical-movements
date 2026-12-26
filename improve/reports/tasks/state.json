@@ -2,11 +2,11 @@
   "alerts": {},
   "gh_mirror": {},
   "hashes": {
-    "errors": "",
-    "improve": "53e236022f61a506350ec3ebe723caff85e9939e4aa0c36d10771ea453e0beb2",
+    "errors": "b140234e37b159a6bb709cdff4d13b8691b1d3aa28d4d8334851d75117b105e1",
+    "improve": "dc8b952f146860992ea32ab6e5b6ac5e16c07339e1f77ea833aef4c29145ea6d",
     "rsi": "",
-    "solutions": "",
-    "summary": ""
+    "solutions": "d9ed0af3248e523c483b95fb464b4899c632ede5435fae7cf2e97aac2ef93760",
+    "summary": "087ea997da19ff919fdf3cf7124338f3bbdc1d8789956908e405ddaad54ad33f"
   },
   "improve_meta": {
     "T-0001": {
@@ -30,13 +30,13 @@
   "last_artifacts": {
     "errors_date": "",
     "improve_date": "2026-12-26",
-    "improve_sha": "b1f97df3dadcb791058c197474b3ff9ef4f93943",
+    "improve_sha": "3f5b65bcd2f62d3deb584d61ae6d83bcb16afb1a",
     "improve_week": "2026-W52",
     "prev_summary_date": "",
     "rsi_anomaly_sig": "",
     "rsi_date": "",
     "rsi_week": "",
-    "summary_date": ""
+    "summary_date": "2026-12-26"
   },
   "pipeline_status": {
     "last_failure_alert_ms": 0,
@@ -45,11 +45,36 @@
     "last_success_date": "2026-12-26"
   },
   "rsi_meta": {},
-  "solutions_meta": {},
-  "task_meta": {},
+  "solutions_meta": {
+    "T-0003": {
+      "referenced_files": [
+        "Arxiv-main-scripts/!main.tex",
+        "Arxiv-main-scripts/!main.log"
+      ],
+      "stale": false,
+      "updated_date": "2026-12-26"
+    }
+  },
+  "task_meta": {
+    "T-0001": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798285109559
+    },
+    "T-0002": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798285109559
+    },
+    "T-0003": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798285109559
+    }
+  },
   "v": 1,
   "watermarks": {
-    "last_commit_sha": "b1f97df3dadcb791058c197474b3ff9ef4f93943",
+    "last_commit_sha": "3f5b65bcd2f62d3deb584d61ae6d83bcb16afb1a",
     "last_deployed_sha": "",
     "last_error_seen_ms": 0,
     "last_journal_cursor": "",

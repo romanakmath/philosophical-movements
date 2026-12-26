@@ -1,0 +1,183 @@
+{
+  "agents": {
+    "errors": {
+      "apis": [
+        "openai-completions"
+      ],
+      "attempts": 1,
+      "cost_total": 0.02163461,
+      "duration_s": 51.453,
+      "error": "",
+      "ok": true,
+      "phase1_count": 0,
+      "phase2_count": 1,
+      "prompt_hash": "dde6a834339f568d",
+      "providers": [
+        "zai"
+      ],
+      "requested_model": "zai/glm-5.3-flash",
+      "response_ids": [
+        "20261226193830a30e551f280b4d17",
+        "202612261938482bb03ed9c8094cf0",
+        "2026122619390819c65f893d524dce"
+      ],
+      "returned_models": [
+        "glm-5.3-flash"
+      ],
+      "short_circuited": false,
+      "tokens": {
+        "cache_read": 192,
+        "input": 127049,
+        "output": 5143,
+        "reasoning": 4663,
+        "total": 132384
+      }
+    },
+    "improve": {
+      "apis": [
+        "openai-completions"
+      ],
+      "attempts": 1,
+      "cost_total": 0.00835531,
+      "duration_s": 54.001,
+      "error": "",
+      "ok": true,
+      "prompt_hash": "31ab57ab6f8e5948",
+      "providers": [
+        "zai"
+      ],
+      "requested_model": "zai/glm-5.3-flash",
+      "response_ids": [
+        "20261226193950dcbfa48f257b4173",
+        "202612261940150df891ea70134264",
+        "20261226194020443bd3d0d644452d"
+      ],
+      "returned_models": [
+        "glm-5.3-flash"
+      ],
+      "short_circuited": false,
+      "tokens": {
+        "cache_read": 192,
+        "input": 38067,
+        "output": 5279,
+        "reasoning": 4245,
+        "total": 43538
+      },
+      "trigger": "daily-file-threshold"
+    },
+    "rsi": {
+      "apis": [],
+      "attempts": 0,
+      "cost_total": 0.0,
+      "duration_s": 0.0,
+      "error": "",
+      "ok": true,
+      "prompt_hash": "5b6023e69972283a",
+      "providers": [],
+      "requested_model": "zai/glm-5.3-flash",
+      "response_ids": [],
+      "returned_models": [],
+      "short_circuited": true,
+      "tokens": {
+        "cache_read": 0,
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "total": 0
+      },
+      "trigger": "skip-daily-watchdog"
+    },
+    "solutions": {
+      "apis": [
+        "openai-completions"
+      ],
+      "attempts": 1,
+      "cost_total": 0.00287416,
+      "duration_s": 18.877,
+      "error": "",
+      "ok": true,
+      "prompt_hash": "3ff88d527dd16f25",
+      "providers": [
+        "zai"
+      ],
+      "requested_model": "zai/glm-5.3-flash",
+      "response_ids": [
+        "20261226193931adef713fa6524f46",
+        "20261226193935b872c28a63a142a3",
+        "20261226193938e8b4926bedf941ee"
+      ],
+      "returned_models": [
+        "glm-5.3-flash"
+      ],
+      "short_circuited": false,
+      "tokens": {
+        "cache_read": 192,
+        "input": 12976,
+        "output": 1844,
+        "reasoning": 1118,
+        "total": 15012
+      }
+    },
+    "summary": {
+      "apis": [
+        "openai-completions"
+      ],
+      "attempts": 1,
+      "cost_total": 0.0007818,
+      "duration_s": 9.757,
+      "error": "",
+      "ok": true,
+      "prompt_hash": "72aa2550b38d325f",
+      "providers": [
+        "zai"
+      ],
+      "requested_model": "zai/glm-5.3-flash",
+      "response_ids": [
+        "20261226193921ce7c4dcbcace4a1a"
+      ],
+      "returned_models": [
+        "glm-5.3-flash"
+      ],
+      "short_circuited": false,
+      "tokens": {
+        "cache_read": 0,
+        "input": 1552,
+        "output": 1098,
+        "reasoning": 757,
+        "total": 2650
+      }
+    }
+  },
+  "date_label": "2026-12-26",
+  "delta": {
+    "new_count": 1,
+    "notes": [],
+    "overflow_count": 0,
+    "regressed_count": 0,
+    "verified_count": 0
+  },
+  "dry_run": false,
+  "improve": {
+    "new_tasks": [],
+    "notes": [],
+    "overflow_new": [],
+    "report": "improvements/2026-W52.md",
+    "stay_the_course": true,
+    "updated_ids": [
+      "T-0001",
+      "T-0002"
+    ]
+  },
+  "rsi": {},
+  "run_errors": [],
+  "run_id": "2026-12-26T123829",
+  "solutions": {
+    "marked_stale": [],
+    "written": [
+      "T-0003"
+    ]
+  },
+  "status": "ok",
+  "target_sha": "3f5b65bcd2f62d3deb584d61ae6d83bcb16afb1a",
+  "week_id": "2026-W52"
+}
