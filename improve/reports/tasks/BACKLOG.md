@@ -110,3 +110,35 @@ Safe to extend:
 - evidence: phil_movements_draft4.tex Def. def:coupled_two_layer eq (char_feedback) states generic mu_D = mu_0 + alpha_v v_t + alpha_C <C_t, w_P>, but sim_draft4_decision_forming.py simulate_coupled_life hardcodes virtue_level = dot(C_true, W_HAT['Virtue']) as the only projection in the drif...[truncated]
 - solution: solutions/T-0008.md
 - impact: maintenance
+
+## [T-0009] Sweep Table 2 payoff curves and regime parameters; make Balanced-dominance conditional
+- state: open
+- src: improve
+- prio: p2
+- fp: bfa06c83f8a3d7a9
+- first_seen: 2026-12-26
+- last_seen: 2026-12-26
+- count: 1
+- evidence: Promoted from improvements/2026-W52.md (overflow past max_per_week=2). simulate_coupled_life (~L437-460) hard-sets tanh payoff curves, W=2.6, and asymmetric Balanced thresholds (0.85/1.05); test grid over theta x {paper, theta-flat} payoffs x W x c_delay and state conditional dominance.
+- solution: none
+- area: model-assumptions
+- auto_spec: no
+- effort: M
+- impact: substantive
+- promoted_from: improvements/2026-W52.md
+
+## [T-0010] Add claim-provenance map to draft4: proved / MC-verified / asserted per numbered claim
+- state: open
+- src: improve
+- prio: p3
+- fp: b9fafa7575c144f6
+- first_seen: 2026-12-26
+- last_seen: 2026-12-26
+- count: 1
+- evidence: Promoted from improvements/2026-W52.md (overflow past max_per_week=2). draft4 abstract claims all theorems/figures verified, but ~L700 summary maps theorem-level bullets only; tracked T-0004..T-0007 each hit unproved/untested claim parts. Map every part to one status + ref.
+- solution: none
+- area: proof-rigor
+- auto_spec: no
+- effort: M
+- impact: substantive
+- promoted_from: improvements/2026-W52.md

@@ -25,6 +25,22 @@
         "python_simulations/draft4_sim_data.json"
       ],
       "updated_date": "2026-12-26"
+    },
+    "T-0009": {
+      "added_week": "2026-W52",
+      "referenced_files": [
+        "python_simulations/sim_draft4_decision_forming.py",
+        "Arxiv-main-scripts/phil_movements_draft4.tex"
+      ],
+      "updated_date": "2026-12-26"
+    },
+    "T-0010": {
+      "added_week": "2026-W52",
+      "referenced_files": [
+        "Arxiv-main-scripts/phil_movements_draft4.tex",
+        "python_simulations/sim_draft4_decision_forming.py"
+      ],
+      "updated_date": "2026-12-26"
     }
   },
   "last_artifacts": {
@@ -135,6 +151,16 @@
       "candidate_fix_sha": "",
       "candidate_fixed_at_ms": 0,
       "last_seen_ms": 1798286176534
+    },
+    "T-0009": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798290043977
+    },
+    "T-0010": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798290043977
     }
   },
   "v": 1,
