@@ -2,11 +2,11 @@
   "alerts": {},
   "gh_mirror": {},
   "hashes": {
-    "errors": "b140234e37b159a6bb709cdff4d13b8691b1d3aa28d4d8334851d75117b105e1",
-    "improve": "dc8b952f146860992ea32ab6e5b6ac5e16c07339e1f77ea833aef4c29145ea6d",
+    "errors": "8e78f3b3244bfac8d8e30e648fb38ee242ca57c37d9fefbae4905f3829644bf5",
+    "improve": "a02c6a282f220582c106189ad1d451594d342f38750a391fca69b0773a7d8b8d",
     "rsi": "",
-    "solutions": "d9ed0af3248e523c483b95fb464b4899c632ede5435fae7cf2e97aac2ef93760",
-    "summary": "087ea997da19ff919fdf3cf7124338f3bbdc1d8789956908e405ddaad54ad33f"
+    "solutions": "41432b525649e6354ddbb87532c501eba4354be2065a6c6fb6fb22d907dbeb0b",
+    "summary": "90fdecc326e009d54e83fd12cebb99ffda8d9a3b734900ca08f43607c3897cdc"
   },
   "improve_meta": {
     "T-0001": {
@@ -30,7 +30,7 @@
   "last_artifacts": {
     "errors_date": "",
     "improve_date": "2026-12-26",
-    "improve_sha": "3f5b65bcd2f62d3deb584d61ae6d83bcb16afb1a",
+    "improve_sha": "c10b88f0647eb8c7db286794d0552924bc06da15",
     "improve_week": "2026-W52",
     "prev_summary_date": "",
     "rsi_anomaly_sig": "",
@@ -53,28 +53,93 @@
       ],
       "stale": false,
       "updated_date": "2026-12-26"
+    },
+    "T-0004": {
+      "referenced_files": [
+        "Arxiv-main-scripts/phil_movements_draft4.tex",
+        "python_simulations/sim_draft4_decision_forming.py"
+      ],
+      "stale": false,
+      "updated_date": "2026-12-26"
+    },
+    "T-0005": {
+      "referenced_files": [
+        "Arxiv-main-scripts/phil_movements_draft4.tex",
+        "python_simulations/sim_draft4_decision_forming.py"
+      ],
+      "stale": false,
+      "updated_date": "2026-12-26"
+    },
+    "T-0006": {
+      "referenced_files": [
+        "Arxiv-main-scripts/phil_movements_draft4.tex",
+        "python_simulations/sim_draft4_decision_forming.py"
+      ],
+      "stale": false,
+      "updated_date": "2026-12-26"
+    },
+    "T-0007": {
+      "referenced_files": [
+        "Arxiv-main-scripts/phil_movements_draft4.tex",
+        "python_simulations/sim_draft4_decision_forming.py"
+      ],
+      "stale": false,
+      "updated_date": "2026-12-26"
+    },
+    "T-0008": {
+      "referenced_files": [
+        "Arxiv-main-scripts/phil_movements_draft4.tex",
+        "python_simulations/sim_draft4_decision_forming.py"
+      ],
+      "stale": false,
+      "updated_date": "2026-12-26"
     }
   },
   "task_meta": {
     "T-0001": {
       "candidate_fix_sha": "",
       "candidate_fixed_at_ms": 0,
-      "last_seen_ms": 1798285109559
+      "last_seen_ms": 1798286176534
     },
     "T-0002": {
       "candidate_fix_sha": "",
       "candidate_fixed_at_ms": 0,
-      "last_seen_ms": 1798285109559
+      "last_seen_ms": 1798286176534
     },
     "T-0003": {
       "candidate_fix_sha": "",
       "candidate_fixed_at_ms": 0,
       "last_seen_ms": 1798285109559
+    },
+    "T-0004": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798286176534
+    },
+    "T-0005": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798286176534
+    },
+    "T-0006": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798286176534
+    },
+    "T-0007": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798286176534
+    },
+    "T-0008": {
+      "candidate_fix_sha": "",
+      "candidate_fixed_at_ms": 0,
+      "last_seen_ms": 1798286176534
     }
   },
   "v": 1,
   "watermarks": {
-    "last_commit_sha": "3f5b65bcd2f62d3deb584d61ae6d83bcb16afb1a",
+    "last_commit_sha": "c10b88f0647eb8c7db286794d0552924bc06da15",
     "last_deployed_sha": "",
     "last_error_seen_ms": 0,
     "last_journal_cursor": "",
