@@ -1,0 +1,40 @@
+{
+  "alerts": {},
+  "gh_mirror": {},
+  "hashes": {
+    "errors": "",
+    "improve": "",
+    "rsi": "",
+    "solutions": "",
+    "summary": ""
+  },
+  "improve_meta": {},
+  "last_artifacts": {
+    "errors_date": "",
+    "improve_date": "",
+    "improve_sha": "",
+    "improve_week": "",
+    "prev_summary_date": "",
+    "rsi_anomaly_sig": "",
+    "rsi_date": "",
+    "rsi_week": "",
+    "summary_date": ""
+  },
+  "pipeline_status": {
+    "last_failure_alert_ms": 0,
+    "last_failure_sig": "",
+    "last_status": "unknown",
+    "last_success_date": ""
+  },
+  "rsi_meta": {},
+  "solutions_meta": {},
+  "task_meta": {},
+  "v": 1,
+  "watermarks": {
+    "last_commit_sha": "",
+    "last_deployed_sha": "",
+    "last_error_seen_ms": 0,
+    "last_journal_cursor": "",
+    "last_journal_ms": 0
+  }
+}

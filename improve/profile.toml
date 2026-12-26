@@ -1,0 +1,42 @@
+[project]
+name = "philosophical-movements"
+slug = "phil-mov"
+timezone = "Europe/Berlin"
+error_srcs = ["checks"]
+
+[paths]
+# All paths resolve relative to this profile's directory (improve/).
+reports_dir = "./reports"
+state_dir = "./reports/tasks"
+target_repo_dir = ".."
+target_ref = "HEAD"
+prompts_override_dir = "."
+push_reports = false
+
+[runner]
+# Uses tsi default model unless TSI_MODEL is set in the environment.
+timeout_s = 300
+max_retries = 2
+
+[limits]
+# Only improve + rsi are active here (no daily errors/summary/solutions loop).
+max_new_tasks_per_run = 0
+max_solutions_per_run = 0
+
+[improve]
+max_per_week = 2
+daily_min_files = 5
+stale_days = 30
+allowed_areas = ["math-parity", "reproducibility", "latex", "simulation", "simplicity"]
+
+[rsi]
+max_per_week = 2
+manifest_window_days = 7
+daily_agents = ["improve"]
+allowed_areas = ["pipeline", "harness", "model", "research"]
+
+[alerts]
+enable_telegram = false
+
+[github]
+enable = false
