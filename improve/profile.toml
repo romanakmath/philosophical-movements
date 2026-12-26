@@ -30,7 +30,7 @@ max_solutions_per_run = 5
 max_per_week = 2
 daily_min_files = 5
 stale_days = 30
-allowed_areas = ["math-parity", "reproducibility", "latex", "simulation", "simplicity"]
+allowed_areas = ["theory", "proof-rigor", "model-assumptions", "simulation-validity", "reproducibility"]
 
 [rsi]
 max_per_week = 2

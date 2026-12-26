@@ -12,7 +12,7 @@ Safe to extend:
 ## [T-0001] Rebuild !main.pdf: committed build ends with stale cross-reference warning
 - state: open
 - src: improve
-- prio: p2
+- prio: p3
 - fp: 4db05a141224c9a1
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
@@ -22,11 +22,12 @@ Safe to extend:
 - area: reproducibility
 - auto_spec: no
 - effort: S
+- impact: no-impact
 
 ## [T-0002] Add stdlib parity guard: draft4 inline coordinates/numbers vs generated artifacts
 - state: open
 - src: improve
-- prio: p2
+- prio: p3
 - fp: 7b00391ed2292f27
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
@@ -36,14 +37,16 @@ Safe to extend:
 - area: math-parity
 - auto_spec: no
 - effort: M
+- impact: no-impact
 
 ## [T-0003] Rerun pdflatex for Arxiv-main-scripts/!main to fix stale cross-references
 - state: open
 - src: checks
-- prio: p2
+- prio: p3
 - fp: d442c778cfbd59a9
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
 - count: 1
 - evidence: latex_log_warning in Arxiv-main-scripts/!main.log:1554 — 'LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.' verified by read of the log (pdfTeX build of main.tex dated 1 Dec 2026, log ends without a final clean pass); rubric-classified actionable bui...[truncated]
 - solution: solutions/T-0003.md
+- impact: no-impact

@@ -214,6 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         apply_improve_outputs,
         apply_rsi_outputs,
         apply_solutions_outputs,
+        write_stance_doc,
     )
     from tsi.runner import run_pi_agent
     from tsi.scrub import compute_fingerprint
@@ -449,6 +450,21 @@ def main(argv: list[str] | None = None) -> int:
         atomic_write_text(backlog_path, render_backlog_doc(backlog_doc, project_name=cfg.project_name))
     atomic_write_json(state_path, state)
 
+    total_cost = sum(
+        float(m.get("cost_total", 0.0) or 0.0) for m in agents_manifest.values() if isinstance(m, dict)
+    )
+    stance_rel = write_stance_doc(
+        cfg.reports_dir,
+        project_name=cfg.project_name,
+        tasks=tasks,
+        date_label=date_label,
+        target_sha=target.get("target_sha", ""),
+        deployed_sha="",
+        last_run_status=status,
+        last_run_cost=total_cost if total_cost > 0 else None,
+        run_id=run_id,
+    )
+
     manifest: dict[str, Any] = {
         "run_id": run_id,
         "date_label": date_label,
@@ -457,6 +473,7 @@ def main(argv: list[str] | None = None) -> int:
         "dry_run": False,
         "status": status,
         "run_errors": errors_list,
+        "stance_report": stance_rel,
         "delta": {
             "new_count": len(delta_summary["new_tasks"]),
             "regressed_count": len(delta_summary["regressions"]),

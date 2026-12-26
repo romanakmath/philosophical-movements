@@ -19,10 +19,10 @@ Clone `towards-self-improvement` side-by-side next to this repository (no `pip i
 
 | Agent | Role in `philosophical-movements` | Output |
 |---|---|---|
-| `errors` | Paper weaknesses, inconsistencies, logical gaps, and `$0` check defects (rubric: `rubric_weaknesses.md`, `src: checks`) | `reports/tasks/BACKLOG.md` |
-| `summary` | Priority rollup over `BACKLOG.md` and triage delta | `reports/daily/YYYY-MM-DD.md` |
+| `errors` | Paper substance, weaknesses, logical gaps, and `$0` check defects (rubric: `rubric_weaknesses.md`, `src: checks`) | `reports/tasks/BACKLOG.md` |
+| `summary` | Priority rollup over `BACKLOG.md` ordered by impact tier (`blocking` → `substantive` → `maintenance` → `no-impact`) | `reports/daily/YYYY-MM-DD.md` |
 | `solutions` | Revision/proof/fix specs for open `p0`–`p2` tasks without `auto_spec: no` | `reports/solutions/T-NNNN.md` |
-| `improve` | Structural math-parity, reproducibility, LaTeX, simulation, and simplicity bets (`auto_spec: no`) | `reports/improvements/YYYY-Www.md` |
+| `improve` | Theory, proof-rigor, model-assumption, simulation-validity, and reproducibility bets (`auto_spec: no`) | `reports/improvements/YYYY-Www.md` |
 | `rsi` | Review-loop and harness watchdog, propose-only (`auto_spec: no`) | `reports/rsi/YYYY-Www.md` |
 
 ## Layout
@@ -35,7 +35,7 @@ Clone `towards-self-improvement` side-by-side next to this repository (no `pip i
 | `rubric_rsi.md` | Review-loop rubric appended to the core `rsi` prompt |
 | `collect.py` | Stdlib-only `$0` checks (Python syntax, LaTeX refs/bibs/logs, commit-date artifact freshness, figure policy, optional temp-dir simulation runs) |
 | `run.py` | Thin wrapper running `errors -> summary -> solutions -> improve -> rsi` via sibling `towards-self-improvement`; never auto-commits or pushes |
-| `reports/` | Committed shared outputs (`tasks/`, `daily/`, `solutions/`, `improvements/`, `rsi/`, `runs/`) |
+| `reports/` | Committed shared outputs (`STANCE.md`, `tasks/`, `daily/`, `solutions/`, `improvements/`, `rsi/`, `runs/`) |
 
 ## Commands
 
