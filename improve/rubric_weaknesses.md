@@ -7,8 +7,8 @@ In this research repository, the `errors` agent plays the role of **substantive 
 ## Impact Tiers & Priority Rubric
 
 1. **`p0` / `blocking`** — Fatal contradiction between definitions, axioms, assumptions, signs, boundary conditions, lemmas/theorems, or core claims; invalid proof step breaking a main result.
-2. **`p1` / `substantive`** — Major logical gap, unstated/fragile hypothesis, unjustified parameter or model choice driving conclusions, missing counterexample/rival interpretation, or genuine theory-vs-simulation mismatch.
-3. **`p2` / `maintenance`** — Minor mathematical inconsistency, ambiguous notation affecting comprehension, or reproducible hard check failure in `new_error_events`.
+2. **`p1` / `substantive`** — Major logical gap, unstated/fragile hypothesis, unjustified parameter or model choice driving conclusions, missing counterexample/rival interpretation, genuine theory-vs-simulation mismatch, or any false mathematical statement, invalid proof step, or claim contradicted by the paper's own parameters — even when the headline conclusion can be salvaged by rewriting the proof or weakening the claim.
+3. **`p2` / `maintenance`** — Ambiguous notation, missing exposition, minor wording clarifications where the math itself is correct, or reproducible non-fatal check failures in `new_error_events`.
 4. **`p3` / `no-impact`** — Actionable LaTeX build/rerun warning (e.g. `!main.log:1554`) or minor hygiene item that does not hinder thinking. Ignore harmless `Package microtype Warning: Unable to apply patch 'footnote'`.
 
 ## Phase 1 & Phase 2 Rules

@@ -66,38 +66,38 @@ Safe to extend:
 ## [T-0005] Drop false (Delta-tau_k, Y_k) independence claim in Theorem 2 proof; restate via renewal-reward CLT for i.i.d. pairs
 - state: open
 - src: checks
-- prio: p2
+- prio: p1
 - fp: 8dc2431aaeb6f70d
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
 - count: 1
 - evidence: Proof of thm:stream_donsker_limit asserts '(Delta-tau_k, Y_k) are independent' 'by Girsanov symmetry'; under mu_D != 0 exit side and latency are dependent (tilt e^{+-mu*theta/sigma^2 - mu^2 t/2 sigma^2} makes fast +theta exits likelier under mu>0). sim_draft4_decision_forming.py ...[truncated]
 - solution: solutions/T-0005.md
-- impact: maintenance
+- impact: substantive
 
 ## [T-0006] Prove or downgrade the 'calibrated' pre-decisional hitting forecast in Prop. 1(iii)
 - state: open
 - src: checks
-- prio: p2
+- prio: p1
 - fp: ecd5dc2c08afb0ef
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
 - count: 1
 - evidence: phil_movements_draft4.tex Prop. expost_equivalence proof substitutes sigma_eff^2 = sigma_D^2*h + P_{t,DD} into the Bachelier CDF as if per-time sigma_D*sqrt(h), with tilt exp(2 mu g/(sigma_eff^2/h)) — exact only when P=0; correct treatment needs integration over the (D_hat, mu_ha...[truncated]
 - solution: solutions/T-0006.md
-- impact: maintenance
+- impact: substantive
 
 ## [T-0007] Correct Prop. 1(i) underdispersion claim: IG count Fano sigma_D^2/(mu_D*theta_+) exceeds 1 unless mu_D*theta_+ > sigma_D...[truncated]
 - state: open
 - src: checks
-- prio: p2
+- prio: p1
 - fp: 1b88c7bae9b06565
 - first_seen: 2026-12-26
 - last_seen: 2026-12-26
 - count: 1
 - evidence: Prop. expost_equivalence item 1 asserts 'underdispersed Fano factor < 1 when mu_D > 0' citing the Inverse-Gaussian/Wald law of Thm 1 part 3 (IG(theta_+/mu_D, theta_+^2/sigma_D^2)); renewal-count Fano = Var[tau]/E[tau]^2 = sigma_D^2/(mu_D*theta_+), which with the paper's own Balan...[truncated]
 - solution: solutions/T-0007.md
-- impact: maintenance
+- impact: substantive
 
 ## [T-0008] Specify which w_P drives mu_D in Table 2 coupled simulations (sim uses Virtue projection only)
 - state: open
