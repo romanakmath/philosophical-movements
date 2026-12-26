@@ -1,0 +1,87 @@
+{
+  "agents": {
+    "improve": {
+      "apis": [
+        "openai-completions"
+      ],
+      "attempts": 1,
+      "cost_total": 0.06155992,
+      "duration_s": 140.531,
+      "error": "",
+      "ok": true,
+      "prompt_hash": "31ab57ab6f8e5948",
+      "providers": [
+        "zai"
+      ],
+      "requested_model": "zai/glm-5.3-flash",
+      "response_ids": [
+        "202612261849129d8a8f8a4fcf4e75",
+        "20261226184921fb38dbfd1f5a451e",
+        "202612261849274b147376281b4bdb",
+        "2026122618493289a5f2c04aaa4764",
+        "20261226184939ba4abe03f64b4f82",
+        "20261226184954724ec39a1da04e00",
+        "2026122618500559e40d04176a42a6",
+        "2026122618501350f703a2f88b40af",
+        "20261226185016b15e1dfd10934b37",
+        "202612261850194fc89e85b35d4bd2",
+        "2026122618502204e896a1da7945c5",
+        "2026122618502493c8dc02b88a4b32",
+        "20261226185028e892065fc59b472a",
+        "20261226185030fc5633ede7074499",
+        "20261226185032021571bc17e04a61",
+        "20261226185045b1c72faf3583488a",
+        "2026122618504908e20bbcd14b4ba7"
+      ],
+      "returned_models": [
+        "glm-5.3-flash"
+      ],
+      "short_circuited": false,
+      "tokens": {
+        "cache_read": 1004864,
+        "input": 167790,
+        "output": 12491,
+        "reasoning": 9837,
+        "total": 1185145
+      },
+      "trigger": "deep"
+    }
+  },
+  "date_label": "2026-12-26",
+  "delta": {
+    "new_count": 2,
+    "regressed_count": 0,
+    "verified_count": 0
+  },
+  "dry_run": false,
+  "outputs": {
+    "improve": {
+      "new_tasks": [
+        {
+          "area": "reproducibility",
+          "prio": "p2",
+          "src": "improve",
+          "task_id": "T-0001",
+          "title": "Rebuild !main.pdf: committed build ends with stale cross-reference warning"
+        },
+        {
+          "area": "math-parity",
+          "prio": "p2",
+          "src": "improve",
+          "task_id": "T-0002",
+          "title": "Add stdlib parity guard: draft4 inline coordinates/numbers vs generated artifacts"
+        }
+      ],
+      "notes": [],
+      "overflow_new": [],
+      "report": "improvements/2026-W52.md",
+      "stay_the_course": false,
+      "updated_ids": []
+    }
+  },
+  "run_errors": [],
+  "run_id": "2026-12-26T114910",
+  "status": "ok",
+  "target_sha": "b1f97df3dadcb791058c197474b3ff9ef4f93943",
+  "week_id": "2026-W52"
+}

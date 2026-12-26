@@ -3,17 +3,35 @@
   "gh_mirror": {},
   "hashes": {
     "errors": "",
-    "improve": "",
+    "improve": "53e236022f61a506350ec3ebe723caff85e9939e4aa0c36d10771ea453e0beb2",
     "rsi": "",
     "solutions": "",
     "summary": ""
   },
-  "improve_meta": {},
+  "improve_meta": {
+    "T-0001": {
+      "added_week": "2026-W52",
+      "referenced_files": [
+        "Arxiv-main-scripts/!main.log",
+        "Arxiv-main-scripts/!main.pdf"
+      ],
+      "updated_date": "2026-12-26"
+    },
+    "T-0002": {
+      "added_week": "2026-W52",
+      "referenced_files": [
+        "Arxiv-main-scripts/phil_movements_draft4.tex",
+        "python_simulations/draft4_plot_coords.tex",
+        "python_simulations/draft4_sim_data.json"
+      ],
+      "updated_date": "2026-12-26"
+    }
+  },
   "last_artifacts": {
     "errors_date": "",
-    "improve_date": "",
-    "improve_sha": "",
-    "improve_week": "",
+    "improve_date": "2026-12-26",
+    "improve_sha": "b1f97df3dadcb791058c197474b3ff9ef4f93943",
+    "improve_week": "2026-W52",
     "prev_summary_date": "",
     "rsi_anomaly_sig": "",
     "rsi_date": "",
@@ -23,15 +41,15 @@
   "pipeline_status": {
     "last_failure_alert_ms": 0,
     "last_failure_sig": "",
-    "last_status": "unknown",
-    "last_success_date": ""
+    "last_status": "ok",
+    "last_success_date": "2026-12-26"
   },
   "rsi_meta": {},
   "solutions_meta": {},
   "task_meta": {},
   "v": 1,
   "watermarks": {
-    "last_commit_sha": "",
+    "last_commit_sha": "b1f97df3dadcb791058c197474b3ff9ef4f93943",
     "last_deployed_sha": "",
     "last_error_seen_ms": 0,
     "last_journal_cursor": "",
