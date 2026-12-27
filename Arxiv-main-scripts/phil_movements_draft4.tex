@@ -308,6 +308,10 @@ Fix linear philosophical projection $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ (o
 \end{enumerate}
 \end{definition}
 
+\begin{remark}[Resolution Note --- STANCE T-0008 (Working Draft~5)]
+In the simulations of this draft (\texttt{sim\_draft4\_decision\_forming.py}, Table~\ref{tab:coupled_regimes}), the character-feedback projection in~\eqref{eq:char_feedback} is instantiated uniformly as $\hat{\mathbf{w}}_{\cP} := \hat{\mathbf{w}}_{\mathrm{Virtue}}$ across every reported regime. Working Draft~5 explicitly separates the internal feedback vector $\hat{\mathbf{w}}_{\mathrm{fb}}$ from the evaluating conception $\hat{\mathbf{w}}_{\cP}$ and reports sensitivity sweeps over $\hat{\mathbf{w}}_{\mathrm{fb}} \in \{\mathrm{Virtue}, \mathrm{Util}, \mathrm{Stoic}\}$.
+\end{remark}
+
 A critical structural property connects this richer generative model back to Draft~3's empirical inference pipeline:
 
 \begin{proposition}[Ex-Ante Semi-Markov Dynamics vs.\ Ex-Post Regime~1 GP Equivalence]
@@ -323,6 +327,10 @@ Let $(\mathbf{C}_t^{\mathrm{obs}}, D_t)$ obey Definition~\ref{def:coupled_two_la
 \begin{proof}
 (1) Conditional on $(\mathbf{C}_t, v_t)$, the first-passage law of $D_t$ depends on the full elapsed sojourn since $t_{\mathrm{ep}}$ and satisfies~\eqref{eq:ddm_density} in the constant-drift limit, violating the memoryless property of Poisson arrivals. (2) Once $\{t_k\}$ are observed and fixed, the outer transition between $t_k$ and $t_{k+1}$ uses only the exact linear-Gaussian IOU semigroup $\bm{\Phi}_{\mathrm{cum}}(d), \mathbf{Q}_{\mathrm{cum}}(d)$ from Draft~3 Proposition~2, while jump variance enters exclusively at $P_{XX}(t_k)$. (3) With linear Gaussian observation $y_s^{(D)}$, exact 2-state Kalman filtering updates $(\hat{D}_t, \hat{\mu}_D)$ with posterior variance $P_t^{(D)}$; substituting remaining gap $g_t = \theta_+ - \hat{D}_t$ into the Bachelier/Inverse-Gaussian hitting CDF $\Phi(\frac{\hat{\mu}_D h - g_t}{\sigma_{\mathrm{eff}}}) + \exp(\frac{2\hat{\mu}_D g_t}{\sigma_{\mathrm{eff}}^2/h})\Phi(\frac{-\hat{\mu}_D h - g_t}{\sigma_{\mathrm{eff}}})$ ($\sigma_{\mathrm{eff}}^2 = \sigma_D^2 h + P_{t,DD}^{(D)}$) provides a calibrated imminent-jump forecast.
 \end{proof}
+
+\begin{remark}[Resolution Note --- STANCE T-0006 \& T-0007 (Working Draft~5)]
+Two refinements are resolved in Working Draft~5 while preserving the main conclusions above: (i) for Part~(1), the exact asymptotic renewal-count Fano factor of the one-barrier Inverse-Gaussian law is $\Var(\Delta\tau)/\E[\Delta\tau]^2 = \sigma_D^2/(\mu_D\theta_+)$, which is underdispersed ($<1$) \emph{if and only if} $\mu_D\theta_+ > \sigma_D^2$ (not merely $\mu_D > 0$; at $\mu_D=0.45, \sigma_D=0.70$, Rush gives $3.63$, Balanced $1.28$, and Paralysis $0.45$, whereas two-barrier symmetric Wald exit retains $\mathrm{CV}^2 < 1$); (ii) for Part~(3), the closed-form Bachelier substitution is a plug-in approximation exact only in the limit $P_{t,DD}^{(D)} \to 0$ (and Working Draft~5 reconciles the $P/h$ vs.\ $2P/h$ tilt factor used in \texttt{sim\_draft4\_decision\_forming.py}), whereas a calibrated forecast requires $2\mathrm{D}$ Gauss--Hermite integration over the Gaussian posterior of $(D_t, \mu_D) \mid y_{1:t}^{(D)}$.
+\end{remark}
 
 \begin{table}[tbp]
 \centering
@@ -347,6 +355,10 @@ Table~\ref{tab:coupled_regimes} and Figure~\ref{fig:coupled_anticipation} valida
     \item \textbf{Rush vs.\ Balanced vs.\ Paralysis:} Shallow rush thresholds ($\theta = 0.30$) react quickly ($0.26\text{ yr}$) but commit $29.3\%$ wrong-pole errors and $4.12$ Kantian forbidden boundary violations per life. Over-deliberate paralysis ($\theta = 2.40$) eliminates violations ($0.00$) yet forfeits $11.9$ of $14$ life opportunities, driving net Utilitarian payoff negative ($-5.91$). Balanced deliberation ($\theta_+ = 0.85, \theta_- = 1.05$) cuts errors nearly tenfold ($3.2\%$) and achieves the highest cumulative score across \emph{every} philosophy.
     \item \textbf{Ex-post filter \& pre-decisional anticipation:} Conditioned on the Balanced trajectory's realized crossing times $\{\tau_k\}$, Draft~3's C\`adl\`ag Jump IOU filter lowers noisy observation RMSE from $0.3913$ (Pure IOU) to $0.0729$ ($81.4\%$ reduction). Simultaneously, tracking noisy internal cues $y_s^{(D)}$ drives $0.5$-yr crossing anticipation from $0.000$ up to $0.840$ just before the actual jump at $\tau_1 = 5.90\text{ yr}$, far outperforming a static Poisson hazard ($0.120$, Figure~\ref{fig:coupled_anticipation}(b)).
 \end{itemize}
+
+\begin{remark}[Resolution Note --- STANCE T-0009 (Working Draft~5)]
+The dominance of Balanced deliberation in Table~\ref{tab:coupled_regimes} is conditional on the quality-coupled payoff curve $q(\theta)$, moderate deadline/urgency ($W=2.6, c=0.22$), and asymmetric barriers ($0.85/1.05$). Working Draft~5 sweeps $\theta \times \{q(\theta), q\equiv 1\} \times (W,c) \times \hat{\mathbf{w}}_{\mathrm{fb}}$ and shows that switching to flat payoffs or tight crises pulls Utilitarianism toward faster thresholds ($\theta = 0.30$--$0.55$) while Kantian non-compensability holds $\theta^*_{\mathrm{Kant}}$ higher.
+\end{remark}
 
 \begin{figure}[tbp]
 \centering
@@ -437,6 +449,10 @@ Let $\beta := \mu_D/\sigma_D^2 > 0$ and $x := 2\beta\theta > 0$. Differentiating
 $V_{\mathrm{Util}}'(\theta) = \frac{(U_+ - U_-)\beta}{2\cosh^2(\beta\theta)} - \frac{c}{\mu_D}\big(\tanh(\beta\theta) + \frac{\beta\theta}{\cosh^2(\beta\theta)}\big) = \frac{1}{2\cosh^2(\beta\theta)}\big[(U_+ - U_-)\beta - \frac{c}{\mu_D}(\sinh(x) + x)\big]$. At $\theta = 0$, $V_{\mathrm{Util}}'(0^+) = \frac{1}{2}(U_+ - U_-)\beta > 0$. Since $f(x) := \sinh(x) + x$ is strictly increasing with $f(0)=0$ and $f(\infty)=\infty$, $V_{\mathrm{Util}}'(\theta)$ is positive for $x < x^*$ and negative for $x > x^*$, yielding the unique global optimum~\eqref{eq:util_foc}.
 \end{proof}
 
+\begin{remark}[Resolution Note --- STANCE T-0004 (Working Draft~5)]
+Proposition~\ref{prop:util_opt} and~\eqref{eq:util_foc} hold strictly under $\theta$-independent stakes ($U_+, U_-$ fixed, i.e.\ the quality-scaling channel of Definition~\ref{def:coupled_two_layer}(3) switched off). When quality coupling $q(\theta) = 0.55 + 0.45\tanh(\theta/0.65)$ is active, $V'(0^+) > 0$ survives \emph{a fortiori} while the optimal threshold shifts strictly upward ($\theta^*_{\mathrm{const}} \to \theta^*_{\mathrm{aug}}$: $0.6980 \to 0.8338$ at $c=0.40$; $1.4250 \to 1.5162$ at $c=0.10$), documented in Working Draft~5.
+\end{remark}
+
 \subsection{Kantianism, Virtue Ethics, Stoicism, and Active Nihilism}
 
 \begin{enumerate}
@@ -479,6 +495,10 @@ Fix $\mu_D \in \R$, $\sigma_D > 0$, and let $N_t^{(\theta)} := \sum_{k \ge 1} \b
 \begin{proof}
 By Theorem~\ref{thm:wald_logit}, $2p_+(\theta) - 1 = \tanh(\mu_D\theta/\sigma_D^2)$, giving $\E[\Delta X_k^{(\theta)}] = c_0\theta\tanh(\mu_D\theta/\sigma_D^2)$ and exact cancellation~\eqref{eq:exact_drift_cancel}. By Girsanov symmetry, $(\Delta\tau_k^{(\theta)}, Y_k)$ are independent with $\Delta\tau_k^{(\theta)} = \theta^2 \tilde{\tau}_k^{(\theta)}$ where $\E[\tilde{\tau}_k^{(\theta)}] \to \sigma_D^{-2}$ and $\Var(\tilde{\tau}_k^{(\theta)}) \to \frac{2}{3}\sigma_D^{-4} < \infty$. Defining centered i.i.d.\ cycle residuals $Z_k^{(\theta)} := \Delta X_k^{(\theta)} - c_0\mu_D\Delta\tau_k^{(\theta)}$ yields $\E[Z_k^{(\theta)}] = 0$ and $\Var(Z_k^{(\theta)}) = c_0^2\theta^2 + O(\theta^4)$, so Anscombe's / Donsker's theorem on $N_t^{(\theta)}/\lambda(\theta) \xrightarrow{\mP} t$ gives~\eqref{eq:donsker_stream}. Part~(2) applies the same martingale limit to $v_t^{(\theta)} = e^{-\kappa t}v_0 + \sum_{\tau_k^{(\theta)} \le t} e^{-\kappa(t-\tau_k^{(\theta)})} c_v\theta Y_k$.
 \end{proof}
+
+\begin{remark}[Resolution Note --- STANCE T-0005 (Working Draft~5)]
+While exact Girsanov factorization makes $(\Delta\tau_k^{(\theta)}, Y_k)$ independent for strictly symmetric constant-drift barriers $(-\theta, +\theta)$ starting at $d_0=0$, independence breaks immediately under asymmetric barriers ($\theta_+ \neq \theta_-$) or biased starts ($d_0 \neq 0$). Working Draft~5 proves Theorem~\ref{thm:stream_donsker_limit} via the strictly more general strong-Markov renewal-reward functional CLT for i.i.d.\ cycle pairs $(\Delta\tau_k^{(\theta)}, Y_k)$ with $\Var(Z_k^{(\theta)}) = c_0^2\theta^2 + O(\theta^3)$, requiring no within-pair independence.
+\end{remark}
 
 Theorem~\ref{thm:stream_donsker_limit} clarifies a crucial conceptual link back to Working Draft~3: continuous diffusion~\eqref{eq:donsker_stream} is philosophically illegitimate when introduced as passive ambient luck ($\sigma_c\,dW_t$), \emph{yet can emerge legitimately as an endogenous limit of infinitely frequent conscious micro-choices}---or, even more realistically in Part~(2), feed the $C^1$ habit velocity $v_t$ while keeping character smooth between major external deeds.
 
@@ -619,7 +639,7 @@ Notice how Proposition~\ref{prop:ig_renewal_bridge} unifies Draft~3's bridges ac
 \begin{itemize}
     \item In the \textbf{Compound Poisson Bridge}, exponential inter-arrivals satisfy $\E[N_t \mid N_T = n]/n = t/T$ with Binomial count variance $n\frac{t}{T}(1-\frac{t}{T})$.
     \item In the \textbf{Action-Count Bridge} (known $\{t_k\}$), $N_t = N(t)$ is deterministic so $\Var(N_t \mid N_T = n) = 0$.
-    \item In the \textbf{IG/Wald Threshold Renewal Bridge} ($\mu_D > 0$), gestation intervals $\Delta\tau_k$ are underdispersed (more rhythmic than Poisson), smoothing the step-mean slightly while cutting mid-life uncertainty substantially: in Figure~\ref{fig:util_and_bridges}(b) ($X_0=0 \to X_{20}=5$, $N_{20}=6$, $\sigma_J=0.45$), mid-life standard deviation at $t=10$ drops by \textbf{$37.9\%$} from $1.138$ (Poisson) to $0.707$ (IG renewal).
+    \item In the \textbf{IG/Wald Threshold Renewal Bridge} ($\mu_D > 0$), gestation intervals $\Delta\tau_k$ are underdispersed (more rhythmic than Poisson), smoothing the step-mean slightly while cutting mid-life uncertainty substantially: in Figure~\ref{fig:util_and_bridges}(b) ($X_0=0 \to X_{20}=5$, $N_{20}=6$, $\sigma_J=0.45$), mid-life standard deviation at $t=10$ drops by \textbf{$37.9\%$} from $1.138$ (Poisson) to $0.707$ (IG renewal). \emph{(Resolution Note --- STANCE~T-0007: strict one-barrier IG underdispersion requires $\mu_D\theta_+ > \sigma_D^2$, which is satisfied in Figure~\ref{fig:util_and_bridges}(b) with $\mathrm{CV}^2 = \mu_{\mathrm{IG}}/\lambda_{\mathrm{IG}} = 2.95/24.0 = 0.123 < 1$; see Working Draft~5.)}
 \end{itemize}
 
 \begin{figure}[tbp]
@@ -691,6 +711,10 @@ All simulation and plotting scripts live in \texttt{python\_simulations/} (\text
     \item \textbf{Propositions~\ref{prop:util_opt}--\ref{prop:ig_renewal_bridge}:} Exact optimality~\eqref{eq:util_foc} verified at $\theta^*_{\mathrm{Util}} = 0.6980$ ($V^*=0.6360$) and $1.4250$ ($V^*=1.0632$); $12{,}000$-path conditional IG renewal bridge confirms tightened mid-life spread ($0.707$ vs.\ $1.138$ SD).
     \item \textbf{Theorem~\ref{thm:stream_donsker_limit} \& Propositions~\ref{prop:bg_stream_mortality}--\ref{prop:kant_stream_dichotomy}:} Across $\theta \in \{0.45, 0.20, 0.08, 0.04\}$ ($600$--$1200$ MC lives), thought counts scale $36.6 \to 4485.4$ while $\E[X_{20}] \approx 5.00$, $\mathrm{SD}[X_{20}] \approx 2.68$, and momentum $\mathrm{SD}[v_{20}] \approx 0.24$ hold invariant; Bilateral Gamma ($\sigma_c=0$) matches $5.066 \pm 2.693$; and $10{,}000$ Gompertz--Makeham lifetimes verify~\eqref{eq:mortality_moments} ($13.627 \pm 6.054$ vs.\ exact $13.679 \pm 6.062$).
 \end{itemize}
+
+\begin{remark}[Resolution Note --- STANCE T-0002 \& T-0010 (Working Draft~5)]
+Working Draft~5 provides a complete claim-by-claim Claim-Provenance Map distinguishing proved, MC-verified, quadrature-calibrated, and conditional results across all numbered statements, paired with an automated Python~3 stdlib parity guard (\texttt{verify\_draft5\_parity.py}) verifying inline coordinates and table entries against generated simulation JSON artifacts.
+\end{remark}
 
 %======================================================================
 \section{Conclusion}

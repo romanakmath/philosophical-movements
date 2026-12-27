@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  12 DEC 2026 18:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 14:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1527,9 +1527,14 @@ nput line 334.
 
 [23]
 
-[24] (./phil_movements_draft1.bbl)
+[24]
+LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <10> not available
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 824.
+ (./phil_movements_draft1.bbl
 
-[25] (./phil_movements_draft1.aux)
+[25])
+
+[26] (./phil_movements_draft1.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1538,11 +1543,11 @@ Package rerunfilecheck Info: File `phil_movements_draft1.out' has not changed.
 (rerunfilecheck)             Checksum: ADC880D69A5F6A2E29BE6411F516F64D;7451.
  ) 
 Here is how much of TeX's memory you used:
- 51529 strings out of 473190
- 1186821 string characters out of 5715800
+ 51542 strings out of 473190
+ 1187017 string characters out of 5715800
  1733681 words of memory out of 5000000
- 73239 multiletter control sequences out of 15000+600000
- 649101 words of font info for 472 fonts, out of 8000000 for 9000
+ 73244 multiletter control sequences out of 15000+600000
+ 649965 words of font info for 476 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  113i,19n,115p,3001b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
@@ -1570,13 +1575,14 @@ s/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/
 type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fo
 nts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/texmf-dist
 /fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/t
-ype1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/t
-imes/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr
-8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on phil_movements_draft1.pdf (25 pages, 473357 bytes).
+ype1/urw/courier/ucrro8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/ur
+w/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/ut
+mbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb>
+</usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on phil_movements_draft1.pdf (26 pages, 483274 bytes).
 PDF statistics:
- 573 PDF objects out of 1000 (max. 8388607)
- 481 compressed objects within 5 object streams
- 172 named destinations out of 1000 (max. 500000)
- 77493 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 585 PDF objects out of 1000 (max. 8388607)
+ 490 compressed objects within 5 object streams
+ 175 named destinations out of 1000 (max. 500000)
+ 78005 words of extra memory for PDF output out of 89155 (max. 10000000)
 

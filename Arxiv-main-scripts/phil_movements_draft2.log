@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  12 DEC 2026 23:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 14:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1597,11 +1597,16 @@ s foreground'...
 
 [28]
 
-[29] (./phil_movements_draft2.bbl
+[29]
+Package hyperref Info: bookmark level for unknown remark defaults to 0 on input
+ line 1318.
+ (./phil_movements_draft2.bbl
 
-[30])
+[30]
 
-[31] (./phil_movements_draft2.aux)
+[31])
+
+[32] (./phil_movements_draft2.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1610,10 +1615,10 @@ Package rerunfilecheck Info: File `phil_movements_draft2.out' has not changed.
 (rerunfilecheck)             Checksum: 929AE67E9575AAB0B3D736DD8D909369;12361.
  ) 
 Here is how much of TeX's memory you used:
- 52525 strings out of 473190
- 1211862 string characters out of 5715800
+ 52532 strings out of 473190
+ 1212020 string characters out of 5715800
  1772868 words of memory out of 5000000
- 74148 multiletter control sequences out of 15000+600000
+ 74152 multiletter control sequences out of 15000+600000
  669720 words of font info for 488 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  113i,19n,115p,2697b,2347s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1654,10 +1659,10 @@ ourier/ucrro8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/ut
 mb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb>
 </usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/loca
 l/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on phil_movements_draft2.pdf (31 pages, 641040 bytes).
+Output written on phil_movements_draft2.pdf (32 pages, 644498 bytes).
 PDF statistics:
- 906 PDF objects out of 1000 (max. 8388607)
- 747 compressed objects within 8 object streams
- 230 named destinations out of 1000 (max. 500000)
+ 912 PDF objects out of 1000 (max. 8388607)
+ 752 compressed objects within 8 object streams
+ 233 named destinations out of 1000 (max. 500000)
  94461 words of extra memory for PDF output out of 106986 (max. 10000000)
 

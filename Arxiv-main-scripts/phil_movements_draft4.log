@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  13 DEC 2026 16:58
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 14:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1512,13 +1512,17 @@ t line 117.
 [5]
 Package hyperref Info: bookmark level for unknown definition defaults to 0 on i
 nput line 297.
+Package hyperref Info: bookmark level for unknown remark defaults to 0 on input
+ line 311.
+LaTeX Font Info:    Font shape `T1/pcr/m/it' in size <10> not available
+(Font)              Font shape `T1/pcr/m/sl' tried instead on input line 312.
 Package hyperref Info: bookmark level for unknown proposition defaults to 0 on 
-input line 313.
+input line 317.
 
 
 [6]
 LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 3
-47.
+55.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
@@ -1526,18 +1530,20 @@ File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 [7]
 
 [8]
-LaTeX Font Info:    Trying to load font information for U+bbm on input line 463
+
+[9]
+LaTeX Font Info:    Trying to load font information for U+bbm on input line 479
 .
  (/usr/local/texlive/2025/texmf-dist/tex/latex/bbm-macros/ubbm.fd
 File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
 )
 
-[9]
-
 [10]
 
 [11]
-Package pgfplots info on input line 679: fill between: activating layered graph
+
+[12]
+Package pgfplots info on input line 699: fill between: activating layered graph
 ics
 \pgf@layerbox@axis background=\box91
 \pgf@layerboxsaved@axis background=\box92
@@ -1555,16 +1561,16 @@ ics
 \pgf@layerboxsaved@axis descriptions=\box104
 \pgf@layerbox@axis foreground=\box105
 \pgf@layerboxsaved@axis foreground=\box106
-Package pgfplots info on input line 679: Setting layers 'axis background,axis g
+Package pgfplots info on input line 699: Setting layers 'axis background,axis g
 rid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis
  foreground'...
 
 
-[12] (./phil_movements_draft4.bbl
+[13] (./phil_movements_draft4.bbl
 
-[13])
+[14])
 
-[14] (./phil_movements_draft4.aux)
+[15] (./phil_movements_draft4.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
@@ -1573,11 +1579,11 @@ Package rerunfilecheck Info: File `phil_movements_draft4.out' has not changed.
 (rerunfilecheck)             Checksum: 154D6492F92861C7C4B7ED4EF45D9D57;5721.
  ) 
 Here is how much of TeX's memory you used:
- 52836 strings out of 473190
- 1223297 string characters out of 5715800
- 1815789 words of memory out of 5000000
- 74617 multiletter control sequences out of 15000+600000
- 657083 words of font info for 455 fonts, out of 8000000 for 9000
+ 52873 strings out of 473190
+ 1224135 string characters out of 5715800
+ 1789360 words of memory out of 5000000
+ 74630 multiletter control sequences out of 15000+600000
+ 658397 words of font info for 463 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  113i,19n,115p,2205b,2413s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/roman/Library/texlive/2025/texmf-var/fonts/pk/ljfour/public/bbm/bbm1
@@ -1613,14 +1619,14 @@ ts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist
 /fonts/type1/public/amsfonts/symbols/msbm5.pfb></usr/local/texlive/2025/texmf-d
 ist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/texm
 f-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/f
-onts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1
-/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
-s/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.
-pfb>
-Output written on phil_movements_draft4.pdf (14 pages, 522220 bytes).
+onts/type1/urw/courier/ucrro8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/ty
+pe1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/ti
+mes/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8
+a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on phil_movements_draft4.pdf (15 pages, 539181 bytes).
 PDF statistics:
- 529 PDF objects out of 1000 (max. 8388607)
- 429 compressed objects within 5 object streams
- 113 named destinations out of 1000 (max. 500000)
- 89221 words of extra memory for PDF output out of 106986 (max. 10000000)
+ 560 PDF objects out of 1000 (max. 8388607)
+ 457 compressed objects within 5 object streams
+ 126 named destinations out of 1000 (max. 500000)
+ 89733 words of extra memory for PDF output out of 106986 (max. 10000000)
 

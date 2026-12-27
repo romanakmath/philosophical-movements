@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  13 DEC 2026 16:57
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 14:11
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1584,11 +1584,11 @@ Package rerunfilecheck Info: File `phil_movements_draft3.out' has not changed.
 (rerunfilecheck)             Checksum: 27C783DA382184AE0A02FCEED697A7D7;6200.
  ) 
 Here is how much of TeX's memory you used:
- 52086 strings out of 473190
- 1205142 string characters out of 5715800
+ 52092 strings out of 473190
+ 1205247 string characters out of 5715800
  1742722 words of memory out of 5000000
- 73843 multiletter control sequences out of 15000+600000
- 650671 words of font info for 463 fonts, out of 8000000 for 9000
+ 73844 multiletter control sequences out of 15000+600000
+ 650798 words of font info for 465 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  113i,19n,115p,1870b,2341s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/roman/Library/texlive/2025/texmf-var/fonts/pk/ljfour/public/bbm/bbm1
@@ -1625,10 +1625,10 @@ ts/type1/urw/courier/ucrro8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type
 1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/time
 s/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.
 pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on phil_movements_draft3.pdf (17 pages, 502119 bytes).
+Output written on phil_movements_draft3.pdf (17 pages, 504696 bytes).
 PDF statistics:
- 537 PDF objects out of 1000 (max. 8388607)
- 443 compressed objects within 5 object streams
- 120 named destinations out of 1000 (max. 500000)
+ 540 PDF objects out of 1000 (max. 8388607)
+ 446 compressed objects within 5 object streams
+ 122 named destinations out of 1000 (max. 500000)
  80533 words of extra memory for PDF output out of 89155 (max. 10000000)
 
