@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 14:13
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 14:54
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1517,6 +1517,9 @@ Package microtype Info: Loading generic protrusion settings for font family
 [5]
 Package hyperref Info: bookmark level for unknown principle defaults to 0 on in
 put line 212.
+
+
+[6]
 Package pgfplots info on input line 314: fill between: activating layered graph
 ics
 \pgf@layerbox@axis background=\box91
@@ -1538,9 +1541,6 @@ ics
 Package pgfplots info on input line 314: Setting layers 'axis background,axis g
 rid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis
  foreground'...
-
-
-[6]
 Package hyperref Info: bookmark level for unknown theorem defaults to 0 on inpu
 t line 337.
 
@@ -1548,11 +1548,11 @@ t line 337.
 [7]
 
 [8]
+
+[9]
 Package hyperref Info: bookmark level for unknown remark defaults to 0 on input
  line 430.
 
-
-[9]
 Underfull \hbox (badness 10000) in paragraph at lines 442--442
 []\T1/ptm/m/n/10 (+20) Table 3: |Con-di-tional dom-i-nance sweep across $\OT1/c
 mr/m/n/10 160$ \T1/ptm/m/n/10 (+20) cou-pled $\OT1/cmr/m/n/10 20$\T1/ptm/m/n/10
@@ -1575,20 +1575,22 @@ rid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis
 
 [13]
 
-[14] (./phil_movements_draft5.bbl)
+[14] (./phil_movements_draft5.bbl
 
-[15] (./phil_movements_draft5.aux)
+[15])
+
+[16] (./phil_movements_draft5.aux)
  ***********
 LaTeX2e <2024-11-01> patch level 2
 L3 programming layer <2025-01-18>
  ***********
 Package rerunfilecheck Info: File `phil_movements_draft5.out' has not changed.
-(rerunfilecheck)             Checksum: 095029F161E68092A4BEF14B40989A38;6802.
+(rerunfilecheck)             Checksum: DC04D1E050E6F077982BA46FA427BBEC;6822.
  ) 
 Here is how much of TeX's memory you used:
- 52097 strings out of 473190
- 1206815 string characters out of 5715800
- 1737446 words of memory out of 5000000
+ 52099 strings out of 473190
+ 1206833 string characters out of 5715800
+ 1738672 words of memory out of 5000000
  73927 multiletter control sequences out of 15000+600000
  645732 words of font info for 405 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
@@ -1628,10 +1630,10 @@ st/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/t
 ype1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/
 times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr
 i8a.pfb>
-Output written on phil_movements_draft5.pdf (15 pages, 505457 bytes).
+Output written on phil_movements_draft5.pdf (16 pages, 507865 bytes).
 PDF statistics:
- 560 PDF objects out of 1000 (max. 8388607)
- 468 compressed objects within 5 object streams
- 131 named destinations out of 1000 (max. 500000)
+ 569 PDF objects out of 1000 (max. 8388607)
+ 476 compressed objects within 5 object streams
+ 133 named destinations out of 1000 (max. 500000)
  80029 words of extra memory for PDF output out of 89155 (max. 10000000)
 

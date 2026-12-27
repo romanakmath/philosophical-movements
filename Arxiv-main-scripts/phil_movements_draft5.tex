@@ -95,7 +95,7 @@ To operationalize single-act evaluation across all five traditions within a fini
     \item \textbf{Block~B --- Actor-Level Form ($b_6$--$b_8$):} $b_6$ Deliberative Self-Mastery (blind impulse vs.\ calm composure), $b_7$ Intrinsic Moral Intent (malice vs.\ goodwill/\emph{Aus Pflicht}, with $0$ marking bare prudence or inclination), and $b_8$ Civic/Cosmic Order (rule-breaking disruption vs.\ harmonic/institutional order). Block~B reflects how and why the actor chooses and therefore lies primarily within voluntary control (\emph{prohairesis}).
 \end{itemize}
 
-Table~\ref{tab:weights_and_benchmarks} gives the $\ell_2$-normalized direction vectors $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ for each tradition. Utilitarianism concentrates nearly all weight on external welfare ($w_1 = +0.89$) and sets intrinsic motive strictly to zero ($w_7 = 0.00$), whereas Kantian Deontology loads symmetrically on autonomy, truth, and goodwill ($w_2 = w_3 = w_7 = +0.53$), Virtue Ethics peaks on self-cultivation and goodwill ($w_4 = +0.52, w_7 = +0.47$), Stoicism peaks on deliberative self-mastery ($w_6 = +0.54$), and Active Nihilism prioritizes creative individuality and self-cultivation ($w_5 = +0.65, w_4 = +0.58$).
+Table~\ref{tab:weights_and_benchmarks} gives the $\ell_2$-normalized direction vectors $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ for each tradition. Utilitarianism concentrates nearly all weight on external welfare ($w_1 = +0.89$) and sets intrinsic motive strictly to zero ($w_7 = 0.00$), whereas Kantian Deontology loads symmetrically on autonomy, truth, and goodwill ($w_2 = w_3 = w_7 = +0.53$), Virtue Ethics peaks on self-cultivation and goodwill ($w_4 = +0.52, w_7 = +0.47$), Stoicism peaks on deliberative self-mastery ($w_6 = +0.54$), and Active Nihilism prioritizes creative individuality and self-cultivation ($w_5 = +0.65, w_4 = +0.58$). Because primary philosophical texts rarely fix cardinal magnitudes, both the action coordinates $\mathbf{a}$ and the weights $\hat{\mathbf{w}}_{\cP}$ serve as interpretive encodings rather than uniquely determined quantities (see Section~\ref{sec:provenance}).
 
 \begin{table}[tbp]
 \centering
@@ -619,7 +619,7 @@ In two-stage continuous post-waypoint trajectories obeying $dX_t = F(X_t)\,dt + 
 \end{figure}
 
 %======================================================================
-\section{Claim-Provenance Map, Outlook, and Conclusion}
+\section{Claim-Provenance Map, Limitations, and Conclusion}
 \label{sec:provenance}
 %======================================================================
 
@@ -654,6 +654,9 @@ Thm.~\ref{thm:bridges} (Jump Bridges) & Proved + MC & Exact mean \& var.~\eqref{
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Limitations: philosophical ambiguity and subjective impact estimation.}
+A fundamental interpretive limitation arises from the philosophical ambiguity of the original authors. While both the relevant \emph{actions} and the core \emph{values} (together with qualitative priorities and categorical prohibitions) can generally be deduced from canonical philosophical works with reasonable certainty, estimating the \emph{impact} of individual actions on those values---their \emph{moral impact}---remains inherently subjective. Primary texts rarely specify cardinal trade-off ratios or exact action-to-value elasticities; in our formalization, this subjectivity enters whenever continuous coordinates $\mathbf{a} = (b_1,\dots,b_8)^\top$ (or welfare-change densities $f \in L^2(\cX,\nu)$), direction weights $\hat{\mathbf{w}}_{\cP}$, or Kantian boundary parameters $(\theta_j, \delta, \beta, \kappa_{\max})$ are assigned numerical values. Consequently, exact point scores and rankings in Tables~\ref{tab:weights_and_benchmarks}--\ref{tab:conditional_sweep} reflect illustrative encodings rather than authoritative exegeses, and distinct scholars may defensibly propose different calibrations even when agreeing on the underlying action set and values. What remains robust to this ambiguity is the qualitative mathematical structure: amplitude--angle factorization, strict non-compensability of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, Block~A versus Block~B exposure to moral luck, $\sigma_c = 0$ invariance, and closed-form filtering and bridge dynamics.
 
 \paragraph{Scope boundaries and companion-work outlook.}
 Three natural extensions lie outside this single-life modeling paper and are reserved for follow-up work: (i) \emph{multi-actor strategic interactions} (e.g., conditional two-actor cooperation without communication, anti-exploitation lower bounds, and universalizability equilibria); (ii) \emph{empirical calibration} of the $8$-axis weights $\hat{\mathbf{w}}_{\cP}$ and deliberation parameters $(\mu_0, \sigma_D, \theta_\pm)$ from longitudinal behavioral or psychometric datasets \citep{fleeson2001toward,driver2017continuous}; and (iii) \emph{LLM-assisted moral decision support}, translating real-time narrative cues into filtered state estimates and counterfactual bridge rollouts.
