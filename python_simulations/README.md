@@ -13,6 +13,8 @@ Python 3 simulation, verification, and plotting scripts supporting the ArXiv wor
   4. Exact Utilitarian speed–accuracy optimal threshold $\theta^*_{\mathrm{Util}}$ and Inverse-Gaussian renewal vs. Compound Poisson jump bridges. Exports `draft4_sim_data.json`.
   5. Continuous stream of consciousness ($\theta \to 0$ Donsker scaling limit on a rigid/flat baseline, momentum-buffered OU convergence, infinite-activity Bilateral Gamma pure-jump streams with $\sigma_c = 0$, Gompertz–Makeham mortality horizons $T_{\mathrm{death}}$, and Block B vs. Kantian two-scale evaluation).
 - `plot_draft4_depictions.py` — Generates standalone vector SVG and high-DPI PNG depictions in `figures/` (`fig1_wald_logit_latency`, `fig2_subconscious_incubation`, `fig3_coupled_character_anticipation`, `fig4_util_optimum_and_bridges`, `fig5_stream_of_consciousness`) and exports `draft4_plot_coords.tex`.
+- `sim_draft5_synthesis.py` — Reproducible verification suite for **Working Draft 5** (`phil_movements_draft5.tex`), resolving STANCE items T-0004 through T-0009 (Jump-Diffusion Bridge MC moments, River Rescue 20-year totals, constant-stakes vs. quality-augmented $\theta^*_{\mathrm{Util}}$, Girsanov symmetry vs. asymmetric/biased first-passage dependence, $2\mathrm{D}$ Gauss--Hermite pre-decisional forecast calibration, exact IG renewal-count Fano factor, and the $160$-life-per-cell conditional-dominance sweep across payoff curves, deadlines/urgency, and feedback projections). Exports `draft5_sim_data.json`.
+- `verify_draft5_parity.py` — Automated Python 3 stdlib parity guard (STANCE T-0002) verifying that every reported table entry, inline metric, Figure 2(a) coordinate curve, and terminology/macro invariant in `phil_movements_draft5.tex` matches `draft5_sim_data.json`.
 
 ## Running
 
@@ -21,6 +23,8 @@ python3 python_simulations/sim_draft2_dynamics.py
 python3 python_simulations/sim_draft3_cumulative.py
 python3 python_simulations/sim_draft4_decision_forming.py
 python3 python_simulations/plot_draft4_depictions.py
+python3 python_simulations/sim_draft5_synthesis.py
+python3 python_simulations/verify_draft5_parity.py
 ```
 
 *(Note: Layer 1/2 exploratory value-matrix scripts paired with Markdown notes remain in `../Value-Matrix/`.)*
