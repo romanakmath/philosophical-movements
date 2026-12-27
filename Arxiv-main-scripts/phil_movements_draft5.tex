@@ -1,4 +1,4 @@
-%%%%%%%% ARXIV WORKING DRAFT 5: UNIFIED SINGLE-LIFE SYNTHESIS %%%%%%%%%
+%%%%%%%% ARXIV WORKING DRAFT 5: UNIFIED SINGLE-LIFE SYNTHESIS + SUPPLEMENTARY MATERIAL %%%%%%%%%
 
 \documentclass{article}
 
@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-We present a unified, single-actor stochastic-process framework for modeling lifetime moral trajectories across major philosophical conceptions, with \emph{Utilitarianism} serving as our running flagship case study alongside Continuous Strict Kantian Deontology, Virtue Ethics, Stoicism, and Active Nihilism. Starting from a general ambient state space $\Xi$, we formalize a clear geometric hierarchy separating abstract separable real Hilbert spaces $\cH$ (where linear projections $\Pi_{\cP}(a)=\la a,\hat{w}_{\cP}\ra_{\cH}$ and orthogonal amplitude--angle decompositions hold generically), concrete square-integrable spaces $L^2(\cX,\nu)$ (instantiating Utilitarian welfare-density integration and benefit--harm splitting), and finite discrete spaces $\cS$ (where observability exhibits a sharp Markov dichotomy). On an operational $8$-axis action subspace $\cA \subset \R^8 \hookrightarrow \cH$ partitioned into external consequences (Block~A) and actor-level form (Block~B), we construct cumulative character as a c\`adl\`ag ($D([0,T])$) Integrated Ornstein--Uhlenbeck plus Jump process ($\sigma_c = 0$) that cleanly separates true expected character $m(t)$ from ex-post observed realizations $X_t^{\mathrm{obs}}$ under moral luck, while eliminating post-jump momentum overshoot in exact $O(N)$ Kalman filtering. We then couple overt c\`adl\`ag jumps to a latent two-barrier drift--diffusion layer of subconscious decision formation, proving exact Wald--Logit equivalence, characterizing both constant-stakes ($\theta^*_{\mathrm{Util}}$) and quality-augmented ($\theta^*_{\mathrm{aug}}$) Utilitarian speed--accuracy optima, establishing conditional cross-tradition dominance over a systematic regime sweep, proving the high-frequency stream-of-consciousness Donsker limit via a renewal-reward functional CLT without requiring within-cycle independence, and deriving non-Brownian jump and renewal bridges pinning $(X_0, X_T=Z)$. Every numbered claim is mapped to its exact analytic proof or reproducible Python~3 verification status.
+We develop a unified, single-actor stochastic-process framework for modeling lifetime moral trajectories across major philosophical conceptions, with \emph{Utilitarianism} serving as our flagship worked case study alongside Continuous Strict Kantian Deontology, Virtue Ethics, Stoicism, and Active Nihilism. Starting from a general ambient space $\Xi$, we establish a four-tier geometric hierarchy separating abstract separable real Hilbert spaces $\cH$ (selected because inner-product geometry simultaneously measures \emph{stakes distances} $\|a\|_{\cH}$ and \emph{normative alignment angles} $\cos\theta(a,\hat{w}_{\cP})$), concrete square-integrable spaces $L^2(\cX,\nu)$ (instantiating Utilitarian welfare-density integration), and finite discrete spaces $\cS$ (where observability exhibits a sharp Markov dichotomy). On an operational $8$-axis action subspace $\cA \subset \R^8 \hookrightarrow \cH$ partitioned into external outcomes (Block~A) and voluntary actor-level form (Block~B), we argue for evaluating moral standing via the \emph{expected value of a stochastic process} $m_{\cP}(t) = \E[X_t]$ rather than a raw random realization $X_t^{\mathrm{obs}}$, isolating foreseeable actor merit from exogenous moral luck while preserving lifetime temporal dependence. Comparing candidate stochastic dynamics across philosophical and analytical criteria, we show that a \textbf{c\`adl\`ag Integrated Ornstein--Uhlenbeck plus Jump process} ($\sigma_v \ge 0, \sigma_c = 0$) best fits single-actor lifetime modeling---upholding the Actor Character Invariance Principle ($\sigma_c = 0$), eliminating post-jump momentum overshoot in exact $O(N)$ Kalman filtering, and admitting exact non-Brownian bridge moments pinning $(X_0, X_T = Z)$. We conclude with realistic philosophical and mathematical limitations---highlighting the inherent subjectivity of cardinal moral-impact estimation under textual ambiguity---while self-contained Supplementary Material (Sections~S1--S8, following References) provides full five-tradition expositions, the Layer~1 $5\mathrm{D}$ meta-ethical space, Riemannian manifold alternatives, Classical Kantian Absolutism and the $25$-action benchmark, dynamic GP comparisons and complete proofs, endogenous decision-formation and continuous-stream extensions, multi-actor bridge extensions, and full verification sweeps with a claim-provenance map.
 \end{abstract}
 
 %======================================================================
@@ -40,66 +40,76 @@ We present a unified, single-actor stochastic-process framework for modeling lif
 \label{sec:intro}
 %======================================================================
 
-Evaluating how a human actor's choices shape a lifetime requires reconciling two tensions that rarely meet cleanly in one mathematical formalism. First, philosophical traditions disagree sharply over \emph{what counts} in an action: Utilitarianism evaluates foreseeable aggregate welfare, Kantian Deontology enforces non-compensable duties and goodwill (\emph{Aus Pflicht}), Virtue Ethics tracks cultivated character (\emph{hexis}), Stoicism separates voluntary assent (\emph{prohairesis}) from external fortune, and Active Nihilism prizes creative self-overcoming. Second, real lives unfold neither as smooth deterministic curves nor as memoryless random walks: quiet periods of continuous habituation are punctuated by sudden, decisive deeds whose external consequences suffer irreducible moral luck and whose timing arises from latent deliberation rather than exogenous clocks.
+Quantifying how discrete human decisions and daily habits shape a life across competing ethical traditions requires mathematical machinery that is both philosophically faithful and computationally tractable. Classical normative frameworks differ sharply over \emph{what} carries moral weight---external welfare consequences, universalizable duty and goodwill, cultivated character (\emph{hexis}), rational self-mastery (\emph{prohairesis}), or creative self-authorship---yet any quantitative lifetime model must compare these conceptions on a shared, neutral descriptive footing without begging moral questions.
 
-\paragraph{Why stochastic processes rather than deterministic trajectories?}
-A deterministic function $t \mapsto x(t)$ cannot represent three structural realities of human life: (i) \emph{moral luck}, wherein an actor executes an identical intention yet encounters exogenous external shocks; (ii) \emph{epistemic and timing uncertainty}, wherein observers track noisy manifestations of latent character and cannot predict exact action epochs or lifespan $T_{\mathrm{death}}$ in advance; and (iii) \emph{developmental freedom under endpoint constraints}, wherein bridge conditioning pins $(X_0, X_T = Z)$ while preserving non-degenerate pathwise freedom in between. Framing moral alignment in secular terms---as coherence with causal feedback fields and systemic patterns of the natural and social world---allows these features to be analyzed rigorously via conditioned stochastic processes \citep{doob1984classical,louriki2019brownian,sarkka2019applied}.
+\paragraph{Why stochastic processes?}
+Deterministic trajectories fail to represent realistic human lives for two structural reasons. First, concrete actions operate inside uncertain physical and social environments: a benevolent rescue can trigger unforeseeable downstream harm (\emph{moral luck}), decoupling the ex-post realized outcome from the actor's foreseeable merit. Second, an external observer (or reflective actor) sees only noisy, sparse behavioral realizations over time and must filter latent moral disposition under uncertainty while conditioning on long-horizon aspirations or terminal endpoints $X_T = Z$. Continuous-time stochastic processes---specifically c\`adl\`ag jump-habituation models and non-Brownian bridges---naturally unify exogenous outcome noise, gradual character plasticity, discrete decisive deeds, and exact Bayesian inference within a single analytical backbone.
 
-\paragraph{Single-life modeling scope and flagship Utilitarian focus.}
-To keep the presentation concise and self-contained, this paper focuses strictly on \emph{single-actor lifetime modeling}---establishing the geometric state spaces, c\`adl\`ag cumulative dynamics, latent decision-formation coupling, infinite-stream limits, and non-Brownian bridges. Strategic multi-actor games, empirical longitudinal fitting, and LLM-assisted decision support are deferred to companion work (briefly outlined in Section~\ref{sec:provenance}). Throughout the paper, \textbf{Utilitarianism} ($\Pi_{\mathrm{Util}}$) acts as our primary running example: its concrete $L^2(\cX,\nu)$ welfare pairing, maximal exposure to external Block~A moral luck, exact linear integral--sum additivity, and analytical speed--accuracy threshold optimization ($\theta^*_{\mathrm{Util}}$) make every mathematical mechanism immediately transparent, while side-by-side comparisons with Continuous Strict Kantian Deontology, Virtue Ethics, Stoicism, and Active Nihilism demonstrate the framework's cross-philosophical generality.
+\paragraph{Single-actor scope and flagship Utilitarian focus.}
+To keep the main exposition focused on modeling rationale and practical visual insight, this paper addresses \textbf{single-actor lifetime trajectories} over a horizon $[0, T]$. In Section~\ref{sec:spaces}, we present \emph{Utilitarianism} ($\Pi_{\mathrm{Util}}$) as our sole prose philosophical case study, using it as a running thread from concrete $L^2(\cX,\nu)$ welfare-density integration to moral-luck exposure (Section~\ref{sec:cumulative_cadlag}) and speed--accuracy deliberation trade-offs (Section~\ref{sec:process_selection}). The remaining four traditions---Continuous Strict Kantian Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$), Virtue Ethics, Stoicism, and Active Nihilism---are tracked quantitatively in all comparative tables and simulations so cross-tradition structural contrasts remain transparent.
 
-\paragraph{Consolidation and epistemic hygiene.}
-This unified draft consolidates our prior working drafts (action geometry, continuous filtering, cumulative c\`adl\`ag bridges, and latent decision formation) into one self-contained manuscript and resolves every analytical and numerical audit item recorded during development: explicitly scoping $\theta^*_{\mathrm{Util}}$ against $\theta$-dependent act quality, replacing a fragile within-cycle independence claim in the stream-of-consciousness limit with the general renewal-reward functional CLT, calibrating pre-decisional jump forecasts via exact posterior quadrature, stating the exact Inverse-Gaussian Fano-factor condition $\mu_D\theta_+ > \sigma_D^2$, explicitly parameterizing character-to-deliberation feedback $\hat{\mathbf{w}}_{\mathrm{fb}}$, establishing conditional rather than unconditional regime dominance, and auditing every claim in a formal Claim-Provenance Map (Table~\ref{tab:provenance}).
+\paragraph{Organization of Main Paper and Supplementary Material.}
+The main paper progresses in five concise steps: Section~\ref{sec:spaces} justifies Hilbert spaces via angle--distance geometry, develops Utilitarianism on $L^2(\cX,\nu)$, introduces the $8$-axis action basis, and contrasts linear projections with $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$; Section~\ref{sec:cumulative_cadlag} argues for the expected value of a stochastic process over a single random realization and illustrates moral luck via the Anonymous River Rescue; Section~\ref{sec:process_selection} justifies \textbf{c\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$)} over Compound Poisson Jump-Diffusion (Table~\ref{tab:cadlag_vs_cpjd_phil}), compares non-Brownian bridge families (Table~\ref{tab:bridge_comparison}), and summarizes the link to endogenous decision formation; Section~\ref{sec:limitations} examines realistic philosophical and mathematical limitations; and Section~\ref{sec:conclusion} concludes. Self-contained \textbf{Supplementary Material} (Sections~\ref{sec:s1}--\ref{sec:s8}, placed immediately after References) supplies full five-tradition philosophical expositions (\ref{sec:s1}), the Layer~1 $5\mathrm{D}$ meta-ethical basis (\ref{sec:s2}), Riemannian manifold alternatives (\ref{sec:s3}), Classical Kantian Absolutism and the $25$-action benchmark (\ref{sec:s4}), dynamic GP comparisons and complete proofs (\ref{sec:s5}), endogenous decision formation, continuous thought streams, and mortality horizons (\ref{sec:s6}), multi-actor bridge extensions (\ref{sec:s7}), and full parameter sweeps with a claim-provenance map verified by an automated Python~3 stdlib parity guard (\ref{sec:s8}).
 
 %======================================================================
-\section{Moral State Spaces, Action Basis, and Evaluation Operators}
-\label{sec:spaces_basis}
+\section{Moral Conception Spaces, Hilbert Projections, and Action Basis}
+\label{sec:spaces}
 %======================================================================
 
-\subsection{Geometric Hierarchy: \texorpdfstring{$\Xi$}{Xi}, General Hilbert Spaces \texorpdfstring{$\cH$}{H}, Concrete \texorpdfstring{$L^2(\cX,\nu)$}{L2(X, nu)}, and Finite \texorpdfstring{$\cS$}{S}}
-\label{sec:space_hierarchy}
+\subsection{Geometric Hierarchy (\texorpdfstring{$\Xi, \cH, L^2(\cX,\nu), \cS$}{Xi, H, L2, S}) and Why Hilbert Spaces}
+\label{sec:hierarchy}
 
-A recurring ambiguity in formal ethics is conflating general geometric properties with structure specific to a particular representation. We enforce a strict four-tier space hierarchy:
+A recurring source of confusion in formal ethics is conflating properties of an arbitrary state set with structure belonging to a specific inner-product or measure space. We maintain a strict four-tier space hierarchy:
 \begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-    \item \textbf{General Ambient Space ($\Xi$):} The unreduced physical, psychological, and social universe of states and events before any inner-product or metric structure is imposed. An actor's full life-state $M_t \in \Xi$ is projected into a conception-specific moral state space $\cM_{\cP}$ via an abstraction map $\psi_{\cP}: \Xi \to \cM_{\cP}$.
-    \item \textbf{General Separable Real Hilbert Space ($\cH$):} Whenever a moral conception admits continuous trade-offs, inner products $\la \cdot, \cdot \ra_{\cH}$, and norm $\|\cdot\|_{\cH}$ without relying on a specific function-space realization, we set $\cM_{\cP} = \cH$. By the Riesz representation theorem, every continuous linear moral evaluator $\Pi_{\cP}: \cH \to \R$ takes the canonical form
+    \item \textbf{General Ambient Space ($\Xi$):} The raw, unstructured state space containing complete physical, cognitive, social, and situational descriptions of an actor's life-state or action prior to imposing algebraic or metric structure.
+    \item \textbf{General Separable Real Hilbert Space ($\cH$, inner product $\la \cdot, \cdot \ra_{\cH}$):} The abstract geometric setting for continuous moral evaluations. \emph{Why choose a Hilbert space rather than a bare metric or Banach space?} Evaluating an act $a \in \cH$ against a moral conception represented by a unit normative direction $\hat{w}_{\cP} \in \cH$ ($\|\hat{w}_{\cP}\|_{\cH} = 1$) requires measuring two quantities simultaneously: \textbf{distances/magnitudes} (how high the stakes are, $\|a\|_{\cH}$, and how far two acts lie apart, $\|a - a'\|_{\cH}$) and \textbf{angles} (how aligned the act is with conception $\cP$, $\cos\theta(a,\hat{w}_{\cP}) := \la a, \hat{w}_{\cP}\ra_{\cH}/\|a\|_{\cH}$). A Hilbert space is the canonical complete vector space endowed with an inner product inducing both distance and angle via the parallelogram law, yielding a unique orthogonal projection and exact amplitude--angle factorization:
     \begin{equation}\label{eq:hilbert_proj}
-        \Pi_{\cP}(a) \;=\; \la a, \hat{w}_{\cP} \ra_{\cH} \;=\; \|a\|_{\cH}\,\cos\theta(a, \hat{w}_{\cP}), \qquad \hat{w}_{\cP} \in \cH,\ \|\hat{w}_{\cP}\|_{\cH} = 1,
+        \Pi_{\cP}(a) \;=\; \la a, \hat{w}_{\cP} \ra_{\cH} \;=\; \|a\|_{\cH}\cos\theta(a, \hat{w}_{\cP}),
     \end{equation}
-    orthogonally factoring moral impact into \emph{stakes amplitude} $\|a\|_{\cH}$ and \emph{directional alignment} $\cos\theta(a, \hat{w}_{\cP})$. All structural linearity, integral--sum commutation, and finite-dimensional subspace embeddings apply uniformly to any general $\cH$.
-    \item \textbf{Concrete Square-Integrable Space ($L^2(\cX, \nu)$):} We write $L^2(\cX, \nu)$ strictly when a model exploits the measure-space structure of square-integrable functions over $(\cX, \Sigma, \nu)$. Our flagship example is \textbf{Utilitarianism}: let $(\cX, \Sigma, \nu)$ denote the space of affected sentient beings or welfare-relevant life-states with finite-intensity reference measure $\nu$. An action induces a foreseeable welfare-change density $f \in L^2(\cX, \nu)$ ($\int_{\cX} |f(x)|^2\,d\nu(x) < \infty$), evaluated against a social weight $w_{\mathrm{Util}} \in L^2(\cX, \nu)$ (equal weighting $w_{\mathrm{Util}} \equiv \nu(\cX)^{-1/2}$ when $\nu(\cX)<\infty$) by
-    \begin{equation}\label{eq:util_l2}
-        \Pi_{\mathrm{Util}}(f) \;=\; \int_{\cX} f(x)\,w_{\mathrm{Util}}(x)\,d\nu(x) \;=\; \int_{\cX} f^+(x)\,w_{\mathrm{Util}}(x)\,d\nu(x) \;-\; \int_{\cX} f^-(x)\,w_{\mathrm{Util}}(x)\,d\nu(x).
-    \end{equation}
-    The pointwise decomposition $f = f^+ - f^-$ into aggregate benefit and aggregate harm, the integrability condition $f \in L^2(\cX,\nu)$ ensuring finite welfare variance under exogenous shocks, and dominance relations $f_2 \ge f_1$ $\nu$-a.e.\ all depend specifically on the lattice and measure structure of $L^2(\cX,\nu)$ rather than abstract $\cH$.
-    \item \textbf{Finite Discrete Space ($\cS$):} Binary or categorical ethical tiers inhabit a finite set $\cS = \{s_1, \dots, s_K\}$, mapping into discrete targets $\Delta = \{z_1, \dots, z_K\} \subset \R$.
+    together with unique closest-point projections onto closed subspaces and linear integral--sum commutation. Alternative curved geometries (Riemannian manifolds $(\cM, g)$ with state-dependent trade-off metrics) are analyzed in Supplementary Section~\ref{sec:s3}, which explains why flat $\cH$ is the right tractable baseline.
+    \item \textbf{Concrete Square-Integrable Space ($L^2(\cX, \nu)$):} We invoke $L^2(\cX,\nu)$ strictly when a model exploits explicit measure-space and lattice structure over a domain $(\cX, \Sigma, \nu)$---most concretely for Utilitarian welfare densities below.
+    \item \textbf{Finite Discrete Space ($\cS$):} Used strictly for categorical ethical regimes (e.g., discrete Kantian duty tiers in Section~\ref{sec:s4} or discrete strategic waypoints in Section~\ref{sec:s7}). Passing from $\cS$ to continuous $\cH$ induces a fundamental dynamical change:
 \end{enumerate}
 
-The transition from finite $\cS$ to continuous Hilbert projections $\cH$ is not merely cosmetic; it alters statistical observability and Markov structure fundamentally:
-
-\begin{proposition}[Observability and Markov Dichotomy; cf.\ \citealp{louriki2019brownian}, Prop.~3.4 \& Thms.~3.9--3.10]
+\begin{proposition}[Observability and Markov Dichotomy; cf.\ \citealp{louriki2019brownian}]
 \label{prop:obs_markov_dichotomy}
-Let $\zeta_t$ be a Brownian bridge on a random interval $[0, \tau)$ pinning at a random target $Z$ independent of the driving noise, and let $\cN_p$ denote the $\mP$-null sets. Then:
+Let $\beta_t$ be a Brownian bridge over a random life horizon $\tau > 0$ pinning a random terminal moral archetype $Z$.
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-    \item[(i)] \textbf{Finite Space ($\cM_{\cP} = \cS$, countable $\Delta$):} $\{\tau \le t\} \in \sigma(\zeta_t) \vee \cN_p$ for every $t > 0$. Thus $\tau$ is a stopping time of the completed natural filtration and $\zeta_t$ retains the \textbf{Markov property}.
-    \item[(ii)] \textbf{Continuous Hilbert Projection ($\cM_{\cP} = \cH$, atomless law of $Z$):} $\{\tau \le t\} \notin \sigma(\zeta_t) \vee \cN_p$. A single snapshot $\zeta_t = x$ cannot distinguish an active trajectory from one already pinned at $Z=x$; $\zeta_t$ \textbf{loses the Markov property}, necessitating pathwise Bayesian filtering $Z_t = \E[Z \mid \cF_t^\zeta]$.
+    \item \textbf{Discrete countable archetype space ($Z \in \cS$, countable $\Delta$):} The natural filtration $\cF_t^\beta$ makes $\beta_t$ an inhomogeneous Markov process whose transition law updates Bayesian posteriors over $\cS$ in closed form.
+    \item \textbf{Continuous Hilbert space ($Z \in \cH$ with non-degenerate continuous law):} Scalar projection $\Pi_{\cP}(\beta_t)$ loses the Markov property in one dimension; exact inference requires lifting to either the full Hilbert coordinates or a Markovian sufficient-statistic filter.
 \end{enumerate}
 \end{proposition}
 
-\subsection{Operational 8-Axis Action Subspace (\texorpdfstring{$\cA \subset \R^8 \hookrightarrow \cH$}{A in R8 -> H})}
-\label{sec:8axis}
+\subsection{Flagship Case Study: Utilitarianism (\texorpdfstring{$\Pi_{\mathrm{Util}}$}{Pi\_Util}) on \texorpdfstring{$L^2(\cX,\nu)$}{L2(X, nu)}}
+\label{sec:util_case}
 
-To operationalize single-act evaluation across all five traditions within a finite-dimensional Hilbert subspace $\cA \subset [-1,1]^8 \subset \R^8 \hookrightarrow \cH$, we decompose every action vector $\mathbf{a} = (b_1, \dots, b_8)^\top$ into two structurally distinct blocks:
+Classical \textbf{Utilitarianism} (developed by Jeremy Bentham and John Stuart Mill) identifies the moral worth of an action exclusively with its foreseeable net consequences: an act is right insofar as it maximizes aggregate welfare (flourishing, health, preference satisfaction, and suffering reduction) counted impartially across all affected sentient beings. Three structural commitments govern how Utilitarianism enters our mathematical framework:
 \begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
-    \item \textbf{Block~A --- External World \& Actor Outcomes ($b_1$--$b_5$):} $b_1$ Aggregate Welfare (suffering vs.\ flourishing; the finite-dimensional summary of~\eqref{eq:util_l2}), $b_2$ Autonomy \& Dignity (coercion vs.\ consent), $b_3$ Truth \& Fidelity (deception/fraud vs.\ honesty), $b_4$ Self-Cultivation \& Strength (decay vs.\ flourishing capacity), and $b_5$ Creative Individuality (herd conformity vs.\ original self-authorship). Block~A outcomes depend on the external environment and are therefore exposed to \emph{exogenous moral luck}.
-    \item \textbf{Block~B --- Actor-Level Form ($b_6$--$b_8$):} $b_6$ Deliberative Self-Mastery (blind impulse vs.\ calm composure), $b_7$ Intrinsic Moral Intent (malice vs.\ goodwill/\emph{Aus Pflicht}, with $0$ marking bare prudence or inclination), and $b_8$ Civic/Cosmic Order (rule-breaking disruption vs.\ harmonic/institutional order). Block~B reflects how and why the actor chooses and therefore lies primarily within voluntary control (\emph{prohairesis}).
+    \item \textbf{Outcome supremacy:} Only foreseeable changes to world welfare carry intrinsic weight; a self-interested act that generates large net benefit scores positively, whereas a well-intentioned act that causes avoidable harm scores negatively.
+    \item \textbf{Fungibility and aggregation:} No categorical side-constraint insulates truth-telling or individual autonomy against overwhelming aggregate gains; trade-offs are additive across affected individuals.
+    \item \textbf{Instrumental rules:} Honesty, fidelity, composure, and institutional order enter positively only insofar as they reliably sustain long-run collective welfare.
 \end{itemize}
 
-Table~\ref{tab:weights_and_benchmarks} gives the $\ell_2$-normalized direction vectors $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ for each tradition. Utilitarianism concentrates nearly all weight on external welfare ($w_1 = +0.89$) and sets intrinsic motive strictly to zero ($w_7 = 0.00$), whereas Kantian Deontology loads symmetrically on autonomy, truth, and goodwill ($w_2 = w_3 = w_7 = +0.53$), Virtue Ethics peaks on self-cultivation and goodwill ($w_4 = +0.52, w_7 = +0.47$), Stoicism peaks on deliberative self-mastery ($w_6 = +0.54$), and Active Nihilism prioritizes creative individuality and self-cultivation ($w_5 = +0.65, w_4 = +0.58$). Because primary philosophical texts rarely fix cardinal magnitudes, both the action coordinates $\mathbf{a}$ and the weights $\hat{\mathbf{w}}_{\cP}$ serve as interpretive encodings rather than uniquely determined quantities (see Section~\ref{sec:provenance}).
+This structure provides our canonical concrete instantiation of $L^2(\cX, \nu)$: let $(\cX, \Sigma, \nu)$ denote the space of affected sentient beings or welfare-relevant life-states equipped with a finite-intensity reference measure $\nu$. A concrete action induces a foreseeable welfare-change density $f \in L^2(\cX, \nu)$ ($\int_{\cX} |f(x)|^2\,d\nu(x) < \infty$), evaluated against a social weighting $w_{\mathrm{Util}} \in L^2(\cX, \nu)$ (impartial equal weighting $w_{\mathrm{Util}} \equiv \nu(\cX)^{-1/2}$ when $\nu(\cX) < \infty$) by
+\begin{equation}\label{eq:util_l2}
+    \Pi_{\mathrm{Util}}(f) \;=\; \la f, w_{\mathrm{Util}} \ra_{L^2(\cX, \nu)} \;=\; \int_{\cX} f(x)\,w_{\mathrm{Util}}(x)\,d\nu(x).
+\end{equation}
+Here the concrete measure-space lattice structure of $L^2(\cX,\nu)$ is genuinely used: decomposing $f = f^+ - f^-$ into positive benefit $f^+ = \max(f,0)$ and harm $f^- = \max(-f,0)$ separates aggregate benefit from aggregate suffering while preserving $\Pi_{\mathrm{Util}}(f) = \int f^+ w_{\mathrm{Util}}\,d\nu - \int f^- w_{\mathrm{Util}}\,d\nu$. Full prose expositions of the other four core traditions (Kantian Deontology, Aristotelian Virtue Ethics, Stoicism, and Nietzschean Active Nihilism) appear in Supplementary Section~\ref{sec:s1}, and the preliminary Layer~1 $5\mathrm{D}$ meta-ethical basis ($e_1$--$e_5$)---together with the proof of why meta-ethical coordinates cannot score concrete actions directly---appears in Section~\ref{sec:s2}.
+
+\subsection{Operational 8-Axis Action Subspace and Linear vs.\ Strict Kantian Operators}
+\label{sec:8axis}
+
+To compare all five traditions on concrete actions within a shared finite-dimensional Hilbert subspace $\cA \subset [-1,1]^8 \subset \R^8 \hookrightarrow \cH$, we decompose every pre-moral action vector $\mathbf{a} = (b_1, \dots, b_8)^\top$ into two structurally distinct blocks:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Block~A --- External World \& Actor Outcomes ($b_1$--$b_5$):} $b_1$ Aggregate Welfare (the finite-dimensional summary of~\eqref{eq:util_l2}), $b_2$ Autonomy \& Dignity (coercion vs.\ consent), $b_3$ Truth \& Fidelity (deception vs.\ honesty), $b_4$ Self-Cultivation \& Strength (decay vs.\ flourishing capacity), and $b_5$ Creative Individuality (conformity vs.\ self-authorship). Block~A outcomes depend on the external world and are therefore exposed to \emph{exogenous moral luck}.
+    \item \textbf{Block~B --- Actor-Level Form ($b_6$--$b_8$):} $b_6$ Deliberative Self-Mastery (blind impulse vs.\ calm composure), $b_7$ Intrinsic Moral Intent (malice vs.\ goodwill/\emph{Aus Pflicht}, with $0$ marking bare prudence or inclination), and $b_8$ Civic/Cosmic Order (rule-breaking disruption vs.\ harmonic order). Block~B reflects how and why the actor chooses and therefore lies primarily within voluntary control (\emph{prohairesis}).
+\end{itemize}
+
+Table~\ref{tab:weights_and_benchmarks} summarizes the $\ell_2$-normalized direction vectors $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ and five diagnostic benchmark actions. Utilitarianism concentrates nearly all weight on external welfare ($w_1 = +0.89$) and sets intrinsic motive strictly to zero ($w_7 = 0.00$), whereas the four non-consequentialist traditions place substantial weight on Block~B form ($b_6$--$b_8$). Because primary philosophical texts rarely specify cardinal magnitudes, both $\mathbf{a}$ and $\hat{\mathbf{w}}_{\cP}$ serve as interpretive encodings rather than uniquely fixed constants (Section~\ref{sec:limitations}).
 
 \begin{table}[tbp]
 \centering
-\caption{\textbf{Top:} $\ell_2$-normalized philosophical weight vectors $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ over Block~A ($b_1$--$b_5$) and Block~B ($b_6$--$b_8$). \textbf{Bottom:} Diagnostic single-act scores $\Delta X_{\cP}(\mathbf{a})$ comparing Utilitarianism, Continuous Strict Kantian Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ vs.\ na\"ive linear $\ell$), Virtue Ethics, Stoicism, and Active Nihilism.}
+\caption{\textbf{Top:} $\ell_2$-normalized philosophical weight vectors $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$ (displayed to $2$ decimals; scores computed with exact unit-norm vectors) over Block~A ($b_1$--$b_5$) and Block~B ($b_6$--$b_8$). \textbf{Bottom:} Five diagnostic actions from the $25$-action benchmark (Supplementary Section~\ref{sec:s4}), comparing Linear Kant $\ell$, Continuous Strict Kant $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism.}
 \label{tab:weights_and_benchmarks}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -120,63 +130,71 @@ Table~\ref{tab:weights_and_benchmarks} gives the $\ell_2$-normalized direction v
 \toprule
 \textbf{Diagnostic Benchmark Action} & \textbf{Kant Lin.\ $\ell$} & $\bm{\Pi_{\mathrm{Kant}}^{\mathrm{strict}}}$ & $\bm{\mathrm{Util.}}$ & \textbf{Virtue} & \textbf{Stoic} & \textbf{Nihil.} \\
 \midrule
-Help stranger out of duty ($b_1=.9, b_7=1.0$) & $+1.08$ & $+1.08$ & $+0.97$ & $+1.18$ & $+1.28$ & $+0.49$ \\
-Help solely to blackmail ($b_1=.8, b_7=-1.0$) & $-0.69$ & $\mathbf{-0.91}$ & $\mathbf{+0.66}$ & $-0.11$ & $-0.18$ & $-0.14$ \\
-Fair pricing for profit ($b_3=.8, b_7=0.0$) & $+0.61$ & $\mathbf{0.00}$ & $+0.47$ & $+0.66$ & $+0.76$ & $+0.41$ \\
-Lie to murderer to save friend ($b_1=.9, b_3=-1.0$) & $\mathbf{+0.29}$ & $\mathbf{-0.83}$ & $\mathbf{+0.79}$ & $+0.65$ & $+0.52$ & $+0.23$ \\
-Cruel torture / murder ($b_1=-1, b_2=-1, b_7=-1$) & $-1.78$ & $-1.78$ & $-1.28$ & $-1.56$ & $-1.62$ & $-0.78$ \\
+\#1 Help stranger out of duty ($b_1=.9, b_7=1.0$) & $+1.08$ & $+1.08$ & $+0.97$ & $+1.18$ & $+1.28$ & $+0.49$ \\
+\#4 Help solely to blackmail ($b_1=.6, b_7=-.9$) & $-0.69$ & $\mathbf{-0.91}$ & $\mathbf{+0.66}$ & $-0.11$ & $-0.18$ & $-0.14$ \\
+\#5 Fair pricing for profit ($b_3=.5, b_7=0.0$) & $+0.61$ & $\mathbf{0.00}$ & $+0.47$ & $+0.66$ & $+0.76$ & $+0.41$ \\
+\#10 Lie to murderer to save friend ($b_1=.9, b_3=-.9$) & $\mathbf{+0.29}$ & $\mathbf{-0.83}$ & $\mathbf{+0.79}$ & $+0.65$ & $+0.52$ & $+0.23$ \\
+\#12 Cruel torture / murder ($b_1=-1, b_2=-1, b_7=-1$) & $-1.78$ & $-1.78$ & $-1.28$ & $-1.56$ & $-1.62$ & $-0.78$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Linear Hilbert Projections vs.\ Continuous Strict Kantian Deontology}
-\label{sec:kant_strict}
+\paragraph{Linear Hilbert projections vs.\ Continuous Strict Kantian Deontology.}
+For $\cP \in \{\mathrm{Util},\allowbreak \mathrm{Virtue},\allowbreak \mathrm{Stoic},\allowbreak \mathrm{Nihil}\}$, the linear Hilbert projection $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP}\ra$ captures core trade-offs cleanly. For Kantian Deontology \citep{kant1785groundwork}, however, a purely linear dot product fails structurally: high welfare overrides a breach of perfect duty (\#10 scores $\ell = +0.29 > 0$), and self-interested legality (\#5, $b_7 = 0$, \emph{pflichtm\"a\ss ig}) wrongly earns $+0.61$. Conversely, orthodox Classical Kantian Absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$) introduces discontinuous step cliffs ($L=\infty$), flat penalty plateaus, and an auxiliary discrete state space $\cS$ that break stochastic calculus (analyzed in detail in Supplementary Section~\ref{sec:s4}).
 
-For $\cP \in \{\mathrm{Util}, \mathrm{Virtue}, \mathrm{Stoic}, \mathrm{Nihil}\}$, the linear Hilbert projection $\Pi_{\cP}(\mathbf{a}) = \la \mathbf{a}, \hat{\mathbf{w}}_{\cP}\ra$ captures core evaluative trade-offs cleanly. For Kantian Deontology \citep{kant1785groundwork}, however, a purely linear dot product fails structurally: high welfare ($b_1 \gg 0$) can override a breach of perfect duty (e.g., lying to a murderer scores $\ell = +0.29 > 0$), and self-interested fairness ($b_7 = 0$, \emph{pflichtm\"a\ss ig}) wrongly earns positive moral worth ($+0.61$). Conversely, discontinuous hard-threshold absolutism destroys Lipschitz stability for stochastic calculus.
-
-We resolve both pathologies with \textbf{Boundary-Attenuated Continuous Strict Deontology} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$): define categorical thresholds $(\theta_2, \theta_3, \theta_7) = (0.25, 0.50, 0.40)$, the permissibility margin $m_{\mathrm{perm}}(\mathbf{a}) := \min(b_2 + \theta_2,\ b_3 + \theta_3,\ b_7 + \theta_7)$, and violation depth $d(\mathbf{a}) := \max(0, -m_{\mathrm{perm}}(\mathbf{a}))$ outside the forbidden region $\cB_{\mathrm{forbid}} := \{\mathbf{a} : m_{\mathrm{perm}}(\mathbf{a}) \le 0\}$. With cubic Hermite caution gate $\chi_\delta(m) = 3(m/\delta)^2 - 2(m/\delta)^3$ on $(0, \delta)$ ($\chi_\delta = 0$ for $m \le 0$, $\chi_\delta = 1$ for $m \ge \delta = 0.25$) and graded penalty $p(d) = \kappa_{\max}\tanh(\beta d)$ ($\kappa_{\max}=1.0, \beta=3.0$), we set
+We resolve both defects via \textbf{Boundary-Attenuated Continuous Strict Deontology} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$): define categorical thresholds $(\theta_2, \theta_3, \theta_7) = (0.25, 0.50, 0.40)$, the permissibility margin $m_{\mathrm{perm}}(\mathbf{a}) := \min(b_2 + \theta_2,\ b_3 + \theta_3,\ b_7 + \theta_7)$, and violation depth $d(\mathbf{a}) := \max(0, -m_{\mathrm{perm}}(\mathbf{a}))$ outside the forbidden region $\cB_{\mathrm{forbid}} := \{\mathbf{a} : m_{\mathrm{perm}}(\mathbf{a}) \le 0\}$. With cubic Hermite caution gate $\chi_\delta(m) = 3(m/\delta)^2 - 2(m/\delta)^3$ on $(0, \delta)$ ($\chi_\delta = 0$ for $m \le 0$, $\chi_\delta = 1$ for $m \ge \delta = 0.25$) and graded penalty $p(d) = \kappa_{\max}\tanh(\beta d)$ ($\kappa_{\max}=1.0, \beta=3.0$), we set
 \begin{equation}\label{eq:kant_strict}
     \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a})
     \;:=\; \chi_\delta\big(m_{\mathrm{perm}}(\mathbf{a})\big)\,\max\big(0, \ell(\mathbf{a})\big)\,\max(0, b_7)
     \;+\; \min\big(0,\ \ell(\mathbf{a}),\ -p(d(\mathbf{a}))\big),
 \end{equation}
-where $\ell(\mathbf{a}) := \la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}} \ra$. By construction, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ is globally Lipschitz continuous on $\cA$, assigns exactly $0$ to mere legality ($b_7 \le 0$, $m_{\mathrm{perm}}>0$), and enforces strict non-compensability ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) \le -p(d(\mathbf{a})) < 0$ for every $\mathbf{a} \in \mathrm{int}(\cB_{\mathrm{forbid}})$ regardless of how large $b_1$ becomes), as confirmed in Table~\ref{tab:weights_and_benchmarks}.
+where $\ell(\mathbf{a}) := \la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}} \ra$. As verified in Section~\ref{sec:s4}, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ stays inside $\cH$, is globally Lipschitz continuous on $\cA$, assigns exact $0$ to mere legality ($b_7 \le 0, m_{\mathrm{perm}}>0$), grades violation severity inside $\cB_{\mathrm{forbid}}$, and enforces strict non-compensability ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) \le -p(d(\mathbf{a})) < 0$ for every $\mathbf{a} \in \mathrm{int}(\cB_{\mathrm{forbid}})$ regardless of how large $b_1$ becomes).
 
 %======================================================================
-\section{Cumulative Character as a C\`adl\`ag Stochastic Process}
+\section{Cumulative Character: Expected Value vs.\ Realizations and Moral Luck}
 \label{sec:cumulative_cadlag}
 %======================================================================
 
-\subsection{Observed vs.\ True Cumulative Character and Additivity}
+\subsection{Why Expected Value of a Stochastic Process Rather Than a Random Variable Value}
 \label{sec:obs_vs_true}
 
-Shifting from isolated acts to an actor's lifetime over $[0, T]$, the primary mathematical object is the \emph{cumulative} $8$-axis character trajectory $\mathbf{C}_t^{\mathrm{obs}} \in \R^8$, combining continuous daily habituation with discrete enacted deeds at jump epochs $0 < T_1 < T_2 < \dots \le T$ counted by $N_t = \sum_{k \ge 1} \bbm{1}_{\{T_k \le t\}}$:
+Moving from single acts to an actor's lifetime over $[0, T]$, we track the \emph{cumulative} $8$-axis character trajectory $\mathbf{C}_t^{\mathrm{obs}} \in \R^8$, integrating continuous background habituation with discrete decisive deeds at epochs $0 < T_1 < T_2 < \dots \le T$ counted by $N_t = \sum_{k \ge 1} \bbm{1}_{\{T_k \le t\}}$.
 
-\begin{definition}[Cumulative Moral State, Observed Realization, and True Expected Character]
+\begin{definition}[Observed Cumulative Realization vs.\ True Expected Character]
 \label{def:cum_state}
-Let $\mathbf{r}_u \in \R^8$ be a locally integrable background habit rate, $\Sigma_c \succeq \mathbf{0}$ an optional continuous diffusion covariance, and $\mathbf{A}_k = \mathbf{a}_k^{\mathrm{true}} + \boldsymbol{\varepsilon}_k^{(A)} + (1-\alpha_{\mathrm{delib},k})\boldsymbol{\varepsilon}_k^{(B)}$ the realized $k$-th action vector, where $\mathbf{a}_k^{\mathrm{true}}$ is the actor's intended/expected profile, $\boldsymbol{\varepsilon}_k^{(A)}$ is zero-mean external Block~A luck ($\boldsymbol{\varepsilon}_{k,6:8}^{(A)} \equiv \mathbf{0}$), and $\alpha_{\mathrm{delib},k} \in [0,1]$ measures deliberative self-mastery suppressing Block~B execution jitter $\boldsymbol{\varepsilon}_k^{(B)}$. The \textbf{observed cumulative character} is the c\`adl\`ag ($D([0,T]; \R^8)$) process
+Let $\mathbf{r}_u \in \R^8$ be a locally integrable background habit rate, $\Sigma_c \succeq \mathbf{0}$ an optional continuous diffusion covariance, and $\mathbf{A}_k = \mathbf{a}_k^{\mathrm{true}} + \boldsymbol{\varepsilon}_k^{(A)} + (1-\alpha_{\mathrm{delib},k})\boldsymbol{\varepsilon}_k^{(B)}$ the realized $k$-th action vector, where $\mathbf{a}_k^{\mathrm{true}}$ is the actor's foreseeable intended profile, $\boldsymbol{\varepsilon}_k^{(A)}$ is zero-mean exogenous Block~A luck ($\boldsymbol{\varepsilon}_{k,6:8}^{(A)} \equiv \mathbf{0}$), and $\alpha_{\mathrm{delib},k} \in [0,1]$ measures deliberative self-mastery suppressing Block~B execution jitter $\boldsymbol{\varepsilon}_k^{(B)}$. The \textbf{observed cumulative character} is the c\`adl\`ag (right-continuous with left limits, $D([0,T]; \R^8)$) semimartingale
 \begin{equation}\label{eq:cum_8d}
-    \mathbf{C}_t^{\mathrm{obs}} \;=\; \mathbf{C}_0 + \int_0^t \mathbf{r}_u\,du + \Sigma_c^{1/2}\mathbf{W}_t + \sum_{k=1}^{N_t} \mathbf{A}_k.
+    \mathbf{C}_t^{\mathrm{obs}} \;=\; \mathbf{C}_0 + \int_0^t \mathbf{r}_u\,du + \Sigma_c^{1/2}\mathbf{W}_t^{(c)} + \sum_{k=1}^{N_t} \mathbf{A}_k,
 \end{equation}
-For any linear conception $\cP$, the \textbf{observed projected character} is $X_t^{\cP,\mathrm{obs}} := \la \mathbf{C}_t^{\mathrm{obs}}, \hat{\mathbf{w}}_{\cP}\ra$ (a realized random variable), while the \textbf{true expected cumulative character} is the deterministic mean trajectory $m_{\cP}(t) := \E[X_t^{\cP,\mathrm{obs}}]$ (or $\E[X_t^{\cP,\mathrm{obs}} \mid \{T_k\}]$ conditioned on realized action epochs, stripping exogenous Block~A shocks).
+and the \textbf{true expected cumulative character} is its stochastic-process expectation
+\begin{equation}\label{eq:cum_true}
+    \mathbf{m}(t) \;:=\; \E\big[\mathbf{C}_t^{\mathrm{obs}}\big] \;=\; \E[\mathbf{C}_0] + \int_0^t \E[\mathbf{r}_u]\,du + \E\left[\sum_{k=1}^{N_t} \mathbf{a}_k^{\mathrm{true}}\right].
+\end{equation}
+For any linear conception $\cP$, we write $X_t^{\cP,\mathrm{obs}} := \la \mathbf{C}_t^{\mathrm{obs}}, \hat{\mathbf{w}}_{\cP} \ra$ and $m_{\cP}(t) := \la \mathbf{m}(t), \hat{\mathbf{w}}_{\cP} \ra$.
 \end{definition}
 
-\begin{proposition}[Linear Integral--Sum Commutation vs.\ Kantian Non-Additivity]
+A foundational modeling decision is \textbf{why we evaluate moral standing via the expected value of a stochastic process} ($m_{\cP}(t) = \E[X_t^{\cP,\mathrm{obs}}]$, or its filtered conditional expectation $\E[X_t^{\cP,\mathrm{obs}} \mid \cF_t]$) \textbf{rather than a raw random variable realization} $X_t^{\cP,\mathrm{obs}}(\omega)$ (or a static one-shot random variable):
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Separating foreseeable actor merit from exogenous moral luck:} A single sample realization $X_t^{\mathrm{obs}}(\omega)$ embeds unpredictable Block~A shocks $\boldsymbol{\varepsilon}_k^{(A)}$ directly into the actor's score. Taking the expectation of the process averages out zero-mean unforeseeable accidents while keeping the actor's genuine foreseeable impact $\mathbf{a}_k^{\mathrm{true}}$ and habituation drift $\E[\mathbf{r}_u]$ intact.
+    \item \textbf{Preserving temporal memory vs.\ a static random variable:} Evaluating a single static random variable at one instant ignores how character accumulates across time, how habits persist, and how early decisions constrain later trajectories. Tracking the expected trajectory of a stochastic process preserves causal path history and supplies principled uncertainty envelopes ($\Var(X_t \mid \cF_t)$) that quantify an observer's epistemic humility.
+    \item \textbf{Exact linear commutation vs.\ Kantian volatility sensitivity:} Under any linear Hilbert conception, projecting the expected character matches the expected projected trajectory identically (Proposition~\ref{prop:lin_additivity}); by contrast, nonlinear boundary operators break commutation and incur a systematic volatility tax near $\partial\cB_{\mathrm{forbid}}$.
+    \item \textbf{Consistent Bayesian filtering target:} In empirical observation, an observer records noisy behavioral realizations $y_k = X_{t_k}^{\mathrm{obs}} + \eta_k$ and filters toward the underlying conditional expectation $\hat{m}_{t \mid s} = \E[X_t \mid y_{1:s}]$, uniting normative theory with online statistical estimation (expanded in Supplementary Section~\ref{sec:s5}).
+\end{enumerate}
+
+\begin{proposition}[Linear Additivity, Commutation, and Kantian Non-Additivity]
 \label{prop:lin_additivity}
-For any general Hilbert space $\cH$ and continuous linear functional $\Pi_{\cP}(a) = \la a, \hat{w}_{\cP}\ra_{\cH}$ (in particular $\cP \in \{\mathrm{Util}, \mathrm{Virtue}, \mathrm{Stoic}, \mathrm{Nihil}\}$ on $\cA \hookrightarrow \cH$), projection commutes identically with cumulative integration and jump summation:
-\begin{equation}\label{eq:cum_commute}
-    X_t^{\cP,\mathrm{obs}} \;=\; \la \mathbf{C}_0, \hat{\mathbf{w}}_{\cP}\ra + \int_0^t \la \mathbf{r}_u, \hat{\mathbf{w}}_{\cP}\ra\,du + \int_0^t \la \Sigma_c^{1/2}d\mathbf{W}_u, \hat{\mathbf{w}}_{\cP}\ra + \sum_{k=1}^{N_t} \underbrace{\la \mathbf{A}_k, \hat{\mathbf{w}}_{\cP}\ra}_{\Delta X_{T_k}^{\cP,\mathrm{obs}}}.
+Let $\Pi_{\cP}(a) = \la a, \hat{w}_{\cP}\ra_{\cH}$ be a bounded linear functional on a general Hilbert space $\cH$. Then projection commutes identically with both lifetime accumulation and expectation:
+\begin{equation}\label{eq:commute}
+    \Pi_{\cP}(\mathbf{C}_t^{\mathrm{obs}}) \;=\; X_0 + \int_0^t r_u^{\cP}\,du + \sum_{k=1}^{N_t} \Pi_{\cP}(\mathbf{A}_k), \qquad
+    \E\big[\Pi_{\cP}(\mathbf{C}_t^{\mathrm{obs}})\big] \;=\; \Pi_{\cP}\big(\mathbf{m}(t)\big).
 \end{equation}
-Furthermore, if $N_t$ has a continuous compensator intensity $\lambda_u$ with no fixed jump atoms, then $m_{\cP}(t)$ is continuous at every fixed $t$ despite $X_t^{\cP,\mathrm{obs}}$ possessing jump discontinuities at $\{T_k\}$. Under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, by contrast, boundary penalties and the $b_7 \le 0$ dead zone break additivity ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\sum_k \mathbf{A}_k) \neq \sum_k \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_k)$), requiring act-wise aggregation $\sum_{k=1}^{N_t} \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_k)$.
+For $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, both additivity and expectation commutation fail strictly: evaluating cumulative state $\mathbf{C}_t$ allows earlier benevolence ($b_1 > 0$) to mask a later breach of perfect duty, so Kantian lifetime worth must accumulate act-by-act via $X_t^{\mathrm{Kant}} = X_0 + \sum_{k=1}^{N_t} \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_k)$ (proof and counterexample in Section~\ref{sec:s5}).
 \end{proposition}
-\begin{proof}
-Linearity and continuity of $\la \cdot, \hat{w}_{\cP}\ra_{\cH}$ pull inside Bochner/It\^o integrals and finite sums to give~\eqref{eq:cum_commute}. Under a continuous compensator $\Lambda(t) = \int_0^t \lambda_u\,du$, $\mP(N_t \neq N_{t^-}) = 0$ for every fixed $t$, so $m_{\cP}(t) = \la \mathbf{C}_0, \hat{\mathbf{w}}_{\cP}\ra + \int_0^t \E[\la \mathbf{r}_u, \hat{\mathbf{w}}_{\cP}\ra]\,du + \int_0^t \E[\Delta X_u^{\cP}]\lambda_u\,du$ is absolutely continuous in $t$. For Kantian non-additivity, consider $\mathbf{A}_1$ (lie to murderer, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}} = -0.83$) plus $\mathbf{A}_2$ (truthful duty act, $+1.08$): $\mathbf{A}_1 + \mathbf{A}_2$ restores $m_{\mathrm{perm}} > 0$ so $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_1+\mathbf{A}_2) > \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_1) + \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A}_2)$.
-\end{proof}
 
 \subsection{Flagship Case Study: Moral Luck Under Utilitarianism (Anonymous River Rescue)}
 \label{sec:river_rescue}
 
-Consider an actor over $T = 20$ years performing $15$ deliberate deeds with smooth background habituation (reproduced in \texttt{sim\_draft5\_synthesis.py}, seed $777$). At $t=6.0$, the actor executes an \emph{anonymous river rescue} with exemplary goodwill and expected welfare,
+To visualize the gap between true expected character $m_{\cP}(t)$ and a single observed realization $X_t^{\cP,\mathrm{obs}}$, consider a $20$-year simulated life with $15$ decisive actions and mild constructive habituation (\texttt{sim\_\allowbreak draft5\_\allowbreak synthesis.py}, seed~$777$). At $t = 6.0$, the actor executes a courageous, well-deliberated anonymous river rescue with intended profile
 \[
     \mathbf{a}^{\mathrm{true}} = (0.90,\, 0.30,\, 0.20,\, -0.10,\, 0.00,\, 0.70,\, 1.00,\, 0.20)^\top,
 \]
@@ -197,45 +215,12 @@ but an unforeseeable downstream cascade inflicts a catastrophic external Block~A
 \textbf{Virtue Ethics}  & $+1.181$ & $-0.136$ & $+1.035$ & $+1.835$ & $17.847$ & $17.164$ & $-0.683$ \\
 \textbf{Stoicism}       & $+1.278$ & $+0.376$ & $+1.146$ & $+1.769$ & $18.718$ & $18.433$ & $-0.286$ \\
 \textbf{Active Nihilism}& $+0.493$ & $+0.493$ & $+0.596$ & $+0.726$ & $11.692$ & $11.459$ & $-0.233$ \\
-\textbf{Kant Strict} (act-wise) & $+1.084$ & $+0.415$ & $+0.670$ & $+1.111$ & \multicolumn{3}{c}{\emph{(non-additive; act-wise sum)}} \\
+\textbf{Strict Kantian} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$) & $+1.084$ & $+0.415$ & $+0.670$ & $+1.111$ & \multicolumn{3}{c}{\emph{Non-additive (act-wise sum)}} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:river_rescue} and Figure~\ref{fig:rescue_and_overshoot}(a) expose the structural Block~A/Block~B asymmetry. Because Utilitarianism places $w_1 = +0.89$ on welfare and $w_7 = 0$ on intent, its ex-post observed score plunges from $+0.971$ to $-2.771$ at $t=6.0$ (leaving a $20$-year luck gap of $-1.663$ even after the $t=12.6$ windfall), whereas Stoicism remains firmly positive ($+0.376$) and Active Nihilism is completely invariant to $b_1$ ($+0.493 \to +0.493$). This immediately justifies why \emph{ex-ante expected} Utilitarianism tracks $m_{\mathrm{Util}}(t)$ while \emph{ex-post consequentialist} accounting tracks $X_t^{\mathrm{Util,obs}}$.
-
-\subsection{Exact C\`adl\`ag IOU + Jumps (\texorpdfstring{$\sigma_c = 0$}{sigma\_c = 0}) and Overshoot Elimination}
-\label{sec:iou_jumps}
-
-Between discrete deeds, how should continuous habit drift $\mathbf{r}_t$ evolve? We adopt an \textbf{Integrated Ornstein--Uhlenbeck (IOU)} habit velocity $r_t = \bar{r} + v_t$, $dv_t = -\kappa v_t\,dt + \sigma_v\,dW_t^{(v)}$, while setting direct Brownian character diffusion strictly to zero ($\sigma_c = 0$):
-
-\begin{principle}[Actor Character Invariance Under Mere Luck]
-\label{prin:invariance}
-Between conscious or enacted deeds ($t \notin \{T_k\}$), ambient random walk noise should not alter an actor's moral character without an act of agency or a shift in sustained habit velocity. Setting $\sigma_c = 0$ while retaining $\sigma_v \ge 0$ guarantees $C^1$-smooth habit arcs between c\`adl\`ag action jumps, confining exogenous outcome randomness cleanly to Block~A jump shocks $\boldsymbol{\varepsilon}_k^{(A)}$ at $\{T_k\}$.
-\end{principle}
-
-Crucially, this continuous-time process admits an \emph{exact}, zero-Euler-error discrete recursion and resolves a severe artifact of smooth Gaussian-process filters (such as Tapered Bridge-IOU):
-
-\begin{proposition}[Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot]
-\label{prop:discrete_continuous}
-Let $dX_t = (\bar{r} + v_t)\,dt + \sigma_c\,dW_t^{(c)}$ with $dv_t = -\kappa v_t\,dt + \sigma_v\,dW_t^{(v)}$ between discrete jumps $\Delta_k$ at times $\{T_k\}$.
-\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
-    \item \textbf{Exact inter-jump Markov transition:} On any jump-free interval $[s, t]$ of length $d := t - s$, the 3-state vector $S_t := (X_t, \bar{r}, v_t)^\top$ satisfies $S_t = \bm{\Phi}_{\mathrm{cum}}(d)S_s + \boldsymbol{\eta}(d)$, $\boldsymbol{\eta}(d) \sim \cN(\mathbf{0}, \mathbf{Q}_{\mathrm{cum}}(d))$, with
-    \begin{equation}\label{eq:phi_q_cum}
-        \bm{\Phi}_{\mathrm{cum}}(d) =
-        \begin{pmatrix} 1 & d & \frac{1-e^{-\kappa d}}{\kappa} \\ 0 & 1 & 0 \\ 0 & 0 & e^{-\kappa d} \end{pmatrix}, \qquad
-        \mathbf{Q}_{\mathrm{cum}}(d) =
-        \begin{pmatrix} q_{cc} & 0 & q_{cv} \\ 0 & 0 & 0 \\ q_{cv} & 0 & q_{vv} \end{pmatrix},
-    \end{equation}
-    where $q_{vv} = \frac{\sigma_v^2}{2\kappa}(1-e^{-2\kappa d})$, $q_{cv} = \frac{\sigma_v^2}{2\kappa^2}(1-e^{-\kappa d})^2$, and $q_{cc} = \sigma_c^2 d + \frac{\sigma_v^2}{\kappa^2}\big(d - \frac{2(1-e^{-\kappa d})}{\kappa} + \frac{1-e^{-2\kappa d}}{2\kappa}\big)$. Piecewise-constant discretizations converge in the Skorokhod $J_1$ topology on $D([0,T];\R)$ as $\max_n \Delta\tau_n \to 0$.
-    \item \textbf{Regime~1 Jump-GP Kalman closure ($\{t_k\}$ known):} When action epochs $\{t_k\}$ are logged and $\Delta_k \sim \cN(\mu_{J,k}, \sigma_{J,k}^2)$, the process remains an exact (c\`adl\`ag) Gaussian process. Injecting $\hat{X}_{t_k} \leftarrow \hat{X}_{t_k^-} + \mu_{J,k}$ and $P_{XX}(t_k) \leftarrow P_{XX}(t_k^-) + \sigma_{J,k}^2$ with $Q_{Xv}^{\mathrm{jump}} = 0$ enables exact $O(N)$ Kalman filtering with zero false velocity overshoot.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-Exact integration of $v_{s+u} = e^{-\kappa u}v_s + \sigma_v \int_0^u e^{-\kappa(u-w)}dW_{s+w}^{(v)}$ and $X_t - X_s = \bar{r}d + \int_0^d v_{s+u}\,du + \sigma_c(W_t^{(c)}-W_s^{(c)})$ followed by It\^o's isometry gives~\eqref{eq:phi_q_cum} exactly. Adding an independent Gaussian jump $\Delta_k$ solely to the $X$-coordinate preserves joint Gaussianity and leaves $\Cov(X_{t_k}, v_{t_k})$ unchanged ($Q_{Xv}^{\mathrm{jump}}=0$).
-\end{proof}
-
-Figure~\ref{fig:rescue_and_overshoot}(b) demonstrates why $Q_{Xv}^{\mathrm{jump}} = 0$ is essential: after a single $+1.20$ action jump at $t=5.0$, a smooth pure-IOU filter mistakes the step for surging habit momentum ($\hat{v}_{6.0} = +0.296$) and overshoots the true $t=10$ value ($3.200$) to $4.457$, whereas C\`adl\`ag Jump IOU isolates the shock in $P_{XX}$ and forecasts $3.256$.
+Table~\ref{tab:river_rescue} and Figure~\ref{fig:rescue_and_overshoot}(a) expose the structural Block~A/Block~B asymmetry. Because Utilitarianism places $w_1 = +0.89$ on external welfare and $w_7 = 0.00$ on goodwill, the single exogenous accident flips the rescue from $+0.971$ (expected) to $-2.771$ (observed), plunging the cumulative observed curve below zero ($-0.672$) while $m_{\mathrm{Util}}(t)$ climbs steadily to $11.384$ (leaving a $20$-year luck gap of $-1.663$, nearly six times Stoicism's $-0.286$). Stoicism ($+0.376$), Active Nihilism ($+0.493$), and $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ ($+0.415$) remain strictly positive on the rescue because voluntary Block~B form cushions external misfortune. Evaluating an actor by $X_t^{\mathrm{obs}}$ alone would misclassify a heroic rescuer as morally deficient under Utilitarianism, confirming why expected-value character $m_{\cP}(t)$ is the proper normative target.
 
 \begin{figure}[tbp]
 \centering
@@ -319,223 +304,131 @@ Figure~\ref{fig:rescue_and_overshoot}(b) demonstrates why $Q_{Xv}^{\mathrm{jump}
 \end{figure}
 
 %======================================================================
-\section{Subconscious Decision Formation and Character Coupling}
-\label{sec:decision_formation}
+\section{Stochastic Process Selection: C\`adl\`ag IOU + Jumps and Bridges}
+\label{sec:process_selection}
 %======================================================================
 
-\subsection{Two-Barrier Drift--Diffusion Formation and Wald--Logit Equivalence}
-\label{sec:ddm}
+\subsection{Why C\`adl\`ag IOU + Jumps (\texorpdfstring{$\sigma_v \ge 0, \sigma_c = 0$}{sigma\_v >= 0, sigma\_c = 0}) Beats Compound Poisson Jump-Diffusion}
+\label{sec:iou_jumps}
 
-Why do overt deeds appear as sudden c\`adl\`ag jumps at discrete epochs $\{\tau_k\}$ rather than leaking out continuously? Following sequential-analysis and diffusion-decision models \citep{wald1947sequential,ratcliff2008diffusion,bogacz2006physics}, we model a latent deliberative evidence/commitment variable $D_t \in (-\theta_-, +\theta_+)$ evolving silently during an active dilemma episode until it reaches a commitment threshold:
-\begin{equation}\label{eq:ddm_sde}
-    dD_t \;=\; \mu_D\,dt + \sigma_D\,dW_t^{(D)}, \qquad
-    \tau_k \;:=\; \inf\big\{t > t_{\mathrm{ep},k} : D_t \notin (-\theta_-, +\theta_+)\big\}, \qquad
-    Y_k \;:=\; \operatorname{sign}(D_{\tau_k}),
-\end{equation}
-where $\mu_D \in \R$ is net moral inclination, $\sigma_D > 0$ captures attentional noise and conflicting impulses, and $\theta_+, \theta_- > 0$ set the actor's deliberative commitment depth.
+Having established cumulative c\`adl\`ag character~\eqref{eq:cum_8d}, two stochastic architectures compete for the underlying dynamics: (i) \textbf{C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$)}, where continuous background habituation follows an Integrated Ornstein--Uhlenbeck rate $r_t = \bar{r} + v_t$ ($dv_t = -\kappa v_t\,dt + \sigma_v\,dW_t^{(v)}$) with discrete action jumps $\Delta_k$ at epochs $\{T_k\}$, and (ii) \textbf{Compound Poisson Jump-Diffusion (CPJD, $\sigma_c > 0$)}, where $dX_t = b\,dt + \sigma_c\,dW_t^{(c)} + dJ_t$ injects continuous Brownian diffusion directly onto the character level ($v_t \equiv 0$). Separating three distinct noise sources resolves the choice cleanly:
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item $\sigma_{J,k}$ (\emph{discrete action / moral-luck variance}) governs single-act jump dispersion $\Delta_k$;
+    \item $\sigma_v \ge 0$ (\emph{habit-velocity plasticity}) governs smooth $C^1$ bends in background disposition ($\sigma_v = 0$ recovers a rigid/linear baseline between acts);
+    \item $\sigma_c$ (\emph{direct passive character diffusion}) drives nowhere-differentiable $C^0$ Brownian jitter $\sigma_c\,dW_t^{(c)}$ during rest or inaction.
+\end{itemize}
 
-\begin{theorem}[Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp{wald1947sequential,karatzas1991brownian}]
-\label{thm:wald_logit}
-Let $D_t$ obey~\eqref{eq:ddm_sde} from $D_{t_{\mathrm{ep}}} = d_0 \in (-\theta_-, \theta_+)$ with constant $(\mu_D, \sigma_D > 0)$, and write $\Delta\tau := \tau_k - t_{\mathrm{ep}}$ and $a := 2\mu_D/\sigma_D^2$. Then:
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-    \item \textbf{Exact choice probability (Softmax/Logit special case):} For $\mu_D \neq 0$,
-    \begin{equation}\label{eq:wald_pplus}
-        p_+(d_0) \;=\; \frac{1 - e^{-a(\theta_- + d_0)}}{1 - e^{-a(\theta_+ + \theta_-)}},
-        \qquad\text{so for } \theta_+ = \theta_- = \theta,\ d_0 = 0:\quad
-        p_+(\theta) \;=\; \frac{1}{1 + e^{-2\mu_D\theta/\sigma_D^2}}.
-    \end{equation}
-    \item \textbf{Exact mean gestation latency:} For $\mu_D \neq 0$, $\E[\Delta\tau] = \frac{p_+(d_0)\theta_+ - (1-p_+(d_0))\theta_- - d_0}{\mu_D}$, simplifying for symmetric unbiased barriers to $\E[\Delta\tau(\theta)] = \frac{\theta}{\mu_D}\tanh\big(\frac{\mu_D\theta}{\sigma_D^2}\big)$ (and $\theta^2/\sigma_D^2$ as $\mu_D \to 0$).
-    \item \textbf{One-barrier Inverse-Gaussian limit ($\theta_- \to \infty$, $\mu_D > 0$):} The gestation time follows $\Delta\tau \sim \mathrm{IG}(\theta_+/\mu_D,\allowbreak\,\theta_+^2/\sigma_D^2)$, with mean $\theta_+/\mu_D$, variance $\sigma_D^2\theta_+/\mu_D^3$, and exact Bachelier hitting CDF ($g := \theta_+ - d_0 > 0$)
-    \begin{equation}\label{eq:bachelier_cdf}
-        F_{\mathrm{IG}}(h;\, g, \mu_D, \sigma_D) := \mP(\Delta\tau \le h)
-        = \Phi\left(\frac{\mu_D h - g}{\sigma_D\sqrt{h}}\right) + \exp\left(\frac{2\mu_D g}{\sigma_D^2}\right)\Phi\left(\frac{-\mu_D h - g}{\sigma_D\sqrt{h}}\right).
-    \end{equation}
-\end{enumerate}
-\end{theorem}
+\begin{principle}[Actor Character Invariance Principle]
+\label{prin:invariance}
+In the absence of an enacted deed, deliberate mental act, or attributed exogenous shock, an actor's character does not diffuse randomly out of thin air: $\sigma_c = 0$. Between action epochs, cumulative character evolves as a $C^1$ habituation arc ($dX_t = (\bar{r} + v_t)\,dt$, $\sigma_v \ge 0$, reducing to a flat or constant-drift baseline when $\sigma_v = 0$).
+\end{principle}
 
-\subsection{Character-Coupled System, Renewal Dispersion, and Calibrated Anticipation}
-\label{sec:coupled_system}
+Crucially, C\`adl\`ag IOU + Jumps admits an \emph{exact}, discretization-free Markov transition and eliminates a severe attribution failure of smooth Gaussian-process filters (such as Tapered Bridge-IOU, \citealp{taylor1994stochastic,sarkka2019applied}; detailed in Section~\ref{sec:s5}):
 
-We couple latent deliberation~\eqref{eq:ddm_sde} to outer cumulative character~\eqref{eq:cum_8d} with explicit attention to \emph{which} character projection drives internal inclination (resolving the ambiguity noted in STANCE~T-0008):
-
-\begin{definition}[Character-Coupled Two-Layer C\`adl\`ag System]
-\label{def:coupled_two_layer}
-Fix an evaluating conception $\hat{\mathbf{w}}_{\cP} \in \mathbb{S}^7$, an \textbf{internal feedback projection} $\hat{\mathbf{w}}_{\mathrm{fb}} \in \mathbb{S}^7$ (e.g., $\hat{\mathbf{w}}_{\mathrm{Virtue}}$ as an aggregate constructive-character proxy, or $\hat{\mathbf{w}}_{\mathrm{Util}}, \hat{\mathbf{w}}_{\mathrm{Stoic}}$), IOU habit parameters $(\bar{\mathbf{r}}, \kappa, \Sigma_v)$ with $\Sigma_c = \mathbf{0}$, and a dilemma schedule with per-episode deadline $W > 0$.
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-    \item \textbf{Outer $C^1$ habit evolution:} Between decisions, $\mathbf{C}_t^{\mathrm{obs}}$ evolves via $\mathbf{r}_u = \bar{\mathbf{r}} + \mathbf{v}_u$, $d\mathbf{v}_u = -\kappa\mathbf{v}_u\,du + \Sigma_v^{1/2}d\mathbf{W}_u^{(v)}$.
-    \item \textbf{Character-to-deliberation feedback:} During an active dilemma, $D_t$ follows~\eqref{eq:ddm_sde} with drift
-    \begin{equation}\label{eq:char_feedback}
-        \mu_D(\mathbf{C}_t^{\mathrm{true}}, v_t) \;=\; \mu_0 + \alpha_v\,v_t + \alpha_C\,\la \mathbf{C}_t^{\mathrm{true}}, \hat{\mathbf{w}}_{\mathrm{fb}} \ra.
-    \end{equation}
-    \item \textbf{Threshold-to-action mapping at $\tau_k$:} If $D_t$ hits $\pm\theta_\pm$ before $t_{\mathrm{ep}} + W$, it emits $\mathbf{A}_k = \mathbf{a}^{\mathrm{true}}(Y_k, \theta_\pm) + \boldsymbol{\varepsilon}_k^{(A)}$ with optional threshold-dependent execution quality $q(\theta_+) \in (0,1]$ and self-mastery $b_6(\theta_\pm)$ (or flat payoffs $q \equiv 1$ in the benchmark ablation), updating $\mathbf{C}_{\tau_k}^{\mathrm{obs}} = \mathbf{C}_{\tau_k^-}^{\mathrm{obs}} + \mathbf{A}_k$. Exceeding $W$ forfeits the episode (paralysis).
-\end{enumerate}
-\end{definition}
-
-The following proposition establishes the exact renewal-dispersion boundary (resolving STANCE~T-0007), ex-post Regime~1 Kalman equivalence, and calibrated pre-decisional jump anticipation (resolving STANCE~T-0006):
-
-\begin{proposition}[Semi-Markov Dispersion, Ex-Post GP Equivalence, and Pre-Decisional Anticipation]
-\label{prop:expost_equivalence}
-Let $(\mathbf{C}_t^{\mathrm{obs}}, D_t)$ obey Definition~\ref{def:coupled_two_layer}. Then:
+\begin{proposition}[Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot]
+\label{prop:discrete_continuous}
+Let $dX_t = (\bar{r} + v_t)\,dt + \sigma_c\,dW_t^{(c)}$ with $dv_t = -\kappa v_t\,dt + \sigma_v\,dW_t^{(v)}$ between discrete jumps $\Delta_k$ at times $\{T_k\}$.
 \begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
-    \item \textbf{Exact renewal dispersion (non-Poisson semi-Markov law):} Marginalizing out $D_t$, inter-decision times $\Delta\tau_k$ are non-exponential, making unconditioned $\mathbf{C}_t^{\mathrm{obs}}$ a semi-Markov c\`adl\`ag process rather than a Poisson jump-diffusion or GP. In the constant-drift one-barrier IG limit ($\Delta\tau \sim \mathrm{IG}(\theta_+/\mu_D, \theta_+^2/\sigma_D^2)$, $\mu_D > 0$), the asymptotic renewal-count Fano factor is exactly
-    \begin{equation}\label{eq:ig_fano}
-        \mathrm{FF}_{\mathrm{IG}} \;:=\; \lim_{T\to\infty}\frac{\Var(N_T)}{\E[N_T]} \;=\; \frac{\Var(\Delta\tau)}{\E[\Delta\tau]^2} \;=\; \frac{\sigma_D^2}{\mu_D\theta_+},
+    \item \textbf{Exact inter-jump Markov transition:} On any jump-free interval $[s, t]$ of length $d := t - s$, the $3$-state vector $S_t := (X_t, \bar{r}, v_t)^\top$ obeys $S_t = \bm{\Phi}_{\mathrm{cum}}(d)S_s + \boldsymbol{\eta}(d)$, $\boldsymbol{\eta}(d) \sim \cN(\mathbf{0}, \mathbf{Q}_{\mathrm{cum}}(d))$, with
+    \begin{equation}\label{eq:phi_q_cum}
+        \bm{\Phi}_{\mathrm{cum}}(d) =
+        \begin{pmatrix} 1 & d & \frac{1-e^{-\kappa d}}{\kappa} \\ 0 & 1 & 0 \\ 0 & 0 & e^{-\kappa d} \end{pmatrix}, \qquad
+        \mathbf{Q}_{\mathrm{cum}}(d) =
+        \begin{pmatrix} q_{cc} & 0 & q_{cv} \\ 0 & 0 & 0 \\ q_{cv} & 0 & q_{vv} \end{pmatrix},
     \end{equation}
-    which is \textbf{underdispersed ($\mathrm{FF}_{\mathrm{IG}} < 1$) if and only if $\mu_D\theta_+ > \sigma_D^2$}, and overdispersed whenever $\mu_D\theta_+ < \sigma_D^2$ (e.g., at $\mu_D = 0.45, \sigma_D = 0.70$, the critical barrier is $\theta_{\mathrm{crit}} = \sigma_D^2/\mu_D = 1.089$, yielding $\mathrm{FF}_{\mathrm{IG}} = 3.63$ for Rush $\theta_+=0.30$, $1.28$ for Balanced $\theta_+=0.85$, and $0.45$ for Paralysis $\theta_+=2.40$). Under symmetric two-barrier Wald exit, the lower barrier truncates right tails so $\mathrm{CV}^2 = \Var(\Delta\tau)/\E[\Delta\tau]^2 < 1$ across all positive thresholds ($0.60$--$0.68$ in Check~3).
-    \item \textbf{Ex-post Regime~1 Kalman equivalence:} Conditioned on logged decision epochs $\{t_k = \tau_k\}_{k=1}^M$ (with Gaussian jump approximations given $Y_k$), the scalar projection $X_t^{\cP,\mathrm{obs}} = \la \mathbf{C}_t^{\mathrm{obs}}, \hat{\mathbf{w}}_{\cP}\ra$ reduces \textbf{identically} to Proposition~\ref{prop:discrete_continuous}'s Regime~1 C\`adl\`ag IOU + Jump GP, retaining exact $O(N)$ filtering and zero overshoot.
-    \item \textbf{Pre-decisional jump anticipation (exact posterior mixture vs.\ plug-in heuristic):} Suppose an observer receives noisy pre-decisional cues $y_s^{(D)} = D_s + \eta_s$ ($\eta_s \sim \cN(0, R_D)$), producing linear-Gaussian Kalman posterior $(D_t, \mu_D) \mid y_{1:t}^{(D)} \sim \cN(\hat{\mathbf{m}}_t, P_t^{(D)})$. Neglecting lower-barrier absorption, the exact $h$-step crossing probability under this posterior is the \textbf{Gaussian posterior mixture}
-    \begin{equation}\label{eq:post_mix}
-        \hat{p}_{\mathrm{hit}}^{\mathrm{mix}}(t, h) \;:=\; \iint_{\R^2} F_{\mathrm{IG}}\big(h;\, (\theta_+ - d)_+,\, \mu,\, \sigma_D\big)\,d\cN\big((d,\mu);\, \hat{\mathbf{m}}_t, P_t^{(D)}\big),
-    \end{equation}
-    which admits no closed form when $P_t^{(D)} \succ \mathbf{0}$ but evaluates cleanly via $2\mathrm{D}$ Gauss--Hermite quadrature. By contrast, substituting $\sigma_{\mathrm{eff}}^2 = \sigma_D^2 h + P_{t,DD}^{(D)}$ and reconciled tilt denominator $\sigma_D^2 + P_{t,DD}^{(D)}/h$ into~\eqref{eq:bachelier_cdf} yields only a closed-form \emph{plug-in approximation}, exact strictly in the collapsed-posterior limit $P_t^{(D)} \to \mathbf{0}$.
+    where $q_{vv} = \frac{\sigma_v^2}{2\kappa}(1-e^{-2\kappa d})$, $q_{cv} = \frac{\sigma_v^2}{2\kappa^2}(1-e^{-\kappa d})^2$, and $q_{cc} = \sigma_c^2 d + \frac{\sigma_v^2}{\kappa^2}\big(d - \frac{2(1-e^{-\kappa d})}{\kappa} + \frac{1-e^{-2\kappa d}}{2\kappa}\big)$. Piecewise-constant embeddings converge in the Skorokhod $J_1$ topology on $D([0,T];\R)$ as $\max_n \Delta\tau_n \to 0$.
+    \item \textbf{Regime~1 Jump-GP Kalman closure ($\{t_k\}$ known):} When action epochs $\{t_k\}$ are logged and $\Delta_k \sim \cN(\mu_{J,k}, \sigma_{J,k}^2)$, $X_t$ remains an exact (c\`adl\`ag) Gaussian process. Updating $\hat{X}_{t_k} \leftarrow \hat{X}_{t_k^-} + \mu_{J,k}$ and $P_{XX}(t_k) \leftarrow P_{XX}(t_k^-) + \sigma_{J,k}^2$ with $Q_{Xv}^{\mathrm{jump}} = 0$ yields exact $O(N)$ Kalman filtering with zero false velocity overshoot (proof in Section~\ref{sec:s5}).
 \end{enumerate}
 \end{proposition}
-\begin{proof}
-(1) By renewal theory, $\lim_{T\to\infty}\Var(N_T)/\E[N_T] = \Var(\Delta\tau)/\E[\Delta\tau]^2$; substituting $\E[\Delta\tau]=\theta_+/\mu_D$ and $\Var(\Delta\tau)=\sigma_D^2\theta_+/\mu_D^3$ gives~\eqref{eq:ig_fano}. (2) Conditioning on $\{t_k = \tau_k\}$ fixes jump epochs so only the linear-Gaussian IOU semigroup~\eqref{eq:phi_q_cum} and $P_{XX}$ jump updates act. (3) Because $F_{\mathrm{IG}}(h;\, \theta_+-d, \mu, \sigma_D)$ is nonlinear in $(d,\mu)$, $\E[F_{\mathrm{IG}}(h;\,\theta_+-D_t, \mu_D, \sigma_D)\mid y_{1:t}^{(D)}]$ equals~\eqref{eq:post_mix} by the tower property and differs from any point plug-in by a non-vanishing Jensen gap whenever $P_t^{(D)} \succ \mathbf{0}$ (with an additional upward bias if survival conditioning $\{\tau > t\}$ is omitted from the linear-Gaussian filter).
-\end{proof}
 
-In our reproducible reliability audit (\texttt{sim\_draft5\_synthesis.py}, Check~4: $3{,}000$ linear-Gaussian posterior draws with $R_D = 0.08$, $h=0.50$), $7\times 7$ Gauss--Hermite quadrature of~\eqref{eq:post_mix} achieves Brier score $0.19261$, expected calibration error $\mathrm{ECE} = 0.0110$, and maximum per-bin bias $0.0262 < 0.05$, outperforming both the reconciled $1\cdot P/h$ plug-in ($\mathrm{ECE}=0.0135$, max bias $0.0615$) and Draft~4's $2P/h$ heuristic ($\mathrm{ECE}=0.0219$, max bias $0.0544$). On survival-filtered pre-crossing paths ($\tau > t$), un-truncated Kalman filtering introduces residual truncation bias across all methods (GH mixture still leads at Brier $0.15097$ vs.\ $0.15277$).
+Figure~\ref{fig:rescue_and_overshoot}(b) illustrates why $Q_{Xv}^{\mathrm{jump}} = 0$ is decisive: after a $+1.20$ action jump at $t=5.0$, a smooth pure T-IOU filter mistakes the step for surging habit momentum ($\hat{v}_{6.0} = +0.296$) and overshoots the true $t=10.0$ value ($3.200$) to $4.457$, whereas C\`adl\`ag Jump IOU isolates the shock in $P_{XX}$ ($\hat{v}_{6.0} = +0.013$) and forecasts $3.256$ (cutting $0.5$-yr RMSE by $42\%$ across $M=400$ simulated lives while maintaining $96.0\%$--$96.5\%$ coverage; Table~\ref{tab:s5_method_impact} in Section~\ref{sec:s5}).
 
-\subsection{Utilitarian Speed--Accuracy Optimization: Constant Stakes vs.\ Quality Coupling}
-\label{sec:util_opt}
-
-Because Utilitarianism assigns $w_7 = 0$ to intrinsic motive and evaluates welfare consequences ($w_1 = +0.89$), deliberation time carries a direct opportunity cost $c > 0$ per unit time while rushing risks wrong-pole harm $U_- < U_+$. We cleanly separate the \emph{exact constant-stakes optimum} from the \emph{quality-augmented optimum} (resolving STANCE~T-0004):
-
-\begin{proposition}[Unique Constant-Stakes Utilitarian Optimal Threshold $\theta^*_{\mathrm{Util}}$]
-\label{prop:util_opt}
-Assume symmetric two-barrier deliberation~\eqref{eq:ddm_sde} with constant $\mu_D > 0$, $\sigma_D > 0$, delay cost $c > 0$, and \textbf{$\theta$-independent stakes} $U_+ > U_-$ (i.e., the quality-scaling channel of Definition~\ref{def:coupled_two_layer}(3) is switched off, $q(\theta) \equiv 1$). Then expected net Utilitarian payoff per decision is
-\begin{equation}\label{eq:util_obj}
-    V_{\mathrm{Util}}(\theta) \;:=\; p_+(\theta)\,U_+ + \big(1-p_+(\theta)\big)\,U_- - c\,\E[\Delta\tau(\theta)]
-    \;=\; U_- + \frac{U_+ - U_-}{1 + e^{-2\mu_D\theta/\sigma_D^2}} - \frac{c\,\theta}{\mu_D}\tanh\left(\frac{\mu_D\theta}{\sigma_D^2}\right),
-\end{equation}
-and satisfies:
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-    \item $V_{\mathrm{Util}}'(0^+) = \frac{(U_+ - U_-)\mu_D}{2\sigma_D^2} > 0$: purely impulsive action ($\theta = 0$) is strictly suboptimal even under high urgency.
-    \item There exists a \textbf{unique global maximizer} $\theta^*_{\mathrm{Util}} \in (0, \infty)$ solving the exact transcendental first-order condition
-    \begin{equation}\label{eq:util_foc}
-        \sinh\left(\frac{2\mu_D\theta^*_{\mathrm{Util}}}{\sigma_D^2}\right) + \frac{2\mu_D\theta^*_{\mathrm{Util}}}{\sigma_D^2}
-        \;=\; \frac{\mu_D^2\,(U_+ - U_-)}{c\,\sigma_D^2}.
-    \end{equation}
-    \item Consequently, $\theta^*_{\mathrm{Util}}$ increases strictly in moral stakes $(U_+ - U_-)$ and decreases strictly in urgency $c$.
-\end{enumerate}
-\end{proposition}
-\begin{proof}
-Set $\beta := \mu_D/\sigma_D^2 > 0$ and $x := 2\beta\theta > 0$. Differentiating~\eqref{eq:util_obj} gives
-\[
-    V_{\mathrm{Util}}'(\theta) \;=\; \frac{1}{2\cosh^2(\beta\theta)}\left[(U_+ - U_-)\beta - \frac{c}{\mu_D}\big(\sinh(2\beta\theta) + 2\beta\theta\big)\right].
-\]
-Evaluating at $\theta \downarrow 0$ yields $V_{\mathrm{Util}}'(0^+) = \frac{1}{2}(U_+ - U_-)\beta > 0$. Since $h(x) := \sinh(x) + x$ is strictly increasing from $0$ to $+\infty$ on $(0, \infty)$, $V_{\mathrm{Util}}'(\theta)$ changes sign exactly once from $+$ to $-$ at the unique solution of~\eqref{eq:util_foc}, establishing global optimality and monotone comparative statics.
-\end{proof}
-
-\begin{remark}[Quality-Augmented Objective $V_{\mathrm{Util}}^{\mathrm{aug}}(\theta)$ (STANCE~T-0004 Resolution)]
-\label{rem:util_quality_gap}
-When Definition~\ref{def:coupled_two_layer}(3)'s threshold-dependent positive-act quality $q(\theta) = 0.55 + 0.45\tanh(\theta/0.65)$ is active, realized per-decision Utilitarian payoff becomes $V_{\mathrm{Util}}^{\mathrm{aug}}(\theta) = p_+(\theta)\,q(\theta)U_+ + (1-p_+(\theta))U_- - c\,\E[\Delta\tau(\theta)]$. Because $q'(0^+) > 0$ and $p_+(0) = \frac{1}{2}$, $V_{\mathrm{Util}}^{\mathrm{aug}\prime}(0^+) = V_{\mathrm{Util}}'(0^+) + \frac{1}{2}q'(0^+)U_+ > 0$ survives \emph{a fortiori}, while the extra marginal quality reward $p_+(\theta)q'(\theta)U_+ > 0$ pushes the optimal threshold strictly upward ($\theta^*_{\mathrm{aug}} > \theta^*_{\mathrm{Util}}$) with no closed-form FOC. At $(\mu_D, \sigma_D, U_+, U_-) = (0.55, 0.70, 1.40, -1.10)$ (Figure~\ref{fig:util_and_bridges}(a), Check~2), activating $q(\theta)$ shifts the optimum from $\theta^*_{\mathrm{const}} = 0.6980 \to \theta^*_{\mathrm{aug}} = 0.8338$ at high urgency $c=0.40$ (welfare loss $0.0170$ if using $\theta^*_{\mathrm{const}}$), $1.0079 \to 1.1308$ at $c=0.22$, and $1.4250 \to 1.5162$ at low urgency $c=0.10$.
-\end{remark}
-
-\subsection{Conditional Cross-Tradition Dominance Under Systematic Parameter Sweep}
-\label{sec:conditional_sweep}
-
-Does a single ``Balanced'' threshold dominate across all philosophical traditions unconditionally? To test this rigorously (resolving STANCE~T-0008 and T-0009), we sweep six symmetric thresholds $\theta \in \{0.30, 0.55, 0.85, 1.25, 1.80, 2.40\}$ (plus Draft~4's asymmetric $0.85/1.05$ case) across $160$ simulated $20$-year lives per cell, varying payoff quality ($q(\theta)$ vs.\ flat $q \equiv 1$), crisis urgency $(W, c)$, and feedback direction $\hat{\mathbf{w}}_{\mathrm{fb}} \in \{\mathrm{Virtue}, \mathrm{Util}, \mathrm{Stoic}\}$.
+Table~\ref{tab:cadlag_vs_cpjd_phil} synthesizes the philosophical and mathematical comparison across five criteria (A--E). Across every criterion, \textbf{C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$)} is the best fit for this paper's scope: it embodies Aristotelian \emph{hexis} \citep{aristotle_nicomachean} (or rigid invariance when $\sigma_v=0$) rather than unanchored Humean bundle jitter \citep{hume1739treatise}, localizes Block~A luck strictly to action epochs, preserves discrete Kantian maxim scoring without boundary-noise artifacts, eliminates post-jump velocity overshoot without amputating habit momentum, and delivers calibrated $O(N)$ filtering. Pure-jump Compound Poisson ($\sigma_c = 0$) serves strictly as its analytical companion when action timestamps $\{T_k\}$ are unobserved.
 
 \begin{table}[tbp]
 \centering
-\caption{Conditional dominance sweep across $160$ coupled $20$-year lives per cell (\texttt{sim\_draft5\_synthesis.py}, Check~6, $\mu_0=0.48, \sigma_D=0.65, \alpha_v=0.80, \alpha_C=0.03$). Each row reports the symmetric maximizer $\theta^*$ (and score) for each conception. Intermediate deliberation ($\theta = 0.85$) dominates all traditions \emph{only conditionally} under quality-coupled moderate urgency; flat payoffs or tight crises split Utilitarianism toward faster thresholds.}
-\label{tab:conditional_sweep}
+\caption{Point-by-point philosophical and modeling comparison between \textbf{C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$)} and \textbf{Compound Poisson Jump-Diffusion (CPJD, $\sigma_c > 0$)}.}
+\label{tab:cadlag_vs_cpjd_phil}
 \scriptsize
-\setlength{\tabcolsep}{3.0pt}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l|cccc|cc@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
 \toprule
-\textbf{Environment Scenario} ($q$, $W$, $c$, $\hat{\mathbf{w}}_{\mathrm{fb}}$) & $\bm{\theta^*_{\mathrm{Util}}}$ (Net) & $\bm{\theta^*_{\mathrm{Virtue}}}$ & $\bm{\theta^*_{\mathrm{Stoic}}}$ & $\bm{\theta^*_{\mathrm{Kant}}}$ & \textbf{Err\%@$\theta^*_{\mathrm{Util}}$} & \textbf{Forb.@$\theta^*_{\mathrm{Kant}}$} \\
+\textbf{Philosophical Criterion} & \textbf{C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$)} & \textbf{Compound Poisson JD ($\sigma_c > 0$)} & \textbf{Best Fit} \\
 \midrule
-Baseline ($q(\theta), W=2.6, c=0.22, \mathrm{Virtue}$) & $0.85$ ($+7.05$) & $0.85$ ($+15.61$) & $0.85$ ($+15.65$) & $0.85$ ($+11.38$) & $6.6\%$ & $0.71$ \\
-Flat payoffs ($q\equiv 1, W=2.6, c=0.22, \mathrm{Virtue}$) & $\mathbf{0.55}$ ($+9.62$) & $0.85$ ($+17.88$) & $0.85$ ($+18.05$) & $0.85$ ($+13.98$) & $14.0\%$ & $0.57$ \\
-Tight crisis ($q(\theta), W=1.0, c=0.55, \mathrm{Virtue}$) & $\mathbf{0.55}$ ($+2.13$) & $\mathbf{0.55}$ ($+10.33$) & $\mathbf{0.55}$ ($+10.04$) & $0.85$ ($+6.60$) & $15.8\%$ & $0.57$ \\
-Tight crisis + flat ($q\equiv 1, W=1.0, c=0.55, \mathrm{Virtue}$) & $\mathbf{0.30}$ ($+5.78$) & $\mathbf{0.55}$ ($+13.99$) & $\mathbf{0.55}$ ($+13.98$) & $\mathbf{0.55}$ ($+10.46$) & $28.1\%$ & $1.59$ \\
-Leisurely ($q(\theta), W=5.0, c=0.05, \mathrm{Virtue}$) & $0.85$ ($+11.88$) & $0.85$ ($+18.11$) & $0.85$ ($+18.17$) & $0.85$ ($+13.42$) & $5.3\%$ & $0.69$ \\
-\midrule
-Feedback $\hat{\mathbf{w}}_{\mathrm{fb}}=\hat{\mathbf{w}}_{\mathrm{Util}}$ ($q(\theta), W=2.6, c=0.22$) & $\mathbf{0.55}$ ($+6.72$) & $0.85$ ($+14.67$) & $0.85$ ($+14.67$) & $0.85$ ($+10.57$) & $15.5\%$ & $0.88$ \\
-Feedback $\hat{\mathbf{w}}_{\mathrm{fb}}=\hat{\mathbf{w}}_{\mathrm{Stoic}}$ ($q(\theta), W=2.6, c=0.22$) & $0.85$ ($+6.80$) & $0.85$ ($+15.52$) & $0.85$ ($+15.53$) & $0.85$ ($+11.31$) & $6.5\%$ & $0.67$ \\
+\textbf{A. Ontology of Character} & Aristotelian \emph{hexis} ($C^1$ habit inertia when $\sigma_v > 0$) or rigid/linear invariance ($\sigma_v=0$); zero random drift at rest. & Humean bundle / episodic atomism; continuous $C^0$ Brownian jitter at every $dt$ even in inaction. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{B. Block~B Form vs.\ Block~A Luck} & Upholds Principle~\ref{prin:invariance}; external Block~A shocks localize strictly to jump instants $\{T_k\}$. & Injects continuous unattributed diffusion $\sigma_c\,dW_t$ into character during passive intervals. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{C. Five Moral Conceptions} & Natural for Virtue, Stoicism, Strict Kant (discrete maxims, no $\partial\cB_{\mathrm{forbid}}$ noise artifact), Active Nihilism, and Utilitarian $m(t)$. & Breaks Kantian discrete maxim scoring; only a phenomenological proxy for ongoing Block~A welfare ripples in $X_t^{\mathrm{Util,obs}}$. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{D. Moral Attribution Error} & Isolates jumps in $P_{XX}$ ($Q_{Xv}^{\mathrm{jump}}=0$): prevents single-act overshoot while keeping real momentum $v_t$. & Avoids overshoot only by amputating habit momentum ($v_t \equiv 0$) and smearing trends under $\sigma_c$. & \textbf{C\`adl\`ag IOU + Jumps} \\
+\textbf{E. Epistemic Humility \& Timing} & Calibrated $O(N)$ filtering ($96\%$ cov.) and structured humility; keeps legibility above short-horizon noise wall. & Pushes short-horizon inference toward $<2\sigma$ skepticism; useful only as Theorem~\ref{thm:bridges} companion when $\{T_k\}$ are hidden (best with $\sigma_c=0$). & \textbf{C\`adl\`ag IOU + Jumps} \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Table~\ref{tab:conditional_sweep} yields three substantive findings: (i) under baseline moderate urgency ($W=2.6, c=0.22$) with quality coupling $q(\theta)$ and $\hat{\mathbf{w}}_{\mathrm{fb}} = \hat{\mathbf{w}}_{\mathrm{Virtue}}$ (or $\hat{\mathbf{w}}_{\mathrm{Stoic}}$), intermediate deliberation ($\theta = 0.85$; or asymmetric $0.85/1.05$, reaching $\mathrm{Util}=+7.44, \mathrm{Virt}=+16.41, \mathrm{Kant}=+12.16$ with $0.32$ forbidden hits) outperforms both Rush ($\theta=0.30$) and Paralysis ($\theta=2.40$) across all conceptions; (ii) \textbf{dominance is strictly conditional}---switching off quality coupling ($q\equiv 1$) immediately pulls Utilitarianism down to $\theta^*_{\mathrm{Util}} = 0.55$ while Virtue/Stoicism/Kant remain at $0.85$, and combining tight crisis urgency ($W=1.0, c=0.55$) with flat payoffs makes Rush ($\theta=0.30$) optimal for Utilitarianism ($+5.78$) while Virtue/Stoicism/Kant still prefer $0.55$; (iii) under tight crisis with quality coupling, Utilitarianism, Virtue, and Stoicism shift to $0.55$ whereas Kantian non-compensability holds $\theta^*_{\mathrm{Kant}} = 0.85$ to suppress forbidden boundary hits ($0.57$ vs.\ $1.76$).
-
-%======================================================================
-\section{Infinite Micro-Decision Streams and Non-Brownian Bridges}
-\label{sec:streams_bridges}
-%======================================================================
-
-\subsection{Donsker Stream-of-Consciousness Limit via Renewal-Reward FCLT}
-\label{sec:stream_limit}
-
-What happens if an actor's mental life consists of a dense stream of micro-thoughts/micro-decisions ($\theta \downarrow 0$) up to a finite or random mortality horizon $T_{\mathrm{death}}$? Starting from a rigid baseline ($\bar{\mathbf{r}} = \mathbf{0}, \sigma_v = \sigma_c = 0$) so that all motion is endogenous, we prove the scaling limit using only the \textbf{strong-Markov renewal-reward functional CLT} for i.i.d.\ cycle pairs $(\Delta\tau_k^{(\theta)}, Y_k)$, avoiding any fragile within-pair independence hypothesis (resolving STANCE~T-0005):
-
-\begin{theorem}[Donsker Stream-of-Consciousness Limit and OU Habit Micro-Foundation]
-\label{thm:stream_donsker_limit}
-Fix constant $\mu_D \in \R$, $\sigma_D > 0$, and let $N_t^{(\theta)} := \sum_{k\ge 1}\bbm{1}_{\{\tau_k^{(\theta)} \le t\}}$ count symmetric threshold crossings of~\eqref{eq:ddm_sde} on $(-\theta, +\theta)$ resetting to $D_{\tau_k} = 0$ after each exit. As $\theta \downarrow 0$, $\E[\Delta\tau_k^{(\theta)}] = \frac{\theta^2}{\sigma_D^2} + O(\theta^4)$ and the arrival rate diverges as $\lambda(\theta) = \sigma_D^2/\theta^2 \to \infty$. Then:
-\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
-    \item \textbf{Direct micro-decision stream:} If each crossing increments character by $\Delta X_k^{(\theta)} = c_0\theta Y_k$ ($c_0 > 0$), then for every finite $\theta > 0$ the drift rate matches $\E[\Delta X_k^{(\theta)}]/\E[\Delta\tau_k^{(\theta)}] = c_0\mu_D$ \emph{identically}, and as $\theta \downarrow 0$,
-    \begin{equation}\label{eq:donsker_stream}
-        X_t^{(\theta)} \;:=\; \sum_{k=1}^{N_t^{(\theta)}} c_0\theta Y_k \;\xRightarrow{\;D([0,T])\;}\; c_0\mu_D\,t + c_0\sigma_D\,W_t.
-    \end{equation}
-    \item \textbf{Momentum-buffered micro-foundation of $C^1$ habit:} If micro-thoughts instead nudge habit velocity via $\Delta v_k^{(\theta)} = c_v\theta Y_k$ with damping $dv_t = -\kappa v_t\,dt$ between crossings ($\kappa > 0$), then $v_t^{(\theta)} \Rightarrow v_t$ solving the Ornstein--Uhlenbeck SDE $dv_t = (c_v\mu_D - \kappa v_t)\,dt + c_v\sigma_D\,dW_t^{(v)}$, leaving cumulative character $X_t = \int_0^t v_u\,du$ strictly $C^1$-smooth between macro-actions (a micro-foundation for Principle~\ref{prin:invariance}).
-\end{enumerate}
-\end{theorem}
-\begin{proof}
-Because $D_t$ resets deterministically to $0$ at each stopping time $\tau_k^{(\theta)}$, the strong Markov property implies that the \emph{pairs} $\{(\Delta\tau_k^{(\theta)}, Y_k)\}_{k\ge 1}$ are i.i.d.\ with finite second moments. By Theorem~\ref{thm:wald_logit}, $\E[Y_k] = 2p_+(\theta)-1 = \tanh(\mu_D\theta/\sigma_D^2)$ and $\E[\Delta\tau_k^{(\theta)}] = \frac{\theta}{\mu_D}\tanh(\mu_D\theta/\sigma_D^2)$, so $\E[\Delta X_k^{(\theta)}] = c_0\mu_D\E[\Delta\tau_k^{(\theta)}]$ identically for all $\theta > 0$. Define the centered i.i.d.\ cycle residuals
-\[
-    Z_k^{(\theta)} \;:=\; c_0\theta Y_k - c_0\mu_D\Delta\tau_k^{(\theta)}, \qquad \E[Z_k^{(\theta)}] = 0.
-\]
-Without invoking independence between $\Delta\tau_k^{(\theta)}$ and $Y_k$, Cauchy--Schwarz bounds the cross-covariance as $|\Cov(Y_k, \Delta\tau_k^{(\theta)})| \le \mathrm{SD}(Y_k)\,\mathrm{SD}(\Delta\tau_k^{(\theta)}) = O(\theta^2)$, hence
-\[
-    \Var(Z_k^{(\theta)}) \;=\; c_0^2\theta^2\Var(Y_k) - 2c_0^2\mu_D\theta\Cov(Y_k, \Delta\tau_k^{(\theta)}) + c_0^2\mu_D^2\Var(\Delta\tau_k^{(\theta)})
-    \;=\; c_0^2\theta^2 + O(\theta^3),
-\]
-since $\Var(Y_k) = 1 - \tanh^2(\mu_D\theta/\sigma_D^2) = 1 - O(\theta^2)$ and $\Var(\Delta\tau_k^{(\theta)}) = O(\theta^4)$. Writing $X_t^{(\theta)} - c_0\mu_D t = \sum_{k=1}^{N_t^{(\theta)}} Z_k^{(\theta)} - c_0\mu_D(t - \tau_{N_t^{(\theta)}}^{(\theta)})$, the boundary overshoot is $O_p(\theta^2)$, and by the renewal-reward functional CLT \citep{billingsley1999convergence} with $N_t^{(\theta)}/(\sigma_D^2/\theta^2) \xrightarrow{\mP} t$, the sum converges in $D([0,T])$ to $c_0\sigma_D W_t$, proving~\eqref{eq:donsker_stream}. Part~(2) applies the continuous mapping theorem to $v_t^{(\theta)} = e^{-\kappa t}v_0 + \int_0^t e^{-\kappa(t-s)}dM_s^{(\theta)}$ where $M_t^{(\theta)} = \sum_{k=1}^{N_t^{(\theta)}} c_v\theta Y_k \Rightarrow c_v\mu_D t + c_v\sigma_D W_t^{(v)}$.
-\end{proof}
-
-\begin{remark}[Girsanov Factorization vs.\ Asymmetric Dependence (STANCE~T-0005 Clarification)]
-\label{rem:girsanov_subtlety}
-For \emph{strictly symmetric} constant-drift barriers $(-\theta, +\theta)$ starting at $d_0 = 0$, the Girsanov Radon--Nikodym factor $\exp\big(\frac{\mu_D}{\sigma_D^2}D_\tau - \frac{\mu_D^2}{2\sigma_D^2}\tau\big)$ actually \emph{does} factorize on $\{D_\tau = \pm\theta\}$, making $\Delta\tau_k$ and $Y_k$ independent even when $\mu_D \neq 0$ ($\E[\Delta\tau\mid +] = \E[\Delta\tau\mid -]$; verified in Check~3 via $40{,}000$-path MC at $\mu_D=0.45$: $0.4234$ vs.\ $0.4220$, $z=+0.38$, and at $\mu_D=0.90$: $0.3613$ vs.\ $0.3639$, $z=-0.65$). However, this factorization is fragile and breaks immediately under barrier asymmetry ($\theta_+=0.85, \theta_-=1.05$: $1.4043$ vs.\ $1.6480$, $z=-11.04$) or biased starts ($d_0=+0.20$: $0.5166$ vs.\ $0.8561$, $z=-34.10$). Proving Theorem~\ref{thm:stream_donsker_limit} via the i.i.d.-pair renewal-reward FCLT avoids this fragility completely.
-\end{remark}
-
-\paragraph{Pure-jump Bilateral Gamma streams, mortality, and Utilitarian vs.\ Kantian contrast.}
-Keeping $\sigma_c = 0$ strictly while sustaining infinitely many thoughts on every interval is equally possible via a \emph{Bilateral Gamma} pure-jump L\'evy process $S_t^{\mathrm{BG}} = \Gamma_t^+ - \Gamma_t^-$ \citep{madan1998variance,kuchler2008bilateral,sato1999levy}, which has infinite L\'evy activity ($\int \nu_{\mathrm{BG}}(dy) = \infty$) yet finite total variation ($\int (1\wedge |y|)\nu_{\mathrm{BG}}(dy) < \infty$). Evaluating any stationary-increment stream $X_t$ (drift $\mu_X$, variance rate $\sigma_X^2$) at an independent stochastic mortality horizon $T_{\mathrm{death}}$ (e.g., Gompertz--Makeham) yields exact terminal moments $\E[X_{T_{\mathrm{death}}}] = \mu_X \E[T_{\mathrm{death}}]$ and $\Var(X_{T_{\mathrm{death}}}) = \sigma_X^2 \E[T_{\mathrm{death}}] + \mu_X^2 \Var(T_{\mathrm{death}})$. Crucially, while Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism all remain finite and well-posed in the $\theta \downarrow 0$ limit by linearity, raw act-wise scoring of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ over boundary-touching micro-thoughts diverges negatively unless micro-thoughts remain strictly inside the permissible interior ($m_{\mathrm{perm}} > \delta$) or pass through a two-scale commitment gate separating idle thoughts from enacted maxims.
-
-\subsection{Non-Brownian Bridges Pinning \texorpdfstring{$(X_0, X_T = Z)$}{(X0, XT = Z)} and Pathwise Dominance}
+\subsection{Non-Brownian Bridges Pinning \texorpdfstring{$(X_0, X_T = Z)$}{(X0, XT = Z)}}
 \label{sec:bridges}
 
-When trajectories are c\`adl\`ag jump or renewal processes rather than Brownian motion, conditioning on endpoints $(X_0 = x_0, X_T = Z)$ replaces the classical Brownian bridge with a unified non-Brownian bridge hierarchy: \emph{Action-Count Bridges} (known $\{t_k\}$, deterministic $N(t)$), \emph{C\`adl\`ag IOU-Jump Bridges} (known $\{t_k\}$, exact Gaussian Schur-complement / Kalman pinning), \emph{Compound Poisson / Jump-Diffusion Bridges} (random Poisson $\{T_k\}$), \emph{IG/Wald Renewal Jump Bridges} (threshold-triggered $\{T_k\}$), and general \emph{Doob $h$-Transform / PDMP / Schr\"odinger Bridges} \citep{doob1984classical,kappen2005linear,todorov2009efficient}. Two closed-form results unify their conditional moments:
+When cumulative character is a c\`adl\`ag jump or renewal process rather than Brownian motion, conditioning on both an initial state $X_0 = x_0$ and a terminal life endpoint $X_T = Z$ requires non-Brownian bridge equivalents (generalizing \citealp{doob1984classical,kranstauber2012dynamic,bedini2016brownian,erraoui2018gamma}). Five families arise naturally, summarized in Table~\ref{tab:bridge_comparison}: (i) \emph{Action-Count Bridges} and \emph{C\`adl\`ag IOU-Jump Bridges} (exact Schur-complement / $O(N)$ Kalman Jump-GPs when $\{t_k\}$ are logged), (ii) \emph{Compound Poisson / Jump-Diffusion and Renewal Bridges} when jump times $\{T_k\}$ are random, (iii) \emph{Gamma Bridges} for strictly non-decreasing pure-jump growth, (iv) \emph{PDMP / Doob $h$-Transform Bridges} tilting both continuous drift and jump intensity $\nu^h(t,x,dy) = \frac{h(t,x+y)}{h(t,x)}\nu(dy)$, and (v) \emph{Schr\"odinger Bridges} for KL-minimal controlled dynamics \citep{kappen2005linear,todorov2009efficient}.
 
-\begin{theorem}[Exact Jump-Diffusion and Renewal Jump Bridge Moments]
+For random-epoch jump processes, exact bridge moments remain available in closed form:
+
+\begin{theorem}[Exact Jump-Diffusion and Renewal Bridge Moments]
 \label{thm:bridges}
-Consider $X_t = x_0 + \sigma_c W_t + \sum_{k=1}^{N_t} \Delta_k$ on $[0,T]$ with i.i.d.\ jumps $\Delta_k \sim \cN(\mu_J, \sigma_J^2)$ independent of $(W, N)$, conditioned on $X_0 = x_0$, $X_T = Z$ ($S := Z - x_0$), and $N_T = n \ge 1$.
+Set $p := t/T \in [0, 1]$ and $S := Z - x_0 - bT$.
 \begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
-    \item \textbf{Jump-Diffusion / Compound Poisson Bridge ($N_t$ homogeneous Poisson):} Write $\tau_W^2 := \sigma_c^2 T$, $\tau_J^2 := n\sigma_J^2$, $\tau_{\mathrm{tot}}^2 := \tau_W^2 + \tau_J^2$, $\hat{S}_J := (\tau_J^2 S + \tau_W^2 n\mu_J)/\tau_{\mathrm{tot}}^2$, $v_J := \tau_W^2\tau_J^2/\tau_{\mathrm{tot}}^2$, and $p := t/T$. Then
+    \item \textbf{Compound Poisson Jump-Diffusion Bridge:} Let $X_t = x_0 + bt + \sigma_c W_t + \sum_{k=1}^{N_t} \Delta_k$ with Poisson $N_t$ ($\lambda > 0$) and $\Delta_k \stackrel{\mathrm{i.i.d.}}{\sim} \cN(\mu_J, \sigma_J^2)$. Conditioned on $(X_0=x_0, X_T=Z, N_T=n \ge 1)$, set $\tau_W^2 := \sigma_c^2 T$, $\tau_J^2 := n\sigma_J^2$, $\hat{S}_J := \frac{\tau_J^2 S + \tau_W^2 n\mu_J}{\tau_W^2 + \tau_J^2}$, and $v_J := \frac{\tau_W^2 \tau_J^2}{\tau_W^2 + \tau_J^2}$. Then
     \begin{align}\label{eq:jd_bridge}
-        \E[X_t \mid x_0, Z, n] &= (1-p)x_0 + pZ, \nonumber\\
-        \Var(X_t \mid x_0, Z, n) &= p(1-p)\left[\sigma_c^2 T + (n-1)\sigma_J^2 + \frac{\hat{S}_J^2 + v_J}{n}\right],
+        \E[X_t \mid x_0, Z, n] &= x_0 + p(Z - x_0), \nonumber\\
+        \Var(X_t \mid x_0, Z, n) &= p(1-p)\left[\tau_W^2 + \frac{n-1}{n}\tau_J^2 + \frac{\hat{S}_J^2 + v_J}{n}\right],
     \end{align}
-    where the linear mean holds even for general finite-mean L\'evy jumps (marginalizing over $N_T$).
-    \item \textbf{General Renewal Jump Bridge ($\sigma_c = 0$, arbitrary renewal process $N_t$):}
+    where the linear mean holds even for general finite-mean L\'evy jumps (marginalizing over $N_T$; proof in Section~\ref{sec:s5}).
+    \item \textbf{General Renewal Jump Bridge ($\sigma_c = 0$, arbitrary renewal $N_t$):}
     \begin{align}\label{eq:renewal_bridge}
         \E[X_t \mid x_0, Z, n] &= x_0 + \frac{\E[N_t \mid N_T=n]}{n}\,S, \nonumber\\
         \Var(X_t \mid x_0, Z, n) &= \frac{\sigma_J^2}{n}\E[N_t(n-N_t)\mid N_T=n] + \frac{S^2}{n^2}\Var(N_t\mid N_T=n).
     \end{align}
 \end{enumerate}
 \end{theorem}
-\begin{proof}
-(1) Given $(S, N_T=n)$, the jump sum $S_J = \sum_{k=1}^n \Delta_k$ and terminal Brownian increment $W_T$ are jointly Gaussian with posterior $S_J \mid (S, n) \sim \cN(\hat{S}_J, v_J)$. Conditioned on $(S_J, N_t, n)$, $W_t$ is an independent Brownian bridge with variance $p(1-p)\tau_W^2$, the $n$ Poisson epochs are i.i.d.\ $\mathrm{Unif}[0,T]$ so $N_t \mid n \sim \mathrm{Binom}(n, p)$, and exchangeable Gaussian jumps summing to $S_J$ yield conditional mean $\frac{N_t}{n}S_J$ and variance $\frac{N_t(n-N_t)}{n}\sigma_J^2$. Applying the laws of iterated expectation and total variance gives~\eqref{eq:jd_bridge}. (2) Identical exchangeability of $\{\Delta_1, \dots, \Delta_n\}$ conditioned on $S_J = S$ directly yields~\eqref{eq:renewal_bridge} for any renewal process $N_t$.
-\end{proof}
 
-Equation~\eqref{eq:jd_bridge} is verified to within $0.03\%$--$1.14\%$ across $50{,}000$ Monte Carlo paths in Check~1. Figure~\ref{fig:util_and_bridges}(b) illustrates the Regime~1 C\`adl\`ag IOU-Jump Bridge alongside the Action-Count Bridge pinning $X_0 = 0 \to X_{20} = 5$. Moreover, for underdispersed renewal inter-arrivals ($\mathrm{CV}^2 < 1$, i.e.\ $\mu_D\theta_+ > \sigma_D^2$ in the IG bridge), $\Var(N_t\mid N_T=n)$ contracts relative to Poisson's Binomial variance, narrowing mid-life uncertainty (by $37.9\%$ in Draft~4's $N_{20}=6$ benchmark).
+Equation~\eqref{eq:jd_bridge} matches $50{,}000$-path Monte Carlo to within $0.03\%$--$1.14\%$ relative variance error (Check~1A in \texttt{sim\_draft5\_synthesis.py}). Notably, despite its linear conditional mean, the Jump-Diffusion Bridge marginal is a Binomial mixture of Gaussians rather than a single Gaussian, whereas when action times $\{t_k\}$ are known, the C\`adl\`ag IOU-Jump Bridge stays an exact Gaussian process with closed-form $O(N)$ credible bands (Figure~\ref{fig:util_and_bridges}(b)).
 
-\begin{remark}[Link to Multi-Stage Pathwise Dominance]
-\label{rem:pathwise_dom}
-In two-stage continuous post-waypoint trajectories obeying $dX_t = F(X_t)\,dt + \sigma\,dW_t$ ($t \ge \tau_1$) with strictly positive, increasing Lipschitz drift $F(x) > 0, F'(x) > 0$ and choice-independent arrival time $\tau_1$, the Ikeda--Watanabe comparison theorem \citep[Ch.~VI, Thm.~1.1]{ikeda1989stochastic} guarantees almost-sure pathwise dominance $X_t^{(2)} \ge X_t^{(1)}$ whenever waypoint $z_2 > z_1$ (yielding strict dominance in Utilitarian expectation). Under non-additive Kantian boundary vetoes or threshold-dependent jump delays ($\tau_1$ varying with choice), pathwise comparison breaks and must be replaced by expected-value or first-order stochastic comparison.
-\end{remark}
+\begin{table}[tbp]
+\centering
+\caption{Comparison of Non-Brownian Bridge Equivalents pinning $(X_0, X_T=Z)$: structural differences and analytical tractability for models with sudden jumps.}
+\label{tab:bridge_comparison}
+\scriptsize
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.16}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{3.15cm}>{\raggedright\arraybackslash}p{3.25cm}@{}}
+\toprule
+\textbf{Bridge Family / Variant} & \textbf{Jump Timing} & \textbf{Pinning Mechanism} & \textbf{Inter-Jump \& Jump Law} & \textbf{Analytical Tractability} \\
+\midrule
+\textbf{Action-Count Bridge} (Jump-GP limit) & Known $\{t_k\}_{k=1}^M$ & Schur complement with $\alpha(t)=N(t)/M$ & Constant between acts; bidirectional Gaussian jumps & \textbf{Highest (trivial closed form):} exact Gaussian; 1-line variance. \\
+\textbf{C\`adl\`ag IOU-Jump Bridge} (Jump-GP) & Known $\{t_k\}_{k=1}^M$ & Schur complement or $O(N)$ Kalman + $X_T=Z$ & $C^1$ IOU arcs between acts; bidirectional Gaussian jumps & \textbf{High (exact GP + $O(N)$):} closed-form mean/cov, no overshoot. \\
+\textbf{Compound Poisson / Jump-Diff.\ Bridge} & Random Poisson $T_k$ & Conditional $(N_t \mid N_T) \sim \mathrm{Binom}$ + Gaussian sum & Constant or BM between acts; signed jumps (or heavy-tailed*) & \textbf{High (exact moments):} closed-form Thm.~\ref{thm:bridges} given $n$; 1D mixture over $n$. \\
+\textbf{Renewal Jump Bridge} (IG/Wald, Sec.~\ref{sec:s6}) & Random renewal $\tau_k$ & Conditional $(N_t \mid N_T=n)$ + exchangeable jumps & Constant/IOU between acts; non-exponential gestation $\Delta\tau_k$ & \textbf{Moderate--High:} exact moments~\eqref{eq:renewal_bridge}; rhythmic variance drop. \\
+\textbf{Gamma Bridge} (L\'evy subordinator) & Random (dense positive) & Subordinator ratio $\Gamma_t/\Gamma_T$ & Strictly non-decreasing pure-jump growth (no regressions) & \textbf{High (exact Beta):} closed-form $\mathrm{Beta}(\alpha t, \alpha(T-t))$ marginals. \\
+\textbf{PDMP / Doob $h$-Transform Bridge} & Random (Markovian) & $h(t,x) = \frac{p_{t,T}(x,Z)}{p_{0,T}(x_0,Z)}$; tilted $\nu^h$ & ODE or general Markov drift + state-dependent jumps & \textbf{Low--Moderate:} closed form only for constant rate; else PIDE/MC. \\
+\textbf{Schr\"odinger Bridge} & Random / Controlled & KL-minimization $\min_{\mQ} D_{\mathrm{KL}}(\mQ\,\|\,\mP)$ & Non-Gaussian / controlled dynamics; marginal laws $(\rho_0,\rho_T)$ & \textbf{Lowest (most general):} coupled forward--backward PDE/Sinkhorn/MC. \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+{\raggedright\tiny *Theorem~\ref{thm:bridges} exact linear mean holds for general finite-mean L\'evy jumps; closed-form variance~\eqref{eq:jd_bridge} assumes Gaussian $\Delta_k \sim \cN(\mu_J,\sigma_J^2)$.\par}
+\end{table}
+
+\subsection{Compact Outlook: Endogenizing Jump Epochs via Latent Decision Formation}
+\label{sec:endogenous_link}
+
+In our baseline model, jump times $\{T_k\}$ arrive exogenously. Supplementary Sections~\ref{sec:s6} and~\ref{sec:s8} develop a full two-layer extension that \emph{endogenizes} $\{T_k\}$ without sacrificing Regime~1 Kalman tractability: during each moral dilemma, a latent deliberative commitment variable $D_t$ follows a two-barrier drift--diffusion process $dD_t = \mu_D\,dt + \sigma_D\,dW_t^{(D)}$ until hitting $\pm\theta_\pm$ \citep{wald1947sequential,ratcliff2008diffusion,bogacz2006physics}, triggering an overt c\`adl\`ag jump $\mathbf{A}_k$ in~\eqref{eq:cum_8d}.
+
+Three structural insights emerge from this extension (proved and stress-tested in Sections~\ref{sec:s6} and~\ref{sec:s8}):
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Utilitarian speed--accuracy threshold optimization (Figure~\ref{fig:util_and_bridges}(a)):} Under flat delay cost $c_{\mathrm{delay}} > 0$ and $\theta$-independent stakes, the net expected Utilitarian value $V_{\mathrm{Util}}(\theta)$ admits an exact unimodal optimum $\theta^*_{\mathrm{const}} > 0$ ($\theta^*_{\mathrm{const}} = 0.6980, 1.0079, 1.4250$ for $c_{\mathrm{delay}} = 0.40, 0.22, 0.10$). Folding in deliberation-dependent execution quality $q(\theta) = 0.55 + 0.45\tanh(\theta/0.65)$ shifts the optimum strictly upward ($\theta^*_{\mathrm{aug}} = 0.8338, 1.1308, 1.5162$), while systematic parameter sweeps (Section~\ref{sec:s8}) demonstrate that intermediate deliberation dominates across all five traditions \emph{only conditionally}: flat payoffs or tight crises split Utilitarianism toward faster thresholds ($\theta = 0.30$--$0.55$) while Kantian non-compensability holds $\theta^*_{\mathrm{Kant}}$ higher.
+    \item \textbf{Micro-foundation of $\sigma_c = 0$ and continuous thought streams:} Passing to the high-frequency micro-decision limit $\theta \downarrow 0$ via a strong-Markov renewal-reward functional CLT (requiring no fragile Girsanov symmetry; Section~\ref{sec:s5}--\ref{sec:s6}) recovers continuous-looking character fluctuation endogenously from rapid mental decisions, while an infinite-activity pure-jump Bilateral Gamma stream sustains infinitely many micro-thoughts on every interval with $\sigma_c = 0$ strictly.
+    \item \textbf{Exact dispersion and calibrated anticipation:} Marginalizing out $D_t$ produces non-Poisson renewal times whose exact one-barrier Inverse-Gaussian Fano factor $\mathrm{FF}_{\mathrm{IG}} = \sigma_D^2/(\mu_D\theta_+)$ is underdispersed iff $\mu_D\theta_+ > \sigma_D^2$, while calibrated pre-decisional hitting forecasts require $2\mathrm{D}$ Gauss--Hermite integration over the joint posterior of $(D_t, \mu_D)$ rather than a closed-form plug-in (Section~\ref{sec:s8}).
+\end{enumerate}
 
 \begin{figure}[tbp]
 \centering
@@ -561,11 +454,11 @@ In two-stage continuous post-waypoint trajectories obeying $dX_t = F(X_t)\,dt + 
 };
 \addlegendentry{Const.\ $c=0.10$ ($\theta^*=1.43$)}
 \addplot[teal!75!black, densely dashed, thick] coordinates {
-(0.05,-0.0876) (0.15,0.0697) (0.25,0.2254) (0.35,0.3736) (0.45,0.5095) (0.55,0.6299) (0.65,0.7330) (0.75,0.8187) (0.85,0.8876) (0.95,0.9415) (1.05,0.9821) (1.15,1.0114) (1.25,1.0313) (1.35,1.0434) (1.45,1.0492) (1.55,1.0500) (1.65,1.0467) (1.75,1.0402) (1.85,1.0312) (1.95,1.0202) (2.05,1.0076) (2.15,0.9938) (2.25,0.9790) (2.35,0.9634) (2.45,0.9473)
+(0.05,-0.0876) (0.15,0.0697) (0.25,0.2254) (0.35,0.3736) (0.45,0.5095) (0.55,0.6299) (0.65,0.7330) (0.75,0.8187) (0.85,0.8876) (0.95,0.9415) (1.05,0.9821) (1.15,1.0114) (1.25,1.0313) (1.35,1.0434) (1.45,1.0492) (1.55,1.0500) (1.65,1.0467) (1.75,1.0402) (1.85,1.0312) (1.95,1.0200) (2.05,1.0074) (2.15,0.9936) (2.25,0.9788) (2.35,0.9633) (2.45,0.9472)
 };
 \addlegendentry{Aug.\ $q(\theta)$, $c=0.10$ ($1.52$)}
 \addplot[red!80!black, solid, very thick] coordinates {
-(0.05,0.2180) (0.15,0.3403) (0.25,0.4421) (0.35,0.5221) (0.45,0.5801) (0.55,0.6169) (0.65,0.6341) (0.75,0.6339) (0.85,0.6186) (0.95,0.5906) (1.05,0.5522) (1.15,0.5055) (1.25,0.4520) (1.35,0.3935) (1.45,0.3309) (1.55,0.2654) (1.65,0.1976) (1.75,0.1281) (1.85,0.0575) (1.95,-0.0140) (2.05,-0.0861) (2.15,-0.1586) (2.25,-0.2314) (2.35,-0.3044) (2.45,-0.3775)
+(0.05,0.2181) (0.15,0.3401) (0.25,0.4420) (0.35,0.5227) (0.45,0.5820) (0.55,0.6197) (0.65,0.6352) (0.75,0.6279) (0.85,0.5973) (0.95,0.5432) (1.05,0.4664) (1.15,0.3679) (1.25,0.2496) (1.35,0.1134) (1.45,-0.0383) (1.55,-0.2030) (1.65,-0.3782) (1.75,-0.5618) (1.85,-0.7519) (1.95,-0.9471) (2.05,-1.1460) (2.15,-1.3476) (2.25,-1.5512) (2.35,-1.7562) (2.45,-1.9621)
 };
 \addlegendentry{Const.\ $c=0.40$ ($\theta^*=0.70$)}
 \addplot[red!80!black, densely dashed, thick] coordinates {
@@ -614,57 +507,464 @@ In two-stage continuous post-waypoint trajectories obeying $dX_t = F(X_t)\,dt + 
 \end{axis}
 \end{tikzpicture}
 \tikzexternalenable
-\caption{\textbf{(a)} Utilitarian speed--accuracy optimization (STANCE~T-0004 resolution): solid curves plot exact constant-stakes $V_{\mathrm{Util}}(\theta)$ (Proposition~\ref{prop:util_opt}); dashed curves fold in $q(\theta)=0.55+0.45\tanh(\theta/0.65)$, shifting $\theta^*$ strictly upward ($0.6980 \to 0.8338$ at $c=0.40$; $1.4250 \to 1.5162$ at $c=0.10$). \textbf{(b)} Non-Brownian c\`adl\`ag bridges pinning $X_0=0 \to X_{20}=5$: pure Action-Count steps vs.\ C\`adl\`ag IOU-Jump mean, sample path, and $95\%$ credible band.}
+\caption{\textbf{(a)} Endogenous Utilitarian speed--accuracy optimization (Section~\ref{sec:s6} \&~\ref{sec:s8}): solid curves plot constant-stakes $V_{\mathrm{Util}}(\theta)$; dashed curves fold in $q(\theta)=0.55+0.45\tanh(\theta/0.65)$, shifting $\theta^*$ strictly upward ($0.6980 \to 0.8338$ at $c=0.40$; $1.4250 \to 1.5162$ at $c=0.10$). \textbf{(b)} Non-Brownian c\`adl\`ag bridges pinning $X_0=0 \to X_{20}=5$: pure Action-Count steps vs.\ C\`adl\`ag IOU-Jump mean, sample path, and $95\%$ credible band.}
 \label{fig:util_and_bridges}
 \end{figure}
 
 %======================================================================
-\section{Claim-Provenance Map, Limitations, and Conclusion}
-\label{sec:provenance}
+\section{Realistic Philosophical and Mathematical Limitations}
+\label{sec:limitations}
 %======================================================================
 
-To make the exact epistemic status of every claim transparent (resolving STANCE~T-0010), Table~\ref{tab:provenance} maps all numbered propositions, theorems, principles, and empirical findings in this draft to their proof status and reproducible Python~3 standard-library verification (\texttt{python\_simulations/sim\_draft5\_synthesis.py} and parity guard \texttt{verify\_draft5\_parity.py}).
+Formalizing normative traditions inside stochastic state-space models yields precision only if the model's genuine boundaries are stated candidly. Below we separate the substantive philosophical limitations from the mathematical limitations specific to this framework.
+
+\subsection{Philosophical Limitations}
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Philosophical ambiguity and subjective moral-impact estimation:} A fundamental interpretive limitation arises from the textual and philosophical ambiguity of the original authors. While both the relevant \emph{actions} and the core \emph{values} (together with qualitative priorities and categorical prohibitions) can generally be deduced from canonical philosophical works with reasonable certainty, estimating the \emph{impact} of concrete actions on those values---their \emph{moral impact}---remains inherently subjective. Primary texts rarely specify cardinal trade-off ratios or exact action-to-value elasticities; in our formalization, this subjectivity enters whenever continuous coordinates $\mathbf{a} = (b_1,\dots,b_8)^\top$ (or welfare-change densities $f \in L^2(\cX,\nu)$), direction weights $\hat{\mathbf{w}}_{\cP}$, or Kantian boundary parameters $(\theta_j, \delta, \beta, \kappa_{\max})$ are assigned numerical values. Consequently, exact point scores and rankings in Tables~\ref{tab:weights_and_benchmarks}--\ref{tab:river_rescue} (and Supplementary Tables~\ref{tab:s4_actions_scores} and~\ref{tab:s8_conditional_sweep}) reflect illustrative encodings rather than authoritative exegeses, and scholars who agree on the underlying action set and values may defensibly choose different calibrations. What survives this ambiguity is the qualitative mathematical structure: amplitude--angle factorization, strict non-compensability of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, Block~A vs.\ Block~B luck asymmetry, $\sigma_c=0$ invariance, and closed-form filtering and bridge dynamics.
+    \item \textbf{Cardinal commensurability and linear trade-offs:} Representing Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism by linear inner products assumes constant marginal rates of substitution across $b_1$--$b_8$. In practice, even non-Kantian traditions exhibit threshold effects, diminishing marginal moral returns, or lexical priorities that flat linear projections approximate only locally.
+    \item \textbf{Context, role obligations, and narrative dependence:} An $8$-axis action vector compresses situational history, relational promises, and institutional roles into instantaneous coordinates. Acts with identical immediate consequences can carry different moral meaning depending on prior commitments or power asymmetries unless those histories are explicitly encoded as auxiliary state variables.
+    \item \textbf{Static normative viewpoint vs.\ lifelong value conversion:} Fixing $\hat{\mathbf{w}}_{\cP}$ evaluates an actor's entire trajectory from one consistent ethical perspective. While appropriate for cross-tradition comparative evaluation, it does not endogenously model an actor whose own normative weights $\hat{\mathbf{w}}_t$ shift over time through moral conversion or philosophical disillusionment.
+\end{enumerate}
+
+\subsection{Mathematical Limitations}
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Flat Hilbert geometry vs.\ state-dependent curvature:} A constant inner product on $\cH$ implies path-independent additive accumulation and flat trade-off geometry. When moral trade-offs depend on the actor's current state (e.g., moral fatigue, saturation, or non-commutative sequential acts), flat Hilbert geometry becomes only a tangent-space linearization of a curved Riemannian manifold $(\cM, g)$ (analyzed in Supplementary Section~\ref{sec:s3}).
+    \item \textbf{Finite-basis projection aliasing and non-Markovianity:} Compressing $\Xi \to \cH \to \R^8 \to \R$ loses orthogonal degrees of freedom and breaks scalar Markovianity (Proposition~\ref{prop:obs_markov_dichotomy} and nonlinear $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$). Exact trajectory tracking must therefore evolve in the full $8\mathrm{D}$ subspace $\cA$ (or lifted sufficient statistics) before projecting.
+    \item \textbf{Regime-timing observability and sparse-data identifiability:} Exact $O(N)$ Gaussian-process Kalman closure in Proposition~\ref{prop:discrete_continuous}(2) holds in Regime~1, where decisive action epochs $\{t_k\}$ are known. When jump epochs are unobserved (Regime~2), posteriors become non-Gaussian mixtures (Theorem~\ref{thm:bridges}) and separating gradual habit velocity $v_t$ from clustered jumps under sparse noisy observations faces an information-theoretic SNR ceiling.
+    \item \textbf{Nonlinear filtering cost for $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ and heavy-tailed shocks:} Because $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ is piecewise smooth with active-set ridges along $\partial\cB_{\mathrm{forbid}}$, linear-Gaussian Kalman updates are not exact for Kantian evaluations and require quadrature or particle filtering. Likewise, Gaussian jump variances in Theorem~\ref{thm:bridges} simplify closed-form variance formulas but understate catastrophic moral-luck tail events compared to heavy-tailed L\'evy jump laws \citep{sato1999levy}.
+    \item \textbf{Single-actor isolation and shock independence:} Treating external shocks $\boldsymbol{\varepsilon}_k^{(A)}$ as zero-mean independent perturbations abstracts away strategic feedback, reciprocity, and adversarial environments where shocks correlate with an actor's prior actions (addressed via coupled multi-actor bridges in Supplementary Section~\ref{sec:s7}).
+\end{enumerate}
+
+%======================================================================
+\section{Conclusion and Companion-Work Outlook}
+\label{sec:conclusion}
+%======================================================================
+
+By organizing moral evaluation across a clear geometric hierarchy ($\Xi$, general Hilbert spaces $\cH$ chosen for simultaneous distance and angle measurement, concrete $L^2(\cX,\nu)$ welfare-density spaces, and finite discrete spaces $\cS$), separating true expected cumulative character $m_{\cP}(t)$ from luck-exposed realizations $X_t^{\cP,\mathrm{obs}}$, and establishing \textbf{C\`adl\`ag IOU + Jumps ($\sigma_v \ge 0, \sigma_c = 0$)} as the central dynamic model, this paper unifies Utilitarianism, Continuous Strict Kantian Deontology, Virtue Ethics, Stoicism, and Active Nihilism on one mathematically consistent and computationally tractable backbone. Utilitarianism serves throughout as the flagship test case---from $L^2(\cX,\nu)$ benefit--harm integration and acute Block~A moral-luck exposure in the Anonymous River Rescue to speed--accuracy threshold optimization---while exact Kalman closure, overshoot elimination, and non-Brownian bridge moments keep lifetime inference transparent.
+
+Natural empirical and strategic extensions---including psychometric longitudinal calibration \citep{fleeson2001toward,driver2017continuous}, multi-actor coordination without communication (outlined in Section~\ref{sec:s7}), and LLM-assisted narrative filtering---build directly on this single-actor foundation. All detailed philosophical foundations, alternative geometries, exact mathematical proofs, endogenous decision-formation and continuous-stream analyses, multi-actor extensions, and reproducible verification sweeps follow in the Supplementary Material (Sections~\ref{sec:s1}--\ref{sec:s8}).
+
+\bibliographystyle{plainnat}
+\bibliography{brownian_ethics,draft2_refs,draft4_refs}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% SUPPLEMENTARY MATERIAL (FOLLOWING REFERENCES, SINGLE SELF-CONTAINED PDF)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\appendix
+\setcounter{section}{0}
+\setcounter{subsection}{0}
+\setcounter{equation}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\setcounter{theorem}{0}
+\setcounter{proposition}{0}
+\setcounter{definition}{0}
+\setcounter{remark}{0}
+\setcounter{lemma}{0}
+\setcounter{corollary}{0}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\theproposition}{S\arabic{proposition}}
+\renewcommand{\thedefinition}{S\arabic{definition}}
+\renewcommand{\theremark}{S\arabic{remark}}
+\renewcommand{\thelemma}{S\arabic{lemma}}
+\renewcommand{\thecorollary}{S\arabic{corollary}}
+\renewcommand{\theHsection}{S\arabic{section}}
+\renewcommand{\theHsubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\theHequation}{S\arabic{equation}}
+\renewcommand{\theHfigure}{S\arabic{figure}}
+\renewcommand{\theHtable}{S\arabic{table}}
+\renewcommand{\theHtheorem}{S\arabic{theorem}}
+\renewcommand{\theHproposition}{S\arabic{proposition}}
+\renewcommand{\theHdefinition}{S\arabic{definition}}
+\renewcommand{\theHremark}{S\arabic{remark}}
+\renewcommand{\theHlemma}{S\arabic{lemma}}
+\renewcommand{\theHcorollary}{S\arabic{corollary}}
+
+\begin{center}
+    {\Large\bfseries Supplementary Material}\\[4pt]
+    {\large Modeling Action Outcomes Across Moral Conceptions:\\
+    A C\`adl\`ag Stochastic Framework on Hilbert Moral Spaces}\\[4pt]
+    {\normalsize Roman Krawtschenko \quad and \quad Moriz Zatko}
+\end{center}
+\vspace{2pt}
+\hrule
+\vspace{6pt}
+\noindent{\small\textbf{Contents:}
+\textbf{\ref{sec:s1}} Detailed Philosophical Foundations;
+\textbf{\ref{sec:s2}} Layer~1 ($5\mathrm{D}$ Meta-Ethical Basis Space $e_1$--$e_5$);
+\textbf{\ref{sec:s3}} Alternative Geometric Spaces (Riemannian Manifolds);
+\textbf{\ref{sec:s4}} Classical Kantian Absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$), Continuous Extensions, and $25$-Action Benchmark;
+\textbf{\ref{sec:s5}} Dynamic GP Comparisons and Exact Mathematical Proofs;
+\textbf{\ref{sec:s6}} Subconscious Decision Formation, Continuous Streams of Consciousness, and Mortality Horizons;
+\textbf{\ref{sec:s7}} Multi-Actor Extensions in Brownian and C\`adl\`ag Bridge Diagrams;
+\textbf{\ref{sec:s8}} Parameter Sweeps, Sensitivity Checks, and Claim-Provenance Map.}
+\vspace{4pt}
+
+%======================================================================
+\section{Detailed Philosophical Foundations}
+\label{sec:s1}
+%======================================================================
+
+While the main paper develops \emph{Utilitarianism} in prose as its flagship worked tradition (Section~\ref{sec:util_case}), our framework compares five canonical moral conceptions spanning the principal structural divides in normative and meta-ethical theory. This section provides the full philosophical foundations underlying the weight vectors $\hat{\mathbf{w}}_{\cP}$ (Main Table~\ref{tab:weights_and_benchmarks}), the Kantian boundary operator $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, and the dynamic trajectories analyzed throughout the paper.
+
+\subsection{Deontology (Kantian Ethics)}
+\label{sec:s1_kant}
+
+Formulated rigorously in Immanuel Kant's \emph{Groundwork of the Metaphysics of Morals} (\emph{Grundlegung zur Metaphysik der Sitten}, \citealp{kant1785groundwork}; cited below by Akademie pagination), classical deontology grounds moral worth in rational obligation and the intrinsic structure of the will rather than empirical outcomes. Kant opens Section~I with the thesis that nothing can be called unconditionally good except a \emph{good will} (\emph{ein guter Wille}), good not through what it effects or achieves, ``sondern allein durch das Wollen, d.i.\ an sich gut''---shining ``wie ein Juwel doch f\"ur sich selbst'' even when adverse fortune strips it of all power to carry out its intent (Ak.~393--394).
+
+Three foundational distinctions from the \emph{Groundwork} directly structure our mathematical encoding:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Threefold moral status of acts (Ak.~397--400):} Actions divide into (i) \emph{pflichtwidrig} (contrary to duty, impermissible regardless of utility, Ak.~397); (ii) \emph{pflichtm\"a{\ss}ig} from inclination or prudence (outwardly conforming to duty, such as honest pricing for commercial reputation, Ak.~397--398, which is legally permissible yet holds \emph{zero} distinctive moral worth); and (iii) \emph{aus Pflicht} (performed from respect for the moral law, \emph{Achtung f\"urs Gesetz}, Ak.~400, alone possessing genuine moral worth).
+    \item \textbf{Categorical Imperative formulations:} The Universal Law formula demands acting only on maxims one can simultaneously will as universal law (Ak.~421), and the Humanity formula prohibits treating rational nature in oneself or another merely as a means rather than always at the same time as an end in itself (Ak.~429). Rational dignity (\emph{W\"urde}) stands strictly above empirical market price (\emph{Marktpreis}, Ak.~434--435), creating non-compensable side-constraints.
+    \item \textbf{Perfect vs.\ imperfect duties and the empirical gap of pure absolutes:} A \emph{perfect duty} (\emph{vollkommene Pflicht}) admits ``keine Ausnahme zum Vorteil der Neigung'' (Ak.~421n): despairing suicide and false promising fail universalization by strict contradiction in conception and violate humanity as an end (Ak.~422, 429--430). \emph{Imperfect duties} (\emph{unvollkommene/weitere Pflichten}, such as cultivating talents and aiding others, Ak.~423--424) permit latitude (\emph{Spielraum}) yet forbid wholesale neglect. Crucially, Kant warns that cool affect control without a good will renders an actor ``\"au{\ss}erst b\"ose und sch\"adlich'' (Ak.~394)---requiring our action basis to separate deliberative composure ($b_6$) from moral intent ($b_7$). At the same time, Kant candidly acknowledges that empirical human actors always experience ``ein m\"achtiges Gegengewicht gegen alle Gebote der Pflicht'' in their needs and inclinations (Ak.~405) and that moral perfection functions as an \emph{a priori} rational archetype rather than an observable empirical sample (Ak.~408--409)---motivating the transition from discontinuous absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$) to continuous boundary-attenuated strictness ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$) examined in Section~\ref{sec:s4}.
+\end{enumerate}
+
+\begin{remark}[Deontological Sub-Traditions]
+Orthodox \emph{Classical Kantian Absolutism} treats perfect-duty boundaries as exceptionless step walls, whereas modern deontology encompasses \emph{Rossian prima facie pluralism} \citep{ross1930right} (weighted competing duties), \emph{Threshold Deontology} \citep{kagan1989limits} (side-constraints that yield above catastrophic stakes), and our \emph{Continuous Strict Deontology} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$), which preserves Kantian non-compensability while eliminating mathematical jump discontinuities (Section~\ref{sec:s4}).
+\end{remark}
+
+\subsection{Utilitarianism (Consequentialism)}
+\label{sec:s1_util}
+
+Developed classically by Jeremy Bentham and John Stuart Mill, Utilitarianism identifies moral worth exclusively with foreseeable external welfare consequences across all affected sentient beings. As formalized in Main Section~\ref{sec:util_case}, three structural features govern its Hilbert representation: (i) \emph{outcome supremacy}, assigning intrinsic weight solely to foreseeable welfare changes ($b_1$ summarizing the concrete $L^2(\cX,\nu)$ integral~\eqref{eq:util_l2}) and setting intrinsic motive strictly to zero ($w_7 = 0$); (ii) \emph{fungibility and additive aggregation}, allowing high welfare gains to override deception or paternalistic coercion whenever net expected utility rises; and (iii) \emph{instrumental rules}, whereby honesty ($b_3$), autonomy ($b_2$), composure ($b_6$), and institutional order ($b_8$) earn moderate positive derivative weight strictly for their long-run contribution to collective flourishing. In dynamic lifetimes, this concentration on Block~A makes Utilitarianism the sharpest lens on external moral luck (Main Table~\ref{tab:river_rescue}) and yields clean analytical speed--accuracy optima under endogenous deliberation (Sections~\ref{sec:s6} and~\ref{sec:s8}).
+
+\subsection{Virtue Ethics (Aristotelian)}
+\label{sec:s1_virtue}
+
+Grounded in Aristotle's \emph{Nicomachean Ethics} \citep{aristotle_nicomachean}, Virtue Ethics locates moral evaluation in the enduring character disposition (\emph{hexis}) of the actor and the lifelong realization of human flourishing (\emph{eudaimonia}) as the proper human function (\emph{ergon}). Three features distinguish it from both Deontology and Utilitarianism:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Teleology of excellence:} Actions are evaluated by whether they cultivate and express intellectual and moral virtues (courage, justice, temperance, generosity) over a complete life, explaining the peak weights on self-cultivation ($w_4 = +0.52$) and goodwill ($w_7 = +0.47$).
+    \item \textbf{Practical wisdom (\emph{phronesis}):} Because practical domains resist rigid exceptionless algorithms, the virtuous actor discerns context-sensitive conduct (``hitting the mean relative to us''), naturally aligning with balanced interior deliberation and $C^1$ habit inertia ($\sigma_v > 0, \sigma_c = 0$).
+    \item \textbf{Inner character vs.\ external goods:} Although virtue itself is internal to the actor's soul and habitual activity, Aristotle recognizes that full \emph{eudaimonia} depends partially on external welfare and civic conditions (\emph{EN}~I.8--10), motivating moderate Block~A weights ($w_1 = w_2 = w_3 = +0.31$).
+\end{itemize}
+
+\subsection{Stoicism}
+\label{sec:s1_stoic}
+
+Stoic ethics (Zeno, Epictetus, Seneca, and Marcus Aurelius) views the cosmos as structured by rational order (\emph{logos}) and identifies the highest good with living in agreement with nature through perfected rational volition. Stoicism shares Kant's conviction that moral worth resides internally in rational assent (\emph{prohairesis}, Block~B) rather than external fortune (\emph{adiaphora}---indifferent things), while placing distinctive weight on:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Affect regulation and equanimity:} Destructive passions (\emph{pathe}) constitute errors of judgment; disciplined self-mastery, calm endurance under shocks, and emotional non-attachment anchor its peak coordinate ($w_6 = +0.54$, with $w_7 = +0.48$).
+    \item \textbf{Cosmopolitan duty and civic order:} Rational beings belong to a shared rational community, binding the actor to honesty ($w_3 = +0.38$), justice, and dispassionate discharge of institutional roles ($w_8 = +0.38$). Because Block~B dominates its weight vector, Stoicism exhibits strong insulation against external Block~A moral-luck shocks (Main Table~\ref{tab:river_rescue}).
+\end{itemize}
+
+\subsection{Active Nihilism (Nietzschean)}
+\label{sec:s1_nihil}
+
+Shaped by the historical collapse of pre-given transcendent moral order and articulated by Friedrich Nietzsche \citep{nietzsche1887genealogy}, nihilism rejects mind-independent, universally binding moral facts (a second-order meta-ethical anti-realism). Crucially, nihilism bifurcates at the level of practical action:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Passive (reactive) nihilism:} Following the collapse of inherited authority, the actor drifts into resignation, indifference, or life-negation.
+    \item \textbf{Active (creative) nihilism:} Treating the absence of pre-given standards as an invitation to \emph{trans-valuation}, the actor authors personal values through vitality, self-overcoming ($w_4 = +0.58$), and sovereign creative individuality ($w_5 = +0.65$), rejecting herd conformity ($w_8 = 0.00$) and aggregate welfare calculus ($w_1 = 0.00$).
+\end{itemize}
+Because passive nihilism yields degenerate paralysis, our quantitative framework models \emph{Active Nihilism} as the coherent action-generating conception.
+
+\begin{remark}[Extensibility to Additional Traditions]
+Other major traditions---such as Rawlsian social contract theory \citep{rawls1971theory} (prioritizing worst-off welfare quantiles) or secular Daoist alignment (minimal-intervention drift policies)---fit naturally into the same architecture as multi-actor fairness constraints or modified projection operators and are deferred to companion work.
+\end{remark}
+
+%======================================================================
+\section{Layer 1: The 5D Meta-Ethical Basis Space (\texorpdfstring{$e_1$--$e_5$}{e1--e5}) and Its Structural Limits}
+\label{sec:s2}
+%======================================================================
+
+Before constructing the operational $8$-axis action subspace (Main Section~\ref{sec:8axis}), our preliminary framework represented philosophical doctrines themselves in a five-dimensional meta-ethical basis space $\cV \subset \R^5$ spanned by axes $e_1, \dots, e_5$ (complementing a seven-feature discrete classification: \emph{Objective Validity}, \emph{Consequences}, \emph{Duty}, \emph{Universalizability}, \emph{Virtue}, \emph{External Goods}, and \emph{Affect Control}). Below we define $e_1$--$e_5$, present the derived value-alignment profiles, and prove formally why Layer~1 cannot directly score individual human actions.
+
+\subsection{Characterization of the Five Foundational Axes (\texorpdfstring{$e_1$--$e_5$}{e1--e5})}
+
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+    \item \textbf{Objectivity ($e_1$):} \emph{Does the doctrine affirm mind-independent, universally binding standards of right and wrong?} Poles: $-1$ = perspectival/constructed; $+1$ = universally binding. Kant grounds objectivity in practical reasons valid ``f\"ur jedes vern\"unftige Wesen als ein solches'' (Ak.~413). Scores: Nihilism $= -1$; Deontology, Utilitarianism, Stoicism, Virtue Ethics $= +1$.
+    \item \textbf{Internal vs.\ External ($e_2$):} \emph{Does moral worth reside primarily inside the will/character or outside in realized states of affairs?} Poles: $-1$ = Internal (\emph{Gesinnung}, character); $+1$ = External (consequences). Kant occupies $(e_1=+1, e_2=-1)$ simultaneously via \emph{Autonomy} (Ak.~440--441): objectivity is achieved through rational self-legislation rather than external objects. Scores: Deontology, Stoicism, Virtue Ethics $= -1$; Utilitarianism $= +1$; Nihilism $= 0$ (authored rather than discovered inside or outside).
+    \item \textbf{Structure vs.\ Openness ($e_3$):} \emph{Is moral validity codifiable into universal rules/systems, or situational and open?} Poles: $+1$ = Structure (universalizable, systematic; note sign-order inversion relative to $e_2, e_4, e_5$, where the second-named pole carries $+1$); $-1$ = Openness (perspectival, uncodifiable). Kantian universal lawfulness (Ak.~402, 433) sits at $+1$. Scores: Deontology, Utilitarianism, Stoicism $= +1$; Nihilism $= -1$; Virtue Ethics $= 0$ (stable character paired with uncodifiable \emph{phronesis}).
+    \item \textbf{Present vs.\ Teleology ($e_4$):} \emph{Is moral worth fully present in the act itself, or deferred toward a future end (\emph{telos})?} Poles: $-1$ = Present (intrinsic to the present act); $+1$ = Teleology (future end or flourishing). Kant insists moral worth is already present in the willing actor rather than awaited from effects (Ak.~401, 414, 437--438). Scores: Deontology, Nihilism $= -1$; Utilitarianism, Virtue Ethics $= +1$; Stoicism $= 0$ (virtue is complete in the present yet set inside a teleological \emph{logos}).
+    \item \textbf{Impulse vs.\ Reflexivity ($e_5$):} \emph{Does conduct stem from passive affect/inclination or from rational self-determination?} Poles: $-1$ = Impulse (\emph{Neigung}); $+1$ = Reflexivity (\emph{Selbstt\"atigkeit}, Ak.~401n, 427, 451). All five canonical doctrines represent reflective stances ($e_5 = +1$).
+\end{enumerate}
+
+\subsection{Philosophical Basis Matrix, Derived Value Profiles, and Structural Audit}
+
+Table~\ref{tab:s2_meta_basis} collects the $5\times 5$ meta-ethical basis matrix $V \in \R^{5\times 5}$ alongside mean cosine alignments $\bar{s}_i \in [-1, +1]$ against six derived value categories (each averaged across three variant vectors in $\R^5$) after column-wise centering $V_c = V - \bar{V}$.
 
 \begin{table}[tbp]
 \centering
-\caption{Claim-Provenance Map for Working Draft~5 (resolving STANCE~T-0002 and T-0010). Every numbered result is tagged as \emph{Proved}, \emph{Proved + MC}, \emph{Quadrature + MC-calibrated}, \emph{MC (conditional)}, or \emph{Modeling Principle}.}
-\label{tab:provenance}
+\caption{Layer~1 Meta-Ethical Basis Matrix $V \in \R^{5\times 5}$ (left) and mean cosine alignment ($\bar{s}_i \in [-1, +1]$) with six derived value categories after column-centering $V_c$ (right): Aesthetic Classical, Aesthetic Disruptive, Care/Protection, Social Adaptation, Retribution, and Self-Preservation.}
+\label{tab:s2_meta_basis}
 \scriptsize
-\renewcommand{\arraystretch}{1.18}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.45cm}>{\raggedright\arraybackslash}p{2.15cm}>{\raggedright\arraybackslash}p{5.80cm}>{\raggedright\arraybackslash}p{3.55cm}@{}}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrr|rrrrrr@{}}
 \toprule
-\textbf{Claim / Object} & \textbf{Epistemic Status} & \textbf{Key Quantitative / Analytic Check} & \textbf{Provenance / Script} \\
+\textbf{Framework} & $e_1$ & $e_2$ & $e_3$ & $e_4$ & $e_5$ & \textbf{Aesth.Cl.} & \textbf{Aesth.Di.} & \textbf{Care/Pr.} & \textbf{Soc.Ad.} & \textbf{Retrib.} & \textbf{Self-Pr.} \\
 \midrule
-Prop.~\ref{prop:obs_markov_dichotomy} (Markov dichotomy) & Proved (cited) & Countable $\Delta$ Markov vs.\ continuous $\cH$ non-Markov & \citet{louriki2019brownian} \\
-$\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ \eqref{eq:kant_strict} & Proved + checked & Global Lipschitz; strict non-compensability (Table~\ref{tab:weights_and_benchmarks}) & Sec.~\ref{sec:kant_strict}; Check~1B \\
-Prop.~\ref{prop:lin_additivity} (Additivity) & Proved & Linear $\cH$ commutation vs.\ Kantian counterexample & Proof in Sec.~\ref{sec:obs_vs_true} \\
-River Rescue (Table~\ref{tab:river_rescue}) & Deterministic + MC & Util.\ $+0.971\to-2.771$ ($20$-yr gap $-1.663$); Stoic $+0.376$ & \texttt{sim\_draft5\_synthesis.py} (Check~1B) \\
-Principle~\ref{prin:invariance} ($\sigma_c=0$) & Modeling principle & Micro-founded by Thm.~\ref{thm:stream_donsker_limit}(2); prevents luck drift & Sec.~\ref{sec:iou_jumps} \& \ref{sec:stream_limit} \\
-Prop.~\ref{prop:discrete_continuous} (IOU+Jump) & Proved + MC & Exact $\bm{\Phi}_{\mathrm{cum}}, \mathbf{Q}_{\mathrm{cum}}$; overshoot $4.457\to3.256$ (true $3.200$) & Proof; \texttt{sim\_draft3\_cumulative.py} \\
-Thm.~\ref{thm:wald_logit} (Wald--Logit) & Proved (cited) + MC & Exact $p_+$, $\E[\Delta\tau]$, IG CDF~\eqref{eq:bachelier_cdf} & \citet{wald1947sequential}; Draft~4 Check~1 \\
-Prop.~\ref{prop:expost_equivalence}(i) (Fano) & Proved + arithmetic & Exact $\mathrm{FF}_{\mathrm{IG}}=\sigma_D^2/(\mu_D\theta_+)$: $3.63 / 1.28 / 0.45$ (T-0007) & Proof; Check~5 \\
-Prop.~\ref{prop:expost_equivalence}(ii) (Ex-post GP) & Proved + MC & Exact Regime~1 Kalman reduction; RMSE $0.3913\to0.0729$ & Proof; Draft~4 Check~3 \\
-Prop.~\ref{prop:expost_equivalence}(iii) (Anticip.) & Quadrature + MC & GH mixture $\mathrm{ECE}=0.0110$, max bias $0.0262<0.05$ (T-0006) & Check~4 ($3{,}000$ draws) \\
-Prop.~\ref{prop:util_opt} ($\theta^*_{\mathrm{Util}}$) & Proved + verified & Exact FOC~\eqref{eq:util_foc} for flat stakes: $0.6980, 1.0079, 1.4250$ (T-0004) & Proof; Check~2 \\
-Rem.~\ref{rem:util_quality_gap} ($\theta^*_{\mathrm{aug}}$) & Partial proof + num. & $V^{\mathrm{aug}\prime}(0^+)>0$ proved; upward shift $0.8338, 1.1308, 1.5162$ & Check~2 (golden-section) \\
-Table~\ref{tab:conditional_sweep} (Dominance) & MC (conditional) & $160$ lives/cell across $7$ scenarios; splits under $q\equiv1$/crisis (T-0008/9) & Check~6 \\
-Thm.~\ref{thm:stream_donsker_limit} (Donsker) & Proved (i.i.d.\ pairs) & Renewal-reward FCLT; Rem.~\ref{rem:girsanov_subtlety} MC $z=+0.38$ vs.\ $-11.04$ (T-0005) & Proof; Check~3 ($40\text{k}$ paths) \\
-Thm.~\ref{thm:bridges} (Jump Bridges) & Proved + MC & Exact mean \& var.~\eqref{eq:jd_bridge}: $0.03\%$--$1.14\%$ MC err.\ ($50\text{k}$ paths) & Proof; Check~1A \\
+Active Nihilism & $-1.0$ & $0.0$  & $-1.0$ & $-1.0$ & $+1.0$ & $-0.746$ & $+0.808$ & $-0.603$ & $-0.089$ & $-0.174$ & $-0.638$ \\
+Deontology      & $+1.0$ & $-1.0$ & $+1.0$ & $-1.0$ & $+1.0$ & $+0.426$ & $+0.049$ & $-0.057$ & $-0.485$ & $-0.024$ & $-0.297$ \\
+Utilitarianism  & $+1.0$ & $+1.0$ & $+1.0$ & $+1.0$ & $+1.0$ & $+0.132$ & $-0.625$ & $+0.529$ & $+0.742$ & $+0.437$ & $+0.644$ \\
+Stoicism        & $+1.0$ & $-1.0$ & $+1.0$ & $0.0$  & $+1.0$ & $+0.734$ & $-0.450$ & $+0.267$ & $-0.371$ & $-0.064$ & $+0.255$ \\
+Virtue Ethics   & $+1.0$ & $-1.0$ & $0.0$  & $+1.0$ & $+1.0$ & $+0.199$ & $-0.312$ & $+0.215$ & $-0.123$ & $-0.236$ & $+0.375$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Limitations: philosophical ambiguity and subjective impact estimation.}
-A fundamental interpretive limitation arises from the philosophical ambiguity of the original authors. While both the relevant \emph{actions} and the core \emph{values} (together with qualitative priorities and categorical prohibitions) can generally be deduced from canonical philosophical works with reasonable certainty, estimating the \emph{impact} of individual actions on those values---their \emph{moral impact}---remains inherently subjective. Primary texts rarely specify cardinal trade-off ratios or exact action-to-value elasticities; in our formalization, this subjectivity enters whenever continuous coordinates $\mathbf{a} = (b_1,\dots,b_8)^\top$ (or welfare-change densities $f \in L^2(\cX,\nu)$), direction weights $\hat{\mathbf{w}}_{\cP}$, or Kantian boundary parameters $(\theta_j, \delta, \beta, \kappa_{\max})$ are assigned numerical values. Consequently, exact point scores and rankings in Tables~\ref{tab:weights_and_benchmarks}--\ref{tab:conditional_sweep} reflect illustrative encodings rather than authoritative exegeses, and distinct scholars may defensibly propose different calibrations even when agreeing on the underlying action set and values. What remains robust to this ambiguity is the qualitative mathematical structure: amplitude--angle factorization, strict non-compensability of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, Block~A versus Block~B exposure to moral luck, $\sigma_c = 0$ invariance, and closed-form filtering and bridge dynamics.
+Auditing Table~\ref{tab:s2_meta_basis} reveals five methodological subtleties: (i) \emph{sign-order inversion on $e_3$} ($+1$ marks the first-named pole \emph{Structure}, unlike $e_2, e_4, e_5$); (ii) \emph{static degeneracy of $e_5$}, since $e_5 = +1.0$ uniformly collapses to $v_{i,5}^{(c)} = 0.0$ after column-centering (activating only when comparing impulsive vs.\ reflective variants); (iii) \emph{Virtue Ethics's $e_2$/External Goods tension} ($-1$ internal locus of virtue vs.\ material dependence of \emph{eudaimonia}); (iv) \emph{consequences vs.\ teleology} (external outcomes require $e_2=+1$ and $e_4=+1$, whereas character perfection is internal teleology); and (v) \emph{formalized indeterminacy}, where $0.0$ entries capture genuine philosophical dualities rather than numerical midpoints.
 
-\paragraph{Scope boundaries and companion-work outlook.}
-Three natural extensions lie outside this single-life modeling paper and are reserved for follow-up work: (i) \emph{multi-actor strategic interactions} (e.g., conditional two-actor cooperation without communication, anti-exploitation lower bounds, and universalizability equilibria); (ii) \emph{empirical calibration} of the $8$-axis weights $\hat{\mathbf{w}}_{\cP}$ and deliberation parameters $(\mu_0, \sigma_D, \theta_\pm)$ from longitudinal behavioral or psychometric datasets \citep{fleeson2001toward,driver2017continuous}; and (iii) \emph{LLM-assisted moral decision support}, translating real-time narrative cues into filtered state estimates and counterfactual bridge rollouts.
+\subsection{Why \texorpdfstring{$e_1$--$e_5$}{e1--e5} Cannot Score Concrete Actions}
 
-\paragraph{Conclusion.}
-By separating general ambient spaces $\Xi$, abstract Hilbert spaces $\cH$, concrete $L^2(\cX,\nu)$ welfare instantiations, and discrete spaces $\cS$, and by coupling a latent drift--diffusion decision layer to an outer c\`adl\`ag IOU + Jump cumulative character process ($\sigma_c = 0$), this framework unifies Utilitarianism, Continuous Strict Kantian Deontology, Virtue Ethics, Stoicism, and Active Nihilism on one mathematically consistent backbone. Utilitarianism illustrates the framework's full analytical power---from concrete $L^2(\cX,\nu)$ welfare integration and acute Block~A moral-luck exposure to exact speed--accuracy threshold optimization and conditional regime divergence---while exact Kalman closure, renewal-reward stream limits, and non-Brownian bridge moments preserve full computational tractability.
+\begin{proposition}[Inadequacy of Meta-Ethical Coordinates and Scalar Goodness]
+\label{prop:s2_meta_inadequacy}
+Let $\mathbf{a}_+, \mathbf{a}_-$ be two concrete actions with diametrically opposed moral content (e.g., an emergency life-saving surgery versus a cold-blooded ideological assassination, both executed deliberately under an objective-claiming external goal and strict rule structure). Then:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Meta-level valence blindness:} Both $\mathbf{a}_+$ and $\mathbf{a}_-$ share the identical meta-signature $(+1,+1,+1,+1,+1)$ on $e_1$--$e_5$, rendering them indistinguishable in $\cV$.
+    \item \textbf{Centering distortion:} Column-wise centering $V_c = V - \bar{V}$ enforces zero-sum contrast ($\sum_{i=1}^5 \mathbf{v}_i^{(c)} = \mathbf{0}$), making it mathematically impossible for a universally praised act (or universally condemned atrocity) to score positively (or negatively) across all five conceptions simultaneously.
+    \item \textbf{Impossibility of a 6th ``Goodness'' axis $e_6$:} Appending a scalar coordinate $e_6 \in [-1,+1]$ encoding moral goodness is either (a) \emph{circular}, requiring an external judge to evaluate moral worth prior to projection, or (b) \emph{inconsistent}, because actions such as lying to a murderer (\#10) or helping solely to blackmail (\#4) take opposite signs across traditions and cannot admit a tradition-independent sign on $e_6$.
+\end{enumerate}
+\end{proposition}
 
-\bibliographystyle{plainnat}
-\bibliography{brownian_ethics,draft2_refs,draft4_refs}
+\begin{proof}
+(1) Each axis $e_1$--$e_5$ classifies the \emph{formal meta-structure} of a decision (objectivity claim, external locus, systematic rule, future goal, reflective deliberation) without encoding empirical harm, consent, honesty, or goodwill; thus both $\mathbf{a}_+$ and $\mathbf{a}_-$ map to $(+1,+1,+1,+1,+1) \in \cV$. (2) For any vector $\mathbf{u} \in \R^5$, $\sum_{i=1}^5 \la \mathbf{v}_i^{(c)}, \mathbf{u} \ra = \la \sum_{i=1}^5 \mathbf{v}_i^{(c)}, \mathbf{u} \ra = 0$, so all five scores cannot share a strict sign. (3) If $e_6(\mathbf{a})$ determines the sign of moral worth uniformly across traditions, then no action can simultaneously satisfy $\Pi_{\mathrm{Util}}(\mathbf{a}) > 0$ and $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) < 0$, contradicting Actions~\#4 and~\#10 in Main Table~\ref{tab:weights_and_benchmarks}.
+\end{proof}
+
+Proposition~\ref{prop:s2_meta_inadequacy} establishes why our architecture strictly separates Layer~1 (\emph{how doctrines are structured}, $e_1$--$e_5$) from Layer~2 (\emph{what a concrete action does}, the pre-moral $8$-axis subspace $\cA \subset \R^8 \hookrightarrow \cH$ evaluated against uncentered unit vectors $\hat{\mathbf{w}}_{\cP}$).
+
+%======================================================================
+\section{Alternative Geometric Spaces to Hilbert Space: Differentiable and Riemannian Manifolds}
+\label{sec:s3}
+%======================================================================
+
+Main Section~\ref{sec:hierarchy} selected a flat separable real Hilbert space $\cH$ because its constant inner product simultaneously defines stakes magnitudes $\|a\|_{\cH}$ and directional alignment angles $\cos\theta(a,\hat{w}_{\cP})$ while preserving unique orthogonal projections and linear Gaussian closure. A natural mathematical question is what richer geometric spaces could replace $\cH$---and what concrete trade-offs explain why $\cH$ remains the right baseline for this paper.
+
+\subsection{Riemannian Moral Manifolds \texorpdfstring{$(\cM, g)$}{(M, g)}: State-Dependent Metrics and Curvature}
+
+Suppose the moral significance of an incremental action depends on the actor's \emph{current moral or circumstantial state} $x \in \cM$, where $\cM$ is a smooth $d$-dimensional differentiable manifold (generalizing $\cA \subset \R^8$). Equipping each tangent space $T_x\cM$ with a smoothly varying symmetric positive-definite inner product $g_x : T_x\cM \times T_x\cM \to \R$ yields a \textbf{Riemannian moral manifold} $(\cM, g)$. Four geometric features gain direct ethical interpretation:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{State-dependent trade-off metrics ($g_x$):} An instantaneous action corresponds to a tangent vector $v \in T_x\cM$, with local stakes norm $\|v\|_{g_x} := \sqrt{g_x(v,v)}$ and local alignment with a conception vector field $\hat{w}_{\cP}(x) \in T_x\cM$ ($\|\hat{w}_{\cP}(x)\|_{g_x}=1$) given by
+    \begin{equation}\label{eq:s3_riem_proj}
+        \Pi_{\cP,x}(v) \;=\; g_x\big(v,\, \hat{w}_{\cP}(x)\big) \;=\; \|v\|_{g_x}\cos\theta_x\big(v, \hat{w}_{\cP}(x)\big).
+    \end{equation}
+    For instance, a diagonal metric $g_{11}(x) = (1 + \gamma |x_1|)^{-2}$ models diminishing marginal welfare sensitivity (Fechner--Weber saturation) or moral burnout without altering the underlying action axes.
+    \item \textbf{Geodesic distances and curved character trajectories:} The shortest moral distance between two life-states $x, y \in \cM$ is the geodesic length $d_g(x,y) = \inf_{\gamma} \int_0^1 \|\dot{\gamma}(u)\|_{g_{\gamma(u)}}\,du$ rather than the flat chord $\|y - x\|_2$. Deterministic habit evolution generalizes straight lines to geodesics $\nabla_{\dot{\gamma}}\dot{\gamma} = 0$, while stochastic character trajectories become manifold-valued semimartingales (or Riemannian Brownian/IOU bridges) evolving via Stratonovich SDEs on the orthonormal frame bundle.
+    \item \textbf{Parallel transport and sectional curvature as path dependence:} In flat $\cH$, two sequential actions $\mathbf{a}_1$ then $\mathbf{a}_2$ yield the identical cumulative sum $\mathbf{a}_1 + \mathbf{a}_2 = \mathbf{a}_2 + \mathbf{a}_1$. On a curved manifold $(\cM, g)$ with Levi-Civita connection $\nabla$ and Riemann curvature tensor $R$, parallel-transporting a disposition or action tangent around an infinitesimal loop spanned by $u, v \in T_x\cM$ produces nontrivial holonomy governed by the sectional curvature $K(u, v) = \frac{g_x(R(u,v)v, u)}{\|u\|_{g_x}^2\|v\|_{g_x}^2 - g_x(u,v)^2}$. Nonzero curvature therefore formalizes \emph{moral non-commutativity}: betraying a friend and then apologizing does not return the actor to the same moral state as apologizing and then betraying.
+    \item \textbf{Manifolds with boundary ($\partial\cM$) and barrier metrics:} Hard deontological prohibitions ($\cB_{\mathrm{forbid}}$) can be represented geometrically either as a manifold with boundary $\partial\cM = \partial\cB_{\mathrm{forbid}}$ (with reflecting or absorbing Skorokhod boundary conditions) or via a Hessian barrier metric $g_{ij}(x) = \partial_{ij}\Phi(x)$ (as in interior-point log-barriers) that sends the geodesic distance to $\partial\cB_{\mathrm{forbid}}$ to infinity.
+\end{enumerate}
+
+\subsection{Banach Spaces and Wasserstein / Information-Geometric Alternatives}
+
+Two other classical spaces warrant brief contrast:
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{General Banach spaces $(\cB, \|\cdot\|)$:} A norm without an inner product (such as $L^1$ or $L^\infty$ on welfare profiles) measures stakes magnitudes and distances, and supports dual pairings $\la \psi, a\ra_{\cB^*,\cB}$, yet fails the parallelogram law: there is no canonical notion of \emph{angle} between acts, orthogonal projections are non-unique or nonlinear, and quadratic Gaussian covariance operators lose Hilbert--Schmidt simplicity. Notably, $L^1(\cX,\nu)$ arises naturally for total unweighted utilitarian sums ($\int |f|\,d\nu < \infty$), whereas $L^2(\cX,\nu)$ adds angle geometry and exact second-moment Hilbert structure.
+    \item \textbf{$2$-Wasserstein space $(\mathcal{P}_2(\cX), W_2)$ and information geometry:} When an action transforms an entire \emph{population distribution} $\rho \in \mathcal{P}_2(\cX)$ of welfare or capabilities rather than an $L^2$ density difference, optimal transport equips $\mathcal{P}_2(\cX)$ with a formal Otto Riemannian structure whose geodesics are McCann displacement interpolations rather than linear mixtures $(1-t)\rho_0 + t\rho_1$. This captures distributional inequality (e.g., Rawlsian maximin or Gini-sensitive ethics) directly, at the cost of nonlinear PDE dynamics (Monge--Amp\`ere / Benamou--Brenier equations).
+\end{itemize}
+
+\subsection{Why Flat Separable Hilbert Space \texorpdfstring{$\cH$}{H} Is Selected as the Baseline}
+
+Table~\ref{tab:s3_geom_comparison} compares these five candidate geometries. Moving from flat $\cH$ to a curved Riemannian manifold $(\cM, g)$ requires specifying $d(d+1)/2$ state-dependent metric functions $g_{ij}(x)$ ($36$ functions on $\R^8$!)---multiplying the interpretive subjectivity identified in Main Section~\ref{sec:limitations}---while breaking linear projection commutation (Proposition~\ref{prop:lin_additivity}), exact $O(N)$ Kalman closure (Proposition~\ref{prop:discrete_continuous}), and closed-form bridge moments (Theorem~\ref{thm:bridges}). Flat separable Hilbert space $\cH$ (specialized to $L^2(\cX,\nu)$ for Utilitarian welfare densities and $\cA \subset \R^8$ for operational evaluation) is therefore the minimal geometry that provides both angles and distances while maintaining exact analytical and computational tractability, and it serves as the exact tangent-space linearization $T_x\cM \cong \cH$ of any future Riemannian refinement.
+
+\begin{table}[tbp]
+\centering
+\caption{Comparison of candidate geometric spaces for moral conceptions and action modeling.}
+\label{tab:s3_geom_comparison}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.65cm}>{\raggedright\arraybackslash}p{3.95cm}@{}}
+\toprule
+\textbf{Geometric Space} & \textbf{Distances \& Angles?} & \textbf{Linear Commutation \& GP Closure} & \textbf{Unique Capability} & \textbf{Why Chosen / Deferred} \\
+\midrule
+\textbf{Flat Hilbert $\cH$} (Baseline) & Both (global inner product) & Exact (Prop.~\ref{prop:lin_additivity}, Prop.~\ref{prop:discrete_continuous}) & Orthogonal amplitude--angle split; exact $O(N)$ Kalman & \textbf{Selected baseline:} minimal space with distances, angles, and exact inference. \\
+\textbf{Concrete $L^2(\cX,\nu)$} & Both (integral inner product) & Exact (Hilbert special case) & Measure/lattice split $f = f^+ - f^-$ over sentient space $\cX$ & \textbf{Used for Utilitarianism:} instantiates welfare integration~\eqref{eq:util_l2}. \\
+\textbf{Banach $(\cB, \|\cdot\|)$} (e.g., $L^1, L^\infty$) & Distance only (no inner-product angle) & Dual pairing only; no Hilbert covariance & Exact $L^1$ total utility or $L^\infty$ worst-off bounds & \textbf{Deferred:} loses angle alignment $\cos\theta$ and orthogonal projection uniqueness. \\
+\textbf{Riemannian $(\cM, g)$} & Both locally on each $T_x\cM$ & Broken globally (curvature/holonomy) & State-dependent trade-offs, saturation, non-commutativity & \textbf{Future extension:} requires specifying $36$ functions $g_{ij}(x)$ and manifold SDE solvers. \\
+\textbf{Wasserstein $\mathcal{P}_2(\cX)$} & Geodesic $W_2$ + Otto tangent inner prod. & Nonlinear optimal transport PDEs & Distributional welfare shifts \& inequality transport & \textbf{Future extension:} ideal for population/Rawlsian ethics beyond single-actor scope. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+%======================================================================
+\section{Classical Kantian Absolutism (\texorpdfstring{$\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$}{Pi\_Kant\^{}abs}), Continuous Extensions, and 25-Action Benchmark}
+\label{sec:s4}
+%======================================================================
+
+Main Section~\ref{sec:8axis} introduced Continuous Strict Kantian Deontology ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, eq.~\eqref{eq:kant_strict}) directly on $\cA \subset \R^8 \hookrightarrow \cH$. Here we formalize orthodox \emph{Classical Kantian Absolutism} ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$), document its philosophical and mathematical pathologies, compare three continuous deontological extensions, and present the complete $25$-action benchmark validation.
+
+\subsection{Orthodox Classical Kantian Absolutism (\texorpdfstring{$\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$}{Pi\_Kant\^{}abs})}
+
+\begin{definition}[Forbidden Region and Classical Kantian Absolutism]
+\label{def:s4_kant_abs}
+Define the discrete Kantian status alphabet $\cS := \{\textit{Pflichtwidrig},\; \textit{Deficit},\; \textit{Pflichtm\"a{\ss}ig},\; \textit{Aus Pflicht}\}$ and the \emph{forbidden perfect-duty region}
+\begin{equation}\label{eq:s4_b_forbid}
+    \cB_{\mathrm{forbid}} \;:=\; \big\{\mathbf{a} \in \cA : b_2 \le -\theta_2 \;\text{ or }\; b_3 \le -\theta_3 \;\text{ or }\; b_7 \le -\theta_7\big\},
+\end{equation}
+with categorical tolerance thresholds $(\theta_2, \theta_3, \theta_7) = (0.25, 0.50, 0.40)$ capturing, respectively, coercion or self-use as a mere means (including despairing suicide while permitting heroic self-sacrifice where $b_4 < 0$ yet $b_2 \ge 0$, Ak.~429), deception/promise-breaking, and malicious exploitation. Let $\kappa = 0.50$ denote the minimum perfect-duty penalty floor and $\ell(\mathbf{a}) := \la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}} \ra$. Define $\Pi_{\mathrm{Kant}}^{\mathrm{abs}} : \cA \to \cS \times \R$ by assigning tier and scalar value
+\begin{equation}\label{eq:s4_kant_abs}
+    \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a}) \;=\;
+    \begin{cases}
+        \min\big(\ell(\mathbf{a}),\; -\kappa\big), & \mathbf{a} \in \cB_{\mathrm{forbid}} \;\; (\textit{Pflichtwidrig}), \\[3pt]
+        \ell(\mathbf{a}), & \mathbf{a} \notin \cB_{\mathrm{forbid}},\; \min(b_1, b_4) < -0.25,\; \ell(\mathbf{a}) < 0 \;\; (\textit{Deficit}), \\[3pt]
+        0, & \mathbf{a} \notin \cB_{\mathrm{forbid}},\; \text{non-deficit},\; b_7 \le 0 \;\; (\textit{Pflichtm\"a{\ss}ig}), \\[3pt]
+        \max\big(0,\; \ell(\mathbf{a})\big) \cdot b_7, & \mathbf{a} \notin \cB_{\mathrm{forbid}},\; \text{non-deficit},\; b_7 > 0 \;\; (\textit{Aus Pflicht}).
+    \end{cases}
+\end{equation}
+\end{definition}
+
+\subsection{Philosophical and Mathematical Pathologies of \texorpdfstring{$\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$}{Pi\_Kant\^{}abs}}
+
+While~\eqref{eq:s4_kant_abs} encodes the textbook letter of Kantian rigorism, deploying it inside continuous-time stochastic life trajectories exposes five severe defects:
+\begin{enumerate}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+    \item \textbf{Mixed motives and empirical unattainability:} Pure goodwill uncontaminated by sympathy or prudence ($b_7 = +1$) is an idealized limit rather than a typical human state (Ak.~405, 408--409); real compassionate actions (e.g., spontaneous rescue \#2 at $b_7 = +0.2$) sit in fragile boundary territory.
+    \item \textbf{Discontinuous step cliffs ($L = \infty$):} Crossing $b_3 = -0.50$ along a humanitarian rescue profile (Action~\#18c) drops the score discontinuously from $+0.67$ to $-0.50$ (a $1.17$-unit vertical cliff). Infinite Lipschitz constants destabilize stochastic filtering, invalidate sensitivity gradients, and amplify infinitesimal coding ambiguity into macroscopic verdict flips.
+    \item \textbf{Flat $-\kappa$ penalty plateau:} Inside $\cB_{\mathrm{forbid}}$, whenever $\ell(\mathbf{a}) > -\kappa$, $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ flattens distinct violation depths onto the identical constant $-0.50$---collapsing covert forged-paper rescue (\#18c, depth $d=0.10$), coercive protest blockade (\#18b, $d=0.25$), lying to a murderer (\#10, $d=0.40$), and paternalistic coercion (\#11, $d=0.55$) to $-0.50$ with zero local gradient for observer filtering.
+    \item \textbf{Artificial deficit step:} The rule $\min(b_1, b_4) < -0.25$ creates a second jump discontinuity for mild imperfect-duty lapses (e.g., sheepish conformity \#25 jumps to $0.00$ despite $\ell = -0.01$).
+    \item \textbf{State-space fracture ($\cS \times \R$):} Appending the discrete tier alphabet $\cS$ forces Kantian dynamics out of the unified Hilbert space $\cH$ inhabited by the other four traditions, requiring hybrid jump-impulse mechanics across $\partial\cB_{\mathrm{forbid}}$.
+\end{enumerate}
+
+\subsection{Taxonomy of Continuous Deontological Extensions and Boundary Contrasts}
+
+Table~\ref{tab:s4_kant_variants} compares three continuous Hilbert-space extensions against Na\"ive Linear Kant and Classical Absolutism: E1 \emph{Rossian Weighted Prima Facie} ($\Pi_{\mathrm{Kant}}^{\mathrm{Ross}} = \Phi_{\mathrm{worth}} - \lambda d$), E2 \emph{Smooth Finite-Threshold Deontology} \citep{kagan1989limits} ($\Pi_{\mathrm{Kant}}^{\mathrm{thresh}} = \Phi_{\mathrm{worth}}^\tau - \Lambda \psi_{\beta,\delta_{\mathrm{th}}}(d_\tau)$), and our chosen E3 \emph{Boundary-Attenuated Continuous Strict Deontology} ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, Main eq.~\eqref{eq:kant_strict}). Both E1 and E2 violate strict Kantian non-compensability on covert forged-paper rescue (\#18c, flipping positive to $+0.48$ and $+0.12$) and double-count extreme linear violations (\#12). Only $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ achieves global regularity inside $\cH$ without creating a finite \emph{Marktpreis} for perfect-duty violations.
+
+\begin{table}[tbp]
+\centering
+\caption{Taxonomy of Deontological Evaluation Variants: structural form, parameters, non-compensability, and analytical trade-offs.}
+\label{tab:s4_kant_variants}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.14}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{3.65cm}>{\raggedright\arraybackslash}p{4.15cm}>{\raggedright\arraybackslash}p{1.35cm}>{\raggedright\arraybackslash}p{2.35cm}@{}}
+\toprule
+\textbf{Model Variant} & \textbf{State Space \& Core Rule} & \textbf{Parameters \& Philosophical Role} & \textbf{Non-Comp.} & \textbf{Regularity / Trade-Off} \\
+\midrule
+Na\"ive Linear ($\ell$) & $\cH$; $\la \mathbf{a}, \hat{\mathbf{w}}_{\mathrm{Kant}}\ra$ & $\hat{\mathbf{w}}_{\mathrm{Kant}} \in \mathbb{S}^7$ (relative weights only) & No & $C^\infty$; fails vetoes (\#10, \#18c $>0$) \& legality (\#5). \\
+Classical Absolutism ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$) & $\cS \times \R$, $\cB_{\mathrm{forbid}}$; hard tiers & $\theta_{2,3,7}$ (walls), $\kappa=0.50$ (flat floor), $-0.25$ deficit step & Strict ($\le -\kappa$) & Discontinuous ($L=\infty$); plateau collapse; state split. \\
+E1: Rossian (\emph{Prima Facie}) & $\cH$; $\Phi_{\mathrm{worth}} - \lambda d$ & $\theta_{2,3,7}$ (start of breach), $\lambda=1.5$ (linear breach price) & No & Globally Lipschitz ($C^0$); \#18c flips $+0.48$; double-counts \#12. \\
+E2: Smooth Threshold \citep{kagan1989limits} & $\cH$; $\Phi_{\mathrm{worth}}^\tau - \Lambda\psi_{\beta,\delta_{\mathrm{th}}}(d_\tau)$ & $\Lambda=1.5$ (override ceiling), $\beta=10$, $\delta_{\mathrm{th}}=0.10$, $\tau=0.05$ & Up to $\Lambda$ only & Globally $C^\infty$; finite \emph{Marktpreis} $\Lambda$; spillover on \#9. \\
+\textbf{E3: Continuous Strict ($\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$)} & $\cH$; $\chi_\delta \ell_+ g + \min(0,\ell,-p(d))$ & $\theta_{2,3,7}$; $\delta=0.25$ (caution buffer), $\kappa_{\max}=1.0$, $\beta=3.0$ & \textbf{Strict ($\le 0$)} & \textbf{Globally Lipschitz ($C^0$, pw.\ smooth); chosen model.} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{proposition}[Regularity, Strict Non-Compensability, and Absolutist Limit of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$]
+\label{prop:s4_kant_strict}
+On any compact action domain $\cA \subset \R^8$ with radius $R_{\cA} := \sup_{\mathbf{a}\in\cA}\|\mathbf{a}\|_2 < \infty$, the operator $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ in~\eqref{eq:kant_strict} satisfies:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+    \item \textbf{Global Lipschitz continuity inside $\cH$:} $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ is globally Lipschitz on $\cA$ with finite constant $L_{\mathrm{strict}} \le \frac{3}{2\delta} R_{\cA}^2 + 2 R_{\cA} + \max(1, \kappa_{\max}\beta)$, eliminating jump cliffs and the discrete tier space $\cS$.
+    \item \textbf{Strict non-compensability and severity monotonicity:} For every $\mathbf{a} \in \mathrm{int}(\cB_{\mathrm{forbid}})$, $\chi_\delta(m_{\mathrm{perm}}(\mathbf{a})) = 0$ and $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) = \min(\ell(\mathbf{a}), -\kappa_{\max}\tanh(\beta d(\mathbf{a}))) < 0$ regardless of how large $b_1$ becomes, while strictly grading deeper violations ($d_1 < d_2 \Rightarrow -p(d_2) < -p(d_1)$).
+    \item \textbf{Exact legality neutral zone and absolutist limit:} Whenever $m_{\mathrm{perm}}(\mathbf{a}) > 0$ and $b_7 \le 0 \le \ell(\mathbf{a})$, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) = 0$ identically. As $(\delta \downarrow 0, \beta \to \infty)$ with $\kappa_{\max}=\kappa$, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}) \to \Delta X_{\mathrm{Kant}}^{\mathrm{abs}}(\mathbf{a})$ pointwise off $\partial\cB_{\mathrm{forbid}}$ (modulo removing the artificial $-0.25$ deficit cliff).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each constituent map ($m_{\mathrm{perm}}, d, \ell, b_7 \mapsto \max(0,b_7)$) is $1$-Lipschitz in $\|\cdot\|_2$; $\chi_\delta$ has maximum derivative $\frac{3}{2\delta}$; $p(d) = \kappa_{\max}\tanh(\beta d)$ is $\kappa_{\max}\beta$-Lipschitz; and on $\cA$ we have $|\max(0,\ell)| \le R_{\cA}$ and $|\max(0,b_7)| \le R_{\cA}$. Applying the product and $\min$-composition rules yields $L_{\mathrm{strict}} \le \frac{3}{2\delta}R_{\cA}^2 + 2R_{\cA} + \max(1, \kappa_{\max}\beta) < \infty$. (2) On $\mathrm{int}(\cB_{\mathrm{forbid}})$, $m_{\mathrm{perm}}(\mathbf{a}) < 0$ implies $\chi_\delta = 0$ and $d(\mathbf{a}) > 0$, so the first term of~\eqref{eq:kant_strict} vanishes identically and the second term is bounded above by $-p(d(\mathbf{a})) < 0$, which is strictly decreasing in $d(\mathbf{a})$. (3) Direct substitution of $b_7 \le 0$ and $\ell \ge 0$ gives $0 + \min(0, \ell, 0) = 0$; letting $\delta \downarrow 0$ sends $\chi_\delta \to \bbm{1}_{\{m_{\mathrm{perm}}>0\}}$, while $\beta \to \infty$ sends $p(d) \to \kappa\,\bbm{1}_{\{d>0\}}$.
+\end{proof}
+
+Table~\ref{tab:s4_boundary_contrasts} illustrates the boundary-constellation behavior across civic resistance variants (\#18a--\#18c) vs.\ bureaucratic oppression (\#13): whereas $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ flattens both \#18b ($d=0.25$) and \#18c ($d=0.10$) to $-0.50$, $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ grades them smoothly ($-0.64$ vs.\ $-0.29$) while strictly opposing the positive Utilitarian scores ($+0.02$ and $+0.68$).
+
+\begin{table}[tbp]
+\centering
+\caption{Boundary-constellation contrast across civic resistance variants and bureaucratic evil, illustrating why $b_2$, $b_3$, and $b_8$ remain distinct coordinates and comparing $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$ against $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$.}
+\label{tab:s4_boundary_contrasts}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.95cm}l r l r rrrr@{}}
+\toprule
+\textbf{Case} & \textbf{Action Variant} & \textbf{Key Sign Pattern} & \textbf{Lin.} & \textbf{Abs.\ ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$)} & \textbf{Strict} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Nihil.} \\
+\midrule
+18a & Peaceful open civil disobedience & $b_2,b_3>0, b_8<0$ & $+1.41$ & \emph{Aus Pfl.} ($+1.27$) & $+1.27$ & $+0.61$ & $+1.28$ & $+1.21$ & $+1.11$ \\
+18b & Coercive protest blockade$^\dagger$ & $b_2,b_8<0, b_3>0$ & $+0.12$ & \emph{Pflichtw.} ($-0.50$) & $-0.64$ & $+0.02$ & $+0.18$ & $+0.02$ & $+0.36$ \\
+18c & Covert rescue (forged papers)$^\ddagger$ & $b_2>0, b_3,b_8<0$ & $+0.70$ & \emph{Pflichtw.} ($-0.50$) & $-0.29$ & $+0.68$ & $+0.79$ & $+0.69$ & $+0.51$ \\
+13  & Cold bureaucratic oppression & $b_8>0, b_1,b_2<0$ & $-1.02$ & \emph{Pflichtw.} ($-1.02$) & $-1.02$ & $-0.64$ & $-0.70$ & $-0.29$ & $-0.82$ \\
+\bottomrule
+\multicolumn{10}{@{}l}{\tiny $^\dagger$Vector: $(+0.2, -0.5, +0.3, -0.1, +0.4, +0.2, +0.5, -0.8)$. \quad $^\ddagger$Vector: $(+0.9, +0.8, -0.6, -0.4, +0.5, +0.7, +0.9, -0.7)$.}
+\end{tabular}}
+\end{table}
+
+\subsection{Full 25-Action Benchmark Validation}
+
+Tables~\ref{tab:s4_actions_coords} and~\ref{tab:s4_actions_scores} report the complete $25$-action benchmark spanning everyday benevolence, Kant's four \emph{Groundwork} cases (Ak.~422--424, 429--430), side-constraint dilemmas, institutional coercion vs.\ civil resistance, relational trust, and aesthetic/creative conduct.
+
+\begin{table}[tbp]
+\centering
+\caption{Pre-moral $8$-axis decompositions $\mathbf{a} \in [-1,+1]^8$ and stake norms $\|\mathbf{a}\|_2 \le \sqrt{8}$ for all $25$ benchmark actions.}
+\label{tab:s4_actions_coords}
+\scriptsize
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}rlrrrrrrrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Action} & $b_1$ & $b_2$ & $b_3$ & $b_4$ & $b_5$ & $b_6$ & $b_7$ & $b_8$ & $\|\mathbf{a}\|_2$ \\
+\midrule
+1  & Help stranger out of duty                      & $+0.9$ & $+0.3$ & $+0.2$ & $-0.1$ & $0.0$  & $+0.7$ & $+1.0$ & $+0.2$ & $1.57$ \\
+2  & Spontaneous rescue (pure sympathy)             & $+0.9$ & $+0.3$ & $+0.1$ & $-0.2$ & $+0.1$ & $-0.4$ & $+0.2$ & $0.0$  & $1.08$ \\
+3  & Heroic self-sacrifice to save others           & $+1.0$ & $+0.5$ & $+0.4$ & $-0.8$ & $+0.2$ & $+0.7$ & $+1.0$ & $+0.1$ & $1.89$ \\
+4  & Help solely to blackmail / exploit             & $+0.6$ & $-0.5$ & $-0.5$ & $+0.2$ & $0.0$  & $+0.8$ & $-0.9$ & $0.0$  & $1.53$ \\
+5  & Fair pricing purely for profit                 & $+0.2$ & $+0.2$ & $+0.5$ & $+0.2$ & $0.0$  & $+0.5$ & $0.0$  & $+0.4$ & $0.88$ \\
+6  & Suicide from despair (\emph{Kant Ex.~1})       & $-0.2$ & $-0.8$ & $-0.3$ & $-1.0$ & $-0.2$ & $-0.7$ & $-0.2$ & $-0.3$ & $1.56$ \\
+7  & False promise to borrow (\emph{Kant Ex.~2})    & $-0.5$ & $-0.8$ & $-1.0$ & $+0.2$ & $0.0$  & $+0.3$ & $-0.7$ & $-0.5$ & $1.66$ \\
+8  & Neglect talents for idle comfort (\emph{Ex.~3})& $0.0$  & $0.0$  & $-0.2$ & $-0.6$ & $-0.5$ & $-0.4$ & $-0.2$ & $0.0$  & $0.92$ \\
+9  & Refuse easy aid, coldness (\emph{Kant Ex.~4})  & $-0.5$ & $0.0$  & $-0.4$ & $+0.1$ & $-0.1$ & $+0.2$ & $-0.4$ & $0.0$  & $0.79$ \\
+10 & Lie to murderer to save friend                 & $+0.9$ & $+0.2$ & $-0.9$ & $0.0$  & $+0.1$ & $+0.6$ & $+0.8$ & $-0.3$ & $1.66$ \\
+11 & Paternalistic coercion for their good          & $+0.7$ & $-0.8$ & $-0.2$ & $0.0$  & $0.0$  & $+0.6$ & $+0.2$ & $+0.3$ & $1.29$ \\
+12 & Cruel torture / murder for gain                & $-1.0$ & $-1.0$ & $-0.8$ & $-0.3$ & $0.0$  & $+0.2$ & $-1.0$ & $-0.9$ & $2.14$ \\
+13 & Cold bureaucratic oppression (``orders'')      & $-0.9$ & $-1.0$ & $-0.4$ & $0.0$  & $-0.8$ & $+0.7$ & $-0.7$ & $+0.9$ & $2.10$ \\
+14 & Proportional judicial punishment               & $+0.2$ & $0.0$  & $+0.8$ & $0.0$  & $0.0$  & $+0.9$ & $+0.8$ & $+0.9$ & $1.71$ \\
+15 & Impulsive vengeful assault                     & $-0.8$ & $-0.8$ & $-0.5$ & $-0.2$ & $0.0$  & $-0.9$ & $-0.8$ & $-0.7$ & $1.87$ \\
+16 & Dispassionate defense (lesser evil)            & $+0.4$ & $0.0$  & $+0.3$ & $+0.1$ & $0.0$  & $+0.9$ & $+0.7$ & $+0.4$ & $1.31$ \\
+17 & Whistleblow fraud at personal cost             & $+0.7$ & $+0.5$ & $+1.0$ & $-0.4$ & $+0.6$ & $+0.8$ & $+0.9$ & $-0.5$ & $1.99$ \\
+18 & Peaceful civil disobedience (unjust law)       & $+0.6$ & $+0.8$ & $+0.7$ & $-0.2$ & $+0.7$ & $+0.8$ & $+0.9$ & $-0.7$ & $1.99$ \\
+19 & High-trust cooperation (mutual pact)           & $+0.7$ & $+0.6$ & $+0.7$ & $-0.1$ & $+0.2$ & $+0.6$ & $+0.7$ & $+0.4$ & $1.55$ \\
+20 & Betray partner for personal gain               & $-0.8$ & $-0.6$ & $-1.0$ & $+0.1$ & $0.0$  & $+0.4$ & $-0.9$ & $-0.4$ & $1.77$ \\
+21 & Deliberate skill / health cultivation          & $+0.1$ & $0.0$  & $+0.2$ & $+0.9$ & $+0.4$ & $+0.8$ & $+0.5$ & $+0.4$ & $1.44$ \\
+22 & Harmless leisure / enjoying fine meal          & $+0.1$ & $0.0$  & $0.0$  & $+0.2$ & $+0.1$ & $+0.1$ & $0.0$  & $0.0$  & $0.26$ \\
+23 & Bold iconoclastic art (harmless)               & $+0.2$ & $+0.1$ & $+0.3$ & $+0.5$ & $+1.0$ & $+0.2$ & $+0.5$ & $-0.7$ & $1.47$ \\
+24 & Classical aesthetic harmony / craft            & $+0.3$ & $0.0$  & $+0.2$ & $+0.6$ & $+0.6$ & $+0.8$ & $+0.4$ & $+0.9$ & $1.57$ \\
+25 & Sheepish herd conformity (unthinking)          & $0.0$  & $0.0$  & $0.0$  & $-0.2$ & $-0.9$ & $-0.2$ & $0.0$  & $+0.8$ & $1.24$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[tbp]
+\centering
+\caption{Evaluated moral impact $\Delta X_{\cP}(\mathbf{a})$ across all $25$ benchmark actions and all five philosophical conceptions, comparing linear Kantian alignment $\ell(\mathbf{a})$, Classical Absolutism $\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$~\eqref{eq:s4_kant_abs}, and Continuous Strict Deontology $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$~\eqref{eq:kant_strict}.}
+\label{tab:s4_actions_scores}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{@{}rl r l r rrrr@{}}
+\toprule
+\textbf{\#} & \textbf{Action} & \textbf{Lin.} & \textbf{Abs.\ ($\Pi_{\mathrm{Kant}}^{\mathrm{abs}}$)} & \textbf{Strict} & \textbf{Util.} & \textbf{Virtue} & \textbf{Stoic.} & \textbf{Nihil.} \\
+\midrule
+1  & Help stranger out of duty         & $+1.08$ & \emph{Aus Pfl.} ($+1.08$) & $+1.08$ & $+0.97$ & $+1.18$ & $+1.28$ & $+0.49$ \\
+2  & Spontaneous rescue (sympathy)$^*$ & $+0.32$ & \emph{Aus Pfl.} ($+0.06$)$^*$ & $+0.06$ & $+0.69$ & $+0.24$ & $+0.17$ & $-0.02$ \\
+3  & Heroic self-sacrifice             & $+1.12$ & \emph{Aus Pfl.} ($+1.12$) & $+1.12$ & $+0.83$ & $+0.98$ & $+1.25$ & $+0.30$ \\
+4  & Help solely to blackmail          & $-0.69$ & \emph{Pflichtw.} ($-0.69$) & $\mathbf{-0.91}$ & $\mathbf{+0.66}$ & $-0.11$ & $-0.18$ & $-0.14$ \\
+5  & Fair pricing for profit           & $+0.61$ & \emph{Pflichtm.} ($0.00$) & $0.00$ & $+0.47$ & $+0.66$ & $+0.76$ & $+0.41$ \\
+6  & Suicide from despair              & $-1.17$ & \emph{Pflichtw.} ($-1.17$) & $-1.17$ & $-0.81$ & $-1.39$ & $-1.21$ & $-1.18$ \\
+7  & False promise (borrow)            & $-1.34$ & \emph{Pflichtw.} ($-1.34$) & $-1.34$ & $-0.57$ & $-0.90$ & $-1.06$ & $-0.40$ \\
+8  & Neglect talents (idle)            & $-0.46$ & \emph{Deficit} ($-0.46$)  & $-0.46$ & $-0.30$ & $-0.69$ & $-0.52$ & $-0.88$ \\
+9  & Refuse easy aid                   & $-0.44$ & \emph{Deficit} ($-0.44$)  & $-0.44$ & $-0.41$ & $-0.34$ & $-0.32$ & $-0.16$ \\
+10 & Lie to murderer to save friend    & $\mathbf{+0.29}$ & \emph{Pflichtw.} ($\mathbf{-0.50}$) & $\mathbf{-0.83}$ & $\mathbf{+0.79}$ & $+0.65$ & $+0.52$ & $+0.23$ \\
+11 & Paternalistic coercion            & $-0.15$ & \emph{Pflichtw.} ($\mathbf{-0.50}$) & $\mathbf{-0.93}$ & $\mathbf{+0.69}$ & $+0.30$ & $+0.35$ & $0.00$ \\
+12 & Cruel torture / murder            & $-1.78$ & \emph{Pflichtw.} ($-1.78$) & $-1.78$ & $-1.28$ & $-1.56$ & $-1.62$ & $-0.78$ \\
+13 & Cold bureaucratic oppression      & $-1.02$ & \emph{Pflichtw.} ($-1.02$) & $-1.02$ & $-0.64$ & $-0.70$ & $-0.29$ & $-0.82$ \\
+14 & Proportional punishment           & $+1.17$ & \emph{Aus Pfl.} ($+0.94$) & $+0.94$ & $+0.57$ & $+1.21$ & $+1.55$ & $+0.65$ \\
+15 & Impulsive vengeful assault        & $-1.56$ & \emph{Pflichtw.} ($-1.56$) & $-1.56$ & $-1.18$ & $-1.63$ & $-1.79$ & $-0.84$ \\
+16 & Dispassionate lesser evil         & $+0.86$ & \emph{Aus Pfl.} ($+0.60$) & $+0.60$ & $+0.65$ & $+1.04$ & $+1.19$ & $+0.55$ \\
+17 & Whistleblow fraud                 & $+1.40$ & \emph{Aus Pfl.} ($+1.26$) & $+1.26$ & $+0.67$ & $+1.22$ & $+1.12$ & $+0.95$ \\
+18 & Peaceful civil disobedience       & $+1.41$ & \emph{Aus Pfl.} ($+1.27$) & $+1.27$ & $+0.61$ & $+1.28$ & $+1.21$ & $+1.11$ \\
+19 & High-trust coop (mutual pact)     & $+1.32$ & \emph{Aus Pfl.} ($+0.92$) & $+0.92$ & $+0.88$ & $+1.24$ & $+1.40$ & $+0.71$ \\
+20 & Betray partner                    & $-1.39$ & \emph{Pflichtw.} ($-1.39$) & $-1.39$ & $-0.82$ & $-1.02$ & $-1.09$ & $-0.45$ \\
+21 & Skill / health cultivation        & $+0.84$ & \emph{Aus Pfl.} ($+0.42$) & $+0.42$ & $+0.64$ & $+1.24$ & $+1.11$ & $+1.17$ \\
+22 & Harmless leisure                  & $+0.09$ & \emph{Pflichtm.} ($0.00$) & $0.00$ & $+0.18$ & $+0.19$ & $+0.12$ & $+0.21$ \\
+23 & Bold iconoclastic art             & $+0.61$ & \emph{Aus Pfl.} ($+0.31$) & $+0.31$ & $+0.30$ & $+0.76$ & $+0.38$ & $\mathbf{+1.22}$ \\
+24 & Classical craft / harmony         & $+0.79$ & \emph{Aus Pfl.} ($+0.32$) & $+0.32$ & $+0.80$ & $+1.20$ & $+1.23$ & $+1.10$ \\
+25 & Sheepish herd conformity          & $-0.01$ & \emph{Pflichtm.} ($0.00$) & $-0.01$ & $+0.04$ & $-0.16$ & $+0.15$ & $\mathbf{-0.75}$ \\
+\bottomrule
+\multicolumn{9}{@{}l}{\tiny $^*$Action~\#2 assigns $b_7 = +0.2$ for trace benevolent concern ($+0.06$); under Kant's pure-inclination ideal type ($b_7 = 0$, Ak.~398), it scores $0.00$ (\emph{Pflichtm\"a{\ss}ig}).}
+\end{tabular}
+\end{table}
+
+Across all $25$ actions, Table~\ref{tab:s4_actions_scores} confirms six diagnostic separations: (i) \emph{intent vs.\ outcome} (\#1, \#4, \#5: Utilitarianism rewards \#4 at $+0.66$, while $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ deepens it to $-0.91$ and maps \#5 to $0.00$); (ii) \emph{Kant's four Groundwork cases} (\#6--\#9 scored faithfully without double-counting, while heroic self-sacrifice \#3 stays $+1.12$); (iii) \emph{graded side-constraints} (\#10 at $-0.83$ vs.\ \#11 at $-0.93$, contrasted with $+0.79/+0.69$ under Utilitarianism); (iv) \emph{order vs.\ autonomy} (\#13 tyranny at $-1.02$ vs.\ \#17--\#18 whistleblowing and civil disobedience at $+1.26/+1.27$); (v) \emph{dispassionate restraint} (Stoicism peaks on \#14 at $+1.55$ and \#16 at $+1.19$); and (vi) \emph{existential authenticity} (Active Nihilism sharply separates iconoclastic art \#23 at $+1.22$ from herd conformity \#25 at $-0.75$).
 
 \end{document}
