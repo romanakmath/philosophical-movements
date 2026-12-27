@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 15:23
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  27 DEC 2026 15:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1652,11 +1652,11 @@ Package rerunfilecheck Info: File `phil_movements_draft5.out' has not changed.
 (rerunfilecheck)             Checksum: FBD5D1BCA644459BD506ED1637D50887;19297.
  ) 
 Here is how much of TeX's memory you used:
- 52681 strings out of 473190
- 1215934 string characters out of 5715800
- 1764544 words of memory out of 5000000
+ 52675 strings out of 473190
+ 1215880 string characters out of 5715800
+ 1765703 words of memory out of 5000000
  74185 multiletter control sequences out of 15000+600000
- 657565 words of font info for 522 fonts, out of 8000000 for 9000
+ 657181 words of font info for 518 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  113i,19n,115p,2447b,2337s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/roman/Library/texlive/2025/texmf-var/fonts/pk/ljfour/public/bbm/bbm1
@@ -1695,10 +1695,10 @@ texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/20
 s/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/u
 rw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/u
 tmri8a.pfb>
-Output written on phil_movements_draft5.pdf (38 pages, 667819 bytes).
+Output written on phil_movements_draft5.pdf (38 pages, 670201 bytes).
 PDF statistics:
- 1191 PDF objects out of 1200 (max. 8388607)
- 1062 compressed objects within 11 object streams
+ 1192 PDF objects out of 1200 (max. 8388607)
+ 1063 compressed objects within 11 object streams
  302 named destinations out of 1000 (max. 500000)
  83373 words of extra memory for PDF output out of 89155 (max. 10000000)
 

@@ -383,9 +383,9 @@ Set $p := t/T \in [0, 1]$ and $S := Z - x_0 - bT$.
         \Var(X_t \mid x_0, Z, n) &= p(1-p)\left[\tau_W^2 + \frac{n-1}{n}\tau_J^2 + \frac{\hat{S}_J^2 + v_J}{n}\right],
     \end{align}
     where the linear mean holds even for general finite-mean L\'evy jumps (marginalizing over $N_T$; proof in Section~\ref{sec:s5}).
-    \item \textbf{General Renewal Jump Bridge ($\sigma_c = 0$, arbitrary renewal $N_t$):}
+    \item \textbf{General Renewal Jump Bridge ($\sigma_c = 0$, $X_t = x_0 + bt + \sum_{k=1}^{N_t}\Delta_k$ with arbitrary renewal $N_t$):}
     \begin{align}\label{eq:renewal_bridge}
-        \E[X_t \mid x_0, Z, n] &= x_0 + \frac{\E[N_t \mid N_T=n]}{n}\,S, \nonumber\\
+        \E[X_t \mid x_0, Z, n] &= x_0 + bt + \frac{\E[N_t \mid N_T=n]}{n}\,S, \nonumber\\
         \Var(X_t \mid x_0, Z, n) &= \frac{\sigma_J^2}{n}\E[N_t(n-N_t)\mid N_T=n] + \frac{S^2}{n^2}\Var(N_t\mid N_T=n).
     \end{align}
 \end{enumerate}
@@ -1071,7 +1071,7 @@ Let $\Pi_{\cP}(a) = \la a, \hat{w}_{\cP}\ra_{\cH}$ be a continuous linear functi
 \]
 Assuming integrability $\E[\|\mathbf{C}_t^{\mathrm{obs}}\|_2] < \infty$, Fubini's theorem and linearity of expectation yield $\E[\Pi_{\cP}(\mathbf{C}_t^{\mathrm{obs}})] = \la \E[\mathbf{C}_t^{\mathrm{obs}}], \hat{\mathbf{w}}_{\cP}\ra = \Pi_{\cP}(\mathbf{m}(t))$ identically.
 
-\emph{Strict failure for $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$:} Take three concrete actions from Table~\ref{tab:s4_actions_coords}: $\mathbf{a}_1 = \mathbf{a}_{\#1}$ (help stranger out of duty, $b_3=+0.2, \Pi_{\mathrm{Kant}}^{\mathrm{strict}}=+1.08$), $\mathbf{a}_2 = \mathbf{a}_{\#17}$ (whistleblow fraud, $b_3=+1.0, \Pi_{\mathrm{Kant}}^{\mathrm{strict}}=+1.26$), and $\mathbf{a}_3 = \mathbf{a}_{\#10}$ (lie to murderer, $b_3=-0.9, \Pi_{\mathrm{Kant}}^{\mathrm{strict}}=-0.83$). Act-by-act accumulation gives $\sum_{k=1}^3 \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}_k) = +1.51$, explicitly recording the $-0.83$ perfect-duty breach. By contrast, summing coordinates first yields $\mathbf{C} = \mathbf{a}_1 + \mathbf{a}_2 + \mathbf{a}_3 = (+2.5, +1.0, +0.3, -0.5, +0.7, +2.1, +2.7, -0.6)^\top$, whose permissibility margin is $m_{\mathrm{perm}}(\mathbf{C}) = \min(1.25, 0.80, 3.10) = +0.80 > \delta$, completely erasing the breach and producing a massive unattenuated product $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{C}) = \ell(\mathbf{C})\cdot 2.7 \approx +7.51 \neq +1.51$. Similarly, concavity/kinks of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ near $\partial\cB_{\mathrm{forbid}}$ imply $\E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A})] \neq \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\E[\mathbf{A}])$ under zero-mean noise crossing $\partial\cB_{\mathrm{forbid}}$. \hfill $\square$
+\emph{Strict failure for $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$:} Take three concrete actions from Table~\ref{tab:s4_actions_coords}: $\mathbf{a}_1 = \mathbf{a}_{\#1}$ (help stranger out of duty, $b_3=+0.2, \Pi_{\mathrm{Kant}}^{\mathrm{strict}}=+1.08$), $\mathbf{a}_2 = \mathbf{a}_{\#17}$ (whistleblow fraud, $b_3=+1.0, \Pi_{\mathrm{Kant}}^{\mathrm{strict}}=+1.26$), and $\mathbf{a}_3 = \mathbf{a}_{\#10}$ (lie to murderer, $b_3=-0.9, \Pi_{\mathrm{Kant}}^{\mathrm{strict}}=-0.83$). Act-by-act accumulation gives $\sum_{k=1}^3 \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{a}_k) = +1.51$, explicitly recording the $-0.83$ perfect-duty breach. By contrast, summing coordinates first yields $\mathbf{C} = \mathbf{a}_1 + \mathbf{a}_2 + \mathbf{a}_3 = (+2.5, +1.0, +0.3, -0.5, +0.7, +2.1, +2.7, -0.6)^\top$, whose permissibility margin is $m_{\mathrm{perm}}(\mathbf{C}) = \min(1.25, 0.80, 3.10) = +0.80 > \delta$, completely erasing the breach and producing a massive unattenuated product $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{C}) = \ell(\mathbf{C})\cdot 2.7 = +7.49 \neq +1.51$. Similarly, concavity/kinks of $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ near $\partial\cB_{\mathrm{forbid}}$ imply $\E[\Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\mathbf{A})] \neq \Pi_{\mathrm{Kant}}^{\mathrm{strict}}(\E[\mathbf{A}])$ under zero-mean noise crossing $\partial\cB_{\mathrm{forbid}}$. \hfill $\square$
 
 \paragraph{Proof of Main Proposition~\ref{prop:discrete_continuous} (Exact C\`adl\`ag IOU + Jump Recursion).}
 On any jump-free interval $[s, t]$ of length $d = t - s$, solving the linear Ornstein--Uhlenbeck velocity SDE $dv_u = -\kappa v_u\,du + \sigma_v\,dW_u^{(v)}$ explicitly gives
@@ -1103,7 +1103,7 @@ Conditioned on $(S, n)$:
 \end{itemize}
 All three terms are mutually orthogonal in $L^2$: $B_t^{\mathrm{cont}}$ is independent of $(D_t^{\mathrm{size}}, T_t^{\mathrm{time}})$, and $\E[D_t^{\mathrm{size}} T_t^{\mathrm{time}} \mid N_t, S_J] = (\frac{N_t}{n}-p)S_J\,\E[D_t^{\mathrm{size}} \mid N_t, S_J] = 0$. Summing expectations yields $\E[X_t \mid x_0,Z,n] = x_0 + p(Z-x_0)$ (which holds for any finite-mean L\'evy jump law by exchangeability of stationary independent increments over equal partitions of $[0,T]$), and summing the three orthogonal variances gives~\eqref{eq:jd_bridge}.
 
-(2) For $\sigma_c = 0$ and an arbitrary renewal counting process $N_t$ independent of i.i.d.\ Gaussian jumps $\Delta_k \sim \cN(\mu_J, \sigma_J^2)$, conditioning on $(S_J = S, N_T = n)$ still yields $\E[\sum_{k=1}^{N_t}\Delta_k \mid N_t, S, n] = \frac{N_t}{n}S$ and $\Var(\sum_{k=1}^{N_t}\Delta_k \mid N_t, S, n) = \frac{N_t(n-N_t)}{n}\sigma_J^2$. Applying the laws of iterated expectation and total variance over $N_t \mid (N_T = n)$ directly establishes~\eqref{eq:renewal_bridge}. \hfill $\square$
+(2) For $\sigma_c = 0$, $X_t = x_0 + bt + \sum_{k=1}^{N_t}\Delta_k$, and an arbitrary renewal counting process $N_t$ independent of i.i.d.\ Gaussian jumps $\Delta_k \sim \cN(\mu_J, \sigma_J^2)$, conditioning on $(S_J = S := Z - x_0 - bT,\; N_T = n)$ still yields $\E[\sum_{k=1}^{N_t}\Delta_k \mid N_t, S, n] = \frac{N_t}{n}S$ and $\Var(\sum_{k=1}^{N_t}\Delta_k \mid N_t, S, n) = \frac{N_t(n-N_t)}{n}\sigma_J^2$. Adding the deterministic drift $x_0 + bt$ and applying the laws of iterated expectation and total variance over $N_t \mid (N_T = n)$ directly establishes~\eqref{eq:renewal_bridge}. \hfill $\square$
 
 \paragraph{Proof of Theorem~\ref{thm:s6_stream_donsker} (Renewal-Reward FCLT for the $\theta \downarrow 0$ Stream Limit; STANCE~T-0005 Resolution).}
 We prove Theorem~\ref{thm:s6_stream_donsker} (stated in Section~\ref{sec:s6_streams}) without assuming within-pair independence between $\Delta\tau_k^{(\theta)}$ and $Y_k$. Let $\{(\Delta\tau_k^{(\theta)}, Y_k)\}_{k \ge 1}$ be the i.i.d.\ strong-Markov regeneration cycles of $dD_t = \mu_D\,dt + \sigma_D\,dW_t^{(D)}$ reset to $d_0 = 0$ after exiting $(-\theta, +\theta)$, with jump increment $\Delta_k^{(\theta)} := c_0\theta Y_k$ and renewal counting process $N_t^{(\theta)} = \max\{n \ge 0 : \sum_{k=1}^n \Delta\tau_k^{(\theta)} \le t\}$.
@@ -1129,7 +1129,7 @@ the backward recurrence overshoot $0 \le t - \tau_{N_t^{(\theta)}}^{(\theta)} \l
 \[
     X^{(\theta)} \;\Longrightarrow\; x_0 + c_0\mu_D t + c_0\sigma_D W_t \quad \text{in } (D([0,T];\R), J_1) \text{ as } \theta \downarrow 0.
 \]
-For Part~(2) (momentum-buffered velocity $v_{\tau_k} = v_{\tau_k^-} + c_v\theta Y_k$ with continuous decay $dv_t = -\kappa v_t\,dt$ between decisions), applying the identical renewal-reward FCLT to the driving step process $U_t^{(\theta)} := \sum_{k=1}^{N_t^{(\theta)}} c_v\theta Y_k \Rightarrow c_v\mu_D t + c_v\sigma_D W_t$ and invoking continuity of the Ornstein--Uhlenbeck integral map $U \mapsto v_t = e^{-\kappa t}v_0 + \int_0^t e^{-\kappa(t-s)}\,dU_s$ and the integration map $v \mapsto X_0 + \int_0^t (\bar{r} + v_u)\,du$ in $D([0,T];\R)$ proves weak convergence to the $C^1$ IOU character process with $\sigma_c = 0$ and $\sigma_v^{\mathrm{eff}} = c_v\sigma_D$. \hfill $\square$
+For Part~(2) (momentum-buffered velocity $v_{\tau_k} = v_{\tau_k^-} + c_v\theta Y_k$ with continuous decay $dv_t = -\kappa v_t\,dt$ between decisions), applying the identical renewal-reward FCLT to the driving step process $U_t^{(\theta)} := \sum_{k=1}^{N_t^{(\theta)}} c_v\theta Y_k \Rightarrow c_v\mu_D t + c_v\sigma_D W_t$ and invoking continuity of the Ornstein--Uhlenbeck integral map $U \mapsto v_t = e^{-\kappa t}v_0 + \int_0^t e^{-\kappa(t-s)}\,dU_s$ and the integration map $v \mapsto X_0 + \int_0^t (\bar{r} + v_u)\,du$ in $D([0,T];\R)$ proves weak convergence to $dv_t = (c_v\mu_D - \kappa v_t)\,dt + c_v\sigma_D\,dW_t$, i.e., a $C^1$ IOU character process with $\sigma_c = 0$, shifted baseline rate $\bar{r}_{\mathrm{eff}} = \bar{r} + c_v\mu_D/\kappa$, and zero-mean velocity $\tilde{v}_t := v_t - c_v\mu_D/\kappa$ having diffusion $\sigma_v^{\mathrm{eff}} = c_v\sigma_D$. \hfill $\square$
 
 %======================================================================
 \section{Subconscious Decision Formation, Continuous Streams, and Mortality Horizons}
@@ -1242,7 +1242,7 @@ What happens when a flat/rigid baseline character ($\sigma_c = 0$) is driven by 
 Let $D_t$ restart at $d_0 = 0$ immediately after hitting $\pm\theta$ ($\theta > 0$), generating i.i.d.\ strong-Markov cycle pairs $\{(\Delta\tau_k^{(\theta)}, Y_k)\}_{k\ge 1}$ with decision rate $\lambda(\theta) = 1/\E[\Delta\tau_k^{(\theta)}] \sim \sigma_D^2/\theta^2$.
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
     \item \textbf{Rigid/flat baseline ($\Delta_k^{(\theta)} = c_0\theta Y_k$):} As $\theta \downarrow 0$, the pure-jump cumulative stream $X_t^{(\theta)} = x_0 + \sum_{k=1}^{N_t^{(\theta)}} c_0\theta Y_k$ converges weakly in $(D([0,T];\R), J_1)$ to drifted Brownian motion $X_t = x_0 + c_0\mu_D t + c_0\sigma_D W_t$, showing how continuous-looking fluctuation can emerge \emph{endogenously} from rapid micro-decisions without passive character diffusion.
-    \item \textbf{Momentum-buffered velocity ($v_{\tau_k} = v_{\tau_k^-} + c_v\theta Y_k$, $dv_t = -\kappa v_t\,dt$):} As $\theta \downarrow 0$, the cumulative integral $X_t^{(\theta)} = x_0 + \int_0^t (\bar{r} + v_u^{(\theta)})\,du$ converges weakly to the $C^1$ IOU character process with $\sigma_c = 0$ and $\sigma_v^{\mathrm{eff}} = c_v\sigma_D$, directly micro-founding Principle~\ref{prin:invariance} (proved in Section~\ref{sec:s5_proofs}).
+    \item \textbf{Momentum-buffered velocity ($v_{\tau_k} = v_{\tau_k^-} + c_v\theta Y_k$, $dv_t = -\kappa v_t\,dt$):} As $\theta \downarrow 0$, the cumulative integral $X_t^{(\theta)} = x_0 + \int_0^t (\bar{r} + v_u^{(\theta)})\,du$ converges weakly to the $C^1$ IOU character process with $\sigma_c = 0$, effective drift $\bar{r}_{\mathrm{eff}} = \bar{r} + c_v\mu_D/\kappa$, and centered OU velocity $\tilde{v}_t := v_t - c_v\mu_D/\kappa$ ($d\tilde{v}_t = -\kappa\tilde{v}_t\,dt + \sigma_v^{\mathrm{eff}}\,dW_t$, $\sigma_v^{\mathrm{eff}} = c_v\sigma_D$), directly micro-founding Principle~\ref{prin:invariance} (proved in Section~\ref{sec:s5_proofs}).
 \end{enumerate}
 \end{theorem}
 
@@ -1266,7 +1266,7 @@ Let $S_t^{\mathrm{BG}} := \Gamma_t^+ - \Gamma_t^-$ be a \textbf{Bilateral Gamma}
 
 \begin{proposition}[Block~A vs.\ Block~B Thought Asymmetry and the Kantian Infinite-Stream Dichotomy]
 \label{prop:s6_kant_stream}
-Suppose silent micro-thoughts $\mathbf{A}_k^{(\theta)} = \theta Y_k \mathbf{u}_{\mathrm{thought}}$ act primarily in Block~B ($b_6, b_7, b_8$, with $b_1 = 0$ until an overt macro-threshold is crossed). Then: (i) linear traditions ($\Pi_{\mathrm{Virtue}}, \Pi_{\mathrm{Stoic}}$) converge to finite non-trivial cumulative values as $\theta \downarrow 0$ or under $S_t^{\mathrm{BG}}$, while Utilitarianism ($w_1 \approx 0.89, w_7=0$) assigns negligible direct weight to un-enacted thoughts; (ii) under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, if unshielded micro-slips touch $\partial\cB_{\mathrm{forbid}}$ with any fixed probability $p_{\mathrm{forbid}} > 0$ per event, act-wise penalty sums diverge to $-\infty$ as $\lambda(\theta) \sim \theta^{-2} \to \infty$ (Table~\ref{tab:s6_stream_scaling}), so coherence requires either a \textbf{two-scale commitment gate} separating idle thoughts from enacted maxims or \textbf{interior-bounded thoughts} ($m_{\mathrm{perm}} > 0$), where bilinear goodwill $\ell(\theta\mathbf{u})g(\theta u_7) = O(\theta^2)$ cancels $\lambda(\theta) = O(\theta^{-2})$ to yield the finite positive limit $\frac{1}{2}\sigma_D^2 T\la \mathbf{u}_{\mathrm{thought}}, \hat{\mathbf{w}}_{\mathrm{Kant}}\ra u_{\mathrm{thought},7}$.
+Suppose silent micro-thoughts $\mathbf{A}_k^{(\theta)} = \theta Y_k \mathbf{u}_{\mathrm{thought}}$ act primarily in Block~B ($b_6, b_7, b_8$, with $b_1 = 0$ until an overt macro-threshold is crossed). Then: (i) linear traditions ($\Pi_{\mathrm{Virtue}}, \Pi_{\mathrm{Stoic}}$) converge to finite non-trivial cumulative values as $\theta \downarrow 0$ or under $S_t^{\mathrm{BG}}$, while Utilitarianism ($w_1 \approx 0.89, w_7=0$) assigns negligible direct weight to un-enacted thoughts; (ii) under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$~\eqref{eq:kant_strict}, if unshielded negative micro-slips trigger either a fixed boundary penalty $-p(d) = O(1)$ (with any probability $p_{\mathrm{forbid}} > 0$ per event) or an unattenuated linear imperfect-duty deficit $\min(0,\ell) = -\theta\ell(\mathbf{u}_{\mathrm{thought}}) = O(\theta)$, then as $\lambda(\theta) \sim \theta^{-2} \to \infty$ act-wise scoring diverges to $-\infty$ (Table~\ref{tab:s6_stream_scaling}). Coherence under $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$ therefore requires either (a) a \textbf{two-scale commitment gate} treating sub-threshold mental fluctuations $D_t \in (-\Theta_-, +\Theta_+)$ as pre-decisional (non-maxim) so only finitely many enacted deeds enter $\Pi_{\mathrm{Kant}}^{\mathrm{strict}}$, or (b) \textbf{purely permissible interior micro-thoughts without linear deficit penalties} (non-negative interior impulses, or the boundary-only form $\chi_\delta\max(0,\ell)g(b_7) - p(d)$ used in Draft~4 Check~5, which maps sub-threshold negative impulses with $d=0$ to $0$), where bilinear goodwill $\ell(\theta\mathbf{u})g(\theta u_7) = O(\theta^2)$ cancels $\lambda(\theta) = O(\theta^{-2})$ to yield the exact finite positive limit $\frac{1}{2}\sigma_D^2 T\la \mathbf{u}_{\mathrm{thought}}, \hat{\mathbf{w}}_{\mathrm{Kant}}\ra u_{\mathrm{thought},7} = +2.42$.
 \end{proposition}
 
 \begin{table}[tbp]
@@ -1334,13 +1334,13 @@ Figure~\ref{fig:s7_multiactor_bridges} illustrates the resulting coupled bridge 
     title={\footnotesize Schematic Coupled Two-Actor Bridges: Blue (High-Trust Cooperation) vs.\ Red (Cautious Stabilization)},
     xlabel={\scriptsize Time $t$ (decision fork at $t_0 = 2.0$, terminal horizon $T = 10$)},
     ylabel={\scriptsize Actor $A$ Cumulative Trajectory $X_t^{(A)}$},
-    xmin=0, xmax=10.4, ymin=-1.6, ymax=5.6,
+    xmin=0, xmax=10.4, ymin=-1.6, ymax=6.3,
     xtick={0,2,4,6,8,10},
     grid=both, grid style={line width=0.2pt, draw=gray!25},
     legend style={at={(0.02,0.98)}, anchor=north west, font=\tiny, fill=white, fill opacity=0.92, draw=gray!50},
     tick label style={font=\scriptsize},
 ]
-\addplot[black!45, dotted, thick, forget plot] coordinates {(2.0,-1.6) (2.0,5.6)};
+\addplot[black!45, dotted, thick, forget plot] coordinates {(2.0,-1.6) (2.0,6.3)};
 \addplot[red!55!black, dashed, forget plot] coordinates {(0,-0.4) (10.4,-0.4)};
 \node[font=\tiny, anchor=south east, text=red!65!black, fill=white, inner sep=0.8pt] at (axis cs:10.3,-0.35) {Anti-exploitation bound $X_{\mathrm{baseline}}$};
 \node[font=\tiny, anchor=south west, text=black!70, fill=white, inner sep=0.8pt] at (axis cs:2.1,-1.45) {No-comm.\ fork $t_0$};
@@ -1351,13 +1351,13 @@ Figure~\ref{fig:s7_multiactor_bridges} illustrates the resulting coupled bridge 
 
 \addplot[black!75, solid, very thick, forget plot] coordinates {(0,0.0) (1.0,0.5) (2.0,1.0)};
 \addplot[blue!80!black, solid, very thick] coordinates {(2.0,1.0) (4.0,2.05) (6.0,3.10) (8.0,4.10) (10.0,5.0)};
-\addlegendentry{Mutual Blue $(z_{\mathrm{blue}}, z_{\mathrm{blue}})$: positive synergy $F>0$}
+\addlegendentry{Mutual Blue $(z_{\mathrm{blue}}, z_{\mathrm{blue}})$: synergy $F>0$}
 
 \addplot[teal!75!black, densely dashed, very thick] coordinates {(2.0,1.0) (4.0,1.45) (6.0,1.85) (8.0,2.20) (10.0,2.5)};
-\addlegendentry{Cautious Red ($z_{\mathrm{red}}$): stable self-preserving bridge}
+\addlegendentry{Cautious Red ($z_{\mathrm{red}}$): stable bridge}
 
 \addplot[red!80!black, solid, thick] coordinates {(2.0,1.0) (3.99,1.75) (4.0,0.15) (6.0,-0.45) (8.0,-0.80) (10.0,-1.0)};
-\addlegendentry{Unilateral Blue mismatch: betrayal shock $\xi_k < 0$ ($Q_A < X_{\mathrm{baseline}}$)}
+\addlegendentry{Unilateral Blue mismatch: shock $\xi_k < 0$}
 
 \addplot[only marks, mark=*, mark size=1.8pt, blue!80!black, forget plot] coordinates {(10.0,5.0)};
 \addplot[only marks, mark=*, mark size=1.8pt, teal!75!black, forget plot] coordinates {(10.0,2.5)};
