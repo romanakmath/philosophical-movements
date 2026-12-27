@@ -5,44 +5,44 @@ The style file: plainnat.bst
 Database file #1: brownian_ethics.bib
 Database file #2: draft2_refs.bib
 Database file #3: draft4_refs.bib
-You've used 17 entries,
+You've used 40 entries,
             2773 wiz_defined-function locations,
-            689 strings with 7210 characters,
-and the built_in function-call counts, 6390 in all, are:
-= -- 547
-> -- 303
-< -- 14
-+ -- 107
-- -- 90
-* -- 453
-:= -- 1006
-add.period$ -- 50
-call.type$ -- 17
-change.case$ -- 77
-chr.to.int$ -- 17
-cite$ -- 34
-duplicate$ -- 331
-empty$ -- 593
-format.name$ -- 117
-if$ -- 1330
+            801 strings with 10443 characters,
+and the built_in function-call counts, 15753 in all, are:
+= -- 1338
+> -- 811
+< -- 34
++ -- 283
+- -- 243
+* -- 1110
+:= -- 2426
+add.period$ -- 114
+call.type$ -- 40
+change.case$ -- 190
+chr.to.int$ -- 40
+cite$ -- 80
+duplicate$ -- 810
+empty$ -- 1436
+format.name$ -- 303
+if$ -- 3322
 int.to.chr$ -- 1
 int.to.str$ -- 1
-missing$ -- 22
-newline$ -- 92
-num.names$ -- 68
-pop$ -- 183
+missing$ -- 45
+newline$ -- 202
+num.names$ -- 160
+pop$ -- 479
 preamble$ -- 1
-purify$ -- 64
+purify$ -- 161
 quote$ -- 0
-skip$ -- 239
+skip$ -- 619
 stack$ -- 0
-substring$ -- 183
-swap$ -- 17
-text.length$ -- 0
+substring$ -- 405
+swap$ -- 76
+text.length$ -- 5
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 152
+type$ -- 375
 warning$ -- 0
-while$ -- 62
+while$ -- 146
 width$ -- 0
-write$ -- 219
+write$ -- 497

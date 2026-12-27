@@ -2,192 +2,385 @@
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
-\citation{doob1984classical,louriki2019brownian,sarkka2019applied}
 \providecommand \oddpage@label [2]{}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction and Scope}{1}{section.1}\protected@file@percent }
 \newlabel{sec:intro}{{1}{1}{Introduction and Scope}{section.1}{}}
 \newlabel{sec:intro@cref}{{[section][1][]1}{[1][1][]1}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Why stochastic processes rather than deterministic trajectories?}{1}{section*.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Single-life modeling scope and flagship Utilitarian focus.}{2}{section*.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Consolidation and epistemic hygiene.}{2}{section*.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {2}Moral State Spaces, Action Basis, and Evaluation Operators}{2}{section.2}\protected@file@percent }
-\newlabel{sec:spaces_basis}{{2}{2}{Moral State Spaces, Action Basis, and Evaluation Operators}{section.2}{}}
-\newlabel{sec:spaces_basis@cref}{{[section][2][]2}{[1][2][]2}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Geometric Hierarchy: $\Xi $, General Hilbert Spaces $\mathcal  {H}$, Concrete $L^2(\mathcal  {X},\nu )$, and Finite $\mathcal  {S}$}{2}{subsection.2.1}\protected@file@percent }
-\newlabel{sec:space_hierarchy}{{2.1}{2}{Geometric Hierarchy: \texorpdfstring {$\Xi $}{Xi}, General Hilbert Spaces \texorpdfstring {$\cH $}{H}, Concrete \texorpdfstring {$L^2(\cX ,\nu )$}{L2(X, nu)}, and Finite \texorpdfstring {$\cS $}{S}}{subsection.2.1}{}}
-\newlabel{sec:space_hierarchy@cref}{{[subsection][1][2]2.1}{[1][2][]2}{}{}{}}
-\newlabel{eq:hilbert_proj}{{1}{2}{Geometric Hierarchy: \texorpdfstring {$\Xi $}{Xi}, General Hilbert Spaces \texorpdfstring {$\cH $}{H}, Concrete \texorpdfstring {$L^2(\cX ,\nu )$}{L2(X, nu)}, and Finite \texorpdfstring {$\cS $}{S}}{equation.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Why stochastic processes?}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Single-actor scope and flagship Utilitarian focus.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Organization of Main Paper and Supplementary Material.}{2}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {2}Moral Conception Spaces, Hilbert Projections, and Action Basis}{2}{section.2}\protected@file@percent }
+\newlabel{sec:spaces}{{2}{2}{Moral Conception Spaces, Hilbert Projections, and Action Basis}{section.2}{}}
+\newlabel{sec:spaces@cref}{{[section][2][]2}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Geometric Hierarchy ($\Xi , \mathcal  {H}, L^2(\mathcal  {X},\nu ), \mathcal  {S}$) and Why Hilbert Spaces}{2}{subsection.2.1}\protected@file@percent }
+\newlabel{sec:hierarchy}{{2.1}{2}{Geometric Hierarchy (\texorpdfstring {$\Xi , \cH , L^2(\cX ,\nu ), \cS $}{Xi, H, L2, S}) and Why Hilbert Spaces}{subsection.2.1}{}}
+\newlabel{sec:hierarchy@cref}{{[subsection][1][2]2.1}{[1][2][]2}{}{}{}}
+\newlabel{eq:hilbert_proj}{{1}{2}{Geometric Hierarchy (\texorpdfstring {$\Xi , \cH , L^2(\cX ,\nu ), \cS $}{Xi, H, L2, S}) and Why Hilbert Spaces}{equation.1}{}}
 \newlabel{eq:hilbert_proj@cref}{{[equation][1][]1}{[1][2][]2}{}{}{}}
 \citation{louriki2019brownian}
-\newlabel{eq:util_l2}{{2}{3}{Geometric Hierarchy: \texorpdfstring {$\Xi $}{Xi}, General Hilbert Spaces \texorpdfstring {$\cH $}{H}, Concrete \texorpdfstring {$L^2(\cX ,\nu )$}{L2(X, nu)}, and Finite \texorpdfstring {$\cS $}{S}}{equation.2}{}}
-\newlabel{eq:util_l2@cref}{{[equation][2][]2}{[1][3][]3}{}{}{}}
-\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~1\else \numberline {1}Proposition\fi \thmtformatoptarg {Observability and Markov Dichotomy; cf.\ \citealp  {louriki2019brownian}, Prop.~3.4 \& Thms.~3.9--3.10}}{3}{proposition.1}\protected@file@percent }
-\newlabel{prop:obs_markov_dichotomy}{{1}{3}{Observability and Markov Dichotomy; cf.\ \citealp {louriki2019brownian}, Prop.~3.4 \& Thms.~3.9--3.10}{proposition.1}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~1\else \numberline {1}Proposition\fi \thmtformatoptarg {Observability and Markov Dichotomy; cf.\ \citealp  {louriki2019brownian}}}{3}{proposition.1}\protected@file@percent }
+\newlabel{prop:obs_markov_dichotomy}{{1}{3}{Observability and Markov Dichotomy; cf.\ \citealp {louriki2019brownian}}{proposition.1}{}}
 \newlabel{prop:obs_markov_dichotomy@cref}{{[proposition][1][]1}{[1][3][]3}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Operational 8-Axis Action Subspace ($\mathcal  {A}\subset \mathbb  R^8 \DOTSB \lhook \joinrel  \rightarrow \mathcal  {H}$)}{3}{subsection.2.2}\protected@file@percent }
-\newlabel{sec:8axis}{{2.2}{3}{Operational 8-Axis Action Subspace (\texorpdfstring {$\cA \subset \R ^8 \hookrightarrow \cH $}{A in R8 -> H})}{subsection.2.2}{}}
-\newlabel{sec:8axis@cref}{{[subsection][2][2]2.2}{[1][3][]3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Flagship Case Study: Utilitarianism ($\Pi _{\mathrm  {Util}}$) on $L^2(\mathcal  {X},\nu )$}{3}{subsection.2.2}\protected@file@percent }
+\newlabel{sec:util_case}{{2.2}{3}{Flagship Case Study: Utilitarianism (\texorpdfstring {$\Pi _{\mathrm {Util}}$}{Pi\_Util}) on \texorpdfstring {$L^2(\cX ,\nu )$}{L2(X, nu)}}{subsection.2.2}{}}
+\newlabel{sec:util_case@cref}{{[subsection][2][2]2.2}{[1][3][]3}{}{}{}}
+\newlabel{eq:util_l2}{{2}{3}{Flagship Case Study: Utilitarianism (\texorpdfstring {$\Pi _{\mathrm {Util}}$}{Pi\_Util}) on \texorpdfstring {$L^2(\cX ,\nu )$}{L2(X, nu)}}{equation.2}{}}
+\newlabel{eq:util_l2@cref}{{[equation][2][]2}{[1][3][]3}{}{}{}}
 \citation{kant1785groundwork}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces \textbf  {Top:} $\ell _2$-normalized philosophical weight vectors $\hat  {\mathbf  {w}}_{\mathcal  {P}} \in \mathbb  {S}^7$ over Block~A ($b_1$--$b_5$) and Block~B ($b_6$--$b_8$). \textbf  {Bottom:} Diagnostic single-act scores $\Delta X_{\mathcal  {P}}(\mathbf  {a})$ comparing Utilitarianism, Continuous Strict Kantian Deontology ($\Pi _{\mathrm  {Kant}}^{\mathrm  {strict}}$ vs.\ na\"ive linear $\ell $), Virtue Ethics, Stoicism, and Active Nihilism.}}{4}{table.caption.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces \textbf  {Top:} $\ell _2$-normalized philosophical weight vectors $\hat  {\mathbf  {w}}_{\mathcal  {P}} \in \mathbb  {S}^7$ (displayed to $2$ decimals; scores computed with exact unit-norm vectors) over Block~A ($b_1$--$b_5$) and Block~B ($b_6$--$b_8$). \textbf  {Bottom:} Five diagnostic actions from the $25$-action benchmark (Supplementary Section~\ref {sec:s4}), comparing Linear Kant $\ell $, Continuous Strict Kant $\Pi _{\mathrm  {Kant}}^{\mathrm  {strict}}$, Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism.}}{4}{table.caption.4}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{tab:weights_and_benchmarks}{{1}{4}{\textbf {Top:} $\ell _2$-normalized philosophical weight vectors $\hat {\mathbf {w}}_{\cP } \in \mathbb {S}^7$ over Block~A ($b_1$--$b_5$) and Block~B ($b_6$--$b_8$). \textbf {Bottom:} Diagnostic single-act scores $\Delta X_{\cP }(\mathbf {a})$ comparing Utilitarianism, Continuous Strict Kantian Deontology ($\Pi _{\mathrm {Kant}}^{\mathrm {strict}}$ vs.\ na\"ive linear $\ell $), Virtue Ethics, Stoicism, and Active Nihilism}{table.caption.4}{}}
-\newlabel{tab:weights_and_benchmarks@cref}{{[table][1][]1}{[1][3][]4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Linear Hilbert Projections vs.\ Continuous Strict Kantian Deontology}{4}{subsection.2.3}\protected@file@percent }
-\newlabel{sec:kant_strict}{{2.3}{4}{Linear Hilbert Projections vs.\ Continuous Strict Kantian Deontology}{subsection.2.3}{}}
-\newlabel{sec:kant_strict@cref}{{[subsection][3][2]2.3}{[1][4][]4}{}{}{}}
-\newlabel{eq:kant_strict}{{3}{4}{Linear Hilbert Projections vs.\ Continuous Strict Kantian Deontology}{equation.3}{}}
-\newlabel{eq:kant_strict@cref}{{[equation][3][]3}{[1][4][]4}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Cumulative Character as a C\`adl\`ag Stochastic Process}{4}{section.3}\protected@file@percent }
-\newlabel{sec:cumulative_cadlag}{{3}{4}{Cumulative Character as a C\`adl\`ag Stochastic Process}{section.3}{}}
-\newlabel{sec:cumulative_cadlag@cref}{{[section][3][]3}{[1][4][]4}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Observed vs.\ True Cumulative Character and Additivity}{4}{subsection.3.1}\protected@file@percent }
-\newlabel{sec:obs_vs_true}{{3.1}{4}{Observed vs.\ True Cumulative Character and Additivity}{subsection.3.1}{}}
-\newlabel{sec:obs_vs_true@cref}{{[subsection][1][3]3.1}{[1][4][]4}{}{}{}}
-\@writefile{loe}{\contentsline {definition}{\ifthmt@listswap Definition~1\else \numberline {1}Definition\fi \thmtformatoptarg {Cumulative Moral State, Observed Realization, and True Expected Character}}{5}{definition.1}\protected@file@percent }
-\newlabel{def:cum_state}{{1}{5}{Cumulative Moral State, Observed Realization, and True Expected Character}{definition.1}{}}
-\newlabel{def:cum_state@cref}{{[definition][1][]1}{[1][4][]5}{}{}{}}
-\newlabel{eq:cum_8d}{{4}{5}{Cumulative Moral State, Observed Realization, and True Expected Character}{equation.4}{}}
+\newlabel{tab:weights_and_benchmarks}{{1}{4}{\textbf {Top:} $\ell _2$-normalized philosophical weight vectors $\hat {\mathbf {w}}_{\cP } \in \mathbb {S}^7$ (displayed to $2$ decimals; scores computed with exact unit-norm vectors) over Block~A ($b_1$--$b_5$) and Block~B ($b_6$--$b_8$). \textbf {Bottom:} Five diagnostic actions from the $25$-action benchmark (Supplementary Section~\ref {sec:s4}), comparing Linear Kant $\ell $, Continuous Strict Kant $\Pi _{\mathrm {Kant}}^{\mathrm {strict}}$, Utilitarianism, Virtue Ethics, Stoicism, and Active Nihilism}{table.caption.4}{}}
+\newlabel{tab:weights_and_benchmarks@cref}{{[table][1][]1}{[1][4][]4}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Operational 8-Axis Action Subspace and Linear vs.\ Strict Kantian Operators}{4}{subsection.2.3}\protected@file@percent }
+\newlabel{sec:8axis}{{2.3}{4}{Operational 8-Axis Action Subspace and Linear vs.\ Strict Kantian Operators}{subsection.2.3}{}}
+\newlabel{sec:8axis@cref}{{[subsection][3][2]2.3}{[1][3][]4}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Linear Hilbert projections vs.\ Continuous Strict Kantian Deontology.}{4}{section*.5}\protected@file@percent }
+\newlabel{eq:kant_strict}{{3}{5}{Linear Hilbert projections vs.\ Continuous Strict Kantian Deontology}{equation.3}{}}
+\newlabel{eq:kant_strict@cref}{{[equation][3][]3}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Cumulative Character: Expected Value vs.\ Realizations and Moral Luck}{5}{section.3}\protected@file@percent }
+\newlabel{sec:cumulative_cadlag}{{3}{5}{Cumulative Character: Expected Value vs.\ Realizations and Moral Luck}{section.3}{}}
+\newlabel{sec:cumulative_cadlag@cref}{{[section][3][]3}{[1][5][]5}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Why Expected Value of a Stochastic Process Rather Than a Random Variable Value}{5}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:obs_vs_true}{{3.1}{5}{Why Expected Value of a Stochastic Process Rather Than a Random Variable Value}{subsection.3.1}{}}
+\newlabel{sec:obs_vs_true@cref}{{[subsection][1][3]3.1}{[1][5][]5}{}{}{}}
+\@writefile{loe}{\contentsline {definition}{\ifthmt@listswap Definition~1\else \numberline {1}Definition\fi \thmtformatoptarg {Observed Cumulative Realization vs.\ True Expected Character}}{5}{definition.1}\protected@file@percent }
+\newlabel{def:cum_state}{{1}{5}{Observed Cumulative Realization vs.\ True Expected Character}{definition.1}{}}
+\newlabel{def:cum_state@cref}{{[definition][1][]1}{[1][5][]5}{}{}{}}
+\newlabel{eq:cum_8d}{{4}{5}{Observed Cumulative Realization vs.\ True Expected Character}{equation.4}{}}
 \newlabel{eq:cum_8d@cref}{{[equation][4][]4}{[1][5][]5}{}{}{}}
-\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~2\else \numberline {2}Proposition\fi \thmtformatoptarg {Linear Integral--Sum Commutation vs.\ Kantian Non-Additivity}}{5}{proposition.2}\protected@file@percent }
-\newlabel{prop:lin_additivity}{{2}{5}{Linear Integral--Sum Commutation vs.\ Kantian Non-Additivity}{proposition.2}{}}
-\newlabel{prop:lin_additivity@cref}{{[proposition][2][]2}{[1][5][]5}{}{}{}}
-\newlabel{eq:cum_commute}{{5}{5}{Linear Integral--Sum Commutation vs.\ Kantian Non-Additivity}{equation.5}{}}
-\newlabel{eq:cum_commute@cref}{{[equation][5][]5}{[1][5][]5}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Flagship Case Study: Moral Luck Under Utilitarianism (Anonymous River Rescue)}{5}{subsection.3.2}\protected@file@percent }
-\newlabel{sec:river_rescue}{{3.2}{5}{Flagship Case Study: Moral Luck Under Utilitarianism (Anonymous River Rescue)}{subsection.3.2}{}}
-\newlabel{sec:river_rescue@cref}{{[subsection][2][3]3.2}{[1][5][]5}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Anonymous river rescue ($t=6.0$, Block~A shock $\varepsilon _1^{(A)} = -4.20$), routine windfall ($t=12.6$), and $20$-year cumulative totals from \texttt  {sim\_draft5\_synthesis.py}: true expected character $m(t)$ vs.\ ex-post observed realization $X^{\mathrm  {obs}}_t$. Utilitarianism exhibits the sharpest luck exposure due to $w_1 = +0.89, w_7 = 0$.}}{6}{table.caption.5}\protected@file@percent }
-\newlabel{tab:river_rescue}{{2}{6}{Anonymous river rescue ($t=6.0$, Block~A shock $\varepsilon _1^{(A)} = -4.20$), routine windfall ($t=12.6$), and $20$-year cumulative totals from \texttt {sim\_draft5\_synthesis.py}: true expected character $m(t)$ vs.\ ex-post observed realization $X^{\mathrm {obs}}_t$. Utilitarianism exhibits the sharpest luck exposure due to $w_1 = +0.89, w_7 = 0$}{table.caption.5}{}}
-\newlabel{tab:river_rescue@cref}{{[table][2][]2}{[1][5][]6}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Exact C\`adl\`ag IOU + Jumps ($\sigma _c = 0$) and Overshoot Elimination}{6}{subsection.3.3}\protected@file@percent }
-\newlabel{sec:iou_jumps}{{3.3}{6}{Exact C\`adl\`ag IOU + Jumps (\texorpdfstring {$\sigma _c = 0$}{sigma\_c = 0}) and Overshoot Elimination}{subsection.3.3}{}}
-\newlabel{sec:iou_jumps@cref}{{[subsection][3][3]3.3}{[1][6][]6}{}{}{}}
-\@writefile{loe}{\contentsline {principle}{\ifthmt@listswap Principle~1\else \numberline {1}Principle\fi \thmtformatoptarg {Actor Character Invariance Under Mere Luck}}{6}{principle.1}\protected@file@percent }
-\newlabel{prin:invariance}{{1}{6}{Actor Character Invariance Under Mere Luck}{principle.1}{}}
-\newlabel{prin:invariance@cref}{{[principle][1][]1}{[1][6][]6}{}{}{}}
-\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~3\else \numberline {3}Proposition\fi \thmtformatoptarg {Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot}}{6}{proposition.3}\protected@file@percent }
-\newlabel{prop:discrete_continuous}{{3}{6}{Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot}{proposition.3}{}}
-\newlabel{prop:discrete_continuous@cref}{{[proposition][3][]3}{[1][6][]6}{}{}{}}
-\newlabel{eq:phi_q_cum}{{6}{6}{Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot}{equation.6}{}}
-\newlabel{eq:phi_q_cum@cref}{{[equation][6][]6}{[1][6][]6}{}{}{}}
+\newlabel{eq:cum_true}{{5}{5}{Observed Cumulative Realization vs.\ True Expected Character}{equation.5}{}}
+\newlabel{eq:cum_true@cref}{{[equation][5][]5}{[1][5][]5}{}{}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~2\else \numberline {2}Proposition\fi \thmtformatoptarg {Linear Additivity, Commutation, and Kantian Non-Additivity}}{6}{proposition.2}\protected@file@percent }
+\newlabel{prop:lin_additivity}{{2}{6}{Linear Additivity, Commutation, and Kantian Non-Additivity}{proposition.2}{}}
+\newlabel{prop:lin_additivity@cref}{{[proposition][2][]2}{[1][6][]6}{}{}{}}
+\newlabel{eq:commute}{{6}{6}{Linear Additivity, Commutation, and Kantian Non-Additivity}{equation.6}{}}
+\newlabel{eq:commute@cref}{{[equation][6][]6}{[1][6][]6}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Flagship Case Study: Moral Luck Under Utilitarianism (Anonymous River Rescue)}{6}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:river_rescue}{{3.2}{6}{Flagship Case Study: Moral Luck Under Utilitarianism (Anonymous River Rescue)}{subsection.3.2}{}}
+\newlabel{sec:river_rescue@cref}{{[subsection][2][3]3.2}{[1][6][]6}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Anonymous river rescue ($t=6.0$, Block~A shock $\varepsilon _1^{(A)} = -4.20$), routine windfall ($t=12.6$), and $20$-year cumulative totals from \texttt  {sim\_draft5\_synthesis.py}: true expected character $m(t)$ vs.\ ex-post observed realization $X^{\mathrm  {obs}}_t$. Utilitarianism exhibits the sharpest luck exposure due to $w_1 = +0.89, w_7 = 0$.}}{7}{table.caption.6}\protected@file@percent }
+\newlabel{tab:river_rescue}{{2}{7}{Anonymous river rescue ($t=6.0$, Block~A shock $\varepsilon _1^{(A)} = -4.20$), routine windfall ($t=12.6$), and $20$-year cumulative totals from \texttt {sim\_draft5\_synthesis.py}: true expected character $m(t)$ vs.\ ex-post observed realization $X^{\mathrm {obs}}_t$. Utilitarianism exhibits the sharpest luck exposure due to $w_1 = +0.89, w_7 = 0$}{table.caption.6}{}}
+\newlabel{tab:river_rescue@cref}{{[table][2][]2}{[1][6][]7}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {(a)} 20-year c\`adl\`ag character paths for Utilitarianism vs.\ Virtue Ethics (seed $777$): the $t=6.0$ river-rescue shock ($\varepsilon _1^{(A)}=-4.20$) plunges observed Utilitarianism below zero ($-0.672$) while true expected $m_{\mathrm  {Util}}(t)$ climbs steadily. \textbf  {(b)} C\`adl\`ag Jump IOU isolates a $+1.20$ jump in $P_{XX}$ ($Q_{Xv}^{\mathrm  {jump}}=0$), eliminating pure T-IOU's false-velocity overshoot ($4.457$ vs.\ true $3.200$).}}{7}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:rescue_and_overshoot}{{1}{7}{\textbf {(a)} 20-year c\`adl\`ag character paths for Utilitarianism vs.\ Virtue Ethics (seed $777$): the $t=6.0$ river-rescue shock ($\varepsilon _1^{(A)}=-4.20$) plunges observed Utilitarianism below zero ($-0.672$) while true expected $m_{\mathrm {Util}}(t)$ climbs steadily. \textbf {(b)} C\`adl\`ag Jump IOU isolates a $+1.20$ jump in $P_{XX}$ ($Q_{Xv}^{\mathrm {jump}}=0$), eliminating pure T-IOU's false-velocity overshoot ($4.457$ vs.\ true $3.200$)}{figure.caption.7}{}}
+\newlabel{fig:rescue_and_overshoot@cref}{{[figure][1][]1}{[1][6][]7}{}{}{}}
+\citation{taylor1994stochastic,sarkka2019applied}
+\citation{aristotle_nicomachean}
+\citation{hume1739treatise}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Stochastic Process Selection: C\`adl\`ag IOU + Jumps and Bridges}{8}{section.4}\protected@file@percent }
+\newlabel{sec:process_selection}{{4}{8}{Stochastic Process Selection: C\`adl\`ag IOU + Jumps and Bridges}{section.4}{}}
+\newlabel{sec:process_selection@cref}{{[section][4][]4}{[1][6][]8}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Why C\`adl\`ag IOU + Jumps ($\sigma _v \ge 0, \sigma _c = 0$) Beats Compound Poisson Jump-Diffusion}{8}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:iou_jumps}{{4.1}{8}{Why C\`adl\`ag IOU + Jumps (\texorpdfstring {$\sigma _v \ge 0, \sigma _c = 0$}{sigma\_v >= 0, sigma\_c = 0}) Beats Compound Poisson Jump-Diffusion}{subsection.4.1}{}}
+\newlabel{sec:iou_jumps@cref}{{[subsection][1][4]4.1}{[1][6][]8}{}{}{}}
+\@writefile{loe}{\contentsline {principle}{\ifthmt@listswap Principle~1\else \numberline {1}Principle\fi \thmtformatoptarg {Actor Character Invariance Principle}}{8}{principle.1}\protected@file@percent }
+\newlabel{prin:invariance}{{1}{8}{Actor Character Invariance Principle}{principle.1}{}}
+\newlabel{prin:invariance@cref}{{[principle][1][]1}{[1][8][]8}{}{}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~3\else \numberline {3}Proposition\fi \thmtformatoptarg {Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot}}{8}{proposition.3}\protected@file@percent }
+\newlabel{prop:discrete_continuous}{{3}{8}{Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot}{proposition.3}{}}
+\newlabel{prop:discrete_continuous@cref}{{[proposition][3][]3}{[1][8][]8}{}{}{}}
+\newlabel{eq:phi_q_cum}{{7}{8}{Exact Discrete--Continuous C\`adl\`ag IOU Consistency and Zero Overshoot}{equation.7}{}}
+\newlabel{eq:phi_q_cum@cref}{{[equation][7][]7}{[1][8][]8}{}{}{}}
+\citation{doob1984classical,kranstauber2012dynamic,bedini2016brownian,erraoui2018gamma}
+\citation{kappen2005linear,todorov2009efficient}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Point-by-point philosophical and modeling comparison between \textbf  {C\`adl\`ag IOU + Jumps ($\sigma _v \ge 0, \sigma _c = 0$)} and \textbf  {Compound Poisson Jump-Diffusion (CPJD, $\sigma _c > 0$)}.}}{9}{table.caption.8}\protected@file@percent }
+\newlabel{tab:cadlag_vs_cpjd_phil}{{3}{9}{Point-by-point philosophical and modeling comparison between \textbf {C\`adl\`ag IOU + Jumps ($\sigma _v \ge 0, \sigma _c = 0$)} and \textbf {Compound Poisson Jump-Diffusion (CPJD, $\sigma _c > 0$)}}{table.caption.8}{}}
+\newlabel{tab:cadlag_vs_cpjd_phil@cref}{{[table][3][]3}{[1][9][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Non-Brownian Bridges Pinning $(X_0, X_T = Z)$}{9}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:bridges}{{4.2}{9}{Non-Brownian Bridges Pinning \texorpdfstring {$(X_0, X_T = Z)$}{(X0, XT = Z)}}{subsection.4.2}{}}
+\newlabel{sec:bridges@cref}{{[subsection][2][4]4.2}{[1][9][]9}{}{}{}}
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~1\else \numberline {1}Theorem\fi \thmtformatoptarg {Exact Jump-Diffusion and Renewal Bridge Moments}}{9}{theorem.1}\protected@file@percent }
+\newlabel{thm:bridges}{{1}{9}{Exact Jump-Diffusion and Renewal Bridge Moments}{theorem.1}{}}
+\newlabel{thm:bridges@cref}{{[theorem][1][]1}{[1][9][]9}{}{}{}}
 \citation{wald1947sequential,ratcliff2008diffusion,bogacz2006physics}
-\citation{wald1947sequential,karatzas1991brownian}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces \textbf  {(a)} 20-year c\`adl\`ag character paths for Utilitarianism vs.\ Virtue Ethics (seed $777$): the $t=6.0$ river-rescue shock ($\varepsilon _1^{(A)}=-4.20$) plunges observed Utilitarianism below zero ($-0.672$) while true expected $m_{\mathrm  {Util}}(t)$ climbs steadily. \textbf  {(b)} C\`adl\`ag Jump IOU isolates a $+1.20$ jump in $P_{XX}$ ($Q_{Xv}^{\mathrm  {jump}}=0$), eliminating pure T-IOU's false-velocity overshoot ($4.457$ vs.\ true $3.200$).}}{7}{figure.caption.6}\protected@file@percent }
-\newlabel{fig:rescue_and_overshoot}{{1}{7}{\textbf {(a)} 20-year c\`adl\`ag character paths for Utilitarianism vs.\ Virtue Ethics (seed $777$): the $t=6.0$ river-rescue shock ($\varepsilon _1^{(A)}=-4.20$) plunges observed Utilitarianism below zero ($-0.672$) while true expected $m_{\mathrm {Util}}(t)$ climbs steadily. \textbf {(b)} C\`adl\`ag Jump IOU isolates a $+1.20$ jump in $P_{XX}$ ($Q_{Xv}^{\mathrm {jump}}=0$), eliminating pure T-IOU's false-velocity overshoot ($4.457$ vs.\ true $3.200$)}{figure.caption.6}{}}
-\newlabel{fig:rescue_and_overshoot@cref}{{[figure][1][]1}{[1][7][]7}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {4}Subconscious Decision Formation and Character Coupling}{7}{section.4}\protected@file@percent }
-\newlabel{sec:decision_formation}{{4}{7}{Subconscious Decision Formation and Character Coupling}{section.4}{}}
-\newlabel{sec:decision_formation@cref}{{[section][4][]4}{[1][7][]7}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Two-Barrier Drift--Diffusion Formation and Wald--Logit Equivalence}{7}{subsection.4.1}\protected@file@percent }
-\newlabel{sec:ddm}{{4.1}{7}{Two-Barrier Drift--Diffusion Formation and Wald--Logit Equivalence}{subsection.4.1}{}}
-\newlabel{sec:ddm@cref}{{[subsection][1][4]4.1}{[1][7][]7}{}{}{}}
-\newlabel{eq:ddm_sde}{{7}{7}{Two-Barrier Drift--Diffusion Formation and Wald--Logit Equivalence}{equation.7}{}}
-\newlabel{eq:ddm_sde@cref}{{[equation][7][]7}{[1][7][]7}{}{}{}}
-\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~1\else \numberline {1}Theorem\fi \thmtformatoptarg {Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp  {wald1947sequential,karatzas1991brownian}}}{7}{theorem.1}\protected@file@percent }
-\newlabel{thm:wald_logit}{{1}{7}{Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp {wald1947sequential,karatzas1991brownian}}{theorem.1}{}}
-\newlabel{thm:wald_logit@cref}{{[theorem][1][]1}{[1][7][]7}{}{}{}}
-\newlabel{eq:wald_pplus}{{8}{7}{Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp {wald1947sequential,karatzas1991brownian}}{equation.8}{}}
-\newlabel{eq:wald_pplus@cref}{{[equation][8][]8}{[1][7][]7}{}{}{}}
-\newlabel{eq:bachelier_cdf}{{9}{7}{Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp {wald1947sequential,karatzas1991brownian}}{equation.9}{}}
-\newlabel{eq:bachelier_cdf@cref}{{[equation][9][]9}{[1][7][]7}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Character-Coupled System, Renewal Dispersion, and Calibrated Anticipation}{8}{subsection.4.2}\protected@file@percent }
-\newlabel{sec:coupled_system}{{4.2}{8}{Character-Coupled System, Renewal Dispersion, and Calibrated Anticipation}{subsection.4.2}{}}
-\newlabel{sec:coupled_system@cref}{{[subsection][2][4]4.2}{[1][7][]8}{}{}{}}
-\@writefile{loe}{\contentsline {definition}{\ifthmt@listswap Definition~2\else \numberline {2}Definition\fi \thmtformatoptarg {Character-Coupled Two-Layer C\`adl\`ag System}}{8}{definition.2}\protected@file@percent }
-\newlabel{def:coupled_two_layer}{{2}{8}{Character-Coupled Two-Layer C\`adl\`ag System}{definition.2}{}}
-\newlabel{def:coupled_two_layer@cref}{{[definition][2][]2}{[1][8][]8}{}{}{}}
-\newlabel{eq:char_feedback}{{10}{8}{Character-Coupled Two-Layer C\`adl\`ag System}{equation.10}{}}
-\newlabel{eq:char_feedback@cref}{{[equation][10][]10}{[1][8][]8}{}{}{}}
-\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~4\else \numberline {4}Proposition\fi \thmtformatoptarg {Semi-Markov Dispersion, Ex-Post GP Equivalence, and Pre-Decisional Anticipation}}{8}{proposition.4}\protected@file@percent }
-\newlabel{prop:expost_equivalence}{{4}{8}{Semi-Markov Dispersion, Ex-Post GP Equivalence, and Pre-Decisional Anticipation}{proposition.4}{}}
-\newlabel{prop:expost_equivalence@cref}{{[proposition][4][]4}{[1][8][]8}{}{}{}}
-\newlabel{eq:ig_fano}{{11}{8}{Semi-Markov Dispersion, Ex-Post GP Equivalence, and Pre-Decisional Anticipation}{equation.11}{}}
-\newlabel{eq:ig_fano@cref}{{[equation][11][]11}{[1][8][]8}{}{}{}}
-\newlabel{eq:post_mix}{{12}{8}{Semi-Markov Dispersion, Ex-Post GP Equivalence, and Pre-Decisional Anticipation}{equation.12}{}}
-\newlabel{eq:post_mix@cref}{{[equation][12][]12}{[1][8][]8}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Utilitarian Speed--Accuracy Optimization: Constant Stakes vs.\ Quality Coupling}{9}{subsection.4.3}\protected@file@percent }
-\newlabel{sec:util_opt}{{4.3}{9}{Utilitarian Speed--Accuracy Optimization: Constant Stakes vs.\ Quality Coupling}{subsection.4.3}{}}
-\newlabel{sec:util_opt@cref}{{[subsection][3][4]4.3}{[1][9][]9}{}{}{}}
-\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~5\else \numberline {5}Proposition\fi \thmtformatoptarg {Unique Constant-Stakes Utilitarian Optimal Threshold $\theta ^*_{\mathrm  {Util}}$}}{9}{proposition.5}\protected@file@percent }
-\newlabel{prop:util_opt}{{5}{9}{Unique Constant-Stakes Utilitarian Optimal Threshold $\theta ^*_{\mathrm {Util}}$}{proposition.5}{}}
-\newlabel{prop:util_opt@cref}{{[proposition][5][]5}{[1][9][]9}{}{}{}}
-\newlabel{eq:util_obj}{{13}{9}{Unique Constant-Stakes Utilitarian Optimal Threshold $\theta ^*_{\mathrm {Util}}$}{equation.13}{}}
-\newlabel{eq:util_obj@cref}{{[equation][13][]13}{[1][9][]9}{}{}{}}
-\newlabel{eq:util_foc}{{14}{9}{Unique Constant-Stakes Utilitarian Optimal Threshold $\theta ^*_{\mathrm {Util}}$}{equation.14}{}}
-\newlabel{eq:util_foc@cref}{{[equation][14][]14}{[1][9][]9}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Conditional dominance sweep across $160$ coupled $20$-year lives per cell (\texttt  {sim\_draft5\_synthesis.py}, Check~6, $\mu _0=0.48, \sigma _D=0.65, \alpha _v=0.80, \alpha _C=0.03$). Each row reports the symmetric maximizer $\theta ^*$ (and score) for each conception. Intermediate deliberation ($\theta = 0.85$) dominates all traditions \emph  {only conditionally} under quality-coupled moderate urgency; flat payoffs or tight crises split Utilitarianism toward faster thresholds.}}{10}{table.caption.7}\protected@file@percent }
-\newlabel{tab:conditional_sweep}{{3}{10}{Conditional dominance sweep across $160$ coupled $20$-year lives per cell (\texttt {sim\_draft5\_synthesis.py}, Check~6, $\mu _0=0.48, \sigma _D=0.65, \alpha _v=0.80, \alpha _C=0.03$). Each row reports the symmetric maximizer $\theta ^*$ (and score) for each conception. Intermediate deliberation ($\theta = 0.85$) dominates all traditions \emph {only conditionally} under quality-coupled moderate urgency; flat payoffs or tight crises split Utilitarianism toward faster thresholds}{table.caption.7}{}}
-\newlabel{tab:conditional_sweep@cref}{{[table][3][]3}{[1][10][]10}{}{}{}}
-\@writefile{loe}{\contentsline {remark}{\ifthmt@listswap Remark~1\else \numberline {1}Remark\fi \thmtformatoptarg {Quality-Augmented Objective $V_{\mathrm  {Util}}^{\mathrm  {aug}}(\theta )$ (STANCE~T-0004 Resolution)}}{10}{remark.1}\protected@file@percent }
-\newlabel{rem:util_quality_gap}{{1}{10}{Quality-Augmented Objective $V_{\mathrm {Util}}^{\mathrm {aug}}(\theta )$ (STANCE~T-0004 Resolution)}{remark.1}{}}
-\newlabel{rem:util_quality_gap@cref}{{[remark][1][]1}{[1][10][]10}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Conditional Cross-Tradition Dominance Under Systematic Parameter Sweep}{10}{subsection.4.4}\protected@file@percent }
-\newlabel{sec:conditional_sweep}{{4.4}{10}{Conditional Cross-Tradition Dominance Under Systematic Parameter Sweep}{subsection.4.4}{}}
-\newlabel{sec:conditional_sweep@cref}{{[subsection][4][4]4.4}{[1][10][]10}{}{}{}}
-\citation{billingsley1999convergence}
-\@writefile{toc}{\contentsline {section}{\numberline {5}Infinite Micro-Decision Streams and Non-Brownian Bridges}{11}{section.5}\protected@file@percent }
-\newlabel{sec:streams_bridges}{{5}{11}{Infinite Micro-Decision Streams and Non-Brownian Bridges}{section.5}{}}
-\newlabel{sec:streams_bridges@cref}{{[section][5][]5}{[1][10][]11}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Donsker Stream-of-Consciousness Limit via Renewal-Reward FCLT}{11}{subsection.5.1}\protected@file@percent }
-\newlabel{sec:stream_limit}{{5.1}{11}{Donsker Stream-of-Consciousness Limit via Renewal-Reward FCLT}{subsection.5.1}{}}
-\newlabel{sec:stream_limit@cref}{{[subsection][1][5]5.1}{[1][10][]11}{}{}{}}
-\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~2\else \numberline {2}Theorem\fi \thmtformatoptarg {Donsker Stream-of-Consciousness Limit and OU Habit Micro-Foundation}}{11}{theorem.2}\protected@file@percent }
-\newlabel{thm:stream_donsker_limit}{{2}{11}{Donsker Stream-of-Consciousness Limit and OU Habit Micro-Foundation}{theorem.2}{}}
-\newlabel{thm:stream_donsker_limit@cref}{{[theorem][2][]2}{[1][11][]11}{}{}{}}
-\newlabel{eq:donsker_stream}{{15}{11}{Donsker Stream-of-Consciousness Limit and OU Habit Micro-Foundation}{equation.15}{}}
-\newlabel{eq:donsker_stream@cref}{{[equation][15][]15}{[1][11][]11}{}{}{}}
-\citation{madan1998variance,kuchler2008bilateral,sato1999levy}
-\citation{doob1984classical,kappen2005linear,todorov2009efficient}
-\@writefile{loe}{\contentsline {remark}{\ifthmt@listswap Remark~2\else \numberline {2}Remark\fi \thmtformatoptarg {Girsanov Factorization vs.\ Asymmetric Dependence (STANCE~T-0005 Clarification)}}{12}{remark.2}\protected@file@percent }
-\newlabel{rem:girsanov_subtlety}{{2}{12}{Girsanov Factorization vs.\ Asymmetric Dependence (STANCE~T-0005 Clarification)}{remark.2}{}}
-\newlabel{rem:girsanov_subtlety@cref}{{[remark][2][]2}{[1][11][]12}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Pure-jump Bilateral Gamma streams, mortality, and Utilitarian vs.\ Kantian contrast.}{12}{section*.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Non-Brownian Bridges Pinning $(X_0, X_T = Z)$ and Pathwise Dominance}{12}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:bridges}{{5.2}{12}{Non-Brownian Bridges Pinning \texorpdfstring {$(X_0, X_T = Z)$}{(X0, XT = Z)} and Pathwise Dominance}{subsection.5.2}{}}
-\newlabel{sec:bridges@cref}{{[subsection][2][5]5.2}{[1][12][]12}{}{}{}}
-\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~3\else \numberline {3}Theorem\fi \thmtformatoptarg {Exact Jump-Diffusion and Renewal Jump Bridge Moments}}{12}{theorem.3}\protected@file@percent }
-\newlabel{thm:bridges}{{3}{12}{Exact Jump-Diffusion and Renewal Jump Bridge Moments}{theorem.3}{}}
-\newlabel{thm:bridges@cref}{{[theorem][3][]3}{[1][12][]12}{}{}{}}
-\newlabel{eq:jd_bridge}{{16}{12}{Exact Jump-Diffusion and Renewal Jump Bridge Moments}{equation.16}{}}
-\newlabel{eq:jd_bridge@cref}{{[equation][16][]16}{[1][12][]12}{}{}{}}
-\newlabel{eq:renewal_bridge}{{17}{12}{Exact Jump-Diffusion and Renewal Jump Bridge Moments}{equation.17}{}}
-\newlabel{eq:renewal_bridge@cref}{{[equation][17][]17}{[1][12][]12}{}{}{}}
-\citation{ikeda1989stochastic}
-\citation{louriki2019brownian}
-\citation{wald1947sequential}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {(a)} Utilitarian speed--accuracy optimization (STANCE~T-0004 resolution): solid curves plot exact constant-stakes $V_{\mathrm  {Util}}(\theta )$ (Proposition~\ref {prop:util_opt}); dashed curves fold in $q(\theta )=0.55+0.45\tanh (\theta /0.65)$, shifting $\theta ^*$ strictly upward ($0.6980 \to 0.8338$ at $c=0.40$; $1.4250 \to 1.5162$ at $c=0.10$). \textbf  {(b)} Non-Brownian c\`adl\`ag bridges pinning $X_0=0 \to X_{20}=5$: pure Action-Count steps vs.\ C\`adl\`ag IOU-Jump mean, sample path, and $95\%$ credible band.}}{13}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:util_and_bridges}{{2}{13}{\textbf {(a)} Utilitarian speed--accuracy optimization (STANCE~T-0004 resolution): solid curves plot exact constant-stakes $V_{\mathrm {Util}}(\theta )$ (Proposition~\ref {prop:util_opt}); dashed curves fold in $q(\theta )=0.55+0.45\tanh (\theta /0.65)$, shifting $\theta ^*$ strictly upward ($0.6980 \to 0.8338$ at $c=0.40$; $1.4250 \to 1.5162$ at $c=0.10$). \textbf {(b)} Non-Brownian c\`adl\`ag bridges pinning $X_0=0 \to X_{20}=5$: pure Action-Count steps vs.\ C\`adl\`ag IOU-Jump mean, sample path, and $95\%$ credible band}{figure.caption.9}{}}
-\newlabel{fig:util_and_bridges@cref}{{[figure][2][]2}{[1][13][]13}{}{}{}}
-\@writefile{loe}{\contentsline {remark}{\ifthmt@listswap Remark~3\else \numberline {3}Remark\fi \thmtformatoptarg {Link to Multi-Stage Pathwise Dominance}}{13}{remark.3}\protected@file@percent }
-\newlabel{rem:pathwise_dom}{{3}{13}{Link to Multi-Stage Pathwise Dominance}{remark.3}{}}
-\newlabel{rem:pathwise_dom@cref}{{[remark][3][]3}{[1][13][]13}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Claim-Provenance Map, Limitations, and Conclusion}{13}{section.6}\protected@file@percent }
-\newlabel{sec:provenance}{{6}{13}{Claim-Provenance Map, Limitations, and Conclusion}{section.6}{}}
-\newlabel{sec:provenance@cref}{{[section][6][]6}{[1][13][]13}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Limitations: philosophical ambiguity and subjective impact estimation.}{13}{section*.11}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Claim-Provenance Map for Working Draft~5 (resolving STANCE~T-0002 and T-0010). Every numbered result is tagged as \emph  {Proved}, \emph  {Proved + MC}, \emph  {Quadrature + MC-calibrated}, \emph  {MC (conditional)}, or \emph  {Modeling Principle}.}}{14}{table.caption.10}\protected@file@percent }
-\newlabel{tab:provenance}{{4}{14}{Claim-Provenance Map for Working Draft~5 (resolving STANCE~T-0002 and T-0010). Every numbered result is tagged as \emph {Proved}, \emph {Proved + MC}, \emph {Quadrature + MC-calibrated}, \emph {MC (conditional)}, or \emph {Modeling Principle}}{table.caption.10}{}}
-\newlabel{tab:provenance@cref}{{[table][4][]4}{[1][13][]14}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Comparison of Non-Brownian Bridge Equivalents pinning $(X_0, X_T=Z)$: structural differences and analytical tractability for models with sudden jumps.}}{10}{table.caption.9}\protected@file@percent }
+\newlabel{tab:bridge_comparison}{{4}{10}{Comparison of Non-Brownian Bridge Equivalents pinning $(X_0, X_T=Z)$: structural differences and analytical tractability for models with sudden jumps}{table.caption.9}{}}
+\newlabel{tab:bridge_comparison@cref}{{[table][4][]4}{[1][10][]10}{}{}{}}
+\newlabel{eq:jd_bridge}{{8}{10}{Exact Jump-Diffusion and Renewal Bridge Moments}{equation.8}{}}
+\newlabel{eq:jd_bridge@cref}{{[equation][8][]8}{[1][9][]10}{}{}{}}
+\newlabel{eq:renewal_bridge}{{9}{10}{Exact Jump-Diffusion and Renewal Bridge Moments}{equation.9}{}}
+\newlabel{eq:renewal_bridge@cref}{{[equation][9][]9}{[1][10][]10}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Compact Outlook: Endogenizing Jump Epochs via Latent Decision Formation}{10}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:endogenous_link}{{4.3}{10}{Compact Outlook: Endogenizing Jump Epochs via Latent Decision Formation}{subsection.4.3}{}}
+\newlabel{sec:endogenous_link@cref}{{[subsection][3][4]4.3}{[1][10][]10}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces \textbf  {(a)} Endogenous Utilitarian speed--accuracy optimization (Section~\ref {sec:s6} \&~\ref {sec:s8}): solid curves plot constant-stakes $V_{\mathrm  {Util}}(\theta )$; dashed curves fold in $q(\theta )=0.55+0.45\tanh (\theta /0.65)$, shifting $\theta ^*$ strictly upward ($0.6980 \to 0.8338$ at $c=0.40$; $1.4250 \to 1.5162$ at $c=0.10$). \textbf  {(b)} Non-Brownian c\`adl\`ag bridges pinning $X_0=0 \to X_{20}=5$: pure Action-Count steps vs.\ C\`adl\`ag IOU-Jump mean, sample path, and $95\%$ credible band.}}{11}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:util_and_bridges}{{2}{11}{\textbf {(a)} Endogenous Utilitarian speed--accuracy optimization (Section~\ref {sec:s6} \&~\ref {sec:s8}): solid curves plot constant-stakes $V_{\mathrm {Util}}(\theta )$; dashed curves fold in $q(\theta )=0.55+0.45\tanh (\theta /0.65)$, shifting $\theta ^*$ strictly upward ($0.6980 \to 0.8338$ at $c=0.40$; $1.4250 \to 1.5162$ at $c=0.10$). \textbf {(b)} Non-Brownian c\`adl\`ag bridges pinning $X_0=0 \to X_{20}=5$: pure Action-Count steps vs.\ C\`adl\`ag IOU-Jump mean, sample path, and $95\%$ credible band}{figure.caption.10}{}}
+\newlabel{fig:util_and_bridges@cref}{{[figure][2][]2}{[1][11][]11}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Realistic Philosophical and Mathematical Limitations}{11}{section.5}\protected@file@percent }
+\newlabel{sec:limitations}{{5}{11}{Realistic Philosophical and Mathematical Limitations}{section.5}{}}
+\newlabel{sec:limitations@cref}{{[section][5][]5}{[1][11][]11}{}{}{}}
+\citation{sato1999levy}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Philosophical Limitations}{12}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Mathematical Limitations}{12}{subsection.5.2}\protected@file@percent }
 \citation{fleeson2001toward,driver2017continuous}
 \bibstyle{plainnat}
 \bibdata{brownian_ethics,draft2_refs,draft4_refs}
-\bibcite{billingsley1999convergence}{{1}{1999}{{Billingsley}}{{}}}
-\bibcite{bogacz2006physics}{{2}{2006}{{Bogacz et~al.}}{{Bogacz, Brown, Moehlis, Holmes, and Cohen}}}
-\bibcite{doob1984classical}{{3}{1984}{{Doob}}{{}}}
-\bibcite{driver2017continuous}{{4}{2017}{{Driver et~al.}}{{Driver, Oud, and Voelkle}}}
-\bibcite{fleeson2001toward}{{5}{2001}{{Fleeson}}{{}}}
-\bibcite{ikeda1989stochastic}{{6}{1989}{{Ikeda and Watanabe}}{{}}}
-\bibcite{kant1785groundwork}{{7}{1785}{{Kant}}{{}}}
-\bibcite{kappen2005linear}{{8}{2005}{{Kappen}}{{}}}
-\@writefile{toc}{\contentsline {paragraph}{Scope boundaries and companion-work outlook.}{15}{section*.12}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Conclusion.}{15}{section*.13}\protected@file@percent }
-\bibcite{karatzas1991brownian}{{9}{1991}{{Karatzas and Shreve}}{{}}}
-\bibcite{kuchler2008bilateral}{{10}{2008}{{K{\"u}chler and Tappe}}{{}}}
-\bibcite{louriki2019brownian}{{11}{2019}{{Louriki}}{{}}}
-\bibcite{madan1998variance}{{12}{1998}{{Madan et~al.}}{{Madan, Carr, and Chang}}}
-\bibcite{ratcliff2008diffusion}{{13}{2008}{{Ratcliff and McKoon}}{{}}}
-\bibcite{sarkka2019applied}{{14}{2019}{{S{\"a}rkk{\"a} and Solin}}{{}}}
-\bibcite{sato1999levy}{{15}{1999}{{Sato}}{{}}}
-\bibcite{todorov2009efficient}{{16}{2009}{{Todorov}}{{}}}
-\bibcite{wald1947sequential}{{17}{1947}{{Wald}}{{}}}
-\gdef \@abspage@last{16}
+\bibcite{adams2007bayesian}{{1}{2007}{{Adams and MacKay}}{{}}}
+\bibcite{aristotle_nicomachean}{{2}{1999}{{Aristotle}}{{}}}
+\bibcite{bedini2016brownian}{{3}{2016}{{Bedini et~al.}}{{Bedini, Buckdahn, and Engelbert}}}
+\bibcite{billingsley1999convergence}{{4}{1999}{{Billingsley}}{{}}}
+\bibcite{bogacz2006physics}{{5}{2006}{{Bogacz et~al.}}{{Bogacz, Brown, Moehlis, Holmes, and Cohen}}}
+\bibcite{doob1984classical}{{6}{1984}{{Doob}}{{}}}
+\bibcite{driver2017continuous}{{7}{2017}{{Driver et~al.}}{{Driver, Oud, and Voelkle}}}
+\bibcite{ekstrom2017optimal}{{8}{2017}{{Ekstr{\"o}m and Vaicenavicius}}{{}}}
+\bibcite{erraoui2018gamma}{{9}{2018}{{Erraoui et~al.}}{{Erraoui, Hilbert, and Louriki}}}
+\bibcite{fleeson2001toward}{{10}{2001}{{Fleeson}}{{}}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion and Companion-Work Outlook}{13}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{13}{Conclusion and Companion-Work Outlook}{section.6}{}}
+\newlabel{sec:conclusion@cref}{{[section][6][]6}{[1][13][]13}{}{}{}}
+\bibcite{glover2019optimally}{{11}{2019}{{Glover}}{{}}}
+\bibcite{hartikainen2010kalman}{{12}{2010}{{Hartikainen and S{\"a}rkk{\"a}}}{{}}}
+\bibcite{hawkes1971spectra}{{13}{1971}{{Hawkes}}{{}}}
+\bibcite{hume1739treatise}{{14}{1739}{{Hume}}{{}}}
+\bibcite{james1890principles}{{15}{1890}{{James}}{{}}}
+\bibcite{kagan1989limits}{{16}{1989}{{Kagan}}{{}}}
+\bibcite{kalman1961new}{{17}{1961}{{Kalman and Bucy}}{{}}}
+\bibcite{kant1785groundwork}{{18}{1785}{{Kant}}{{}}}
+\bibcite{kappen2005linear}{{19}{2005}{{Kappen}}{{}}}
+\bibcite{karatzas1991brownian}{{20}{1991}{{Karatzas and Shreve}}{{}}}
+\bibcite{kidger2020neural}{{21}{2020}{{Kidger et~al.}}{{Kidger, Morrill, Foster, and Lyons}}}
+\bibcite{kranstauber2012dynamic}{{22}{2012}{{Kranstauber et~al.}}{{Kranstauber, Kays, LaPoint, Wikelski, and Safi}}}
+\bibcite{kuchler2008bilateral}{{23}{2008}{{K{\"u}chler and Tappe}}{{}}}
+\bibcite{li2020scalable}{{24}{2020}{{Li et~al.}}{{Li, Wong, Chen, and Duvenaud}}}
+\bibcite{linderman2017bayesian}{{25}{2017}{{Linderman et~al.}}{{Linderman, Johnson, Miller, Adams, Blei, and Paninski}}}
+\bibcite{louriki2019brownian}{{26}{2019}{{Louriki}}{{}}}
+\bibcite{madan1998variance}{{27}{1998}{{Madan et~al.}}{{Madan, Carr, and Chang}}}
+\bibcite{nietzsche1887genealogy}{{28}{1887}{{Nietzsche}}{{}}}
+\bibcite{rasmussen2006gaussian}{{29}{2006}{{Rasmussen and Williams}}{{}}}
+\bibcite{ratcliff1978theory}{{30}{1978}{{Ratcliff}}{{}}}
+\bibcite{ratcliff2008diffusion}{{31}{2008}{{Ratcliff and McKoon}}{{}}}
+\bibcite{rawls1971theory}{{32}{1971}{{Rawls}}{{}}}
+\bibcite{ross1930right}{{33}{1930}{{Ross}}{{}}}
+\bibcite{rubanova2019latent}{{34}{2019}{{Rubanova et~al.}}{{Rubanova, Chen, and Duvenaud}}}
+\bibcite{sarkka2019applied}{{35}{2019}{{S{\"a}rkk{\"a} and Solin}}{{}}}
+\bibcite{sato1999levy}{{36}{1999}{{Sato}}{{}}}
+\bibcite{taylor1994stochastic}{{37}{1994}{{Taylor et~al.}}{{Taylor, Cumberland, and Sy}}}
+\bibcite{todorov2009efficient}{{38}{2009}{{Todorov}}{{}}}
+\bibcite{usher2001time}{{39}{2001}{{Usher and McClelland}}{{}}}
+\bibcite{wald1947sequential}{{40}{1947}{{Wald}}{{}}}
+\citation{kant1785groundwork}
+\@writefile{toc}{\contentsline {section}{\numberline {S1}Detailed Philosophical Foundations}{16}{appendix.S1}\protected@file@percent }
+\newlabel{sec:s1}{{S1}{16}{Detailed Philosophical Foundations}{appendix.S1}{}}
+\newlabel{sec:s1@cref}{{[section][1][]S1}{[1][16][]16}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S1.1}Deontology (Kantian Ethics)}{16}{subsection.S1.1}\protected@file@percent }
+\newlabel{sec:s1_kant}{{S1.1}{16}{Deontology (Kantian Ethics)}{subsection.S1.1}{}}
+\newlabel{sec:s1_kant@cref}{{[subsection][1][1]S1.1}{[1][16][]16}{}{}{}}
+\citation{ross1930right}
+\citation{kagan1989limits}
+\citation{aristotle_nicomachean}
+\@writefile{loe}{\contentsline {remark}{\ifthmt@listswap Remark~S1\else \numberline {S1}Remark\fi \thmtformatoptarg {Deontological Sub-Traditions}}{17}{remark.S1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {S1.2}Utilitarianism (Consequentialism)}{17}{subsection.S1.2}\protected@file@percent }
+\newlabel{sec:s1_util}{{S1.2}{17}{Utilitarianism (Consequentialism)}{subsection.S1.2}{}}
+\newlabel{sec:s1_util@cref}{{[subsection][2][1]S1.2}{[1][17][]17}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S1.3}Virtue Ethics (Aristotelian)}{17}{subsection.S1.3}\protected@file@percent }
+\newlabel{sec:s1_virtue}{{S1.3}{17}{Virtue Ethics (Aristotelian)}{subsection.S1.3}{}}
+\newlabel{sec:s1_virtue@cref}{{[subsection][3][1]S1.3}{[1][17][]17}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S1.4}Stoicism}{17}{subsection.S1.4}\protected@file@percent }
+\newlabel{sec:s1_stoic}{{S1.4}{17}{Stoicism}{subsection.S1.4}{}}
+\newlabel{sec:s1_stoic@cref}{{[subsection][4][1]S1.4}{[1][17][]17}{}{}{}}
+\citation{nietzsche1887genealogy}
+\citation{rawls1971theory}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S1.5}Active Nihilism (Nietzschean)}{18}{subsection.S1.5}\protected@file@percent }
+\newlabel{sec:s1_nihil}{{S1.5}{18}{Active Nihilism (Nietzschean)}{subsection.S1.5}{}}
+\newlabel{sec:s1_nihil@cref}{{[subsection][5][1]S1.5}{[1][18][]18}{}{}{}}
+\@writefile{loe}{\contentsline {remark}{\ifthmt@listswap Remark~S2\else \numberline {S2}Remark\fi \thmtformatoptarg {Extensibility to Additional Traditions}}{18}{remark.S2}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {S2}Layer 1: The 5D Meta-Ethical Basis Space ($e_1$--$e_5$) and Its Structural Limits}{18}{appendix.S2}\protected@file@percent }
+\newlabel{sec:s2}{{S2}{18}{Layer 1: The 5D Meta-Ethical Basis Space (\texorpdfstring {$e_1$--$e_5$}{e1--e5}) and Its Structural Limits}{appendix.S2}{}}
+\newlabel{sec:s2@cref}{{[section][2][]S2}{[1][18][]18}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S2.1}Characterization of the Five Foundational Axes ($e_1$--$e_5$)}{18}{subsection.S2.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S1}{\ignorespaces Layer~1 Meta-Ethical Basis Matrix $V \in \mathbb  R^{5\times 5}$ (left) and mean cosine alignment ($\bar  {s}_i \in [-1, +1]$) with six derived value categories after column-centering $V_c$ (right): Aesthetic Classical, Aesthetic Disruptive, Care/Protection, Social Adaptation, Retribution, and Self-Preservation.}}{19}{table.caption.12}\protected@file@percent }
+\newlabel{tab:s2_meta_basis}{{S1}{19}{Layer~1 Meta-Ethical Basis Matrix $V \in \R ^{5\times 5}$ (left) and mean cosine alignment ($\bar {s}_i \in [-1, +1]$) with six derived value categories after column-centering $V_c$ (right): Aesthetic Classical, Aesthetic Disruptive, Care/Protection, Social Adaptation, Retribution, and Self-Preservation}{table.caption.12}{}}
+\newlabel{tab:s2_meta_basis@cref}{{[table][1][]S1}{[1][19][]19}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S2.2}Philosophical Basis Matrix, Derived Value Profiles, and Structural Audit}{19}{subsection.S2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {S2.3}Why $e_1$--$e_5$ Cannot Score Concrete Actions}{19}{subsection.S2.3}\protected@file@percent }
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~S1\else \numberline {S1}Proposition\fi \thmtformatoptarg {Inadequacy of Meta-Ethical Coordinates and Scalar Goodness}}{19}{proposition.S1}\protected@file@percent }
+\newlabel{prop:s2_meta_inadequacy}{{S1}{19}{Inadequacy of Meta-Ethical Coordinates and Scalar Goodness}{proposition.S1}{}}
+\newlabel{prop:s2_meta_inadequacy@cref}{{[proposition][1][]S1}{[1][19][]19}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S3}Alternative Geometric Spaces to Hilbert Space: Differentiable and Riemannian Manifolds}{20}{appendix.S3}\protected@file@percent }
+\newlabel{sec:s3}{{S3}{20}{Alternative Geometric Spaces to Hilbert Space: Differentiable and Riemannian Manifolds}{appendix.S3}{}}
+\newlabel{sec:s3@cref}{{[section][3][]S3}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S3.1}Riemannian Moral Manifolds $(\mathcal  {M}, g)$: State-Dependent Metrics and Curvature}{20}{subsection.S3.1}\protected@file@percent }
+\newlabel{eq:s3_riem_proj}{{S1}{20}{Riemannian Moral Manifolds \texorpdfstring {$(\cM , g)$}{(M, g)}: State-Dependent Metrics and Curvature}{equation.S1}{}}
+\newlabel{eq:s3_riem_proj@cref}{{[equation][1][]S1}{[1][20][]20}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S3.2}Banach Spaces and Wasserstein / Information-Geometric Alternatives}{21}{subsection.S3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {S3.3}Why Flat Separable Hilbert Space $\mathcal  {H}$ Is Selected as the Baseline}{21}{subsection.S3.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S2}{\ignorespaces Comparison of candidate geometric spaces for moral conceptions and action modeling.}}{22}{table.caption.13}\protected@file@percent }
+\newlabel{tab:s3_geom_comparison}{{S2}{22}{Comparison of candidate geometric spaces for moral conceptions and action modeling}{table.caption.13}{}}
+\newlabel{tab:s3_geom_comparison@cref}{{[table][2][]S2}{[1][21][]22}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S4}Classical Kantian Absolutism ($\Pi _{\mathrm  {Kant}}^{\mathrm  {abs}}$), Continuous Extensions, and 25-Action Benchmark}{22}{appendix.S4}\protected@file@percent }
+\newlabel{sec:s4}{{S4}{22}{Classical Kantian Absolutism (\texorpdfstring {$\Pi _{\mathrm {Kant}}^{\mathrm {abs}}$}{Pi\_Kant\^{}abs}), Continuous Extensions, and 25-Action Benchmark}{appendix.S4}{}}
+\newlabel{sec:s4@cref}{{[section][4][]S4}{[1][21][]22}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S4.1}Orthodox Classical Kantian Absolutism ($\Pi _{\mathrm  {Kant}}^{\mathrm  {abs}}$)}{22}{subsection.S4.1}\protected@file@percent }
+\@writefile{loe}{\contentsline {definition}{\ifthmt@listswap Definition~S1\else \numberline {S1}Definition\fi \thmtformatoptarg {Forbidden Region and Classical Kantian Absolutism}}{22}{definition.S1}\protected@file@percent }
+\newlabel{def:s4_kant_abs}{{S1}{22}{Forbidden Region and Classical Kantian Absolutism}{definition.S1}{}}
+\newlabel{def:s4_kant_abs@cref}{{[definition][1][]S1}{[1][22][]22}{}{}{}}
+\newlabel{eq:s4_b_forbid}{{S2}{22}{Forbidden Region and Classical Kantian Absolutism}{equation.S2}{}}
+\newlabel{eq:s4_b_forbid@cref}{{[equation][2][]S2}{[1][22][]22}{}{}{}}
+\newlabel{eq:s4_kant_abs}{{S3}{22}{Forbidden Region and Classical Kantian Absolutism}{equation.S3}{}}
+\newlabel{eq:s4_kant_abs@cref}{{[equation][3][]S3}{[1][22][]22}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S4.2}Philosophical and Mathematical Pathologies of $\Pi _{\mathrm  {Kant}}^{\mathrm  {abs}}$}{22}{subsection.S4.2}\protected@file@percent }
+\citation{kagan1989limits}
+\citation{kagan1989limits}
+\@writefile{lot}{\contentsline {table}{\numberline {S3}{\ignorespaces Taxonomy of Deontological Evaluation Variants: structural form, parameters, non-compensability, and analytical trade-offs.}}{23}{table.caption.14}\protected@file@percent }
+\newlabel{tab:s4_kant_variants}{{S3}{23}{Taxonomy of Deontological Evaluation Variants: structural form, parameters, non-compensability, and analytical trade-offs}{table.caption.14}{}}
+\newlabel{tab:s4_kant_variants@cref}{{[table][3][]S3}{[1][23][]23}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S4.3}Taxonomy of Continuous Deontological Extensions and Boundary Contrasts}{23}{subsection.S4.3}\protected@file@percent }
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~S2\else \numberline {S2}Proposition\fi \thmtformatoptarg {Regularity, Strict Non-Compensability, and Absolutist Limit of $\Pi _{\mathrm  {Kant}}^{\mathrm  {strict}}$}}{23}{proposition.S2}\protected@file@percent }
+\newlabel{prop:s4_kant_strict}{{S2}{23}{Regularity, Strict Non-Compensability, and Absolutist Limit of $\Pi _{\mathrm {Kant}}^{\mathrm {strict}}$}{proposition.S2}{}}
+\newlabel{prop:s4_kant_strict@cref}{{[proposition][2][]S2}{[1][23][]23}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S4}{\ignorespaces Boundary-constellation contrast across civic resistance variants and bureaucratic evil, illustrating why $b_2$, $b_3$, and $b_8$ remain distinct coordinates and comparing $\Pi _{\mathrm  {Kant}}^{\mathrm  {abs}}$ against $\Pi _{\mathrm  {Kant}}^{\mathrm  {strict}}$.}}{24}{table.caption.15}\protected@file@percent }
+\newlabel{tab:s4_boundary_contrasts}{{S4}{24}{Boundary-constellation contrast across civic resistance variants and bureaucratic evil, illustrating why $b_2$, $b_3$, and $b_8$ remain distinct coordinates and comparing $\Pi _{\mathrm {Kant}}^{\mathrm {abs}}$ against $\Pi _{\mathrm {Kant}}^{\mathrm {strict}}$}{table.caption.15}{}}
+\newlabel{tab:s4_boundary_contrasts@cref}{{[table][4][]S4}{[1][24][]24}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S4.4}Full 25-Action Benchmark Validation}{24}{subsection.S4.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S5}{\ignorespaces Pre-moral $8$-axis decompositions $\mathbf  {a} \in [-1,+1]^8$ and stake norms $\|\mathbf  {a}\|_2 \le \sqrt  {8}$ for all $25$ benchmark actions.}}{25}{table.caption.16}\protected@file@percent }
+\newlabel{tab:s4_actions_coords}{{S5}{25}{Pre-moral $8$-axis decompositions $\mathbf {a} \in [-1,+1]^8$ and stake norms $\|\mathbf {a}\|_2 \le \sqrt {8}$ for all $25$ benchmark actions}{table.caption.16}{}}
+\newlabel{tab:s4_actions_coords@cref}{{[table][5][]S5}{[1][24][]25}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S6}{\ignorespaces Evaluated moral impact $\Delta X_{\mathcal  {P}}(\mathbf  {a})$ across all $25$ benchmark actions and all five philosophical conceptions, comparing linear Kantian alignment $\ell (\mathbf  {a})$, Classical Absolutism $\Pi _{\mathrm  {Kant}}^{\mathrm  {abs}}$~\eqref  {eq:s4_kant_abs}, and Continuous Strict Deontology $\Pi _{\mathrm  {Kant}}^{\mathrm  {strict}}$~\eqref  {eq:kant_strict}.}}{25}{table.caption.17}\protected@file@percent }
+\newlabel{tab:s4_actions_scores}{{S6}{25}{Evaluated moral impact $\Delta X_{\cP }(\mathbf {a})$ across all $25$ benchmark actions and all five philosophical conceptions, comparing linear Kantian alignment $\ell (\mathbf {a})$, Classical Absolutism $\Pi _{\mathrm {Kant}}^{\mathrm {abs}}$~\eqref {eq:s4_kant_abs}, and Continuous Strict Deontology $\Pi _{\mathrm {Kant}}^{\mathrm {strict}}$~\eqref {eq:kant_strict}}{table.caption.17}{}}
+\newlabel{tab:s4_actions_scores@cref}{{[table][6][]S6}{[1][24][]25}{}{}{}}
+\citation{rasmussen2006gaussian,hartikainen2010kalman}
+\citation{taylor1994stochastic,driver2017continuous}
+\citation{kalman1961new}
+\citation{adams2007bayesian,linderman2017bayesian}
+\citation{rubanova2019latent,kidger2020neural,li2020scalable}
+\@writefile{lot}{\contentsline {table}{\numberline {S7}{\ignorespaces Comparison of continuous-time trajectory prediction families on path regularity, Gaussian-process (GP) closure, computational complexity, and suitability for single-actor lifetime moral modeling.}}{26}{table.caption.18}\protected@file@percent }
+\newlabel{tab:s5_sota_methods}{{S7}{26}{Comparison of continuous-time trajectory prediction families on path regularity, Gaussian-process (GP) closure, computational complexity, and suitability for single-actor lifetime moral modeling}{table.caption.18}{}}
+\newlabel{tab:s5_sota_methods@cref}{{[table][7][]S7}{[1][26][]26}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S5}Dynamic GP Comparisons and Exact Mathematical Proofs}{26}{appendix.S5}\protected@file@percent }
+\newlabel{sec:s5}{{S5}{26}{Dynamic GP Comparisons and Exact Mathematical Proofs}{appendix.S5}{}}
+\newlabel{sec:s5@cref}{{[section][5][]S5}{[1][24][]26}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S5.1}Continuous-Time Prediction Taxonomy, Tapered Bridge-IOU, and Jump-GP Filtering}{26}{subsection.S5.1}\protected@file@percent }
+\newlabel{sec:s5_gp_comparison}{{S5.1}{26}{Continuous-Time Prediction Taxonomy, Tapered Bridge-IOU, and Jump-GP Filtering}{subsection.S5.1}{}}
+\newlabel{sec:s5_gp_comparison@cref}{{[subsection][1][5]S5.1}{[1][26][]26}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Unified 3-state nesting (EVMS, PRV, and Tapered Bridge-IOU).}{26}{section*.19}\protected@file@percent }
+\newlabel{eq:s5_unified_bridge}{{S4}{26}{Unified 3-state nesting (EVMS, PRV, and Tapered Bridge-IOU)}{equation.S4}{}}
+\newlabel{eq:s5_unified_bridge@cref}{{[equation][4][]S4}{[1][26][]26}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S8}{\ignorespaces Monte Carlo forecasting impact of c\`adl\`ag action jumps over $M=400$ simulated $20$-year cumulative lives ($N=40$ quarterly obs.\ on $(0,10]$, $7$ action epochs, $\sigma _{\mathrm  {obs}} = 0.12$; \texttt  {sim\_draft3\_cumulative.py}).}}{27}{table.caption.21}\protected@file@percent }
+\newlabel{tab:s5_method_impact}{{S8}{27}{Monte Carlo forecasting impact of c\`adl\`ag action jumps over $M=400$ simulated $20$-year cumulative lives ($N=40$ quarterly obs.\ on $(0,10]$, $7$ action epochs, $\sigma _{\mathrm {obs}} = 0.12$; \texttt {sim\_draft3\_cumulative.py})}{table.caption.21}{}}
+\newlabel{tab:s5_method_impact@cref}{{[table][8][]S8}{[1][27][]27}{}{}{}}
+\newlabel{eq:s5_tiou_path}{{S5}{27}{Unified 3-state nesting (EVMS, PRV, and Tapered Bridge-IOU)}{equation.S5}{}}
+\newlabel{eq:s5_tiou_path@cref}{{[equation][5][]S5}{[1][26][]27}{}{}{}}
+\newlabel{eq:s5_tiou_phi_q}{{S6}{27}{Unified 3-state nesting (EVMS, PRV, and Tapered Bridge-IOU)}{equation.S6}{}}
+\newlabel{eq:s5_tiou_phi_q@cref}{{[equation][6][]S6}{[1][27][]27}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Impact of c\`adl\`ag action jumps and Schur-complement vs.\ $O(N)$ Kalman pinning equivalence.}{27}{section*.20}\protected@file@percent }
+\newlabel{eq:s5_schur}{{S7}{27}{Impact of c\`adl\`ag action jumps and Schur-complement vs.\ $O(N)$ Kalman pinning equivalence}{equation.S7}{}}
+\newlabel{eq:s5_schur@cref}{{[equation][7][]S7}{[1][27][]27}{}{}{}}
+\citation{billingsley1999convergence}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S5.2}Complete Proofs of Main and Supplementary Results}{28}{subsection.S5.2}\protected@file@percent }
+\newlabel{sec:s5_proofs}{{S5.2}{28}{Complete Proofs of Main and Supplementary Results}{subsection.S5.2}{}}
+\newlabel{sec:s5_proofs@cref}{{[subsection][2][5]S5.2}{[1][27][]28}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Proof of Main Proposition~\ref {prop:lin_additivity} (Linear Additivity, Commutation, and Kantian Counterexample).}{28}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Proof of Main Proposition~\ref {prop:discrete_continuous} (Exact C\`adl\`ag IOU + Jump Recursion).}{28}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Proof of Main Theorem~\ref {thm:bridges} (Exact Jump-Diffusion and Renewal Bridge Moments).}{29}{section*.24}\protected@file@percent }
+\newlabel{eq:s5_bridge_decomp}{{S8}{29}{Proof of Main Theorem~\ref {thm:bridges} (Exact Jump-Diffusion and Renewal Bridge Moments)}{equation.S8}{}}
+\newlabel{eq:s5_bridge_decomp@cref}{{[equation][8][]S8}{[1][29][]29}{}{}{}}
+\@writefile{toc}{\contentsline {paragraph}{Proof of Theorem~\ref {thm:s6_stream_donsker} (Renewal-Reward FCLT for the $\theta \downarrow 0$ Stream Limit; STANCE~T-0005 Resolution).}{29}{section*.25}\protected@file@percent }
+\citation{billingsley1999convergence}
+\citation{wald1947sequential,ratcliff1978theory,ratcliff2008diffusion,bogacz2006physics}
+\citation{wald1947sequential,karatzas1991brownian}
+\newlabel{eq:s5_wald_second}{{S9}{30}{Proof of Theorem~\ref {thm:s6_stream_donsker} (Renewal-Reward FCLT for the $\theta \downarrow 0$ Stream Limit; STANCE~T-0005 Resolution)}{equation.S9}{}}
+\newlabel{eq:s5_wald_second@cref}{{[equation][9][]S9}{[1][30][]30}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S6}Subconscious Decision Formation, Continuous Streams, and Mortality Horizons}{30}{appendix.S6}\protected@file@percent }
+\newlabel{sec:s6}{{S6}{30}{Subconscious Decision Formation, Continuous Streams, and Mortality Horizons}{appendix.S6}{}}
+\newlabel{sec:s6@cref}{{[section][6][]S6}{[1][30][]30}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S6.1}Two-Barrier Drift--Diffusion Deliberation and Wald--Logit Equivalence}{30}{subsection.S6.1}\protected@file@percent }
+\newlabel{sec:s6_ddm}{{S6.1}{30}{Two-Barrier Drift--Diffusion Deliberation and Wald--Logit Equivalence}{subsection.S6.1}{}}
+\newlabel{sec:s6_ddm@cref}{{[subsection][1][6]S6.1}{[1][30][]30}{}{}{}}
+\newlabel{eq:s6_ddm}{{S10}{30}{Two-Barrier Drift--Diffusion Deliberation and Wald--Logit Equivalence}{equation.S10}{}}
+\newlabel{eq:s6_ddm@cref}{{[equation][10][]S10}{[1][30][]30}{}{}{}}
+\citation{usher2001time}
+\citation{hawkes1971spectra}
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~S1\else \numberline {S1}Theorem\fi \thmtformatoptarg {Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp  {wald1947sequential,karatzas1991brownian}}}{31}{theorem.S1}\protected@file@percent }
+\newlabel{thm:s6_wald_logit}{{S1}{31}{Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp {wald1947sequential,karatzas1991brownian}}{theorem.S1}{}}
+\newlabel{thm:s6_wald_logit@cref}{{[theorem][1][]S1}{[1][30][]31}{}{}{}}
+\newlabel{eq:s6_wald_prob}{{S11}{31}{Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp {wald1947sequential,karatzas1991brownian}}{equation.S11}{}}
+\newlabel{eq:s6_wald_prob@cref}{{[equation][11][]S11}{[1][31][]31}{}{}{}}
+\newlabel{eq:s6_bachelier}{{S12}{31}{Wald--Logit Equivalence and First-Passage Latency Law; cf.\ \citealp {wald1947sequential,karatzas1991brownian}}{equation.S12}{}}
+\newlabel{eq:s6_bachelier@cref}{{[equation][12][]S12}{[1][31][]31}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S6.2}Character-Coupled System, Exact Dispersion (T-0007), and Calibrated Anticipation (T-0006)}{31}{subsection.S6.2}\protected@file@percent }
+\newlabel{sec:s6_coupled}{{S6.2}{31}{Character-Coupled System, Exact Dispersion (T-0007), and Calibrated Anticipation (T-0006)}{subsection.S6.2}{}}
+\newlabel{sec:s6_coupled@cref}{{[subsection][2][6]S6.2}{[1][31][]31}{}{}{}}
+\@writefile{loe}{\contentsline {definition}{\ifthmt@listswap Definition~S2\else \numberline {S2}Definition\fi \thmtformatoptarg {Character-Coupled Two-Layer C\`adl\`ag System; STANCE~T-0008 Resolution}}{31}{definition.S2}\protected@file@percent }
+\newlabel{def:s6_coupled_two_layer}{{S2}{31}{Character-Coupled Two-Layer C\`adl\`ag System; STANCE~T-0008 Resolution}{definition.S2}{}}
+\newlabel{def:s6_coupled_two_layer@cref}{{[definition][2][]S2}{[1][31][]31}{}{}{}}
+\newlabel{eq:s6_char_feedback}{{S13}{31}{Character-Coupled Two-Layer C\`adl\`ag System; STANCE~T-0008 Resolution}{equation.S13}{}}
+\newlabel{eq:s6_char_feedback@cref}{{[equation][13][]S13}{[1][31][]31}{}{}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~S3\else \numberline {S3}Proposition\fi \thmtformatoptarg {Renewal Dispersion, Ex-Post GP Equivalence, and Calibrated Anticipation}}{31}{proposition.S3}\protected@file@percent }
+\newlabel{prop:s6_expost_equiv}{{S3}{31}{Renewal Dispersion, Ex-Post GP Equivalence, and Calibrated Anticipation}{proposition.S3}{}}
+\newlabel{prop:s6_expost_equiv@cref}{{[proposition][3][]S3}{[1][31][]31}{}{}{}}
+\newlabel{eq:s6_ig_fano}{{S14}{31}{Renewal Dispersion, Ex-Post GP Equivalence, and Calibrated Anticipation}{equation.S14}{}}
+\newlabel{eq:s6_ig_fano@cref}{{[equation][14][]S14}{[1][31][]31}{}{}{}}
+\citation{james1890principles}
+\newlabel{eq:s6_gh_forecast}{{S15}{32}{Renewal Dispersion, Ex-Post GP Equivalence, and Calibrated Anticipation}{equation.S15}{}}
+\newlabel{eq:s6_gh_forecast@cref}{{[equation][15][]S15}{[1][32][]32}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S6.3}Utilitarian Speed--Accuracy Optimization: Flat Stakes vs.\ Quality Coupling (STANCE~T-0004)}{32}{subsection.S6.3}\protected@file@percent }
+\newlabel{sec:s6_util_opt}{{S6.3}{32}{Utilitarian Speed--Accuracy Optimization: Flat Stakes vs.\ Quality Coupling (STANCE~T-0004)}{subsection.S6.3}{}}
+\newlabel{sec:s6_util_opt@cref}{{[subsection][3][6]S6.3}{[1][32][]32}{}{}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~S4\else \numberline {S4}Proposition\fi \thmtformatoptarg {Exact Utilitarian Optimal Threshold Under $\theta $-Independent Stakes}}{32}{proposition.S4}\protected@file@percent }
+\newlabel{prop:s6_util_opt}{{S4}{32}{Exact Utilitarian Optimal Threshold Under $\theta $-Independent Stakes}{proposition.S4}{}}
+\newlabel{prop:s6_util_opt@cref}{{[proposition][4][]S4}{[1][32][]32}{}{}{}}
+\newlabel{eq:s6_util_foc}{{S16}{32}{Exact Utilitarian Optimal Threshold Under $\theta $-Independent Stakes}{equation.S16}{}}
+\newlabel{eq:s6_util_foc@cref}{{[equation][16][]S16}{[1][32][]32}{}{}{}}
+\@writefile{loe}{\contentsline {remark}{\ifthmt@listswap Remark~S3\else \numberline {S3}Remark\fi \thmtformatoptarg {Quality-Coupled Upward Shift $\theta ^*_{\mathrm  {const}} \to \theta ^*_{\mathrm  {aug}}$; STANCE~T-0004}}{32}{remark.S3}\protected@file@percent }
+\newlabel{rem:s6_util_quality_gap}{{S3}{32}{Quality-Coupled Upward Shift $\theta ^*_{\mathrm {const}} \to \theta ^*_{\mathrm {aug}}$; STANCE~T-0004}{remark.S3}{}}
+\newlabel{rem:s6_util_quality_gap@cref}{{[remark][3][]S3}{[1][32][]32}{}{}{}}
+\citation{madan1998variance,kuchler2008bilateral,sato1999levy}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S6.4}Continuous Streams of Consciousness, Bilateral Gamma Streams, and Mortality Horizons}{33}{subsection.S6.4}\protected@file@percent }
+\newlabel{sec:s6_streams}{{S6.4}{33}{Continuous Streams of Consciousness, Bilateral Gamma Streams, and Mortality Horizons}{subsection.S6.4}{}}
+\newlabel{sec:s6_streams@cref}{{[subsection][4][6]S6.4}{[1][32][]33}{}{}{}}
+\@writefile{loe}{\contentsline {theorem}{\ifthmt@listswap Theorem~S2\else \numberline {S2}Theorem\fi \thmtformatoptarg {High-Frequency Stream-of-Consciousness Limit ($\theta \downarrow 0$); STANCE~T-0005 Fixed}}{33}{theorem.S2}\protected@file@percent }
+\newlabel{thm:s6_stream_donsker}{{S2}{33}{High-Frequency Stream-of-Consciousness Limit ($\theta \downarrow 0$); STANCE~T-0005 Fixed}{theorem.S2}{}}
+\newlabel{thm:s6_stream_donsker@cref}{{[theorem][2][]S2}{[1][33][]33}{}{}{}}
+\@writefile{loe}{\contentsline {remark}{\ifthmt@listswap Remark~S4\else \numberline {S4}Remark\fi \thmtformatoptarg {Girsanov Factorization Subtlety; STANCE~T-0005}}{33}{remark.S4}\protected@file@percent }
+\newlabel{rem:s6_girsanov_subtlety}{{S4}{33}{Girsanov Factorization Subtlety; STANCE~T-0005}{remark.S4}{}}
+\newlabel{rem:s6_girsanov_subtlety@cref}{{[remark][4][]S4}{[1][33][]33}{}{}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~S5\else \numberline {S5}Proposition\fi \thmtformatoptarg {Bilateral Gamma Pure-Jump Stream ($\sigma _c = 0$) and Mortality Horizon $T_{\mathrm  {death}}$}}{33}{proposition.S5}\protected@file@percent }
+\newlabel{prop:s6_bg_mortality}{{S5}{33}{Bilateral Gamma Pure-Jump Stream ($\sigma _c = 0$) and Mortality Horizon $T_{\mathrm {death}}$}{proposition.S5}{}}
+\newlabel{prop:s6_bg_mortality@cref}{{[proposition][5][]S5}{[1][33][]33}{}{}{}}
+\newlabel{eq:s6_mortality_moments}{{S17}{33}{Bilateral Gamma Pure-Jump Stream ($\sigma _c = 0$) and Mortality Horizon $T_{\mathrm {death}}$}{equation.S17}{}}
+\newlabel{eq:s6_mortality_moments@cref}{{[equation][17][]S17}{[1][33][]33}{}{}{}}
+\@writefile{loe}{\contentsline {proposition}{\ifthmt@listswap Proposition~S6\else \numberline {S6}Proposition\fi \thmtformatoptarg {Block~A vs.\ Block~B Thought Asymmetry and the Kantian Infinite-Stream Dichotomy}}{33}{proposition.S6}\protected@file@percent }
+\newlabel{prop:s6_kant_stream}{{S6}{33}{Block~A vs.\ Block~B Thought Asymmetry and the Kantian Infinite-Stream Dichotomy}{proposition.S6}{}}
+\newlabel{prop:s6_kant_stream@cref}{{[proposition][6][]S6}{[1][33][]33}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S9}{\ignorespaces Continuous thought-stream scaling ($\mu _D=0.25, \sigma _D=0.60, T=20$; Draft~4 Check~5): convergence of Donsker micro-decisions ($\theta \downarrow 0$) and Bilateral Gamma pure-jump streams ($\sigma _c=0$) on linear traditions vs.\ Kantian interior-bounded ($\mathrm  {Kant}_{\mathrm  {int}}$) vs.\ unshielded raw micro-slips ($\mathrm  {Kant}_{\mathrm  {raw}}$).}}{34}{table.caption.26}\protected@file@percent }
+\newlabel{tab:s6_stream_scaling}{{S9}{34}{Continuous thought-stream scaling ($\mu _D=0.25, \sigma _D=0.60, T=20$; Draft~4 Check~5): convergence of Donsker micro-decisions ($\theta \downarrow 0$) and Bilateral Gamma pure-jump streams ($\sigma _c=0$) on linear traditions vs.\ Kantian interior-bounded ($\mathrm {Kant}_{\mathrm {int}}$) vs.\ unshielded raw micro-slips ($\mathrm {Kant}_{\mathrm {raw}}$)}{table.caption.26}{}}
+\newlabel{tab:s6_stream_scaling@cref}{{[table][9][]S9}{[1][33][]34}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S7}Multi-Actor Extensions in Brownian and C\`adl\`ag Bridge Diagrams}{34}{appendix.S7}\protected@file@percent }
+\newlabel{sec:s7}{{S7}{34}{Multi-Actor Extensions in Brownian and C\`adl\`ag Bridge Diagrams}{appendix.S7}{}}
+\newlabel{sec:s7@cref}{{[section][7][]S7}{[1][33][]34}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S7.1}Coupled Multi-Actor Bridges and Universalizability vs.\ Nash Equilibrium}{34}{subsection.S7.1}\protected@file@percent }
+\newlabel{eq:s7_multi_sde}{{S18}{34}{Coupled Multi-Actor Bridges and Universalizability vs.\ Nash Equilibrium}{equation.S18}{}}
+\newlabel{eq:s7_multi_sde@cref}{{[equation][18][]S18}{[1][34][]34}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S7.2}Two-Actor Decisions Without Communication (Blue vs.\ Red Button Dilemma)}{34}{subsection.S7.2}\protected@file@percent }
+\citation{ekstrom2017optimal,glover2019optimally}
+\@writefile{lof}{\contentsline {figure}{\numberline {S1}{\ignorespaces Coupled two-actor bridge schematic for the Blue vs.\ Red Button dilemma without communication: mutual Blue achieves cooperative synergy ($z_{\mathrm  {blue}}=5.0$); Red secures a cautious stable bridge ($z_{\mathrm  {red}}=2.5$); unilateral Blue under partner defection or unready world ($F_{\mathrm  {world}}<0$) suffers a negative jump shock $\xi _k < 0$, crossing below the anti-exploitation lower bound $X_{\mathrm  {baseline}}$.}}{35}{figure.caption.27}\protected@file@percent }
+\newlabel{fig:s7_multiactor_bridges}{{S1}{35}{Coupled two-actor bridge schematic for the Blue vs.\ Red Button dilemma without communication: mutual Blue achieves cooperative synergy ($z_{\mathrm {blue}}=5.0$); Red secures a cautious stable bridge ($z_{\mathrm {red}}=2.5$); unilateral Blue under partner defection or unready world ($F_{\mathrm {world}}<0$) suffers a negative jump shock $\xi _k < 0$, crossing below the anti-exploitation lower bound $X_{\mathrm {baseline}}$}{figure.caption.27}{}}
+\newlabel{fig:s7_multiactor_bridges@cref}{{[figure][1][]S1}{[1][35][]35}{}{}{}}
+\newlabel{eq:s7_lesser_evil}{{S19}{35}{Two-Actor Decisions Without Communication (Blue vs.\ Red Button Dilemma)}{equation.S19}{}}
+\newlabel{eq:s7_lesser_evil@cref}{{[equation][19][]S19}{[1][35][]35}{}{}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {S8}Parameter Sweeps, Sensitivity Checks, and Claim-Provenance Map}{35}{appendix.S8}\protected@file@percent }
+\newlabel{sec:s8}{{S8}{35}{Parameter Sweeps, Sensitivity Checks, and Claim-Provenance Map}{appendix.S8}{}}
+\newlabel{sec:s8@cref}{{[section][8][]S8}{[1][35][]35}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S10}{\ignorespaces STANCE~T-0004 verification (Check~2): exact flat-stakes Utilitarian optimum $\theta ^*_{\mathrm  {const}}$ (Proposition~\ref {prop:s6_util_opt}) vs.\ quality-augmented optimum $\theta ^*_{\mathrm  {aug}}$ (golden-section search, $q(\theta )=0.55+0.45\tanh (\theta /0.65)$), shift $\Delta \theta ^*$, and welfare loss if $\theta ^*_{\mathrm  {const}}$ is misapplied under $q(\theta )$.}}{36}{table.caption.28}\protected@file@percent }
+\newlabel{tab:s8_t0004}{{S10}{36}{STANCE~T-0004 verification (Check~2): exact flat-stakes Utilitarian optimum $\theta ^*_{\mathrm {const}}$ (Proposition~\ref {prop:s6_util_opt}) vs.\ quality-augmented optimum $\theta ^*_{\mathrm {aug}}$ (golden-section search, $q(\theta )=0.55+0.45\tanh (\theta /0.65)$), shift $\Delta \theta ^*$, and welfare loss if $\theta ^*_{\mathrm {const}}$ is misapplied under $q(\theta )$}{table.caption.28}{}}
+\newlabel{tab:s8_t0004@cref}{{[table][10][]S10}{[1][36][]36}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S11}{\ignorespaces \textbf  {Top (Check~3, STANCE~T-0005):} Two-barrier first-passage conditional means ${\mathbb  E}[\Delta \tau \mid +]$ vs.\ ${\mathbb  E}[\Delta \tau \mid -]$, $z$-statistic, and two-barrier $\mathrm  {CV}^2$ ($40{,}000$ paths). \textbf  {Bottom (Check~5, STANCE~T-0007):} Exact one-barrier IG renewal-count Fano factor $\mathrm  {FF}_{\mathrm  {IG}}=\sigma _D^2/(\mu _D\theta _+)$ at $\mu _D=0.45, \sigma _D=0.70$.}}{36}{table.caption.29}\protected@file@percent }
+\newlabel{tab:s8_t0005_t0007}{{S11}{36}{\textbf {Top (Check~3, STANCE~T-0005):} Two-barrier first-passage conditional means $\E [\Delta \tau \mid +]$ vs.\ $\E [\Delta \tau \mid -]$, $z$-statistic, and two-barrier $\mathrm {CV}^2$ ($40{,}000$ paths). \textbf {Bottom (Check~5, STANCE~T-0007):} Exact one-barrier IG renewal-count Fano factor $\mathrm {FF}_{\mathrm {IG}}=\sigma _D^2/(\mu _D\theta _+)$ at $\mu _D=0.45, \sigma _D=0.70$}{table.caption.29}{}}
+\newlabel{tab:s8_t0005_t0007@cref}{{[table][11][]S11}{[1][36][]36}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S8.1}STANCE T-0004: Constant-Stakes vs.\ Quality-Augmented Utilitarian Optimum}{36}{subsection.S8.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {S8.2}STANCE T-0005 \& T-0007: Girsanov Symmetry and IG Renewal-Count Fano Factor}{36}{subsection.S8.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {S8.3}STANCE T-0006: Pre-Decisional Forecast Calibration}{36}{subsection.S8.3}\protected@file@percent }
+\citation{louriki2019brownian}
+\citation{wald1947sequential}
+\@writefile{lot}{\contentsline {table}{\numberline {S12}{\ignorespaces STANCE~T-0006 verification (Check~4): pre-decisional hitting-probability calibration comparing $2\mathrm  {D}$ Gauss--Hermite posterior mixture~\eqref  {eq:s6_gh_forecast} against closed-form plug-in heuristics ($1\cdot P/h$ reconciled vs.\ Draft~4 $2\cdot P/h$).}}{37}{table.caption.30}\protected@file@percent }
+\newlabel{tab:s8_t0006}{{S12}{37}{STANCE~T-0006 verification (Check~4): pre-decisional hitting-probability calibration comparing $2\mathrm {D}$ Gauss--Hermite posterior mixture~\eqref {eq:s6_gh_forecast} against closed-form plug-in heuristics ($1\cdot P/h$ reconciled vs.\ Draft~4 $2\cdot P/h$)}{table.caption.30}{}}
+\newlabel{tab:s8_t0006@cref}{{[table][12][]S12}{[1][36][]37}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {S13}{\ignorespaces Conditional dominance sweep across $160$ coupled $20$-year lives per cell (\texttt  {sim\_draft5\_synthesis.py}, Check~6, $\mu _0=0.48, \sigma _D=0.65, \alpha _v=0.80, \alpha _C=0.03$). Each row reports the symmetric maximizer $\theta ^*$ (and score) for each conception, plus error rate at $\theta ^*_{\mathrm  {Util}}$ and forbidden-breach count at $\theta ^*_{\mathrm  {Kant}}$.}}{37}{table.caption.31}\protected@file@percent }
+\newlabel{tab:s8_conditional_sweep}{{S13}{37}{Conditional dominance sweep across $160$ coupled $20$-year lives per cell (\texttt {sim\_draft5\_synthesis.py}, Check~6, $\mu _0=0.48, \sigma _D=0.65, \alpha _v=0.80, \alpha _C=0.03$). Each row reports the symmetric maximizer $\theta ^*$ (and score) for each conception, plus error rate at $\theta ^*_{\mathrm {Util}}$ and forbidden-breach count at $\theta ^*_{\mathrm {Kant}}$}{table.caption.31}{}}
+\newlabel{tab:s8_conditional_sweep@cref}{{[table][13][]S13}{[1][37][]37}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {S8.4}STANCE T-0008 \& T-0009: Conditional Cross-Tradition Dominance Sweep}{37}{subsection.S8.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {S8.5}STANCE T-0002 \& T-0010: Complete Claim-Provenance Map}{37}{subsection.S8.5}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {S14}{\ignorespaces Complete Claim-Provenance Map for Working Draft~5 (Main Paper + Supplementary Material; resolving STANCE~T-0002 and T-0010). Automatically audited by \texttt  {python\_simulations/verify\_draft5\_parity.py}.}}{38}{table.caption.32}\protected@file@percent }
+\newlabel{tab:s8_provenance}{{S14}{38}{Complete Claim-Provenance Map for Working Draft~5 (Main Paper + Supplementary Material; resolving STANCE~T-0002 and T-0010). Automatically audited by \texttt {python\_simulations/verify\_draft5\_parity.py}}{table.caption.32}{}}
+\newlabel{tab:s8_provenance@cref}{{[table][14][]S14}{[1][37][]38}{}{}{}}
+\gdef \@abspage@last{38}
