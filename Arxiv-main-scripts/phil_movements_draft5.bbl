@@ -14,8 +14,7 @@ Aristotle.
 \newblock \emph{Nicomachean Ethics}.
 \newblock Hackett Publishing, 1999.
 
-\bibitem[Bedini et~al.(2016)Bedini, Buckdahn, and
-  Engelbert]{bedini2016brownian}
+\bibitem[Bedini et~al.(2016)Bedini, Buckdahn, and Engelbert]{bedini2016brownian}
 Marco~L. Bedini, Rainer Buckdahn, and Hans-J{\"u}rgen Engelbert.
 \newblock Brownian bridges on random intervals, 2016.
 
@@ -24,11 +23,9 @@ Patrick Billingsley.
 \newblock \emph{Convergence of Probability Measures}.
 \newblock John Wiley \& Sons, 2nd edition, 1999.
 
-\bibitem[Bogacz et~al.(2006)Bogacz, Brown, Moehlis, Holmes, and
-  Cohen]{bogacz2006physics}
+\bibitem[Bogacz et~al.(2006)Bogacz, Brown, Moehlis, Holmes, and Cohen]{bogacz2006physics}
 Rafal Bogacz, Eric Brown, Jeff Moehlis, Philip Holmes, and Jonathan~D. Cohen.
-\newblock The physics of optimal decision making: A formal analysis of models
-  of performance in two-alternative forced-choice tasks.
+\newblock The physics of optimal decision making: A formal analysis of models of performance in two-alternative forced-choice tasks.
 \newblock \emph{Psychological Review}, 2006.
 
 \bibitem[Doob(1984)]{doob1984classical}
@@ -39,13 +36,11 @@ Joseph~L. Doob.
 \bibitem[Driver et~al.(2017)Driver, Oud, and Voelkle]{driver2017continuous}
 Charles~C. Driver, Johan H.~L. Oud, and Manuel~C. Voelkle.
 \newblock Continuous time structural equation modeling with {R} package ctsem.
-\newblock \emph{Journal of Statistical Software}, 77\penalty0 (5):\penalty0
-  1--35, 2017.
+\newblock \emph{Journal of Statistical Software}, 77\penalty0 (5):\penalty0 1--35, 2017.
 
 \bibitem[Ekstr{\"o}m and Vaicenavicius(2017)]{ekstrom2017optimal}
 Erik Ekstr{\"o}m and Juozas Vaicenavicius.
-\newblock Optimal stopping of a brownian bridge with an unknown pinning time,
-  2017.
+\newblock Optimal stopping of a brownian bridge with an unknown pinning time, 2017.
 
 \bibitem[Erraoui et~al.(2018)Erraoui, Hilbert, and Louriki]{erraoui2018gamma}
 Mohamed Erraoui, Astrid Hilbert, and Mohammed Louriki.
@@ -53,22 +48,17 @@ Mohamed Erraoui, Astrid Hilbert, and Mohammed Louriki.
 
 \bibitem[Fleeson(2001)]{fleeson2001toward}
 William Fleeson.
-\newblock Toward a structure- and process-integrated view of personality:
-  Traits as density distributions of states.
-\newblock \emph{Journal of Personality and Social Psychology}, 80\penalty0
-  (6):\penalty0 1011--1027, 2001.
+\newblock Toward a structure- and process-integrated view of personality: Traits as density distributions of states.
+\newblock \emph{Journal of Personality and Social Psychology}, 80\penalty0 (6):\penalty0 1011--1027, 2001.
 
 \bibitem[Glover(2019)]{glover2019optimally}
 Kristoffer Glover.
-\newblock Optimally stopping a brownian bridge with an unknown pinning time,
-  2019.
+\newblock Optimally stopping a brownian bridge with an unknown pinning time, 2019.
 
 \bibitem[Hartikainen and S{\"a}rkk{\"a}(2010)]{hartikainen2010kalman}
 Jouni Hartikainen and Simo S{\"a}rkk{\"a}.
-\newblock Kalman filtering and smoothing solutions to temporal {Gaussian}
-  process regression models.
-\newblock In \emph{IEEE International Workshop on Machine Learning for Signal
-  Processing (MLSP)}, pages 379--384, 2010.
+\newblock Kalman filtering and smoothing solutions to temporal {Gaussian} process regression models.
+\newblock In \emph{IEEE International Workshop on Machine Learning for Signal Processing (MLSP)}, pages 379--384, 2010.
 
 \bibitem[Hawkes(1971)]{hawkes1971spectra}
 Alan~G. Hawkes.
@@ -93,8 +83,7 @@ Shelly Kagan.
 \bibitem[Kalman and Bucy(1961)]{kalman1961new}
 Rudolf~E. Kalman and Richard~S. Bucy.
 \newblock New results in linear filtering and prediction theory.
-\newblock \emph{Journal of Basic Engineering}, 83\penalty0 (1):\penalty0
-  95--108, 1961.
+\newblock \emph{Journal of Basic Engineering}, 83\penalty0 (1):\penalty0 95--108, 1961.
 
 \bibitem[Kant(1785)]{kant1785groundwork}
 Immanuel Kant.
@@ -104,50 +93,37 @@ Immanuel Kant.
 \bibitem[Kappen(2005)]{kappen2005linear}
 Hilbert~J. Kappen.
 \newblock Linear theory for control of nonlinear stochastic systems.
-\newblock \emph{Physical Review Letters}, 95\penalty0 (20):\penalty0 200201,
-  2005.
+\newblock \emph{Physical Review Letters}, 95\penalty0 (20):\penalty0 200201, 2005.
 
 \bibitem[Karatzas and Shreve(1991)]{karatzas1991brownian}
 Ioannis Karatzas and Steven~E. Shreve.
 \newblock \emph{Brownian Motion and Stochastic Calculus}.
 \newblock Springer, 2nd edition, 1991.
 
-\bibitem[Kidger et~al.(2020)Kidger, Morrill, Foster, and
-  Lyons]{kidger2020neural}
+\bibitem[Kidger et~al.(2020)Kidger, Morrill, Foster, and Lyons]{kidger2020neural}
 Patrick Kidger, James Morrill, James Foster, and Terry Lyons.
 \newblock Neural controlled differential equations for irregular time series.
-\newblock In \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, volume~33, 2020.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume~33, 2020.
 
-\bibitem[Kranstauber et~al.(2012)Kranstauber, Kays, LaPoint, Wikelski, and
-  Safi]{kranstauber2012dynamic}
-Bart Kranstauber, Roland Kays, Scott~D. LaPoint, Martin Wikelski, and Kamran
-  Safi.
-\newblock A dynamic brownian bridge movement model to estimate utilization
-  distributions for heterogeneous animal movement.
-\newblock \emph{Journal of Animal Ecology}, 81\penalty0 (4):\penalty0 738--746,
-  2012.
+\bibitem[Kranstauber et~al.(2012)Kranstauber, Kays, LaPoint, Wikelski, and Safi]{kranstauber2012dynamic}
+Bart Kranstauber, Roland Kays, Scott~D. LaPoint, Martin Wikelski, and Kamran Safi.
+\newblock A dynamic brownian bridge movement model to estimate utilization distributions for heterogeneous animal movement.
+\newblock \emph{Journal of Animal Ecology}, 81\penalty0 (4):\penalty0 738--746, 2012.
 
 \bibitem[K{\"u}chler and Tappe(2008)]{kuchler2008bilateral}
 Uwe K{\"u}chler and Stefan Tappe.
 \newblock Bilateral gamma distributions and processes in financial mathematics.
-\newblock \emph{Stochastic Processes and their Applications}, 118\penalty0
-  (2):\penalty0 261--283, 2008.
+\newblock \emph{Stochastic Processes and their Applications}, 118\penalty0 (2):\penalty0 261--283, 2008.
 
 \bibitem[Li et~al.(2020)Li, Wong, Chen, and Duvenaud]{li2020scalable}
 Xuechen Li, Ting-Kam~Leonard Wong, Ricky T.~Q. Chen, and David~K. Duvenaud.
 \newblock Scalable gradients for stochastic differential equations.
-\newblock In \emph{Proceedings of the 23rd International Conference on
-  Artificial Intelligence and Statistics (AISTATS)}, pages 3870--3882, 2020.
+\newblock In \emph{Proceedings of the 23rd International Conference on Artificial Intelligence and Statistics (AISTATS)}, pages 3870--3882, 2020.
 
-\bibitem[Linderman et~al.(2017)Linderman, Johnson, Miller, Adams, Blei, and
-  Paninski]{linderman2017bayesian}
-Scott Linderman, Matthew Johnson, Andrew Miller, Ryan Adams, David Blei, and
-  Liam Paninski.
-\newblock Bayesian learning and inference in recurrent switching linear
-  dynamical systems.
-\newblock In \emph{Proceedings of the 20th International Conference on
-  Artificial Intelligence and Statistics (AISTATS)}, pages 914--922, 2017.
+\bibitem[Linderman et~al.(2017)Linderman, Johnson, Miller, Adams, Blei, and Paninski]{linderman2017bayesian}
+Scott Linderman, Matthew Johnson, Andrew Miller, Ryan Adams, David Blei, and Liam Paninski.
+\newblock Bayesian learning and inference in recurrent switching linear dynamical systems.
+\newblock In \emph{Proceedings of the 20th International Conference on Artificial Intelligence and Statistics (AISTATS)}, pages 914--922, 2017.
 
 \bibitem[Louriki(2019)]{louriki2019brownian}
 Mohammed Louriki.
@@ -156,8 +132,7 @@ Mohammed Louriki.
 \bibitem[Madan et~al.(1998)Madan, Carr, and Chang]{madan1998variance}
 Dilip~B. Madan, Peter~P. Carr, and Eric~C. Chang.
 \newblock The variance gamma process and option pricing.
-\newblock \emph{European Finance Review}, 2\penalty0 (1):\penalty0 79--105,
-  1998.
+\newblock \emph{European Finance Review}, 2\penalty0 (1):\penalty0 79--105, 1998.
 
 \bibitem[Nietzsche(1887)]{nietzsche1887genealogy}
 Friedrich Nietzsche.
@@ -176,8 +151,7 @@ Roger Ratcliff.
 
 \bibitem[Ratcliff and McKoon(2008)]{ratcliff2008diffusion}
 Roger Ratcliff and Gail McKoon.
-\newblock The diffusion decision model: Theory and data for two-choice decision
-  tasks.
+\newblock The diffusion decision model: Theory and data for two-choice decision tasks.
 \newblock \emph{Neural Computation}, 2008.
 
 \bibitem[Rawls(1971)]{rawls1971theory}
@@ -192,10 +166,8 @@ W.~D. Ross.
 
 \bibitem[Rubanova et~al.(2019)Rubanova, Chen, and Duvenaud]{rubanova2019latent}
 Yulia Rubanova, Ricky T.~Q. Chen, and David~K. Duvenaud.
-\newblock Latent ordinary differential equations for irregularly-sampled time
-  series.
-\newblock In \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, volume~32, 2019.
+\newblock Latent ordinary differential equations for irregularly-sampled time series.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS)}, volume~32, 2019.
 
 \bibitem[S{\"a}rkk{\"a} and Solin(2019)]{sarkka2019applied}
 Simo S{\"a}rkk{\"a} and Arno Solin.
@@ -210,19 +182,16 @@ Ken-Iti Sato.
 \bibitem[Taylor et~al.(1994)Taylor, Cumberland, and Sy]{taylor1994stochastic}
 Jeremy M.~G. Taylor, William~G. Cumberland, and Judy~P. Sy.
 \newblock A stochastic model for analysis of longitudinal {AIDS} data.
-\newblock \emph{Journal of the American Statistical Association}, 89\penalty0
-  (427):\penalty0 727--736, 1994.
+\newblock \emph{Journal of the American Statistical Association}, 89\penalty0 (427):\penalty0 727--736, 1994.
 
 \bibitem[Todorov(2009)]{todorov2009efficient}
 Emanuel Todorov.
 \newblock Efficient computation of optimal actions.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 106\penalty0
-  (28):\penalty0 11478--11483, 2009.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 106\penalty0 (28):\penalty0 11478--11483, 2009.
 
 \bibitem[Usher and McClelland(2001)]{usher2001time}
 Marius Usher and James~L. McClelland.
-\newblock The time course of perceptual choice: The leaky, competing
-  accumulator model.
+\newblock The time course of perceptual choice: The leaky, competing accumulator model.
 \newblock \emph{Psychological Review}, 2001.
 
 \bibitem[Wald(1947)]{wald1947sequential}
