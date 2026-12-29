@@ -1,0 +1,7 @@
+# LaTeX build junk
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# macOS
+.DS_Store
