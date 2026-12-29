@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  28 DEC 2026 21:04
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (TeX Live 2025) (preloaded format=pdflatex 2025.5.28)  29 DEC 2026 22:50
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1112,29 +1112,29 @@ File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
 {/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/base/8r.enc}]
 
 [2]
-Package hyperref Info: bookmark level for unknown proposition defaults to 0 on input line 83.
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 97.
+Package hyperref Info: bookmark level for unknown proposition defaults to 0 on input line 109.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 123.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 )
 
 [3]
 LaTeX Font Info:    Font shape `U/lasy/b/n' in size <7> not available
-(Font)              Font shape `U/lasy/m/n' tried instead on input line 140.
+(Font)              Font shape `U/lasy/m/n' tried instead on input line 166.
 LaTeX Font Info:    Font shape `U/lasy/b/n' in size <5> not available
-(Font)              Font shape `U/lasy/m/n' tried instead on input line 140.
+(Font)              Font shape `U/lasy/m/n' tried instead on input line 166.
 
 
 [4]
-LaTeX Font Info:    Trying to load font information for U+bbm on input line 170.
+LaTeX Font Info:    Trying to load font information for U+bbm on input line 196.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/bbm-macros/ubbm.fd
 File: ubbm.fd 1999/03/15 V 1.2 Font definition for bbm font - TH
 )
-Package hyperref Info: bookmark level for unknown definition defaults to 0 on input line 172.
+Package hyperref Info: bookmark level for unknown definition defaults to 0 on input line 198.
 
 
 [5]
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 206.
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 232.
  (/usr/local/texlive/2025/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
@@ -1142,7 +1142,10 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package pgfplots info on input line 308: fill between: activating layered graphics
+
+
+[6]
+Package pgfplots info on input line 334: fill between: activating layered graphics
 \pgf@layerbox@axis background=\box91
 \pgf@layerboxsaved@axis background=\box92
 \pgf@layerbox@axis grid=\box93
@@ -1159,24 +1162,22 @@ Package pgfplots info on input line 308: fill between: activating layered graphi
 \pgf@layerboxsaved@axis descriptions=\box104
 \pgf@layerbox@axis foreground=\box105
 \pgf@layerboxsaved@axis foreground=\box106
-Package pgfplots info on input line 308: Setting layers 'axis background,axis grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis foreground'...
+Package pgfplots info on input line 334: Setting layers 'axis background,axis grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis foreground'...
 
-
-[6]
 
 [7]
-Package hyperref Info: bookmark level for unknown principle defaults to 0 on input line 330.
+Package hyperref Info: bookmark level for unknown principle defaults to 0 on input line 356.
 
 
 [8]
-Package hyperref Info: bookmark level for unknown theorem defaults to 0 on input line 385.
+Package hyperref Info: bookmark level for unknown theorem defaults to 0 on input line 411.
 
 
 [9]
 
 [10]
-Package pgfplots info on input line 516: fill between: activating layered graphics
-Package pgfplots info on input line 516: Setting layers 'axis background,axis grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis foreground'...
+Package pgfplots info on input line 542: fill between: activating layered graphics
+Package pgfplots info on input line 542: Setting layers 'axis background,axis grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis foreground'...
 
 
 [11]
@@ -1192,7 +1193,7 @@ Package pgfplots info on input line 516: Setting layers 'axis background,axis gr
 [16
 
 ]
-Package hyperref Info: bookmark level for unknown remark defaults to 0 on input line 637.
+Package hyperref Info: bookmark level for unknown remark defaults to 0 on input line 663.
 
 
 [17]
@@ -1230,24 +1231,24 @@ Package hyperref Info: bookmark level for unknown remark defaults to 0 on input 
 [33]
 
 [34]
-Package pgfplots info on input line 1374: fill between: activating layered graphics
-Package pgfplots info on input line 1374: Setting layers 'axis background,axis grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis foreground'...
+Package pgfplots info on input line 1400: fill between: activating layered graphics
+Package pgfplots info on input line 1400: Setting layers 'axis background,axis grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axis foreground'...
 
 
 [35]
 
 [36]
-Underfull \hbox (badness 10000) in paragraph at lines 1476--1476
+Underfull \hbox (badness 10000) in paragraph at lines 1502--1502
 []\T1/ptm/m/n/10 (+20) Table S13: |Con-di-tional dom-i-nance sweep across $\OT1/cmr/m/n/10 160$ \T1/ptm/m/n/10 (+20) cou-pled $\OT1/cmr/m/n/10 20$\T1/ptm/m/n/10 (+20) -year lives per cell
  []
 
 
-Underfull \hbox (badness 7667) in paragraph at lines 1503--1503
+Underfull \hbox (badness 7667) in paragraph at lines 1529--1529
 []\T1/ptm/m/n/10 (+20) Table S14: |Com-plete Claim-Provenance Map for Work-ing Draft 5 (Main Pa-per + Sup-
  []
 
 
-Underfull \hbox (badness 7685) in paragraph at lines 1503--1503
+Underfull \hbox (badness 7685) in paragraph at lines 1529--1529
 \T1/ptm/m/n/10 (+20) ple-men-tary Ma-te-rial; re-solv-ing STANCE T-0002 and T-0010). Au-to-mat-i-cally au-dited by
  []
 
@@ -1264,15 +1265,15 @@ Package rerunfilecheck Info: File `phil_movements_draft5.out' has not changed.
 (rerunfilecheck)             Checksum: FBD5D1BCA644459BD506ED1637D50887;19297.
  ) 
 Here is how much of TeX's memory you used:
- 52679 strings out of 473190
- 1216109 string characters out of 5715800
- 1765703 words of memory out of 5000000
+ 52694 strings out of 473190
+ 1216221 string characters out of 5715800
+ 1765698 words of memory out of 5000000
  74185 multiletter control sequences out of 15000+600000
- 657311 words of font info for 520 fonts, out of 8000000 for 9000
+ 657916 words of font info for 530 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  113i,19n,115p,1988b,2337s stack positions out of 10000i,1000n,20000p,200000b,200000s
  </Users/roman/Library/texlive/2025/texmf-var/fonts/pk/ljfour/public/bbm/bbm10.600pk></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmmib10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmmib7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msam10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm5.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm7.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/local/texlive/2025/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on phil_movements_draft5.pdf (38 pages, 667126 bytes).
+Output written on phil_movements_draft5.pdf (38 pages, 667787 bytes).
 PDF statistics:
  1192 PDF objects out of 1200 (max. 8388607)
  1063 compressed objects within 11 object streams
